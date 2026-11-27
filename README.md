@@ -1,0 +1,40 @@
+<div align="center">
+  <img src="data/icons/de.magynhard.ArchiveInstaller.svg" width="96" height="96" alt="Archive Installer icon">
+</div>
+
+# Archive Installer
+
+A native GTK4 and libadwaita application for cleanly installing, updating, and managing standalone Linux tar releases in `/opt`.
+
+## Features
+
+- **Supported archive formats:** `.tar.gz`, `.tgz`, `.tar.xz`, `.txz`, `.tar.zst`, `.tzst`, `.tar.bz2`, `.tbz2`, `.tbz`, and `.tar`.
+- **Three effortless entry points:** Drag and drop an archive into the window, click the drop zone to browse, or right-click an archive in your file manager and select **Open With Archive Installer**.
+- **Smart normalization & remembered custom paths:** Automatically strips version numbers, architecture tags, and OS suffixes (for both single-root and flat archives) to derive a clean `/opt/<name>` folder name. If you customize the target folder name, the mapping is saved and pre-filled automatically on future updates.
+- **Safe atomic installation & backups:** Validates archives against path traversal, extracts into a staging directory (`<name>.installing.<pid>`) first, and moves existing installations to a timestamped backup (`<name>.bak.YYYY-MM-DD`) before swapping in the new version. Backups older than 7 days are automatically cleaned up.
+- **Post-install Desktop & CLI integration:**
+  - Install an included `.desktop` launcher (with rewritten `/opt/<name>` paths) or create a custom one with pre-filled name, executable, categories, and automatic icon discovery (plus custom icon browsing or drag & drop). Existing launchers are preserved on updates by default.
+  - Link executables found in the main folder or `bin/` into `/usr/local/bin` with a select-all checkbox.
+- **Installed list & Activity Log:** Inspect every installed program, view its per-app history, restore backups (rollback), clean up backups, uninstall cleanly, and browse a searchable chronological log.
+- **Localized:** Ships with English and German translations via `gettext`.
+
+## Build & Run
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development prerequisites and checks.
+
+```sh
+make setup
+make run
+```
+
+To force English or German regardless of system locale:
+
+```sh
+ARCHIVE_INSTALLER_LANGUAGE=en ./bin/archive-installer
+ARCHIVE_INSTALLER_LANGUAGE=de ./bin/archive-installer
+```
+
+## Author and License
+
+Created by [Matthäus J. N. Beyrle](https://github.com/magynhard).
+Released under the [MIT License](LICENSE).

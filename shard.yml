@@ -1,0 +1,18 @@
+name: archive-installer
+version: 0.1.0
+authors:
+  - "Matthäus J. N. Beyrle <archive-installer.github.com@mail.magynhard.de>"
+license: MIT
+description: A native GTK4 archive installer for managing Linux tar releases in /opt
+repository: https://github.com/magynhard/linux-gz-installer.cr
+crystal: ">= 1.21.0"
+
+targets:
+  archive-installer:
+    main: src/archive-installer.cr
+
+dependencies:
+  gettext:
+    git: https://codeberg.org/GeopJr/gettext.cr.git
+  libadwaita:
+    github: hugopl/libadwaita.cr

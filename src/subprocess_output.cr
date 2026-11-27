@@ -1,0 +1,56 @@
+require "gi-crystal/gio"
+
+module ArchiveInstaller::SubprocessOutput
+  extend self
+
+  record CommandResult, exit_status : Int32, stdout : String, stderr : String do
+    def success? : Bool
+      exit_status == 0
+    end
+  end
+
+  def run(arguments : Array(String), environment : Hash(String, String) = {} of String => String, stdin_data : String? = nil, cancellable : Gio::Cancellable? = nil) : CommandResult
+    flags = Gio::SubprocessFlags::StdoutPipe | Gio::SubprocessFlags::StderrPipe
+    flags |= Gio::SubprocessFlags::StdinPipe if stdin_data
+    launcher = Gio::SubprocessLauncher.new(flags)
+    environment.each { |name, value| launcher.setenv(name, value, true) }
+    process = launcher.spawnv(arguments)
+    communicate(process, stdin_data, cancellable)
+  end
+
+  # Process.run with IO::Memory spawns Crystal copy fibers on the default
+  # scheduler, which is occupied by GTK's native main loop. GIO drains stdout
+  # and stderr and waits for the child without relying on that scheduler.
+  def communicate(process : Gio::Subprocess, stdin_data : String? = nil, cancellable : Gio::Cancellable? = nil) : CommandResult
+    input_bytes = stdin_data ? GLib::Bytes.new(stdin_data.to_unsafe, stdin_data.bytesize) : nil
+    stdout_ptr = Pointer(Void).null
+    stderr_ptr = Pointer(Void).null
+    error = Pointer(LibGLib::Error).null
+    begin
+      LibGio.g_subprocess_communicate(
+        process,
+        input_bytes ? input_bytes.to_unsafe : Pointer(Void).null,
+        cancellable.try(&.to_unsafe) || Pointer(Void).null,
+        pointerof(stdout_ptr),
+        pointerof(stderr_ptr),
+        pointerof(error)
+      )
+      GLib.raise_gerror(error) unless error.null?
+      stdout_str = extract_bytes(stdout_ptr)
+      stderr_str = extract_bytes(stderr_ptr)
+      status = process.if_exited ? process.exit_status : (process.successful ? 0 : 1)
+      CommandResult.new(status, stdout_str, stderr_str)
+    ensure
+      LibGLib.g_bytes_unref(stdout_ptr) unless stdout_ptr.null?
+      LibGLib.g_bytes_unref(stderr_ptr) unless stderr_ptr.null?
+    end
+  end
+
+  private def extract_bytes(ptr : Pointer(Void)) : String
+    return "" if ptr.null?
+    length = 0_u64
+    bytes = LibGLib.g_bytes_get_data(ptr, pointerof(length))
+    return "" if bytes.null? || length == 0
+    String.new(bytes.as(UInt8*), length.to_i).scrub
+  end
+end

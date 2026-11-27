@@ -1,0 +1,13 @@
+/bin/
+/lib/
+/.shards/
+*.gresource
+*.mo
+.idea
+/build/
+/dist/
+/.flatpak-builder/
+__pycache__/
+/.env
+/.env.*
+!/.env.example

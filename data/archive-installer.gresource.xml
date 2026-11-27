@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/de/magynhard/ArchiveInstaller">
+    <file>icons/de.magynhard.ArchiveInstaller.svg</file>
+    <file alias="icons/scalable/actions/archive-installer-install-symbolic.svg">icons/archive-installer-install-symbolic.svg</file>
+    <file alias="icons/scalable/actions/archive-installer-installed-symbolic.svg">icons/archive-installer-installed-symbolic.svg</file>
+    <file alias="icons/scalable/actions/archive-installer-log-symbolic.svg">icons/archive-installer-log-symbolic.svg</file>
+    <file alias="icons/scalable/actions/archive-installer-archive-symbolic.svg">icons/archive-installer-archive-symbolic.svg</file>
+    <file alias="icons/scalable/actions/archive-installer-folder-symbolic.svg">icons/archive-installer-folder-symbolic.svg</file>
+    <file alias="icons/scalable/actions/archive-installer-menu-symbolic.svg">icons/archive-installer-menu-symbolic.svg</file>
+    <file alias="icons/scalable/actions/archive-installer-warning-symbolic.svg">icons/archive-installer-warning-symbolic.svg</file>
+    <file alias="icons/scalable/actions/archive-installer-rollback-symbolic.svg">icons/archive-installer-rollback-symbolic.svg</file>
+    <file alias="icons/scalable/actions/archive-installer-delete-symbolic.svg">icons/archive-installer-delete-symbolic.svg</file>
+    <file alias="icons/scalable/actions/archive-installer-launcher-symbolic.svg">icons/archive-installer-launcher-symbolic.svg</file>
+    <file alias="icons/scalable/actions/archive-installer-symlink-symbolic.svg">icons/archive-installer-symlink-symbolic.svg</file>
+    <file alias="icons/scalable/actions/archive-installer-refresh-symbolic.svg">icons/archive-installer-refresh-symbolic.svg</file>
+  </gresource>
+</gresources>

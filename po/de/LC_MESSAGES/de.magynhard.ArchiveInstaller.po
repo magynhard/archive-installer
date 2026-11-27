@@ -1,0 +1,532 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Archive Installer 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/linux-gz-installer.cr/issues\n"
+"POT-Creation-Date: 2026-11-27 15:12+0100\n"
+"PO-Revision-Date: 2026-11-27 15:15+0100\n"
+"Last-Translator: Matthäus J. N. Beyrle\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Unsafe archive rejected: %{reason}"
+msgstr "Unsicheres Archiv abgelehnt: %{reason}"
+
+msgid "Could not open archive: %{reason}"
+msgstr "Archiv konnte nicht geöffnet werden: %{reason}"
+
+msgid "Main menu"
+msgstr "Hauptmenü"
+
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+msgid "Clean Up Expired Backups"
+msgstr "Abgelaufene Backups bereinigen"
+
+msgid "About Archive Installer"
+msgstr "Info zu Archive Installer"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Install"
+msgstr "Installieren"
+
+msgid "Installed"
+msgstr "Installiert"
+
+msgid "Log"
+msgstr "Protokoll"
+
+msgid "Drop a Linux archive here"
+msgstr "Linux-Archiv hier ablegen"
+
+msgid "Click anywhere in this area to choose a file, or right-click an archive and select Open With Archive Installer."
+msgstr "Klicke auf diese Fläche, um eine Datei auszuwählen, oder wähle per Rechtsklick auf ein Archiv „Öffnen mit Archive Installer“."
+
+msgid "Choose Archive…"
+msgstr "Archiv auswählen…"
+
+msgid "Archives are safely unpacked into %{root} with automatic timestamped backups on overwrite."
+msgstr "Archive werden sicher nach %{root} entpackt – beim Überschreiben wird automatisch ein Backup mit Zeitstempel angelegt."
+
+msgid "Archive Information"
+msgstr "Archiv-Informationen"
+
+msgid "Archive"
+msgstr "Archiv"
+
+msgid "Format & Size"
+msgstr "Format & Größe"
+
+msgid "%{free} free"
+msgstr "%{free} frei"
+
+msgid "Detected Version"
+msgstr "Erkannte Version"
+
+msgid "Archive Structure"
+msgstr "Archivstruktur"
+
+msgid "Single top-level folder (%{dir}) — contents will be extracted cleanly into target"
+msgstr "Einzelner Überordner (%{dir}) — Inhalt wird sauber ins Zielverzeichnis entpackt"
+
+msgid "Flat archive (%{count} files) — target directory will be created"
+msgstr "Flaches Archiv (%{count} Dateien) — Zielordner wird neu angelegt"
+
+msgid "Installation Target"
+msgstr "Installationsziel"
+
+msgid "Restored your previously customized folder name for %{norm}."
+msgstr "Dein zuvor angepasster Ordnername für %{norm} wurde übernommen."
+
+msgid "Folder Name"
+msgstr "Ordnername"
+
+msgid "Target Directory"
+msgstr "Zielverzeichnis"
+
+msgid "Action"
+msgstr "Aktion"
+
+msgid "Archive Contents"
+msgstr "Archivinhalt"
+
+msgid "%{files} files in %{dirs} folders"
+msgstr "%{files} Dateien in %{dirs} Ordnern"
+
+msgid "Included .desktop files"
+msgstr "Enthaltene .desktop-Dateien"
+
+msgid "Detected executables"
+msgstr "Erkannte ausführbare Dateien"
+
+msgid "… and %{more} more entries"
+msgstr "… und %{more} weitere Einträge"
+
+msgid "Back"
+msgstr "Zurück"
+
+msgid "Invalid folder name"
+msgstr "Ungültiger Ordnername"
+
+msgid "Use letters, numbers, hyphens, underscores, or dots (not starting with a dot)."
+msgstr "Verwende Buchstaben, Ziffern, Bindestriche, Unterstriche oder Punkte (nicht mit einem Punkt beginnend)."
+
+msgid "Overwrite existing installation (previous version backed up to %{bak})"
+msgstr "Vorhandene Installation überschreiben (alte Version wird nach %{bak} gesichert)"
+
+msgid "%{path} already exists — will be moved to %{bak}"
+msgstr "%{path} existiert bereits — wird nach %{bak} verschoben"
+
+msgid "Overwrite"
+msgstr "Überschreiben"
+
+msgid "Fresh installation into %{path}"
+msgstr "Neuinstallation nach %{path}"
+
+msgid "Installing %{name}…"
+msgstr "%{name} wird installiert…"
+
+msgid "Extracting archive safely and preparing target directory."
+msgstr "Archiv wird sicher entpackt und Zielverzeichnis vorbereitet."
+
+msgid "Installing"
+msgstr "Installiere"
+
+msgid "Privileged operation failed."
+msgstr "Privilegierter Vorgang fehlgeschlagen."
+
+msgid "Installation failed."
+msgstr "Installation fehlgeschlagen."
+
+msgid "Installation Cancelled"
+msgstr "Installation abgebrochen"
+
+msgid "Installation Failed"
+msgstr "Installation fehlgeschlagen"
+
+msgid "Back to Archive Details"
+msgstr "Zurück zu den Archiv-Details"
+
+msgid "Updated %{name}"
+msgstr "%{name} aktualisiert"
+
+msgid "Installed %{name}"
+msgstr "%{name} installiert"
+
+msgid "Installed to %{path}"
+msgstr "Installiert nach %{path}"
+
+msgid "Previous version backed up to %{bak}"
+msgstr "Vorherige Version gesichert unter %{bak}"
+
+msgid "Cleaned up %{count} expired backup(s) older than 7 days."
+msgstr "%{count} abgelaufene(s) Backup(s) älter als 7 Tage entfernt."
+
+msgid "Open Folder"
+msgstr "Ordner öffnen"
+
+msgid "Launcher & Symlinks"
+msgstr "Starter & Symlinks"
+
+msgid "Install Another"
+msgstr "Weiteres Archiv installieren"
+
+msgid "Clean Up"
+msgstr "Bereinigen"
+
+msgid "%{count} backup(s) are older than 7 days and can be removed to free disk space."
+msgstr "%{count} Backup(s) sind älter als 7 Tage und können zum Freigeben von Speicherplatz entfernt werden."
+
+msgid "No Installed Programs Yet"
+msgstr "Noch keine installierten Programme"
+
+msgid "Programs you install with Archive Installer will appear here with their history and backups."
+msgstr "Programme, die du mit Archive Installer installierst, erscheinen hier samt Historie und Backups."
+
+msgid "Install an Archive"
+msgstr "Archiv installieren"
+
+msgid "Installed Programs"
+msgstr "Installierte Programme"
+
+msgid "Click a program to view its history, manage backups, or configure launchers and symlinks."
+msgstr "Wähle ein Programm aus, um seine Historie einzusehen, Backups zu verwalten oder Starter & Symlinks anzupassen."
+
+msgid "Missing"
+msgstr "Fehlt"
+
+msgid "%{count} backup(s)"
+msgstr "%{count} Backup(s)"
+
+msgid "Overview"
+msgstr "Übersicht"
+
+msgid "Installation Folder"
+msgstr "Installationsordner"
+
+msgid "%{path} (removed externally)"
+msgstr "%{path} (extern entfernt)"
+
+msgid "Open folder"
+msgstr "Ordner öffnen"
+
+msgid "Current Version"
+msgstr "Aktuelle Version"
+
+msgid "Last Installed Archive"
+msgstr "Zuletzt installiertes Archiv"
+
+msgid "Installed / Updated"
+msgstr "Installiert / Aktualisiert"
+
+msgid "Application Launcher"
+msgstr "Anwendungsstarter"
+
+msgid "Not configured"
+msgstr "Nicht eingerichtet"
+
+msgid "CLI Symlinks"
+msgstr "CLI-Symlinks"
+
+msgid "None"
+msgstr "Keine"
+
+msgid "Actions"
+msgstr "Aktionen"
+
+msgid "Configure Launcher & Symlinks"
+msgstr "Starter & Symlinks konfigurieren"
+
+msgid "Edit the desktop shortcut or toggle command-line symlinks."
+msgstr "Desktop-Starter bearbeiten oder Kommandozeilen-Symlinks verwalten."
+
+msgid "Uninstall %{name}"
+msgstr "%{name} deinstallieren"
+
+msgid "Remove installation folder, backups, desktop launcher, and symlinks."
+msgstr "Installationsordner, Backups, Desktop-Starter und Symlinks entfernen."
+
+msgid "Backups"
+msgstr "Backups"
+
+msgid "Backups older than 7 days are cleaned up automatically during installations."
+msgstr "Backups, die älter als 7 Tage sind, werden bei Installationen automatisch bereinigt."
+
+msgid "No backups stored"
+msgstr "Keine Backups vorhanden"
+
+msgid "A timestamped backup will be created automatically the next time this program is overwritten."
+msgstr "Beim nächsten Überschreiben dieses Programms wird automatisch ein Backup mit Zeitstempel erstellt."
+
+msgid "Older than 7 days"
+msgstr "Älter als 7 Tage"
+
+msgid "Created %{date}"
+msgstr "Erstellt am %{date}"
+
+msgid "Restore this backup (Rollback)"
+msgstr "Dieses Backup wiederherstellen (Rollback)"
+
+msgid "Delete backup"
+msgstr "Backup löschen"
+
+msgid "Program History"
+msgstr "Programm-Historie"
+
+msgid "No history entries"
+msgstr "Keine Verlaufseinträge"
+
+msgid "Filter log by program, archive, or path…"
+msgstr "Protokoll nach Programm, Archiv oder Pfad filtern…"
+
+msgid "All Events"
+msgstr "Alle Ereignisse"
+
+msgid "Overwritten"
+msgstr "Überschrieben"
+
+msgid "Rolled Back"
+msgstr "Zurückgesetzt"
+
+msgid "Uninstalled"
+msgstr "Deinstalliert"
+
+msgid "Integration"
+msgstr "Integration"
+
+msgid "No Log Entries"
+msgstr "Keine Protokolleinträge"
+
+msgid "All installations, updates, rollbacks, and removals will be logged here."
+msgstr "Alle Installationen, Updates, Rollbacks und Deinstallationen werden hier protokolliert."
+
+msgid "No log entries match your filter."
+msgstr "Keine Protokolleinträge entsprechen deinem Filter."
+
+msgid "Activity Log"
+msgstr "Aktivitätsprotokoll"
+
+msgid "Restore Backup?"
+msgstr "Backup wiederherstellen?"
+
+msgid "Restore %{bak} to %{target}? The current version will be kept as a new backup."
+msgstr "%{bak} nach %{target} wiederherstellen? Die aktuelle Version wird dabei als neues Backup gesichert."
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Restore Backup"
+msgstr "Backup wiederherstellen"
+
+msgid "Restored backup %{bak} for %{name}."
+msgstr "Backup %{bak} für %{name} wiederhergestellt."
+
+msgid "Authorization was cancelled."
+msgstr "Authentifizierung wurde abgebrochen."
+
+msgid "Rollback failed."
+msgstr "Rollback fehlgeschlagen."
+
+msgid "Deleted backup %{bak}."
+msgstr "Backup %{bak} gelöscht."
+
+msgid "Could not delete backup."
+msgstr "Backup konnte nicht gelöscht werden."
+
+msgid "No backups older than 7 days found."
+msgstr "Keine Backups älter als 7 Tage gefunden."
+
+msgid "Removed %{count} expired backup(s)."
+msgstr "%{count} abgelaufene(s) Backup(s) entfernt."
+
+msgid "Cleanup failed."
+msgstr "Bereinigung fehlgeschlagen."
+
+msgid "Uninstall %{name}?"
+msgstr "%{name} deinstallieren?"
+
+msgid "This removes %{path}, all associated backups, desktop launcher, and managed symlinks."
+msgstr "Dadurch werden %{path}, alle zugehörigen Backups, der Desktop-Starter und verwaltete Symlinks entfernt."
+
+msgid "Uninstall"
+msgstr "Deinstallieren"
+
+msgid "Uninstalled %{name}."
+msgstr "%{name} wurde deinstalliert."
+
+msgid "Uninstall failed."
+msgstr "Deinstallation fehlgeschlagen."
+
+msgid "Choose Archive to Install"
+msgstr "Archiv zur Installation auswählen"
+
+msgid "Tar archives"
+msgstr "Tar-Archive"
+
+msgid "Install, update, and manage Linux tar archives cleanly in /opt."
+msgstr "Linux-Tar-Archive sauber in /opt installieren, aktualisieren und verwalten."
+
+msgid "Backup: %{name}"
+msgstr "Backup: %{name}"
+
+msgid "Backup Deleted"
+msgstr "Backup gelöscht"
+
+msgid "Expired Backups Cleaned"
+msgstr "Alte Backups bereinigt"
+
+msgid "Launcher Updated"
+msgstr "Starter aktualisiert"
+
+msgid "Symlinks Updated"
+msgstr "Symlinks aktualisiert"
+
+msgid "Could not open folder %{path}."
+msgstr "Ordner %{path} konnte nicht geöffnet werden."
+
+msgid "Desktop & CLI Integration"
+msgstr "Desktop- & CLI-Integration"
+
+msgid "Skip"
+msgstr "Überspringen"
+
+msgid "Apply"
+msgstr "Übernehmen"
+
+msgid "Make %{name} available in your application menu."
+msgstr "%{name} im Anwendungsmenü verfügbar machen."
+
+msgid "Replace existing application launcher"
+msgstr "Vorhandenen Anwendungsstarter ersetzen"
+
+msgid "An existing launcher was found and will be kept unchanged unless enabled."
+msgstr "Es wurde ein vorhandener Starter gefunden, der standardmäßig unverändert bleibt."
+
+msgid "Install application launcher"
+msgstr "Anwendungsstarter installieren"
+
+msgid "This archive includes a .desktop launcher file."
+msgstr "Dieses Archiv enthält eine .desktop-Starterdatei."
+
+msgid "Create application launcher"
+msgstr "Anwendungsstarter erstellen"
+
+msgid "Generate a .desktop entry in your user applications folder."
+msgstr "Einen .desktop-Eintrag im Benutzer-Anwendungsordner erzeugen."
+
+msgid "Use included .desktop file"
+msgstr "Mitgelieferte .desktop-Datei verwenden"
+
+msgid "Included launcher file"
+msgstr "Mitgelieferte Starterdatei"
+
+msgid "Create custom launcher instead"
+msgstr "Stattdessen eigenen Starter erstellen"
+
+msgid "Customize display name, executable, categories, and icon."
+msgstr "Anzeigename, ausführbare Datei, Kategorien und Icon anpassen."
+
+msgid "Launcher Details"
+msgstr "Starter-Details"
+
+msgid "Display Name"
+msgstr "Anzeigename"
+
+msgid "Executable"
+msgstr "Ausführbare Datei"
+
+msgid "Executable Path"
+msgstr "Pfad zur ausführbaren Datei"
+
+msgid "Description (optional)"
+msgstr "Beschreibung (optional)"
+
+msgid "Run in Terminal"
+msgstr "Im Terminal ausführen"
+
+msgid "Categories"
+msgstr "Kategorien"
+
+msgid "Icon"
+msgstr "Icon"
+
+msgid "Choose a detected icon below, browse, or drag & drop an image onto the preview."
+msgstr "Wähle unten ein erkanntes Icon aus, durchsuche deine Dateien oder ziehe ein Bild per Drag & Drop auf die Vorschau."
+
+msgid "Browse…"
+msgstr "Durchsuchen…"
+
+msgid "Clear icon"
+msgstr "Icon entfernen"
+
+msgid "Command-Line Symlinks"
+msgstr "Kommandozeilen-Symlinks"
+
+msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
+msgstr "Symlinks in %{dir} für ausführbare Dateien im Hauptordner oder in bin/ anlegen."
+
+msgid "No executables detected"
+msgstr "Keine ausführbaren Dateien erkannt"
+
+msgid "No executable files were found directly in the install directory or bin/."
+msgstr "Im Installationsordner und in bin/ wurden keine ausführbaren Dateien gefunden."
+
+msgid "Select all executables"
+msgstr "Alle ausführbaren Dateien auswählen"
+
+msgid "Toggle all available command-line binaries at once."
+msgstr "Alle verfügbaren Kommandozeilen-Programme auf einmal an- oder abwählen."
+
+msgid "%{rel} — blocked by an existing file at %{link}"
+msgstr "%{rel} — blockiert durch eine vorhandene Datei unter %{link}"
+
+msgid "No icon selected"
+msgstr "Kein Icon ausgewählt"
+
+msgid "Choose Icon Image"
+msgstr "Icon-Bild auswählen"
+
+msgid "Image files"
+msgstr "Bilddateien"
+
+msgid "Integration settings applied for %{name}."
+msgstr "Integrations-Einstellungen für %{name} übernommen."
+
+msgid "Could not apply integration settings."
+msgstr "Integrations-Einstellungen konnten nicht übernommen werden."
+
+msgid "Utility"
+msgstr "Zubehör"
+
+msgid "Development"
+msgstr "Entwicklung"
+
+msgid "Graphics"
+msgstr "Grafik"
+
+msgid "Network"
+msgstr "Netzwerk"
+
+msgid "Audio & Video"
+msgstr "Audio & Video"
+
+msgid "Office"
+msgstr "Büro"
+
+msgid "System"
+msgstr "System"
+
+msgid "Games"
+msgstr "Spiele"
+
+msgid "Education"
+msgstr "Bildung"
+
+msgid "Science"
+msgstr "Wissenschaft"

@@ -1,0 +1,84 @@
+import importlib.util
+import json
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location("packaging_inputs", ROOT / "scripts/packaging.py")
+packaging = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(packaging)
+
+
+class PackagingTests(unittest.TestCase):
+    def test_local_env_is_excluded_from_packaging(self):
+        for name in (".env", ".env.local"):
+            self.assertEqual(
+                subprocess.run(["git", "check-ignore", "-q", name], cwd=ROOT).returncode,
+                0,
+            )
+        dockerignore = (ROOT / ".dockerignore").read_text().splitlines()
+        self.assertIn(".env", dockerignore)
+        self.assertIn(".env.*", dockerignore)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "source"
+            root.mkdir()
+            for name in (".env", ".env.local", "safe.txt"):
+                (root / name).write_text("test")
+            with patch.object(packaging, "ROOT", root), patch.object(packaging, "verify"):
+                destination = Path(directory) / "output"
+                packaging.flatpak_manifest(destination)
+            snapshot = destination / "source"
+            self.assertFalse((snapshot / ".env").exists())
+            self.assertFalse((snapshot / ".env.local").exists())
+            self.assertTrue((snapshot / "safe.txt").exists())
+
+    def test_shard_pins_and_appstream_version_match(self):
+        self.assertRegex(packaging.verify(), r"^\d+\.\d+\.\d+(?:[-+].+)?$")
+
+    def test_downloads_have_sha256_and_https(self):
+        sources = [packaging.PINS[name] for name in ("gc", "linuxdeploy", "gtk_plugin", "appimage_runtime")]
+        sources += [packaging.PINS["crystal"][arch] for arch in ("x86_64", "aarch64")]
+        for source in sources:
+            self.assertRegex(source["sha256"], r"^[a-f0-9]{64}$")
+            self.assertTrue(source["url"].startswith("https://"))
+
+    def test_lock_drift_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "shard.lock").write_text((ROOT / "shard.lock").read_text().replace("0.26.0", "0.25.0"))
+            (root / "shard.yml").write_text((ROOT / "shard.yml").read_text())
+            with self.assertRaisesRegex(ValueError, "gi-crystal"):
+                packaging.verify(root)
+
+    def test_manifest_has_expected_permissions_and_offline_sources(self):
+        with tempfile.TemporaryDirectory() as directory:
+            packaging.flatpak_manifest(Path(directory))
+            manifest = json.loads((Path(directory) / f"{packaging.APP_ID}.json").read_text())
+            self.assertEqual(manifest["command"], "archive-installer")
+            permissions = manifest["finish-args"]
+            self.assertIn("--talk-name=org.freedesktop.Flatpak", permissions)
+            self.assertIn("--filesystem=xdg-data/applications:create", permissions)
+            self.assertIn("--filesystem=xdg-data/icons:create", permissions)
+            self.assertIn("--socket=wayland", permissions)
+            self.assertIn("--socket=x11", permissions)
+            for permission in ("--device=all", "--share=network", "--socket=system-bus"):
+                self.assertNotIn(permission, permissions)
+            self.assertFalse(manifest["separate-locales"])
+            module = manifest["modules"][-1]
+            self.assertEqual(module["name"], "archive-installer")
+            git_sources = [source for source in module["sources"] if source["type"] == "git"]
+            self.assertEqual(len(git_sources), len(packaging.PINS["shards"]))
+            for source in git_sources:
+                self.assertRegex(source["commit"], r"^[a-f0-9]{40}$")
+
+    def test_appimage_preserves_system_theme_and_display_backend(self):
+        hook = (ROOT / "packaging/appimage/gtk-runtime.sh").read_text()
+        self.assertNotRegex(hook, r"(?m)^export (GTK_THEME|GDK_BACKEND)=")
+        self.assertIn("GIO_MODULE_DIR", hook)
+
+
+if __name__ == "__main__":
+    unittest.main()

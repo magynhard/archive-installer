@@ -1,0 +1,292 @@
+require "./normalizer"
+require "./subprocess_output"
+
+module ArchiveInstaller
+  class ArchiveError < Exception
+  end
+
+  class UnsafeArchiveError < ArchiveError
+  end
+
+  record ArchiveEntry,
+    path : String,
+    size : UInt64,
+    is_dir : Bool,
+    is_executable : Bool,
+    is_symlink : Bool,
+    link_target : String?
+
+  record ArchiveInfo,
+    archive_path : String,
+    archive_name : String,
+    format_label : String,
+    compressed_size : UInt64,
+    uncompressed_size : UInt64,
+    file_count : Int32,
+    dir_count : Int32,
+    single_root_dir : String?,
+    top_level_entries : Array(String),
+    normalized_name : String,
+    display_name : String,
+    detected_version : String?,
+    desktop_files : Array(String),
+    executable_candidates : Array(String),
+    icon_candidates : Array(String)
+
+  module ArchiveInspector
+    extend self
+
+    ICON_EXTENSIONS = Set{".svg", ".png", ".xpm", ".ico"}
+    SKIP_EXEC_EXTS  = Set{".so", ".a", ".la", ".dll", ".dylib", ".txt", ".md", ".json", ".xml", ".yml", ".yaml", ".toml", ".ini", ".cfg", ".conf", ".png", ".svg", ".jpg", ".jpeg", ".gif", ".ico", ".xpm", ".desktop", ".css", ".html", ".js", ".py", ".rb", ".h", ".c", ".cpp", ".o", ".jar", ".zip", ".gz", ".xz", ".bz2", ".zst", ".pak", ".dat", ".bin"}
+
+    def inspect(archive_path : String) : ArchiveInfo
+      raise ArchiveError.new("Archive does not exist: #{archive_path}") unless File.file?(archive_path)
+      unless Normalizer.supported_archive?(archive_path)
+        raise ArchiveError.new("Unsupported archive format: #{File.basename(archive_path)}")
+      end
+
+      compressed_size = File.size(archive_path).to_u64
+      entries = list_entries(archive_path)
+      raise ArchiveError.new("The archive is empty.") if entries.empty?
+
+      validate_safety!(entries)
+
+      single_root = detect_single_root(entries)
+      uncompressed_size = 0_u64
+      file_count = 0
+      dir_count = 0
+      top_level = Set(String).new
+      desktop_files = [] of String
+      executables = [] of String
+      icons = [] of String
+
+      entries.each do |entry|
+        rel = strip_root(entry.path, single_root)
+        next if rel.empty?
+
+        if entry.is_dir
+          dir_count += 1
+        else
+          file_count += 1
+          uncompressed_size += entry.size
+        end
+
+        first_part = rel.split('/', 2).first
+        top_level << first_part unless first_part.empty?
+
+        next if entry.is_dir
+
+        lower = rel.downcase
+        if lower.ends_with?(".desktop")
+          desktop_files << rel
+        end
+
+        if icon_candidate?(rel)
+          icons << rel
+        end
+
+        if executable_candidate?(rel, entry)
+          executables << rel
+        end
+      end
+
+      normalized = Normalizer.normalize(File.basename(archive_path), single_root)
+
+      ArchiveInfo.new(
+        archive_path: File.expand_path(archive_path),
+        archive_name: File.basename(archive_path),
+        format_label: Normalizer.format_label(archive_path),
+        compressed_size: compressed_size,
+        uncompressed_size: uncompressed_size,
+        file_count: file_count,
+        dir_count: dir_count,
+        single_root_dir: single_root,
+        top_level_entries: top_level.to_a.sort!,
+        normalized_name: normalized.folder_name,
+        display_name: normalized.display_name,
+        detected_version: normalized.detected_version,
+        desktop_files: desktop_files.sort!,
+        executable_candidates: executables.sort!,
+        icon_candidates: rank_icons(icons, normalized.folder_name)
+      )
+    end
+
+    def list_entries(archive_path : String) : Array(ArchiveEntry)
+      tar = Process.find_executable("tar") || "/usr/bin/tar"
+      result = SubprocessOutput.run(
+        [tar, "--auto-compress", "-tvf", archive_path],
+        {"LC_ALL" => "C", "LANG" => "C", "TZ" => "UTC"}
+      )
+      unless result.success?
+        detail = result.stderr.strip
+        raise ArchiveError.new(detail.empty? ? "Failed to read archive contents." : detail)
+      end
+      parse_tar_listing(result.stdout)
+    end
+
+    def parse_tar_listing(output : String) : Array(ArchiveEntry)
+      entries = [] of ArchiveEntry
+      output.each_line do |line|
+        next if line.strip.empty?
+        # GNU tar -tvf format:
+        # drwxr-xr-x user/group 0 2026-11-27 12:00 dir/
+        # -rwxr-xr-x user/group 12345 2026-11-27 12:00 dir/bin/app
+        # lrwxrwxrwx user/group 0 2026-11-27 12:00 dir/link -> target
+        if match = line.match(/\A([\-dlcbps])([rwxstST\-]{9})\s+\S+\s+(\d+(?:,\s*\d+)?)\s+\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}(?::\d{2})?\s+(.+)\z/)
+          kind = match[1]
+          perms = match[2]
+          size_str = match[3]
+          raw_path = match[4]
+
+          if kind == "c" || kind == "b" || kind == "p"
+            raise UnsafeArchiveError.new("Archive contains unsupported special file: #{raw_path}")
+          end
+
+          is_dir = kind == "d"
+          is_symlink = kind == "l"
+          is_executable = !is_dir && !is_symlink && perms.includes?('x')
+          size = size_str.to_u64? || 0_u64
+
+          path = raw_path
+          link_target : String? = nil
+          if is_symlink && (parts = raw_path.split(" -> ", 2)).size == 2
+            path = parts[0]
+            link_target = parts[1]
+          elsif kind == "h" || raw_path.includes?(" link to ")
+            parts = raw_path.split(" link to ", 2)
+            path = parts[0]
+            link_target = parts[1]?
+          end
+
+          cleaned = normalize_entry_path(path)
+          next if cleaned.empty? || cleaned == "."
+          entries << ArchiveEntry.new(
+            path: cleaned,
+            size: size,
+            is_dir: is_dir,
+            is_executable: is_executable,
+            is_symlink: is_symlink,
+            link_target: link_target
+          )
+        end
+      end
+      entries
+    end
+
+    def validate_safety!(entries : Array(ArchiveEntry)) : Nil
+      entries.each do |entry|
+        if entry.path.starts_with?("/")
+          raise UnsafeArchiveError.new("Archive contains an absolute path: #{entry.path}")
+        end
+        segments = entry.path.split('/')
+        if segments.any? { |seg| seg == ".." }
+          raise UnsafeArchiveError.new("Archive contains a path traversal entry: #{entry.path}")
+        end
+        if entry.is_symlink && (target = entry.link_target)
+          if target.starts_with?("/")
+            # Allow symlinks only if they stay relative; absolute symlinks could be unsafe
+            raise UnsafeArchiveError.new("Archive contains an absolute symlink: #{entry.path} -> #{target}")
+          end
+          # Check if relative symlink escapes archive root
+          depth = entry.path.split('/').size - 1
+          target.split('/').each do |seg|
+            next if seg.empty? || seg == "."
+            if seg == ".."
+              depth -= 1
+              if depth < 0
+                raise UnsafeArchiveError.new("Archive contains a symlink escaping target directory: #{entry.path} -> #{target}")
+              end
+            else
+              depth += 1
+            end
+          end
+        end
+      end
+    end
+
+    def detect_single_root(entries : Array(ArchiveEntry)) : String?
+      roots = Set(String).new
+      has_root_file = false
+
+      entries.each do |entry|
+        parts = entry.path.split('/')
+        first = parts.first
+        next if first.empty?
+        roots << first
+        if parts.size == 1 && !entry.is_dir
+          has_root_file = true
+        end
+      end
+
+      return nil if has_root_file || roots.size != 1
+      candidate = roots.first
+      # Ensure there is at least one entry inside this root directory
+      has_children = entries.any? { |e| e.path.starts_with?("#{candidate}/") }
+      has_children ? candidate : nil
+    end
+
+    def format_bytes(bytes : UInt64) : String
+      units = ["B", "KiB", "MiB", "GiB", "TiB"]
+      value = bytes.to_f64
+      unit_idx = 0
+      while value >= 1024.0 && unit_idx < units.size - 1
+        value /= 1024.0
+        unit_idx += 1
+      end
+      unit_idx == 0 ? "#{bytes} B" : sprintf("%.1f %s", value, units[unit_idx])
+    end
+
+    def rank_icons(paths : Array(String), folder_name : String) : Array(String)
+      needle = folder_name.downcase
+      paths.uniq.sort_by do |path|
+        lower = path.downcase
+        base = File.basename(lower)
+        score = 0
+        score -= 40 if lower.ends_with?(".svg")
+        score -= 20 if lower.ends_with?(".png")
+        score -= 30 if base.includes?(needle)
+        score -= 20 if base.includes?("icon") || base.includes?("logo")
+        score -= 15 if lower.includes?("icons/") || lower.includes?("pixmaps/")
+        score -= 10 if !path.includes?('/')
+        score += path.count('/') * 3
+        {score, path}
+      end
+    end
+
+    private def normalize_entry_path(raw : String) : String
+      path = raw.strip
+      while path.starts_with?("./")
+        path = path[2..]
+      end
+      path.rstrip("/")
+    end
+
+    private def strip_root(path : String, single_root : String?) : String
+      return path unless single_root
+      return "" if path == single_root
+      prefix = "#{single_root}/"
+      path.starts_with?(prefix) ? path[prefix.size..] : path
+    end
+
+    private def icon_candidate?(rel : String) : Bool
+      ext = File.extname(rel).downcase
+      return false unless ICON_EXTENSIONS.includes?(ext)
+      true
+    end
+
+    private def executable_candidate?(rel : String, entry : ArchiveEntry) : Bool
+      return false unless entry.is_executable
+      parts = rel.split('/')
+      # Primarily root-level or bin/ executables
+      in_root = parts.size == 1
+      in_bin = parts.size == 2 && parts[0] == "bin"
+      return false unless in_root || in_bin
+      base = parts.last.downcase
+      return false if base.starts_with?(".")
+      ext = File.extname(base)
+      return false if !ext.empty? && SKIP_EXEC_EXTS.includes?(ext)
+      return false if base.includes?(".so.")
+      true
+    end
+  end
+end

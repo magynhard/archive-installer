@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+<component type="desktop-application">
+  <id>de.magynhard.ArchiveInstaller</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Archive Installer</name>
+  <summary>Install and manage Linux tar archives cleanly in /opt</summary>
+  <summary xml:lang="de">Linux-Tar-Archive sauber in /opt installieren und verwalten</summary>
+  <developer id="de.magynhard">
+    <name translate="no">Matthäus J. N. Beyrle</name>
+  </developer>
+  <description>
+    <p>Archive Installer makes installing standalone Linux tar releases (.tar.gz, .tar.xz, .tar.zst, .tar.bz2 and .tar) into /opt effortless and safe.</p>
+    <p xml:lang="de">Archive Installer macht das Installieren eigenständiger Linux-Tar-Releases (.tar.gz, .tar.xz, .tar.zst, .tar.bz2 und .tar) nach /opt einfach und sicher.</p>
+    <p>Drop an archive onto the window, pick one from the file chooser, or open it from your file manager. Folder names are normalized automatically, custom path choices are remembered for future updates, and overwriting an existing version safely keeps a timestamped backup with rollback support.</p>
+    <p xml:lang="de">Ziehe ein Archiv ins Fenster, wähle es im Dateidialog aus oder öffne es direkt über den Dateimanager. Ordnernamen werden automatisch normalisiert, eigene Pfadnamen für spätere Updates gemerkt und vorhandene Versionen vor dem Überschreiben automatisch mit Zeitstempel gesichert.</p>
+    <p>After installation, optionally install or create a desktop application launcher with icon discovery and link command-line binaries into your PATH.</p>
+    <p xml:lang="de">Nach der Installation kannst du optional einen Anwendungsstarter samt automatischer Icon-Suche anlegen und Kommandozeilen-Programme direkt verlinken.</p>
+  </description>
+  <launchable type="desktop-id">de.magynhard.ArchiveInstaller.desktop</launchable>
+  <provides>
+    <binary>archive-installer</binary>
+  </provides>
+  <url type="homepage">https://github.com/magynhard/linux-gz-installer.cr</url>
+  <url type="bugtracker">https://github.com/magynhard/linux-gz-installer.cr/issues</url>
+  <url type="vcs-browser">https://github.com/magynhard/linux-gz-installer.cr</url>
+  <content_rating type="oars-1.1" />
+  <branding>
+    <color type="primary" scheme_preference="light">#f5c211</color>
+    <color type="primary" scheme_preference="dark">#1a5fb4</color>
+  </branding>
+  <releases>
+    <release version="0.1.0" date="2026-11-27">
+      <description>
+        <p>Initial release with drag-and-drop and Open With archive installation into /opt, folder name normalization with custom path mappings, atomic staging and timestamped backups with automatic 7-day cleanup, post-install desktop launcher and symlink configuration, installed program management with rollback, and a full activity log.</p>
+      </description>
+    </release>
+  </releases>
+</component>

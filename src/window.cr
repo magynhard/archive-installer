@@ -1,0 +1,1233 @@
+require "libadwaita"
+require "./i18n"
+require "./metadata"
+require "./normalizer"
+require "./archive_inspector"
+require "./state_store"
+require "./installer"
+require "./desktop_entry"
+require "./symlink_manager"
+require "./post_install_dialog"
+
+module ArchiveInstaller
+  class Window < Adw::ApplicationWindow
+    include I18n
+
+    APP_CSS = <<-CSS
+      .drop-zone {
+        border: 2px dashed alpha(@borders, 0.9);
+        border-radius: 16px;
+        background-color: alpha(@card_bg_color, 0.55);
+        padding: 40px 28px;
+        transition: background-color 150ms ease, border-color 150ms ease;
+      }
+      .drop-zone:hover,
+      .drop-zone.drop-active {
+        border-color: @accent_bg_color;
+        background-color: alpha(@accent_bg_color, 0.12);
+      }
+      .icon-drop-zone {
+        border: 2px dashed alpha(@borders, 0.8);
+        border-radius: 12px;
+        padding: 8px;
+        background-color: alpha(@card_bg_color, 0.45);
+      }
+      .icon-drop-zone.drop-active {
+        border-color: @accent_bg_color;
+        background-color: alpha(@accent_bg_color, 0.16);
+      }
+      .icon-tile {
+        padding: 6px;
+        border-radius: 10px;
+        border: 2px solid transparent;
+      }
+      .icon-tile:checked {
+        border-color: @accent_bg_color;
+        background-color: alpha(@accent_bg_color, 0.14);
+      }
+      .status-pill {
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-size: 0.85em;
+        font-weight: 600;
+      }
+      .status-pill.ok {
+        background-color: alpha(@success_bg_color, 0.18);
+        color: @success_color;
+      }
+      .status-pill.warn {
+        background-color: alpha(@warning_bg_color, 0.22);
+        color: @warning_color;
+      }
+      .status-pill.missing {
+        background-color: alpha(@error_bg_color, 0.18);
+        color: @error_color;
+      }
+    CSS
+
+    @toast_overlay = Adw::ToastOverlay.new
+    @view_stack = Adw::ViewStack.new
+    @switcher = Adw::ViewSwitcher.new
+    @switcher_bar = Adw::ViewSwitcherBar.new
+    @window_title = Adw::WindowTitle.new(APP_NAME, "")
+    @header = Adw::HeaderBar.new
+
+    @install_nav = Adw::NavigationView.new
+    @installed_nav = Adw::NavigationView.new
+    @installed_banner = Adw::Banner.new("")
+    @installed_list_box = Gtk::Box.new(:vertical, 18)
+    @log_list_box = Gtk::Box.new(:vertical, 12)
+    @log_search = Gtk::SearchEntry.new
+    @log_filter = Gtk::DropDown.new(Gtk::StringList.new([] of String), nil)
+    @log_filter_keys = ["all", "installed", "overwritten", "rolled_back", "uninstalled", "backups", "integration"]
+
+    @store : StateStore
+    @installer : Installer
+    @desktop_manager : DesktopEntryManager
+    @symlink_manager : SymlinkManager
+    @folder_opener : Proc(String, Nil)
+
+    @current_archive : ArchiveInfo? = nil
+    @current_install_busy = false
+    @selected_detail_folder : String? = nil
+    @closed = false
+
+    def initialize(
+      app : Gtk::Application,
+      @store : StateStore = StateStore.new,
+      installer : Installer? = nil,
+      @desktop_manager : DesktopEntryManager = DesktopEntryManager.new,
+      symlink_manager : SymlinkManager? = nil,
+      folder_opener : Proc(String, Nil)? = nil,
+    )
+      super(application: app, title: APP_NAME, default_width: 900, default_height: 700)
+      set_size_request(380, 480)
+
+      @installer = installer || Installer.new(@store)
+      @symlink_manager = symlink_manager || SymlinkManager.new(@installer.runner)
+      @folder_opener = folder_opener || ->(path : String) { default_open_folder(path) }
+
+      install_css
+      setup_actions(app)
+      build_layout
+      close_request_signal.connect do
+        @closed = true
+        false
+      end
+      refresh_installed_view
+      refresh_log_view
+    end
+
+    def open_archive(path : String) : Nil
+      @view_stack.visible_child_name = "install"
+      begin
+        info = ArchiveInspector.inspect(path)
+        @current_archive = info
+        show_preview_page(info)
+      rescue ex : UnsafeArchiveError
+        show_toast(translate("Unsafe archive rejected: %{reason}", reason: ex.message || ""))
+      rescue ex : ArchiveError
+        show_toast(translate("Could not open archive: %{reason}", reason: ex.message || ""))
+      rescue ex
+        show_toast(translate("Could not open archive: %{reason}", reason: ex.message || ""))
+      end
+    end
+
+    def switch_to_tab(name : String) : Nil
+      @view_stack.visible_child_name = name
+    end
+
+    def refresh_all : Nil
+      @store.reload
+      refresh_installed_view
+      refresh_log_view
+      if folder = @selected_detail_folder
+        if app_rec = @store.app(folder)
+          show_app_detail_page(app_rec, replace: true)
+        else
+          @selected_detail_folder = nil
+          @installed_nav.pop_to_tag("installed-list")
+        end
+      end
+    end
+
+    private def install_css : Nil
+      display = Gdk::Display.default
+      return unless display
+      provider = Gtk::CssProvider.new
+      provider.load_from_string(APP_CSS)
+      Gtk::StyleContext.add_provider_for_display(display, provider, Gtk::STYLE_PROVIDER_PRIORITY_APPLICATION.to_u32)
+    end
+
+    private def setup_actions(app : Gtk::Application) : Nil
+      refresh_action = Gio::SimpleAction.new("refresh", nil)
+      refresh_action.activate_signal.connect { refresh_all }
+      add_action(refresh_action)
+      app.set_accels_for_action("win.refresh", ["<Primary>r"])
+
+      cleanup_action = Gio::SimpleAction.new("cleanup-backups", nil)
+      cleanup_action.activate_signal.connect { run_expired_backup_cleanup }
+      add_action(cleanup_action)
+
+      about_action = Gio::SimpleAction.new("about", nil)
+      about_action.activate_signal.connect { show_about_dialog }
+      add_action(about_action)
+      app.set_accels_for_action("win.about", ["F1"])
+
+      close_action = Gio::SimpleAction.new("close", nil)
+      close_action.activate_signal.connect { close }
+      add_action(close_action)
+      app.set_accels_for_action("win.close", ["<Primary>w"])
+    end
+
+    private def build_layout : Nil
+      @switcher.stack = @view_stack
+      @switcher.policy = :wide
+      @switcher_bar.stack = @view_stack
+      @switcher_bar.reveal = false
+
+      @header.title_widget = @switcher
+
+      menu_btn = Gtk::MenuButton.new
+      menu_btn.icon_name = "archive-installer-menu-symbolic"
+      menu_btn.tooltip_text = translate("Main menu")
+      menu_btn.primary = true
+      menu_model = Gio::Menu.new
+      menu_model.append(translate("Refresh"), "win.refresh")
+      menu_model.append(translate("Clean Up Expired Backups"), "win.cleanup-backups")
+      menu_model.append(translate("About Archive Installer"), "win.about")
+      menu_model.append(translate("Close"), "win.close")
+      menu_btn.menu_model = menu_model
+      @header.pack_end(menu_btn)
+
+      # Responsive header switcher <-> bottom bar
+      breakpoint = Adw::Breakpoint.new(Adw::BreakpointCondition.new_length(:max_width, 600.0, :sp))
+      breakpoint.apply_signal.connect do
+        @header.title_widget = @window_title
+        @switcher_bar.reveal = true
+      end
+      breakpoint.unapply_signal.connect do
+        @header.title_widget = @switcher
+        @switcher_bar.reveal = false
+      end
+      add_breakpoint(breakpoint)
+
+      # Tab 1: Install
+      @install_nav.add(build_drop_page)
+      @view_stack.add_titled_with_icon(@install_nav, "install", translate("Install"), "archive-installer-install-symbolic")
+
+      # Tab 2: Installed
+      @installed_nav.add(build_installed_list_page)
+      @installed_nav.popped_signal.connect do |_page|
+        @selected_detail_folder = nil if @installed_nav.visible_page_tag == "installed-list"
+      end
+      @view_stack.add_titled_with_icon(@installed_nav, "installed", translate("Installed"), "archive-installer-installed-symbolic")
+
+      # Tab 3: Log
+      @view_stack.add_titled_with_icon(build_log_page, "log", translate("Log"), "archive-installer-log-symbolic")
+
+      toolbar = Adw::ToolbarView.new
+      toolbar.add_top_bar(@header)
+      toolbar.content = @view_stack
+      toolbar.add_bottom_bar(@switcher_bar)
+
+      @toast_overlay.child = toolbar
+      self.content = @toast_overlay
+    end
+
+    # --- Tab 1: Install (Drop -> Preview -> Progress) ---
+
+    private def build_drop_page : Adw::NavigationPage
+      scroll = Gtk::ScrolledWindow.new
+      scroll.hscrollbar_policy = :never
+
+      clamp = Adw::Clamp.new
+      clamp.maximum_size = 640
+      clamp.margin_top = 36
+      clamp.margin_bottom = 36
+      clamp.margin_start = 24
+      clamp.margin_end = 24
+
+      outer = Gtk::Box.new(:vertical, 20)
+      outer.valign = :center
+      outer.vexpand = true
+
+      drop_box = Gtk::Box.new(:vertical, 14)
+      drop_box.name = "archive-drop-zone"
+      drop_box.add_css_class("drop-zone")
+      drop_box.halign = :fill
+      drop_box.valign = :center
+
+      icon = Gtk::Image.new_from_icon_name("archive-installer-archive-symbolic")
+      icon.pixel_size = 64
+      icon.add_css_class("dim-label")
+      drop_box.append(icon)
+
+      title_lbl = Gtk::Label.new(translate("Drop a Linux archive here"))
+      title_lbl.add_css_class("title-2")
+      title_lbl.wrap = true
+      title_lbl.justify = :center
+      drop_box.append(title_lbl)
+
+      desc_lbl = Gtk::Label.new(translate("Click anywhere in this area to choose a file, or right-click an archive and select Open With Archive Installer."))
+      desc_lbl.add_css_class("dim-label")
+      desc_lbl.wrap = true
+      desc_lbl.justify = :center
+      drop_box.append(desc_lbl)
+
+      formats_lbl = Gtk::Label.new(".tar.gz · .tgz · .tar.xz · .tar.zst · .tar.bz2 · .tar")
+      formats_lbl.add_css_class("caption")
+      formats_lbl.add_css_class("dim-label")
+      drop_box.append(formats_lbl)
+
+      choose_btn = Gtk::Button.new(label: translate("Choose Archive…"))
+      choose_btn.name = "choose-archive-button"
+      choose_btn.add_css_class("suggested-action")
+      choose_btn.add_css_class("pill")
+      choose_btn.halign = :center
+      choose_btn.margin_top = 8
+      choose_btn.clicked_signal.connect { open_archive_file_dialog }
+      drop_box.append(choose_btn)
+
+      # Click anywhere on drop area opens file dialog
+      click = Gtk::GestureClick.new
+      click.released_signal.connect do |_n_press, _x, _y|
+        open_archive_file_dialog
+      end
+      drop_box.add_controller(click)
+
+      # Drag & Drop target for archives
+      drop_target = Gtk::DropTarget.new(Gdk::FileList.g_type, Gdk::DragAction::Copy)
+      drop_target.gtypes = [Gdk::FileList.g_type, Gio::File.g_type]
+      drop_target.enter_signal.connect do |_x, _y|
+        drop_box.add_css_class("drop-active")
+        Gdk::DragAction::Copy
+      end
+      drop_target.leave_signal.connect do
+        drop_box.remove_css_class("drop-active")
+      end
+      drop_target.drop_signal.connect do |value, _x, _y|
+        drop_box.remove_css_class("drop-active")
+        if path = extract_dropped_file_path(value)
+          open_archive(path)
+          true
+        else
+          false
+        end
+      end
+      drop_box.add_controller(drop_target)
+
+      outer.append(drop_box)
+
+      hint = Gtk::Label.new(translate("Archives are safely unpacked into %{root} with automatic timestamped backups on overwrite.", root: @installer.not_nil!.opt_root))
+      hint.add_css_class("caption")
+      hint.add_css_class("dim-label")
+      hint.wrap = true
+      hint.justify = :center
+      outer.append(hint)
+
+      clamp.child = outer
+      scroll.child = clamp
+
+      Adw::NavigationPage.new(child: scroll, title: translate("Install"), tag: "drop")
+    end
+
+    private def show_preview_page(info : ArchiveInfo) : Nil
+      @install_nav.pop_to_tag("drop")
+
+      installer = @installer.not_nil!
+      suggested_folder = @store.suggested_folder_name(info.normalized_name)
+      used_mapping = suggested_folder != info.normalized_name
+
+      scroll = Gtk::ScrolledWindow.new
+      scroll.hscrollbar_policy = :never
+
+      clamp = Adw::Clamp.new
+      clamp.maximum_size = 680
+      clamp.margin_top = 20
+      clamp.margin_bottom = 28
+      clamp.margin_start = 20
+      clamp.margin_end = 20
+
+      body = Gtk::Box.new(:vertical, 20)
+
+      # Conflict / info banner
+      conflict_banner = Adw::Banner.new("")
+      conflict_banner.revealed = false
+      body.append(conflict_banner)
+
+      # Package info group
+      info_group = Adw::PreferencesGroup.new
+      info_group.title = translate("Archive Information")
+
+      file_row = Adw::ActionRow.new(use_markup: false)
+      file_row.title = translate("Archive")
+      file_row.subtitle = info.archive_name
+      file_row.add_prefix(Gtk::Image.new_from_icon_name("archive-installer-archive-symbolic"))
+      info_group.add(file_row)
+
+      format_row = Adw::ActionRow.new(use_markup: false)
+      format_row.title = translate("Format & Size")
+      size_detail = "#{info.format_label} · #{ArchiveInspector.format_bytes(info.compressed_size)} → #{ArchiveInspector.format_bytes(info.uncompressed_size)}"
+      if free_bytes = installer.free_space_bytes
+        size_detail += " · " + translate("%{free} free", free: ArchiveInspector.format_bytes(free_bytes))
+      end
+      format_row.subtitle = size_detail
+      info_group.add(format_row)
+
+      if ver = info.detected_version
+        ver_row = Adw::ActionRow.new(use_markup: false)
+        ver_row.title = translate("Detected Version")
+        ver_row.subtitle = ver
+        info_group.add(ver_row)
+      end
+
+      struct_row = Adw::ActionRow.new(use_markup: false)
+      struct_row.title = translate("Archive Structure")
+      if root_dir = info.single_root_dir
+        struct_row.subtitle = translate("Single top-level folder (%{dir}) — contents will be extracted cleanly into target", dir: root_dir)
+      else
+        struct_row.subtitle = translate("Flat archive (%{count} files) — target directory will be created", count: info.file_count)
+      end
+      info_group.add(struct_row)
+
+      body.append(info_group)
+
+      # Target installation group
+      target_group = Adw::PreferencesGroup.new
+      target_group.title = translate("Installation Target")
+      if used_mapping
+        target_group.description = translate("Restored your previously customized folder name for %{norm}.", norm: info.normalized_name)
+      end
+
+      folder_entry = Adw::EntryRow.new(use_markup: false)
+      folder_entry.name = "target-folder-entry"
+      folder_entry.title = translate("Folder Name")
+      folder_entry.text = suggested_folder
+      target_group.add(folder_entry)
+
+      path_row = Adw::ActionRow.new(use_markup: false)
+      path_row.name = "target-path-row"
+      path_row.title = translate("Target Directory")
+      path_row.add_prefix(Gtk::Image.new_from_icon_name("archive-installer-folder-symbolic"))
+      target_group.add(path_row)
+
+      status_row = Adw::ActionRow.new(use_markup: false)
+      status_row.name = "target-status-row"
+      status_row.title = translate("Action")
+      target_group.add(status_row)
+
+      body.append(target_group)
+
+      # Expandable contents preview
+      contents_group = Adw::PreferencesGroup.new
+      expander = Adw::ExpanderRow.new(use_markup: false)
+      expander.title = translate("Archive Contents")
+      expander.subtitle = translate("%{files} files in %{dirs} folders", files: info.file_count, dirs: info.dir_count)
+
+      if !info.desktop_files.empty?
+        d_row = Adw::ActionRow.new(use_markup: false)
+        d_row.title = translate("Included .desktop files")
+        d_row.subtitle = info.desktop_files.join(", ")
+        expander.add_row(d_row)
+      end
+
+      if !info.executable_candidates.empty?
+        e_row = Adw::ActionRow.new(use_markup: false)
+        e_row.title = translate("Detected executables")
+        e_row.subtitle = info.executable_candidates.first(10).join(", ")
+        expander.add_row(e_row)
+      end
+
+      info.top_level_entries.first(15).each do |entry|
+        item_row = Adw::ActionRow.new(use_markup: false)
+        item_row.title = entry
+        expander.add_row(item_row)
+      end
+      if info.top_level_entries.size > 15
+        more_row = Adw::ActionRow.new(use_markup: false)
+        more_row.title = translate("… and %{more} more entries", more: info.top_level_entries.size - 15)
+        expander.add_row(more_row)
+      end
+      contents_group.add(expander)
+      body.append(contents_group)
+
+      # Action buttons
+      actions_box = Gtk::Box.new(:horizontal, 12)
+      actions_box.halign = :end
+
+      cancel_btn = Gtk::Button.new(label: translate("Back"))
+      cancel_btn.clicked_signal.connect { @install_nav.pop_to_tag("drop") }
+      actions_box.append(cancel_btn)
+
+      install_btn = Gtk::Button.new(label: translate("Install"))
+      install_btn.name = "confirm-install-button"
+      install_btn.add_css_class("suggested-action")
+      install_btn.add_css_class("pill")
+      actions_box.append(install_btn)
+
+      body.append(actions_box)
+
+      update_target_state = -> do
+        raw_name = folder_entry.text.strip
+        valid = Normalizer.valid_folder_name?(raw_name)
+        if !valid
+          path_row.subtitle = translate("Invalid folder name")
+          status_row.subtitle = translate("Use letters, numbers, hyphens, underscores, or dots (not starting with a dot).")
+          conflict_banner.revealed = false
+          install_btn.sensitive = false
+          install_btn.label = translate("Install")
+        else
+          target_path = installer.target_path_for(raw_name)
+          path_row.subtitle = target_path
+          exists = installer.target_exists?(raw_name)
+          install_btn.sensitive = !@current_install_busy
+          if exists
+            bak_name = File.basename(installer.backup_path_for(raw_name))
+            status_row.subtitle = translate("Overwrite existing installation (previous version backed up to %{bak})", bak: bak_name)
+            conflict_banner.title = translate("%{path} already exists — will be moved to %{bak}", path: target_path, bak: bak_name)
+            conflict_banner.revealed = true
+            install_btn.label = translate("Overwrite")
+          else
+            status_row.subtitle = translate("Fresh installation into %{path}", path: target_path)
+            conflict_banner.revealed = false
+            install_btn.label = translate("Install")
+          end
+        end
+      end
+
+      folder_entry.notify_signal["text"].connect { update_target_state.call }
+      update_target_state.call
+
+      install_btn.clicked_signal.connect do
+        chosen = folder_entry.text.strip
+        next unless Normalizer.valid_folder_name?(chosen)
+        start_installation(info, chosen)
+      end
+
+      clamp.child = body
+      scroll.child = clamp
+
+      page_toolbar = Adw::ToolbarView.new
+      page_header = Adw::HeaderBar.new
+      page_header.show_end_title_buttons = false
+      page_header.show_start_title_buttons = false
+      page_toolbar.add_top_bar(page_header)
+      page_toolbar.content = scroll
+
+      page = Adw::NavigationPage.new(child: page_toolbar, title: info.display_name, tag: "preview")
+      @install_nav.push(page)
+    end
+
+    private def start_installation(info : ArchiveInfo, folder_name : String) : Nil
+      return if @current_install_busy
+      @current_install_busy = true
+
+      status_page = Adw::StatusPage.new
+      status_page.title = translate("Installing %{name}…", name: folder_name)
+      status_page.description = translate("Extracting archive safely and preparing target directory.")
+      spinner = Gtk::Spinner.new
+      spinner.spinning = true
+      spinner.set_size_request(36, 36)
+      spinner.halign = :center
+      status_page.child = spinner
+
+      page_toolbar = Adw::ToolbarView.new
+      page_header = Adw::HeaderBar.new
+      page_header.show_end_title_buttons = false
+      page_header.show_start_title_buttons = false
+      page_toolbar.add_top_bar(page_header)
+      page_toolbar.content = status_page
+
+      progress_page = Adw::NavigationPage.new(child: page_toolbar, title: translate("Installing"), tag: "progress")
+      progress_page.can_pop = false
+      @install_nav.push(progress_page)
+
+      installer = @installer
+      results = Channel(InstallResult | Exception).new(1)
+      # Filesystem I/O needs a Crystal execution context isolated from the GTK
+      # main loop thread so extraction and pkexec never block the UI.
+      Fiber::ExecutionContext::Isolated.new("archive-install") do
+        begin
+          results.send(installer.install(info, folder_name))
+        rescue ex : Exception
+          results.send(ex)
+        end
+      end
+
+      GLib.timeout(50.milliseconds) do
+        if @closed
+          false
+        else
+          select
+          when outcome = results.receive
+            @current_install_busy = false
+            progress_page.can_pop = true
+
+            if outcome.is_a?(InstallResult)
+              refresh_installed_view
+              refresh_log_view
+              show_install_complete_page(status_page, outcome)
+              open_post_install_dialog(outcome.app_record, is_update: outcome.overwritten)
+            else
+              was_cancelled = outcome.is_a?(PrivilegedError) && outcome.cancelled?
+              error_msg = outcome.message || translate("Installation failed.")
+              status_page.icon_name = "archive-installer-warning-symbolic"
+              status_page.title = was_cancelled ? translate("Installation Cancelled") : translate("Installation Failed")
+              status_page.description = error_msg
+              back_btn = Gtk::Button.new(label: translate("Back to Archive Details"))
+              back_btn.add_css_class("pill")
+              back_btn.halign = :center
+              back_btn.clicked_signal.connect { @install_nav.pop }
+              status_page.child = back_btn
+            end
+            false
+          else
+            true
+          end
+        end
+      end
+    end
+
+    private def show_install_complete_page(status_page : Adw::StatusPage, res : InstallResult) : Nil
+      status_page.icon_name = "archive-installer-installed-symbolic"
+      status_page.title = res.overwritten ? translate("Updated %{name}", name: res.app_record.display_name) : translate("Installed %{name}", name: res.app_record.display_name)
+
+      details = [translate("Installed to %{path}", path: res.target_path)]
+      if bak = res.backup_path
+        details << translate("Previous version backed up to %{bak}", bak: bak)
+      end
+      if !res.cleaned_backups.empty?
+        details << translate("Cleaned up %{count} expired backup(s) older than 7 days.", count: res.cleaned_backups.size)
+      end
+      status_page.description = details.join("\n")
+
+      btn_box = Gtk::Box.new(:horizontal, 12)
+      btn_box.halign = :center
+
+      open_btn = Gtk::Button.new(label: translate("Open Folder"))
+      open_btn.add_css_class("pill")
+      open_btn.clicked_signal.connect { @folder_opener.not_nil!.call(res.target_path) }
+      btn_box.append(open_btn)
+
+      integrate_btn = Gtk::Button.new(label: translate("Launcher & Symlinks"))
+      integrate_btn.name = "reopen-integration-button"
+      integrate_btn.add_css_class("pill")
+      integrate_btn.clicked_signal.connect do
+        latest = @store.app(res.folder_name) || res.app_record
+        open_post_install_dialog(latest, is_update: res.overwritten)
+      end
+      btn_box.append(integrate_btn)
+
+      another_btn = Gtk::Button.new(label: translate("Install Another"))
+      another_btn.name = "install-another-button"
+      another_btn.add_css_class("suggested-action")
+      another_btn.add_css_class("pill")
+      another_btn.clicked_signal.connect { @install_nav.pop_to_tag("drop") }
+      btn_box.append(another_btn)
+
+      status_page.child = btn_box
+    end
+
+    private def open_post_install_dialog(record : InstalledAppRecord, is_update : Bool) : Nil
+      dialog = PostInstallDialog.new(
+        record: record,
+        desktop_manager: @desktop_manager,
+        symlink_manager: @symlink_manager.not_nil!,
+        store: @store,
+        is_update: is_update,
+        on_saved: ->(msg : String) {
+          refresh_all
+          show_toast(msg)
+        },
+        on_error: ->(err : String) {
+          show_toast(err)
+        }
+      )
+      dialog.present(self)
+    end
+
+    # --- Tab 2: Installed Programs & Per-App History ---
+
+    private def build_installed_list_page : Adw::NavigationPage
+      outer = Gtk::Box.new(:vertical, 0)
+
+      @installed_banner.button_label = translate("Clean Up")
+      @installed_banner.revealed = false
+      @installed_banner.button_clicked_signal.connect { run_expired_backup_cleanup }
+      outer.append(@installed_banner)
+
+      scroll = Gtk::ScrolledWindow.new
+      scroll.hscrollbar_policy = :never
+      scroll.vexpand = true
+
+      clamp = Adw::Clamp.new
+      clamp.maximum_size = 760
+      clamp.margin_top = 20
+      clamp.margin_bottom = 28
+      clamp.margin_start = 20
+      clamp.margin_end = 20
+
+      clamp.child = @installed_list_box
+      scroll.child = clamp
+      outer.append(scroll)
+
+      Adw::NavigationPage.new(child: outer, title: translate("Installed"), tag: "installed-list")
+    end
+
+    private def refresh_installed_view : Nil
+      clear_box(@installed_list_box)
+      installer = @installer.not_nil!
+
+      expired = installer.expired_backups
+      if expired.empty?
+        @installed_banner.revealed = false
+      else
+        @installed_banner.title = translate("%{count} backup(s) are older than 7 days and can be removed to free disk space.", count: expired.size)
+        @installed_banner.revealed = true
+      end
+
+      apps = @store.apps
+      if apps.empty?
+        empty = Adw::StatusPage.new
+        empty.icon_name = "archive-installer-installed-symbolic"
+        empty.title = translate("No Installed Programs Yet")
+        empty.description = translate("Programs you install with Archive Installer will appear here with their history and backups.")
+        go_btn = Gtk::Button.new(label: translate("Install an Archive"))
+        go_btn.add_css_class("suggested-action")
+        go_btn.add_css_class("pill")
+        go_btn.halign = :center
+        go_btn.clicked_signal.connect { switch_to_tab("install") }
+        empty.child = go_btn
+        @installed_list_box.append(empty)
+        return
+      end
+
+      group = Adw::PreferencesGroup.new
+      group.title = translate("Installed Programs")
+      group.description = translate("Click a program to view its history, manage backups, or configure launchers and symlinks.")
+
+      apps.each do |rec|
+        exists = Dir.exists?(rec.target_path)
+        backups = installer.list_backups(rec.folder_name)
+
+        row = Adw::ActionRow.new(use_markup: false)
+        row.name = "installed-app-#{rec.folder_name}"
+        row.title = rec.display_name
+        row.activatable = true
+
+        subtitle_parts = [rec.target_path]
+        if ver = rec.current_version
+          subtitle_parts << "v#{ver}"
+        end
+        subtitle_parts << format_timestamp(rec.updated_at)
+        row.subtitle = subtitle_parts.join(" · ")
+
+        row.add_prefix(build_app_icon_widget(rec, 32))
+
+        badge = Gtk::Label.new
+        badge.valign = :center
+        badge.add_css_class("status-pill")
+        if !exists
+          badge.text = translate("Missing")
+          badge.add_css_class("missing")
+        elsif !backups.empty?
+          badge.text = translate("%{count} backup(s)", count: backups.size)
+          badge.add_css_class("warn")
+        else
+          badge.text = translate("Installed")
+          badge.add_css_class("ok")
+        end
+        row.add_suffix(badge)
+
+        chevron = Gtk::Image.new_from_icon_name("go-next-symbolic")
+        chevron.valign = :center
+        row.add_suffix(chevron)
+
+        row.activated_signal.connect do
+          show_app_detail_page(rec)
+        end
+        group.add(row)
+      end
+
+      @installed_list_box.append(group)
+    end
+
+    private def show_app_detail_page(rec : InstalledAppRecord, replace : Bool = false) : Nil
+      @selected_detail_folder = rec.folder_name
+      installer = @installer.not_nil!
+      exists = Dir.exists?(rec.target_path)
+      backups = installer.list_backups(rec.folder_name)
+      events = @store.events_for(rec.folder_name)
+
+      scroll = Gtk::ScrolledWindow.new
+      scroll.hscrollbar_policy = :never
+
+      clamp = Adw::Clamp.new
+      clamp.maximum_size = 760
+      clamp.margin_top = 20
+      clamp.margin_bottom = 28
+      clamp.margin_start = 20
+      clamp.margin_end = 20
+
+      body = Gtk::Box.new(:vertical, 20)
+
+      # Header summary card
+      summary_group = Adw::PreferencesGroup.new
+      summary_group.title = translate("Overview")
+
+      path_row = Adw::ActionRow.new(use_markup: false)
+      path_row.title = translate("Installation Folder")
+      path_row.subtitle = exists ? rec.target_path : translate("%{path} (removed externally)", path: rec.target_path)
+      path_row.add_prefix(build_app_icon_widget(rec, 32))
+      if exists
+        open_btn = Gtk::Button.new(icon_name: "archive-installer-folder-symbolic")
+        open_btn.tooltip_text = translate("Open folder")
+        open_btn.valign = :center
+        open_btn.add_css_class("flat")
+        open_btn.clicked_signal.connect { @folder_opener.not_nil!.call(rec.target_path) }
+        path_row.add_suffix(open_btn)
+      end
+      summary_group.add(path_row)
+
+      if ver = rec.current_version
+        ver_row = Adw::ActionRow.new(use_markup: false)
+        ver_row.title = translate("Current Version")
+        ver_row.subtitle = ver
+        summary_group.add(ver_row)
+      end
+
+      archive_row = Adw::ActionRow.new(use_markup: false)
+      archive_row.title = translate("Last Installed Archive")
+      archive_row.subtitle = rec.last_archive
+      summary_group.add(archive_row)
+
+      dates_row = Adw::ActionRow.new(use_markup: false)
+      dates_row.title = translate("Installed / Updated")
+      dates_row.subtitle = "#{format_timestamp(rec.installed_at)} · #{format_timestamp(rec.updated_at)}"
+      summary_group.add(dates_row)
+
+      desktop_row = Adw::ActionRow.new(use_markup: false)
+      desktop_row.title = translate("Application Launcher")
+      existing_desktop = @desktop_manager.existing_desktop_file(rec.folder_name, rec.desktop_file_path)
+      desktop_row.subtitle = existing_desktop || translate("Not configured")
+      summary_group.add(desktop_row)
+
+      symlink_row = Adw::ActionRow.new(use_markup: false)
+      symlink_row.title = translate("CLI Symlinks")
+      symlink_row.subtitle = rec.symlinks.empty? ? translate("None") : rec.symlinks.join(", ")
+      summary_group.add(symlink_row)
+
+      body.append(summary_group)
+
+      # Actions group
+      actions_group = Adw::PreferencesGroup.new
+      actions_group.title = translate("Actions")
+
+      if exists
+        config_row = Adw::ActionRow.new(use_markup: false)
+        config_row.name = "detail-configure-integration"
+        config_row.title = translate("Configure Launcher & Symlinks")
+        config_row.subtitle = translate("Edit the desktop shortcut or toggle command-line symlinks.")
+        config_row.activatable = true
+        config_row.add_prefix(Gtk::Image.new_from_icon_name("archive-installer-launcher-symbolic"))
+        config_row.add_suffix(Gtk::Image.new_from_icon_name("go-next-symbolic"))
+        config_row.activated_signal.connect { open_post_install_dialog(rec, is_update: true) }
+        actions_group.add(config_row)
+      end
+
+      uninstall_row = Adw::ActionRow.new(use_markup: false)
+      uninstall_row.name = "detail-uninstall-row"
+      uninstall_row.title = translate("Uninstall %{name}", name: rec.display_name)
+      uninstall_row.subtitle = translate("Remove installation folder, backups, desktop launcher, and symlinks.")
+      uninstall_row.activatable = true
+      uninstall_row.add_css_class("error")
+      uninstall_row.add_prefix(Gtk::Image.new_from_icon_name("archive-installer-delete-symbolic"))
+      uninstall_row.activated_signal.connect { confirm_uninstall(rec) }
+      actions_group.add(uninstall_row)
+
+      body.append(actions_group)
+
+      # Backups group
+      backups_group = Adw::PreferencesGroup.new
+      backups_group.title = translate("Backups")
+      backups_group.description = translate("Backups older than 7 days are cleaned up automatically during installations.")
+
+      if backups.empty?
+        no_bak = Adw::ActionRow.new(use_markup: false)
+        no_bak.title = translate("No backups stored")
+        no_bak.subtitle = translate("A timestamped backup will be created automatically the next time this program is overwritten.")
+        backups_group.add(no_bak)
+      else
+        backups.each do |bak|
+          b_row = Adw::ActionRow.new(use_markup: false)
+          b_row.title = bak.name
+          status_txt = bak.expired ? translate("Older than 7 days") : translate("Created %{date}", date: bak.created_at.to_local.to_s("%Y-%m-%d %H:%M"))
+          b_row.subtitle = "#{bak.path} · #{status_txt}"
+
+          rollback_btn = Gtk::Button.new(icon_name: "archive-installer-rollback-symbolic")
+          rollback_btn.name = "rollback-backup-#{bak.name}"
+          rollback_btn.tooltip_text = translate("Restore this backup (Rollback)")
+          rollback_btn.valign = :center
+          rollback_btn.add_css_class("flat")
+          rollback_btn.clicked_signal.connect { confirm_rollback(rec, bak) }
+          b_row.add_suffix(rollback_btn)
+
+          del_btn = Gtk::Button.new(icon_name: "archive-installer-delete-symbolic")
+          del_btn.tooltip_text = translate("Delete backup")
+          del_btn.valign = :center
+          del_btn.add_css_class("flat")
+          del_btn.clicked_signal.connect { delete_single_backup(rec, bak) }
+          b_row.add_suffix(del_btn)
+
+          backups_group.add(b_row)
+        end
+      end
+      body.append(backups_group)
+
+      # Per-App History group
+      history_group = Adw::PreferencesGroup.new
+      history_group.title = translate("Program History")
+      if events.empty?
+        empty_ev = Adw::ActionRow.new
+        empty_ev.title = translate("No history entries")
+        history_group.add(empty_ev)
+      else
+        events.each do |ev|
+          history_group.add(build_event_row(ev, show_app_name: false))
+        end
+      end
+      body.append(history_group)
+
+      clamp.child = body
+      scroll.child = clamp
+
+      page_toolbar = Adw::ToolbarView.new
+      page_header = Adw::HeaderBar.new
+      page_header.show_end_title_buttons = false
+      page_header.show_start_title_buttons = false
+      page_toolbar.add_top_bar(page_header)
+      page_toolbar.content = scroll
+
+      page = Adw::NavigationPage.new(child: page_toolbar, title: rec.display_name, tag: "installed-detail")
+      if replace && @installed_nav.visible_page_tag == "installed-detail"
+        @installed_nav.pop_to_tag("installed-list")
+      end
+      @installed_nav.push(page)
+    end
+
+    # --- Tab 3: Chronological Log ---
+
+    private def build_log_page : Gtk::Widget
+      outer = Gtk::Box.new(:vertical, 0)
+
+      controls = Gtk::Box.new(:horizontal, 10)
+      controls.margin_top = 14
+      controls.margin_bottom = 8
+      controls.margin_start = 20
+      controls.margin_end = 20
+
+      @log_search.hexpand = true
+      @log_search.placeholder_text = translate("Filter log by program, archive, or path…")
+      @log_search.search_changed_signal.connect { refresh_log_view }
+      controls.append(@log_search)
+
+      filter_labels = [
+        translate("All Events"),
+        translate("Installed"),
+        translate("Overwritten"),
+        translate("Rolled Back"),
+        translate("Uninstalled"),
+        translate("Backups"),
+        translate("Integration"),
+      ]
+      @log_filter.model = Gtk::StringList.new(filter_labels)
+      @log_filter.notify_signal["selected"].connect { refresh_log_view }
+      controls.append(@log_filter)
+
+      controls_clamp = Adw::Clamp.new
+      controls_clamp.maximum_size = 760
+      controls_clamp.child = controls
+      outer.append(controls_clamp)
+
+      scroll = Gtk::ScrolledWindow.new
+      scroll.hscrollbar_policy = :never
+      scroll.vexpand = true
+
+      clamp = Adw::Clamp.new
+      clamp.maximum_size = 760
+      clamp.margin_top = 8
+      clamp.margin_bottom = 28
+      clamp.margin_start = 20
+      clamp.margin_end = 20
+
+      clamp.child = @log_list_box
+      scroll.child = clamp
+      outer.append(scroll)
+      outer
+    end
+
+    private def refresh_log_view : Nil
+      clear_box(@log_list_box)
+
+      query = @log_search.text.strip.downcase
+      selected_key = @log_filter_keys[@log_filter.selected.to_i]? || "all"
+
+      events = @store.all_events.select do |ev|
+        matches_filter = case selected_key
+                         when "all"         then true
+                         when "backups"     then ev.action == "backup_deleted" || ev.action == "backups_cleaned"
+                         when "integration" then ev.action == "desktop_updated" || ev.action == "symlinks_updated"
+                         else                    ev.action == selected_key
+                         end
+        next false unless matches_filter
+        next true if query.empty?
+        haystack = [ev.display_name, ev.folder_name, ev.target_path, ev.archive_name, ev.version, ev.details, ev.backup_path].compact.join(" ").downcase
+        haystack.includes?(query)
+      end
+
+      if events.empty?
+        empty = Adw::StatusPage.new
+        empty.icon_name = "archive-installer-log-symbolic"
+        empty.title = translate("No Log Entries")
+        empty.description = query.empty? ? translate("All installations, updates, rollbacks, and removals will be logged here.") : translate("No log entries match your filter.")
+        @log_list_box.append(empty)
+        return
+      end
+
+      group = Adw::PreferencesGroup.new
+      group.title = translate("Activity Log")
+      events.each do |ev|
+        group.add(build_event_row(ev, show_app_name: true))
+      end
+      @log_list_box.append(group)
+    end
+
+    # --- Action Helpers & Dialogs ---
+
+    private def confirm_rollback(rec : InstalledAppRecord, bak : BackupInfo) : Nil
+      dialog = Adw::AlertDialog.new(
+        heading: translate("Restore Backup?"),
+        body: translate("Restore %{bak} to %{target}? The current version will be kept as a new backup.", bak: bak.name, target: rec.target_path)
+      )
+      dialog.add_response("cancel", translate("Cancel"))
+      dialog.add_response("rollback", translate("Restore Backup"))
+      dialog.set_response_appearance("rollback", :suggested)
+      dialog.default_response = "cancel"
+      dialog.close_response = "cancel"
+      dialog.response_signal.connect do |response|
+        next unless response == "rollback"
+        begin
+          @installer.not_nil!.rollback(rec.folder_name, bak)
+          refresh_all
+          show_toast(translate("Restored backup %{bak} for %{name}.", bak: bak.name, name: rec.display_name))
+        rescue ex : PrivilegedError
+          show_toast(ex.cancelled? ? translate("Authorization was cancelled.") : (ex.message || translate("Rollback failed.")))
+        rescue ex
+          show_toast(ex.message || translate("Rollback failed."))
+        end
+      end
+      dialog.present(self)
+    end
+
+    private def delete_single_backup(rec : InstalledAppRecord, bak : BackupInfo) : Nil
+      begin
+        @installer.not_nil!.delete_backups([bak], rec.folder_name)
+        refresh_all
+        show_toast(translate("Deleted backup %{bak}.", bak: bak.name))
+      rescue ex : PrivilegedError
+        show_toast(ex.cancelled? ? translate("Authorization was cancelled.") : (ex.message || translate("Could not delete backup.")))
+      rescue ex
+        show_toast(ex.message || translate("Could not delete backup."))
+      end
+    end
+
+    private def run_expired_backup_cleanup : Nil
+      installer = @installer.not_nil!
+      expired = installer.expired_backups
+      if expired.empty?
+        show_toast(translate("No backups older than 7 days found."))
+        return
+      end
+
+      begin
+        removed = installer.cleanup_expired_backups
+        refresh_all
+        show_toast(translate("Removed %{count} expired backup(s).", count: removed.size))
+      rescue ex : PrivilegedError
+        show_toast(ex.cancelled? ? translate("Authorization was cancelled.") : (ex.message || translate("Cleanup failed.")))
+      rescue ex
+        show_toast(ex.message || translate("Cleanup failed."))
+      end
+    end
+
+    private def confirm_uninstall(rec : InstalledAppRecord) : Nil
+      dialog = Adw::AlertDialog.new(
+        heading: translate("Uninstall %{name}?", name: rec.display_name),
+        body: translate("This removes %{path}, all associated backups, desktop launcher, and managed symlinks.", path: rec.target_path)
+      )
+      dialog.add_response("cancel", translate("Cancel"))
+      dialog.add_response("uninstall", translate("Uninstall"))
+      dialog.set_response_appearance("uninstall", :destructive)
+      dialog.default_response = "cancel"
+      dialog.close_response = "cancel"
+      dialog.response_signal.connect do |response|
+        next unless response == "uninstall"
+        begin
+          @installer.not_nil!.uninstall(rec.folder_name, remove_backups: true)
+          @selected_detail_folder = nil
+          @installed_nav.pop_to_tag("installed-list")
+          refresh_all
+          show_toast(translate("Uninstalled %{name}.", name: rec.display_name))
+        rescue ex : PrivilegedError
+          show_toast(ex.cancelled? ? translate("Authorization was cancelled.") : (ex.message || translate("Uninstall failed.")))
+        rescue ex
+          show_toast(ex.message || translate("Uninstall failed."))
+        end
+      end
+      dialog.present(self)
+    end
+
+    private def open_archive_file_dialog : Nil
+      dialog = Gtk::FileDialog.new
+      dialog.title = translate("Choose Archive to Install")
+      filter = Gtk::FileFilter.new
+      filter.name = translate("Tar archives")
+      Normalizer::SUPPORTED_EXTENSIONS.each do |ext|
+        filter.add_pattern("*#{ext}")
+      end
+      dialog.default_filter = filter
+
+      dialog.open(self, nil) do |_source, result|
+        begin
+          file = dialog.open_finish(result)
+          if path = file.path.try(&.to_s)
+            open_archive(path)
+          end
+        rescue
+          # User cancelled file dialog
+        end
+      end
+    end
+
+    private def show_about_dialog : Nil
+      about = Adw::AboutDialog.new
+      about.application_name = APP_NAME
+      about.application_icon = APP_ID
+      about.version = VERSION
+      about.developer_name = AUTHOR
+      about.copyright = "© 2026 #{AUTHOR}"
+      about.license_type = Gtk::License::MitX11
+      about.website = "https://github.com/magynhard/linux-gz-installer.cr"
+      about.issue_url = "https://github.com/magynhard/linux-gz-installer.cr/issues"
+      about.comments = translate("Install, update, and manage Linux tar archives cleanly in /opt.")
+      about.present(self)
+    end
+
+    private def show_toast(message : String) : Nil
+      toast = Adw::Toast.new(message)
+      toast.timeout = 4_u32
+      @toast_overlay.add_toast(toast)
+    end
+
+    private def build_event_row(ev : HistoryEvent, show_app_name : Bool) : Adw::ActionRow
+      row = Adw::ActionRow.new(use_markup: false)
+      action_label = localized_action(ev.action)
+      row.title = show_app_name ? "#{ev.display_name} — #{action_label}" : action_label
+
+      parts = [format_timestamp(ev.timestamp), ev.target_path]
+      if arc = ev.archive_name
+        parts << arc
+      end
+      if ver = ev.version
+        parts << "v#{ver}"
+      end
+      if bak = ev.backup_path
+        parts << translate("Backup: %{name}", name: File.basename(bak))
+      end
+      if det = ev.details
+        parts << det unless det.empty?
+      end
+      row.subtitle = parts.join(" · ")
+      row.add_prefix(Gtk::Image.new_from_icon_name(icon_for_action(ev.action)))
+      row
+    end
+
+    private def localized_action(action : String) : String
+      case action
+      when "installed"        then translate("Installed")
+      when "overwritten"      then translate("Overwritten")
+      when "rolled_back"      then translate("Rolled Back")
+      when "uninstalled"      then translate("Uninstalled")
+      when "backup_deleted"   then translate("Backup Deleted")
+      when "backups_cleaned"  then translate("Expired Backups Cleaned")
+      when "desktop_updated"  then translate("Launcher Updated")
+      when "symlinks_updated" then translate("Symlinks Updated")
+      else                         action
+      end
+    end
+
+    private def icon_for_action(action : String) : String
+      case action
+      when "installed", "overwritten" then "archive-installer-install-symbolic"
+      when "rolled_back"              then "archive-installer-rollback-symbolic"
+      when "uninstalled", "backup_deleted", "backups_cleaned"
+        "archive-installer-delete-symbolic"
+      when "desktop_updated"  then "archive-installer-launcher-symbolic"
+      when "symlinks_updated" then "archive-installer-symlink-symbolic"
+      else                         "archive-installer-log-symbolic"
+      end
+    end
+
+    private def build_app_icon_widget(rec : InstalledAppRecord, size : Int32) : Gtk::Image
+      img = if (icon_path = rec.icon_path) && File.file?(icon_path)
+              Gtk::Image.new_from_file(icon_path)
+            else
+              Gtk::Image.new_from_icon_name("archive-installer-archive-symbolic")
+            end
+      img.pixel_size = size
+      img
+    end
+
+    private def extract_dropped_file_path(value : GObject::Value) : String?
+      if value.g_type == Gdk::FileList.g_type
+        boxed = LibGObject.g_value_get_boxed(value)
+        return nil if boxed.null?
+        list = Gdk::FileList.new(boxed, :none)
+        list.files.each do |file|
+          if path = file.path.try(&.to_s)
+            return path
+          end
+        end
+      elsif value.g_type == Gio::File.g_type
+        obj = LibGObject.g_value_get_object(value)
+        return nil if obj.null?
+        return Gio::AbstractFile.new(obj, :none).path.try(&.to_s)
+      end
+      nil
+    end
+
+    private def format_timestamp(iso : String) : String
+      Time.parse_rfc3339(iso).to_local.to_s("%Y-%m-%d %H:%M")
+    rescue
+      iso
+    end
+
+    private def default_open_folder(path : String) : Nil
+      launcher = Gtk::FileLauncher.new(file: Gio::File.new_for_path(path))
+      launcher.launch(self, nil) do |_source, result|
+        begin
+          launcher.launch_finish(result)
+        rescue
+          show_toast(translate("Could not open folder %{path}.", path: path))
+        end
+      end
+    end
+
+    private def clear_box(box : Gtk::Box) : Nil
+      while child = box.first_child
+        box.remove(child)
+      end
+    end
+  end
+end

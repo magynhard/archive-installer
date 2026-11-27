@@ -1,0 +1,194 @@
+require "file_utils"
+require "libadwaita"
+require "../src/i18n"
+require "../src/metadata"
+require "../src/app"
+
+def descendants(widget : Gtk::Widget) : Array(Gtk::Widget)
+  result = [widget] of Gtk::Widget
+  child = widget.first_child
+  while child
+    result.concat(descendants(child))
+    child = child.next_sibling
+  end
+  result
+end
+
+def check(condition : Bool, message : String)
+  raise message unless condition
+  puts "PASS: #{message}"
+end
+
+def screenshot(window : Gtk::Window, name : String)
+  return unless window.width > 0 && window.height > 0
+  snapshot = Gtk::Snapshot.new
+  Gtk::WidgetPaintable.new(window).snapshot(snapshot, window.width.to_f64, window.height.to_f64)
+  node = snapshot.to_node
+  return unless node
+  texture = window.renderer.not_nil!.render_texture(node, nil)
+  check(texture.save_to_png("build/#{name}.png"), "screenshot #{name}")
+end
+
+def create_sample_archive(archive_path : String, version : String) : String
+  tmp = File.tempname("archive-ui-src")
+  root = File.join(tmp, "sampleapp-#{version}-linux-x86_64")
+  Dir.mkdir_p(File.join(root, "bin"))
+  Dir.mkdir_p(File.join(root, "share", "icons"))
+
+  exe = File.join(root, "bin", "sampleapp")
+  File.write(exe, "#!/bin/sh\necho #{version}\n")
+  File.chmod(exe, 0o755)
+
+  cli = File.join(root, "sample-cli")
+  File.write(cli, "#!/bin/sh\necho cli-#{version}\n")
+  File.chmod(cli, 0o755)
+
+  icon = File.join(root, "share", "icons", "sampleapp.svg")
+  File.write(icon, "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\"><rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#3584e4\"/></svg>")
+
+  tar = Process.find_executable("tar") || "/usr/bin/tar"
+  Process.run(tar, ["-czf", archive_path, "-C", tmp, "."])
+  FileUtils.rm_rf(tmp)
+  archive_path
+end
+
+temp_root = File.tempname("archive-installer-ui-smoke")
+opt_root = File.join(temp_root, "opt")
+bin_dir = File.join(temp_root, "bin")
+data_dir = File.join(temp_root, "data")
+apps_dir = File.join(temp_root, "applications")
+icons_dir = File.join(temp_root, "icons")
+Dir.mkdir_p(opt_root)
+Dir.mkdir_p(bin_dir)
+Dir.mkdir_p(data_dir)
+Dir.mkdir_p(apps_dir)
+Dir.mkdir_p(icons_dir)
+
+at_exit { FileUtils.rm_rf(temp_root) }
+
+arc_v1 = create_sample_archive(File.join(temp_root, "sampleapp-1.0.0-linux-x86_64.tar.gz"), "1.0.0")
+arc_v2 = create_sample_archive(File.join(temp_root, "sampleapp-2.0.0-linux-x86_64.tar.gz"), "2.0.0")
+
+ArchiveInstaller::I18n.setup
+app = ArchiveInstaller::App.new
+
+opened_folders = [] of String
+
+app.window_factory = -> do
+  store = ArchiveInstaller::StateStore.new(data_dir)
+  installer = ArchiveInstaller::Installer.new(store, opt_root: opt_root, bin_dir: bin_dir)
+  desktop_mgr = ArchiveInstaller::DesktopEntryManager.new(applications_dir: apps_dir, icons_dir: icons_dir)
+  symlink_mgr = ArchiveInstaller::SymlinkManager.new(installer.runner)
+
+  window = ArchiveInstaller::Window.new(
+    app,
+    store: store,
+    installer: installer,
+    desktop_manager: desktop_mgr,
+    symlink_manager: symlink_mgr,
+    folder_opener: ->(path : String) { opened_folders << path; nil }
+  )
+
+  phase = 0
+  ticks = 0
+
+  GLib.timeout(250.milliseconds) do
+    begin
+      ticks += 1
+      raise "UI smoke test timed out at phase #{phase}" if ticks > 80
+      widgets = descendants(window)
+
+      case phase
+      when 0
+        # Verify icons load from GResource
+        icon_theme = Gtk::IconTheme.for_display(Gdk::Display.default.not_nil!)
+        %w(install installed log archive folder menu warning rollback delete launcher symlink refresh).each do |name|
+          icon = icon_theme.lookup_icon("archive-installer-#{name}-symbolic", nil, 16, 1, Gtk::TextDirection::None, Gtk::IconLookupFlags::None)
+          check(icon.file.try(&.uri).try(&.includes?("/icons/scalable/actions/archive-installer-#{name}-symbolic.svg")) == true,
+            "#{name} symbolic icon loaded from GResource")
+        end
+        screenshot(window, "archive-installer-drop")
+        window.open_archive(arc_v1)
+        phase = 1
+      when 1
+        entry = widgets.select(Adw::EntryRow).find { |e| e.name == "target-folder-entry" }
+        if entry
+          check(entry.text == "sampleapp", "normalized folder name pre-filled")
+          entry.text = "sample-custom"
+          screenshot(window, "archive-installer-preview")
+          install_btn = widgets.select(Gtk::Button).find { |b| b.name == "confirm-install-button" }.not_nil!
+          check(install_btn.label == "Install", "fresh install shows Install button")
+          install_btn.clicked_signal.emit
+          phase = 2
+        end
+      when 2
+        # Wait for installation completion & post-install dialog
+        apply_btn = widgets.select(Gtk::Button).find { |b| b.name == "post-install-apply" }
+        if apply_btn
+          select_all = widgets.select(Gtk::CheckButton).find { |c| c.name == "symlink-select-all" }.not_nil!
+          select_all.active = true
+          screenshot(window, "archive-installer-post-install")
+          apply_btn.clicked_signal.emit
+          phase = 3
+        end
+      when 3
+        # Verify desktop file and symlinks created
+        desktop_file = File.join(apps_dir, "archive-installer-sample-custom.desktop")
+        check(File.file?(desktop_file), "custom .desktop launcher created")
+        check(File.symlink?(File.join(bin_dir, "sampleapp")), "bin/sampleapp symlink created")
+        check(File.symlink?(File.join(bin_dir, "sample-cli")), "sample-cli symlink created")
+
+        # Open v2 archive -> should remember custom folder name and offer Overwrite
+        window.open_archive(arc_v2)
+        phase = 4
+      when 4
+        entry = widgets.select(Adw::EntryRow).find { |e| e.name == "target-folder-entry" }
+        install_btn = widgets.select(Gtk::Button).find { |b| b.name == "confirm-install-button" }
+        if entry && install_btn && entry.text == "sample-custom" && install_btn.label == "Overwrite"
+          check(true, "custom folder mapping restored and Overwrite mode detected")
+          screenshot(window, "archive-installer-overwrite-preview")
+          install_btn.clicked_signal.emit
+          phase = 5
+        end
+      when 5
+        skip_btn = widgets.select(Gtk::Button).find { |b| b.name == "post-install-skip" }
+        if skip_btn
+          desktop_sw = widgets.select(Adw::SwitchRow).find { |s| s.name == "desktop-enable-switch" }.not_nil!
+          check(!desktop_sw.active?, "existing .desktop launcher preserved by default on update")
+          skip_btn.clicked_signal.emit
+          phase = 6
+        end
+      when 6
+        # Verify Installed tab and open program detail view
+        window.switch_to_tab("installed")
+        phase = 7
+      when 7
+        app_row = descendants(window).select(Adw::ActionRow).find { |r| r.name == "installed-app-sample-custom" }
+        if app_row
+          screenshot(window, "archive-installer-installed")
+          app_row.activate
+          phase = 8
+        end
+      when 8
+        screenshot(window, "archive-installer-detail")
+        window.switch_to_tab("log")
+        phase = 9
+      when 9
+        screenshot(window, "archive-installer-log")
+        check(store.all_events.size >= 4, "chronological log captured all actions")
+        window.close
+        next false
+      end
+      true
+    rescue ex
+      STDERR.puts "FAIL: #{ex.message}"
+      STDERR.puts ex.backtrace.join("\n")
+      window.close
+      exit 1
+    end
+  end
+
+  window
+end
+
+exit(ArchiveInstaller::GtkRuntime.run(app))

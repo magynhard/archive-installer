@@ -1,0 +1,363 @@
+require "file_utils"
+require "./subprocess_output"
+
+module ArchiveInstaller
+  class PrivilegedError < Exception
+    getter? cancelled : Bool
+
+    def initialize(message : String, @cancelled : Bool = false)
+      super(message)
+    end
+  end
+
+  # Executes filesystem operations that target /opt or /usr/local/bin.
+  # When the target directory is writable by the current user (e.g. in tests),
+  # operations run directly in-process. Otherwise they run via pkexec (and
+  # flatpak-spawn --host when sandboxed) using a fixed, argument-safe POSIX
+  # shell helper with strict path validation and zero string interpolation.
+  class PrivilegedRunner
+    HELPER_SCRIPT = <<-SH
+      set -eu
+      op="$1"
+      shift
+
+      assert_under_root() {
+        root="$1"
+        path="$2"
+        case "$path" in
+          "$root"/*) ;;
+          *) echo "Refusing path outside $root: $path" >&2; exit 2 ;;
+        esac
+        case "$path" in
+          */../*|*/..|../*|..) echo "Refusing traversal path: $path" >&2; exit 2 ;;
+        esac
+      }
+
+      case "$op" in
+        install)
+          opt_root="$1"
+          archive="$2"
+          target="$3"
+          staging="$4"
+          backup="$5"
+          single_root="$6"
+          shift 6
+
+          assert_under_root "$opt_root" "$target"
+          assert_under_root "$opt_root" "$staging"
+          if [ -n "$backup" ]; then
+            assert_under_root "$opt_root" "$backup"
+          fi
+          case "$single_root" in
+            */*|*..*) echo "Invalid single_root: $single_root" >&2; exit 2 ;;
+          esac
+
+          mkdir -p "$opt_root"
+          rm -rf "$staging"
+          mkdir -p "$staging"
+          cleanup_staging() {
+            if [ -e "$staging" ]; then
+              rm -rf "$staging"
+            fi
+          }
+          trap cleanup_staging EXIT
+
+          tar --auto-compress --no-same-owner -xf "$archive" -C "$staging"
+
+          extracted="$staging"
+          if [ -n "$single_root" ] && [ -d "$staging/$single_root" ]; then
+            extracted="$staging/$single_root"
+          fi
+
+          chmod -R a+rX "$extracted"
+
+          if [ -e "$target" ]; then
+            if [ -z "$backup" ]; then
+              echo "Target exists without backup path" >&2
+              exit 3
+            fi
+            mv "$target" "$backup"
+          fi
+
+          mv "$extracted" "$target"
+          if [ -e "$staging" ]; then
+            rm -rf "$staging"
+          fi
+          trap - EXIT
+
+          for expired in "$@"; do
+            assert_under_root "$opt_root" "$expired"
+            case "$expired" in
+              *.bak.*) rm -rf "$expired" ;;
+            esac
+          done
+          ;;
+
+        rollback)
+          opt_root="$1"
+          target="$2"
+          backup="$3"
+          stash="$4"
+
+          assert_under_root "$opt_root" "$target"
+          assert_under_root "$opt_root" "$backup"
+          assert_under_root "$opt_root" "$stash"
+
+          if [ ! -d "$backup" ]; then
+            echo "Backup does not exist: $backup" >&2
+            exit 4
+          fi
+
+          if [ -e "$target" ]; then
+            mv "$target" "$stash"
+          fi
+          mv "$backup" "$target"
+          ;;
+
+        remove-paths)
+          opt_root="$1"
+          shift
+          for p in "$@"; do
+            assert_under_root "$opt_root" "$p"
+            rm -rf "$p"
+          done
+          ;;
+
+        sync-symlinks)
+          opt_root="$1"
+          bin_dir="$2"
+          add_count="$3"
+          shift 3
+
+          mkdir -p "$bin_dir"
+          i=0
+          while [ "$i" -lt "$add_count" ]; do
+            link_path="$1"
+            target_path="$2"
+            shift 2
+            assert_under_root "$bin_dir" "$link_path"
+            assert_under_root "$opt_root" "$target_path"
+            if [ -e "$link_path" ] && [ ! -L "$link_path" ]; then
+              echo "Refusing to overwrite non-symlink: $link_path" >&2
+              exit 5
+            fi
+            ln -sfn "$target_path" "$link_path"
+            i=$((i + 1))
+          done
+
+          for rem_path in "$@"; do
+            assert_under_root "$bin_dir" "$rem_path"
+            if [ -L "$rem_path" ]; then
+              rm -f "$rem_path"
+            fi
+          done
+          ;;
+
+        *)
+          echo "Unknown helper operation: $op" >&2
+          exit 2
+          ;;
+      esac
+    SH
+
+    getter opt_root : String
+    getter bin_dir : String
+
+    def initialize(@opt_root : String = "/opt", @bin_dir : String = "/usr/local/bin")
+    end
+
+    def self.sandboxed? : Bool
+      File.file?("/.flatpak-info")
+    end
+
+    def self.pkexec_path(sandboxed : Bool = sandboxed?) : String?
+      {"/usr/bin/pkexec", "/run/wrappers/bin/pkexec"}.find do |path|
+        candidate = sandboxed ? "/run/host/root#{path}" : path
+        File.file?(candidate) && File::Info.executable?(candidate)
+      end
+    end
+
+    def self.pkexec_available? : Bool
+      sandboxed = sandboxed?
+      (!sandboxed || !Process.find_executable("flatpak-spawn").nil?) && !pkexec_path(sandboxed).nil?
+    end
+
+    def writable_opt? : Bool
+      dir_writable?(@opt_root)
+    end
+
+    def writable_bin? : Bool
+      dir_writable?(@bin_dir)
+    end
+
+    def run_install(
+      archive_path : String,
+      target_path : String,
+      staging_path : String,
+      backup_path : String?,
+      single_root_dir : String?,
+      expired_backups : Array(String),
+    ) : Nil
+      validate_child!(@opt_root, target_path)
+      validate_child!(@opt_root, staging_path)
+      validate_child!(@opt_root, backup_path) if backup_path
+      expired_backups.each { |p| validate_child!(@opt_root, p) }
+
+      if writable_opt?
+        direct_install(archive_path, target_path, staging_path, backup_path, single_root_dir, expired_backups)
+      else
+        args = [
+          "install",
+          @opt_root,
+          archive_path,
+          target_path,
+          staging_path,
+          backup_path || "",
+          single_root_dir || "",
+        ] + expired_backups
+        run_privileged(args)
+      end
+    end
+
+    def run_rollback(target_path : String, backup_path : String, stash_path : String) : Nil
+      validate_child!(@opt_root, target_path)
+      validate_child!(@opt_root, backup_path)
+      validate_child!(@opt_root, stash_path)
+
+      if writable_opt?
+        raise PrivilegedError.new("Backup does not exist: #{backup_path}") unless Dir.exists?(backup_path)
+        File.rename(target_path, stash_path) if File.exists?(target_path) || File.symlink?(target_path)
+        File.rename(backup_path, target_path)
+      else
+        run_privileged(["rollback", @opt_root, target_path, backup_path, stash_path])
+      end
+    end
+
+    def run_remove_paths(paths : Array(String)) : Nil
+      return if paths.empty?
+      paths.each { |p| validate_child!(@opt_root, p) }
+
+      if writable_opt?
+        paths.each { |p| FileUtils.rm_rf(p) if File.exists?(p) || File.symlink?(p) }
+      else
+        run_privileged(["remove-paths", @opt_root] + paths)
+      end
+    end
+
+    def run_sync_symlinks(additions : Array({String, String}), removals : Array(String)) : Nil
+      return if additions.empty? && removals.empty?
+      additions.each do |link_path, target_path|
+        validate_child!(@bin_dir, link_path)
+        validate_child!(@opt_root, target_path)
+      end
+      removals.each { |p| validate_child!(@bin_dir, p) }
+
+      if writable_bin?
+        Dir.mkdir_p(@bin_dir)
+        additions.each do |link_path, target_path|
+          if File.exists?(link_path) && !File.symlink?(link_path)
+            raise PrivilegedError.new("Refusing to overwrite existing non-symlink file: #{link_path}")
+          end
+          File.delete(link_path) if File.symlink?(link_path)
+          File.symlink(target_path, link_path)
+        end
+        removals.each do |rem_path|
+          File.delete(rem_path) if File.symlink?(rem_path)
+        end
+      else
+        args = ["sync-symlinks", @opt_root, @bin_dir, additions.size.to_s]
+        additions.each do |link_path, target_path|
+          args << link_path
+          args << target_path
+        end
+        args.concat(removals)
+        run_privileged(args)
+      end
+    end
+
+    private def dir_writable?(path : String) : Bool
+      return File::Info.writable?(path) if Dir.exists?(path)
+      parent = File.dirname(path)
+      parent != path && Dir.exists?(parent) && File::Info.writable?(parent)
+    end
+
+    private def validate_child!(root : String, path : String) : Nil
+      expanded_root = File.expand_path(root)
+      expanded_path = File.expand_path(path)
+      prefix = expanded_root.ends_with?("/") ? expanded_root : "#{expanded_root}/"
+      unless expanded_path.starts_with?(prefix) && expanded_path != expanded_root
+        raise PrivilegedError.new("Refusing operation outside #{expanded_root}: #{path}")
+      end
+    end
+
+    private def direct_install(
+      archive_path : String,
+      target_path : String,
+      staging_path : String,
+      backup_path : String?,
+      single_root_dir : String?,
+      expired_backups : Array(String),
+    ) : Nil
+      Dir.mkdir_p(@opt_root)
+      FileUtils.rm_rf(staging_path) if File.exists?(staging_path)
+      Dir.mkdir_p(staging_path)
+      begin
+        tar = Process.find_executable("tar") || "/usr/bin/tar"
+        cmd = [tar, "--auto-compress", "--no-same-owner", "-xf", archive_path, "-C", staging_path]
+        result = SubprocessOutput.run(cmd, {"LC_ALL" => "C", "LANG" => "C"})
+        unless result.success?
+          detail = result.stderr.strip
+          raise PrivilegedError.new(detail.empty? ? "Archive extraction failed." : detail)
+        end
+
+        extracted = staging_path
+        if single_root_dir && !single_root_dir.empty? && !single_root_dir.includes?("/") && single_root_dir != ".."
+          candidate = File.join(staging_path, single_root_dir)
+          extracted = candidate if Dir.exists?(candidate)
+        end
+
+        chmod = Process.find_executable("chmod") || "/usr/bin/chmod"
+        SubprocessOutput.run([chmod, "-R", "a+rX", extracted], {"LC_ALL" => "C", "LANG" => "C"})
+
+        if File.exists?(target_path) || File.symlink?(target_path)
+          raise PrivilegedError.new("Target already exists without backup path.") unless backup_path
+          File.rename(target_path, backup_path)
+        end
+
+        File.rename(extracted, target_path)
+      ensure
+        FileUtils.rm_rf(staging_path) if File.exists?(staging_path)
+      end
+
+      expired_backups.each do |expired|
+        FileUtils.rm_rf(expired) if File.basename(expired).includes?(".bak.") && Dir.exists?(expired)
+      end
+    end
+
+    private def run_privileged(helper_args : Array(String)) : Nil
+      sandboxed = self.class.sandboxed?
+      pkexec = self.class.pkexec_path(sandboxed)
+      unless pkexec && (!sandboxed || Process.find_executable("flatpak-spawn"))
+        raise PrivilegedError.new("Polkit (pkexec) is required to modify #{@opt_root}.")
+      end
+
+      command = [] of String
+      if sandboxed
+        command.concat(["flatpak-spawn", "--host", "--watch-bus", "--env=LC_ALL=C", "--env=LANG=C"])
+      end
+      command.concat([pkexec, "--disable-internal-agent", "/bin/sh", "-s", "--"])
+      command.concat(helper_args)
+
+      result = SubprocessOutput.run(command, {"LC_ALL" => "C", "LANG" => "C"}, stdin_data: HELPER_SCRIPT)
+      return if result.success?
+
+      if result.exit_status == 126 || result.exit_status == 127
+        raise PrivilegedError.new("Authorization was cancelled.", cancelled: true)
+      end
+
+      detail = result.stderr.strip
+      detail = result.stdout.strip if detail.empty?
+      raise PrivilegedError.new(detail.empty? ? "Privileged operation failed (exit #{result.exit_status})." : detail)
+    end
+  end
+end
