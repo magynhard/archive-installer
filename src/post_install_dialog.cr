@@ -582,7 +582,7 @@ module ArchiveInstaller
       dialog.open(parent_win, nil) do |_source, result|
         begin
           file = dialog.open_finish(result)
-          if path = file.path.try(&.to_s)
+          if path = file.try(&.path).try(&.to_s)
             select_icon(path)
           end
         rescue

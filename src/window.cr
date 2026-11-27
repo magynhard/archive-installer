@@ -1167,7 +1167,7 @@ module ArchiveInstaller
       dialog.open(self, nil) do |_source, result|
         begin
           file = dialog.open_finish(result)
-          if path = file.path.try(&.to_s)
+          if path = file.try(&.path).try(&.to_s)
             open_archive(path)
           end
         rescue
