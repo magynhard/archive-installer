@@ -234,7 +234,7 @@ module ArchiveInstaller
       # Tab 2: Installed
       @installed_nav.add(build_installed_list_page)
       @installed_nav.popped_signal.connect do |_page|
-        @selected_detail_folder = nil if @installed_nav.visible_page_tag == "installed-list"
+        @selected_detail_folder = nil if @installed_nav.visible_page.try(&.tag) == "installed-list"
       end
       @view_stack.add_titled_with_icon(@installed_nav, "installed", translate("Installed"), "archive-installer-installed-symbolic")
 
@@ -976,7 +976,7 @@ module ArchiveInstaller
       page_toolbar.content = scroll
 
       page = Adw::NavigationPage.new(child: page_toolbar, title: rec.display_name, tag: "installed-detail")
-      if replace && @installed_nav.visible_page_tag == "installed-detail"
+      if replace && @installed_nav.visible_page.try(&.tag) == "installed-detail"
         @installed_nav.pop_to_tag("installed-list")
       end
       @installed_nav.push(page)
