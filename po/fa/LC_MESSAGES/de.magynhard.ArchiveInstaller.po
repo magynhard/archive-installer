@@ -1,0 +1,783 @@
+# Persian translation for Archive Installer.
+# Copyright (C) 2026 Matthäus J. N. Beyrle
+# This file is distributed under the same license as the Archive Installer package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Archive Installer 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/issues\n"
+"POT-Creation-Date: 2026-11-27 16:21+0100\n"
+"PO-Revision-Date: 2026-11-27 16:45+0100\n"
+"Last-Translator: Archive Installer Localization Team\n"
+"Language-Team: Persian\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: src/window.cr:130
+msgid "Unsafe archive rejected: %{reason}"
+msgstr "بایگانی ناامن رد شد: %{reason}"
+
+#: src/window.cr:132 src/window.cr:134
+msgid "Could not open archive: %{reason}"
+msgstr "باز کردن بایگانی ممکن نشد: %{reason}"
+
+#: src/window.cr:208
+msgid "Main menu"
+msgstr "فهرست اصلی"
+
+#: src/window.cr:211
+msgid "Refresh"
+msgstr "تازه‌سازی"
+
+#: src/window.cr:212
+msgid "Clean Up Expired Backups"
+msgstr "پاک‌سازی پشتیبان‌های منقضی‌شده"
+
+#: src/window.cr:213
+msgid "About Archive Installer"
+msgstr "درباره Archive Installer"
+
+#: src/window.cr:214
+msgid "Close"
+msgstr "بستن"
+
+#: src/window.cr:232 src/window.cr:347 src/window.cr:478 src/window.cr:494
+#: src/window.cr:509
+msgid "Install"
+msgstr "نصب"
+
+#: src/window.cr:239 src/window.cr:707 src/window.cr:804 src/window.cr:1003
+#: src/window.cr:1224
+msgid "Installed"
+msgstr "نصب‌شده"
+
+#: src/window.cr:242
+msgid "Log"
+msgstr "گزارش"
+
+#: src/window.cr:281
+msgid "Drop a Linux archive here"
+msgstr "یک بایگانی لینوکس را اینجا رها کنید"
+
+#: src/window.cr:287
+msgid ""
+"Click anywhere in this area to choose a file, or right-click an archive and "
+"select Open With Archive Installer."
+msgstr ""
+"برای انتخاب پرونده روی هر نقطه‌ای در این ناحیه کلیک کنید، یا روی یک بایگانی "
+"راست‌کلیک کرده و «باز کردن با Archive Installer» را انتخاب کنید."
+
+#: src/window.cr:298
+msgid "Choose Archive…"
+msgstr "انتخاب بایگانی…"
+
+#: src/window.cr:337
+msgid ""
+"Archives are safely unpacked into %{root} with automatic timestamped backups "
+"on overwrite."
+msgstr ""
+"بایگانی‌ها با ایمنی در %{root} استخراج می‌شوند و هنگام بازنویسی، به‌طور "
+"خودکار پشتیبان تاریخ‌دار تهیه می‌شود."
+
+#: src/window.cr:376
+msgid "Archive Information"
+msgstr "اطلاعات بایگانی"
+
+#: src/window.cr:379
+msgid "Archive"
+msgstr "بایگانی"
+
+#: src/window.cr:385
+msgid "Format & Size"
+msgstr "قالب و اندازه"
+
+#: src/window.cr:388
+msgid "%{free} free"
+msgstr "%{free} آزاد"
+
+#: src/window.cr:395
+msgid "Detected Version"
+msgstr "نسخه شناسایی‌شده"
+
+#: src/window.cr:401
+msgid "Archive Structure"
+msgstr "ساختار بایگانی"
+
+#: src/window.cr:403
+msgid ""
+"Single top-level folder (%{dir}) — contents will be extracted cleanly into "
+"target"
+msgstr ""
+"تک‌پوشه سطح بالا (%{dir}) — محتویات به‌صورت تمیز در مسیر هدف استخراج می‌شوند"
+
+#: src/window.cr:405
+msgid "Flat archive (%{count} files) — target directory will be created"
+msgstr "بایگانی تخت (%{count} پرونده) — شاخه هدف ایجاد خواهد شد"
+
+#: src/window.cr:413
+msgid "Installation Target"
+msgstr "مقصد نصب"
+
+#: src/window.cr:415
+msgid "Restored your previously customized folder name for %{norm}."
+msgstr "نام پوشه سفارشی‌شده قبلی شما برای %{norm} بازیابی شد."
+
+#: src/window.cr:420
+msgid "Folder Name"
+msgstr "نام پوشه"
+
+#: src/window.cr:426
+msgid "Target Directory"
+msgstr "شاخه هدف"
+
+#: src/window.cr:432
+msgid "Action"
+msgstr "عملیات"
+
+#: src/window.cr:440
+msgid "Archive Contents"
+msgstr "محتویات بایگانی"
+
+#: src/window.cr:441
+msgid "%{files} files in %{dirs} folders"
+msgstr "%{files} پرونده در %{dirs} پوشه"
+
+#: src/window.cr:445
+msgid "Included .desktop files"
+msgstr "پرونده‌های .desktop همراه"
+
+#: src/window.cr:452
+msgid "Detected executables"
+msgstr "پرونده‌های اجرایی شناسایی‌شده"
+
+#: src/window.cr:464
+msgid "… and %{more} more entries"
+msgstr "… و %{more} مورد دیگر"
+
+#: src/window.cr:474
+msgid "Back"
+msgstr "بازگشت"
+
+#: src/window.cr:490
+msgid "Invalid folder name"
+msgstr "نام پوشه نامعتبر است"
+
+#: src/window.cr:491
+msgid ""
+"Use letters, numbers, hyphens, underscores, or dots (not starting with a "
+"dot)."
+msgstr ""
+"از حروف، اعداد، خط تیره، زیرخط یا نقطه استفاده کنید (با نقطه شروع نشود)."
+
+#: src/window.cr:502
+msgid "Overwrite existing installation (previous version backed up to %{bak})"
+msgstr "بازنویسی نصب موجود (از نسخه قبلی در %{bak} پشتیبان گرفته می‌شود)"
+
+#: src/window.cr:503
+msgid "%{path} already exists — will be moved to %{bak}"
+msgstr "%{path} از پیش وجود دارد — به %{bak} منتقل خواهد شد"
+
+#: src/window.cr:505
+msgid "Overwrite"
+msgstr "بازنویسی"
+
+#: src/window.cr:507
+msgid "Fresh installation into %{path}"
+msgstr "نصب جدید در %{path}"
+
+#: src/window.cr:542
+msgid "Installing %{name}…"
+msgstr "در حال نصب %{name}…"
+
+#: src/window.cr:543
+msgid "Extracting archive safely and preparing target directory."
+msgstr "در حال استخراج ایمن بایگانی و آماده‌سازی شاخه هدف."
+
+#: src/window.cr:557
+msgid "Installing"
+msgstr "در حال نصب"
+
+#: src/window.cr:589
+msgid "Installation failed."
+msgstr "نصب ناموفق بود."
+
+#: src/window.cr:591
+msgid "Installation Cancelled"
+msgstr "نصب لغو شد"
+
+#: src/window.cr:591
+msgid "Installation Failed"
+msgstr "نصب ناموفق بود"
+
+#: src/window.cr:593
+msgid "Back to Archive Details"
+msgstr "بازگشت به جزئیات بایگانی"
+
+#: src/window.cr:609
+msgid "Updated %{name}"
+msgstr "%{name} به‌روزرسانی شد"
+
+#: src/window.cr:609
+msgid "Installed %{name}"
+msgstr "%{name} نصب شد"
+
+#: src/window.cr:611
+msgid "Installed to %{path}"
+msgstr "در %{path} نصب شد"
+
+#: src/window.cr:613
+msgid "Previous version backed up to %{bak}"
+msgstr "نسخه قبلی در %{bak} پشتیبان‌گیری شد"
+
+#: src/window.cr:616
+msgid "Cleaned up %{count} expired backup(s) older than 7 days."
+msgstr "%{count} پشتیبان منقضی‌شده قدیمی‌تر از ۷ روز پاک‌سازی شد."
+
+#: src/window.cr:623
+msgid "Open Folder"
+msgstr "باز کردن پوشه"
+
+#: src/window.cr:628
+msgid "Launcher & Symlinks"
+msgstr "راه‌انداز و پیوندهای نمادین"
+
+#: src/window.cr:637
+msgid "Install Another"
+msgstr "نصب بایگانی دیگر"
+
+#: src/window.cr:670
+msgid "Clean Up"
+msgstr "پاک‌سازی"
+
+#: src/window.cr:683
+msgid "Search installed programs by name, folder, or version…"
+msgstr "جستجوی برنامه‌های نصب‌شده بر اساس نام، پوشه یا نسخه…"
+
+#: src/window.cr:718
+msgid ""
+"%{count} backup(s) are older than 7 days and can be removed to free disk "
+"space."
+msgstr ""
+"%{count} پشتیبان قدیمی‌تر از ۷ روز است و می‌توان برای آزاد کردن فضای دیسک آن "
+"را حذف کرد."
+
+#: src/window.cr:728
+msgid "No Installed Programs Yet"
+msgstr "هنوز برنامه‌ای نصب نشده است"
+
+#: src/window.cr:729
+msgid ""
+"Programs you install with Archive Installer will appear here with their "
+"history and backups."
+msgstr ""
+"برنامه‌هایی که با Archive Installer نصب می‌کنید همراه با تاریخچه و "
+"پشتیبان‌هایشان در اینجا نمایش داده می‌شوند."
+
+#: src/window.cr:730
+msgid "Install an Archive"
+msgstr "نصب یک بایگانی"
+
+#: src/window.cr:761
+msgid "No Matching Programs"
+msgstr "برنامه منطبقی یافت نشد"
+
+#: src/window.cr:762
+msgid "No installed programs match “%{query}”."
+msgstr "هیچ برنامه نصب‌شده‌ای با «%{query}» مطابقت ندارد."
+
+#: src/window.cr:763
+msgid "Clear Search"
+msgstr "پاک کردن جستجو"
+
+#: src/window.cr:773
+msgid "Installed Programs"
+msgstr "برنامه‌های نصب‌شده"
+
+#: src/window.cr:774
+msgid ""
+"Click a program to view its history, manage backups, or configure launchers "
+"and symlinks."
+msgstr ""
+"برای مشاهده تاریخچه، مدیریت پشتیبان‌ها یا پیکربندی راه‌اندازها و پیوندهای "
+"نمادین، روی یک برنامه کلیک کنید."
+
+#: src/window.cr:798
+msgid "Missing"
+msgstr "مفقود"
+
+#: src/window.cr:801
+msgid "%{count} backup(s)"
+msgstr "%{count} پشتیبان"
+
+#: src/window.cr:843
+msgid "Overview"
+msgstr "نمای کلی"
+
+#: src/window.cr:846
+msgid "Installation Folder"
+msgstr "پوشه نصب"
+
+#: src/window.cr:847
+msgid "%{path} (removed externally)"
+msgstr "%{path} (به‌صورت خارجی حذف شده)"
+
+#: src/window.cr:851
+msgid "Open folder"
+msgstr "باز کردن پوشه"
+
+#: src/window.cr:861
+msgid "Current Version"
+msgstr "نسخه فعلی"
+
+#: src/window.cr:867
+msgid "Last Installed Archive"
+msgstr "آخرین بایگانی نصب‌شده"
+
+#: src/window.cr:872
+msgid "Installed / Updated"
+msgstr "نصب / به‌روزرسانی شده"
+
+#: src/window.cr:877 src/post_install_dialog.cr:120
+msgid "Application Launcher"
+msgstr "راه‌انداز برنامه"
+
+#: src/window.cr:879
+msgid "Not configured"
+msgstr "پیکربندی نشده"
+
+#: src/window.cr:883
+msgid "CLI Symlinks"
+msgstr "پیوندهای نمادین CLI"
+
+#: src/window.cr:884
+msgid "None"
+msgstr "هیچ‌کدام"
+
+#: src/window.cr:891
+msgid "Actions"
+msgstr "عملیات"
+
+#: src/window.cr:896
+msgid "Configure Launcher & Symlinks"
+msgstr "پیکربندی راه‌انداز و پیوندهای نمادین"
+
+#: src/window.cr:897
+msgid "Edit the desktop shortcut or toggle command-line symlinks."
+msgstr "ویرایش میان‌بر میزکار یا تغییر وضعیت پیوندهای نمادین خط فرمان."
+
+#: src/window.cr:907
+msgid "Uninstall %{name}"
+msgstr "حذف نصب %{name}"
+
+#: src/window.cr:908
+msgid "Remove installation folder, backups, desktop launcher, and symlinks."
+msgstr "حذف پوشه نصب، پشتیبان‌ها، راه‌انداز میزکار و پیوندهای نمادین."
+
+#: src/window.cr:919 src/window.cr:1007
+msgid "Backups"
+msgstr "پشتیبان‌ها"
+
+#: src/window.cr:920
+msgid ""
+"Backups older than 7 days are cleaned up automatically during installations."
+msgstr ""
+"پشتیبان‌های قدیمی‌تر از ۷ روز هنگام نصب به‌طور خودکار پاک‌سازی می‌شوند."
+
+#: src/window.cr:924
+msgid "No backups stored"
+msgstr "پشتیبانی ذخیره نشده است"
+
+#: src/window.cr:925
+msgid ""
+"A timestamped backup will be created automatically the next time this "
+"program is overwritten."
+msgstr ""
+"دفعه بعدی که این برنامه بازنویسی شود، به‌طور خودکار یک پشتیبان تاریخ‌دار "
+"ایجاد خواهد شد."
+
+#: src/window.cr:931
+msgid "Older than 7 days"
+msgstr "قدیمی‌تر از ۷ روز"
+
+#: src/window.cr:931
+msgid "Created %{date}"
+msgstr "ایجاد شده در %{date}"
+
+#: src/window.cr:936
+msgid "Restore this backup (Rollback)"
+msgstr "بازیابی این پشتیبان (بازگشت به نسخه قبلی)"
+
+#: src/window.cr:943
+msgid "Delete backup"
+msgstr "حذف پشتیبان"
+
+#: src/window.cr:956
+msgid "Program History"
+msgstr "تاریخچه برنامه"
+
+#: src/window.cr:959
+msgid "No history entries"
+msgstr "موردی در تاریخچه وجود ندارد"
+
+#: src/window.cr:997
+msgid "Filter log by program, archive, or path…"
+msgstr "فیلتر گزارش بر اساس برنامه، بایگانی یا مسیر…"
+
+#: src/window.cr:1002
+msgid "All Events"
+msgstr "همه رویدادها"
+
+#: src/window.cr:1004 src/window.cr:1225
+msgid "Overwritten"
+msgstr "بازنویسی‌شده"
+
+#: src/window.cr:1005 src/window.cr:1226
+msgid "Rolled Back"
+msgstr "بازگردانده‌شده"
+
+#: src/window.cr:1006 src/window.cr:1227
+msgid "Uninstalled"
+msgstr "حذف‌شده"
+
+#: src/window.cr:1008
+msgid "Integration"
+msgstr "یکپارچه‌سازی"
+
+#: src/window.cr:1058
+msgid "No Log Entries"
+msgstr "موردی در گزارش وجود ندارد"
+
+#: src/window.cr:1059
+msgid ""
+"All installations, updates, rollbacks, and removals will be logged here."
+msgstr ""
+"تمام نصب‌ها، به‌روزرسانی‌ها، بازگردانی‌ها و حذف‌ها در اینجا ثبت می‌شوند."
+
+#: src/window.cr:1059
+msgid "No log entries match your filter."
+msgstr "هیچ موردی در گزارش با فیلتر شما مطابقت ندارد."
+
+#: src/window.cr:1065
+msgid "Activity Log"
+msgstr "گزارش فعالیت"
+
+#: src/window.cr:1076
+msgid "Restore Backup?"
+msgstr "پشتیبان بازیابی شود؟"
+
+#: src/window.cr:1077
+msgid ""
+"Restore %{bak} to %{target}? The current version will be kept as a new "
+"backup."
+msgstr ""
+"آیا %{bak} در %{target} بازیابی شود؟ نسخه فعلی به‌عنوان یک پشتیبان جدید "
+"نگهداری خواهد شد."
+
+#: src/window.cr:1079 src/window.cr:1135
+msgid "Cancel"
+msgstr "لغو"
+
+#: src/window.cr:1080
+msgid "Restore Backup"
+msgstr "بازیابی پشتیبان"
+
+#: src/window.cr:1089
+msgid "Restored backup %{bak} for %{name}."
+msgstr "پشتیبان %{bak} برای %{name} بازیابی شد."
+
+#: src/window.cr:1091 src/window.cr:1105 src/window.cr:1124 src/window.cr:1149
+#: src/post_install_dialog.cr:689
+msgid "Authorization was cancelled."
+msgstr "احراز هویت لغو شد."
+
+#: src/window.cr:1091 src/window.cr:1093
+msgid "Rollback failed."
+msgstr "بازگردانی ناموفق بود."
+
+#: src/window.cr:1103
+msgid "Deleted backup %{bak}."
+msgstr "پشتیبان %{bak} حذف شد."
+
+#: src/window.cr:1105 src/window.cr:1107
+msgid "Could not delete backup."
+msgstr "حذف پشتیبان ممکن نشد."
+
+#: src/window.cr:1115
+msgid "No backups older than 7 days found."
+msgstr "هیچ پشتیبانی قدیمی‌تر از ۷ روز یافت نشد."
+
+#: src/window.cr:1122
+msgid "Removed %{count} expired backup(s)."
+msgstr "%{count} پشتیبان منقضی‌شده حذف شد."
+
+#: src/window.cr:1124 src/window.cr:1126
+msgid "Cleanup failed."
+msgstr "پاک‌سازی ناموفق بود."
+
+#: src/window.cr:1132
+msgid "Uninstall %{name}?"
+msgstr "آیا %{name} حذف نصب شود؟"
+
+#: src/window.cr:1133
+msgid ""
+"This removes %{path}, all associated backups, desktop launcher, and managed "
+"symlinks."
+msgstr ""
+"این کار %{path}، تمام پشتیبان‌های مرتبط، راه‌انداز میزکار و پیوندهای نمادین "
+"مدیریت‌شده را حذف می‌کند."
+
+#: src/window.cr:1136
+msgid "Uninstall"
+msgstr "حذف نصب"
+
+#: src/window.cr:1147
+msgid "Uninstalled %{name}."
+msgstr "%{name} حذف نصب شد."
+
+#: src/window.cr:1149 src/window.cr:1151
+msgid "Uninstall failed."
+msgstr "حذف نصب ناموفق بود."
+
+#: src/window.cr:1159
+msgid "Choose Archive to Install"
+msgstr "انتخاب بایگانی برای نصب"
+
+#: src/window.cr:1161
+msgid "Tar archives"
+msgstr "بایگانی‌های Tar"
+
+#: src/window.cr:1189
+msgid "Install, update, and manage Linux tar archives cleanly in /opt."
+msgstr "بایگانی‌های tar لینوکس را به‌صورت تمیز در /opt نصب، به‌روزرسانی و مدیریت کنید."
+
+#: src/window.cr:1212
+msgid "Backup: %{name}"
+msgstr "پشتیبان: %{name}"
+
+#: src/window.cr:1228
+msgid "Backup Deleted"
+msgstr "پشتیبان حذف شد"
+
+#: src/window.cr:1229
+msgid "Expired Backups Cleaned"
+msgstr "پشتیبان‌های منقضی پاک‌سازی شدند"
+
+#: src/window.cr:1230
+msgid "Launcher Updated"
+msgstr "راه‌انداز به‌روزرسانی شد"
+
+#: src/window.cr:1231
+msgid "Symlinks Updated"
+msgstr "پیوندهای نمادین به‌روزرسانی شدند"
+
+#: src/window.cr:1288
+msgid "Could not open folder %{path}."
+msgstr "باز کردن پوشه %{path} ممکن نشد."
+
+#: src/post_install_dialog.cr:56
+msgid "Desktop & CLI Integration"
+msgstr "یکپارچه‌سازی میزکار و CLI"
+
+#: src/post_install_dialog.cr:82
+msgid "Skip"
+msgstr "رد کردن"
+
+#: src/post_install_dialog.cr:87
+msgid "Apply"
+msgstr "اعمال"
+
+#: src/post_install_dialog.cr:121
+msgid "Make %{name} available in your application menu."
+msgstr "%{name} را در فهرست برنامه‌های خود در دسترس قرار دهید."
+
+#: src/post_install_dialog.cr:126
+msgid "Replace existing application launcher"
+msgstr "جایگزینی راه‌انداز برنامه موجود"
+
+#: src/post_install_dialog.cr:127
+msgid ""
+"An existing launcher was found and will be kept unchanged unless enabled."
+msgstr ""
+"یک راه‌انداز موجود یافت شد و در صورت فعال نکردن این گزینه، بدون تغییر باقی "
+"می‌ماند."
+
+#: src/post_install_dialog.cr:130
+msgid "Install application launcher"
+msgstr "نصب راه‌انداز برنامه"
+
+#: src/post_install_dialog.cr:131
+msgid "This archive includes a .desktop launcher file."
+msgstr "این بایگانی شامل یک پرونده راه‌انداز .desktop است."
+
+#: src/post_install_dialog.cr:134
+msgid "Create application launcher"
+msgstr "ایجاد راه‌انداز برنامه"
+
+#: src/post_install_dialog.cr:135
+msgid "Generate a .desktop entry in your user applications folder."
+msgstr "ساخت یک پرونده .desktop در پوشه برنامه‌های کاربر."
+
+#: src/post_install_dialog.cr:152
+msgid "Use included .desktop file"
+msgstr "استفاده از پرونده .desktop همراه"
+
+#: src/post_install_dialog.cr:160
+msgid "Included launcher file"
+msgstr "پرونده راه‌انداز همراه"
+
+#: src/post_install_dialog.cr:168
+msgid "Create custom launcher instead"
+msgstr "در عوض یک راه‌انداز سفارشی ایجاد کن"
+
+#: src/post_install_dialog.cr:169
+msgid "Customize display name, executable, categories, and icon."
+msgstr "سفارشی‌سازی نام نمایشی، پرونده اجرایی، دسته‌ها و نماد."
+
+#: src/post_install_dialog.cr:208
+msgid "Launcher Details"
+msgstr "جزئیات راه‌انداز"
+
+#: src/post_install_dialog.cr:214
+msgid "Display Name"
+msgstr "نام نمایشی"
+
+#: src/post_install_dialog.cr:228
+msgid "Executable"
+msgstr "پرونده اجرایی"
+
+#: src/post_install_dialog.cr:250
+msgid "Executable Path"
+msgstr "مسیر پرونده اجرایی"
+
+#: src/post_install_dialog.cr:270
+msgid "Window Class (StartupWMClass)"
+msgstr "کلاس پنجره (StartupWMClass)"
+
+#: src/post_install_dialog.cr:271
+msgid "Matches running windows to this launcher icon in the taskbar and dock."
+msgstr "پنجره‌های در حال اجرا را با نماد این راه‌انداز در نوار وظیفه و داک تطبیق می‌دهد."
+
+#: src/post_install_dialog.cr:289
+msgid "Description (optional)"
+msgstr "توضیحات (اختیاری)"
+
+#: src/post_install_dialog.cr:295
+msgid "Run in Terminal"
+msgstr "اجرا در پایانه"
+
+#: src/post_install_dialog.cr:307
+msgid "Categories"
+msgstr "دسته‌ها"
+
+#: src/post_install_dialog.cr:386
+msgid "Icon"
+msgstr "نماد"
+
+#: src/post_install_dialog.cr:399
+msgid ""
+"Choose a detected icon below, browse, or drag & drop an image onto the "
+"preview."
+msgstr ""
+"یکی از نمادهای شناسایی‌شده در زیر را انتخاب کنید، مرور کنید، یا تصویری را روی "
+"پیش‌نمایش بکشید و رها کنید."
+
+#: src/post_install_dialog.cr:409
+msgid "Browse…"
+msgstr "مرور…"
+
+#: src/post_install_dialog.cr:414
+msgid "Clear icon"
+msgstr "پاک کردن نماد"
+
+#: src/post_install_dialog.cr:460
+msgid "Command-Line Symlinks"
+msgstr "پیوندهای نمادین خط فرمان"
+
+#: src/post_install_dialog.cr:461
+msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
+msgstr "ایجاد پیوندهای نمادین در %{dir} برای پرونده‌های اجرایی در پوشه اصلی یا bin/."
+
+#: src/post_install_dialog.cr:465
+msgid "No executables detected"
+msgstr "هیچ پرونده اجرایی شناسایی نشد"
+
+#: src/post_install_dialog.cr:466
+msgid ""
+"No executable files were found directly in the install directory or bin/."
+msgstr ""
+"هیچ پرونده اجرایی به‌طور مستقیم در شاخه نصب یا bin/ یافت نشد."
+
+#: src/post_install_dialog.cr:476
+msgid "Select all executables"
+msgstr "انتخاب همه پرونده‌های اجرایی"
+
+#: src/post_install_dialog.cr:477
+msgid "Toggle all available command-line binaries at once."
+msgstr "تغییر هم‌زمان وضعیت همه پرونده‌های اجرایی خط فرمان موجود."
+
+#: src/post_install_dialog.cr:491
+msgid "%{rel} — blocked by an existing file at %{link}"
+msgstr "%{rel} — توسط یک پرونده موجود در %{link} مسدود شده است"
+
+#: src/post_install_dialog.cr:560
+msgid "No icon selected"
+msgstr "نمادی انتخاب نشده است"
+
+#: src/post_install_dialog.cr:572
+msgid "Choose Icon Image"
+msgstr "انتخاب تصویر نماد"
+
+#: src/post_install_dialog.cr:574
+msgid "Image files"
+msgstr "پرونده‌های تصویر"
+
+#: src/post_install_dialog.cr:686
+msgid "Integration settings applied for %{name}."
+msgstr "تنظیمات یکپارچه‌سازی برای %{name} اعمال شد."
+
+#: src/post_install_dialog.cr:691 src/post_install_dialog.cr:694
+msgid "Could not apply integration settings."
+msgstr "اعمال تنظیمات یکپارچه‌سازی ممکن نشد."
+
+#: src/post_install_dialog.cr:717
+msgid "Utility"
+msgstr "ابزارها"
+
+#: src/post_install_dialog.cr:718
+msgid "Development"
+msgstr "توسعه"
+
+#: src/post_install_dialog.cr:719
+msgid "Graphics"
+msgstr "گرافیک"
+
+#: src/post_install_dialog.cr:720
+msgid "Network"
+msgstr "شبکه"
+
+#: src/post_install_dialog.cr:721
+msgid "Audio & Video"
+msgstr "صدا و تصویر"
+
+#: src/post_install_dialog.cr:722
+msgid "Office"
+msgstr "اداری"
+
+#: src/post_install_dialog.cr:723
+msgid "System"
+msgstr "سیستم"
+
+#: src/post_install_dialog.cr:724
+msgid "Games"
+msgstr "بازی‌ها"
+
+#: src/post_install_dialog.cr:725
+msgid "Education"
+msgstr "آموزش"
+
+#: src/post_install_dialog.cr:726
+msgid "Science"
+msgstr "علمی"

@@ -1,0 +1,802 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Archive Installer 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
+"issues\n"
+"POT-Creation-Date: 2026-11-27 16:21+0100\n"
+"PO-Revision-Date: 2026-11-27 16:45+0100\n"
+"Last-Translator: Archive Installer Localization\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: src/window.cr:130
+msgid "Unsafe archive rejected: %{reason}"
+msgstr "Archive non sûre rejetée : %{reason}"
+
+#: src/window.cr:132 src/window.cr:134
+msgid "Could not open archive: %{reason}"
+msgstr "Impossible d’ouvrir l’archive : %{reason}"
+
+#: src/window.cr:208
+msgid "Main menu"
+msgstr "Menu principal"
+
+#: src/window.cr:211
+msgid "Refresh"
+msgstr "Actualiser"
+
+#: src/window.cr:212
+msgid "Clean Up Expired Backups"
+msgstr "Nettoyer les sauvegardes expirées"
+
+#: src/window.cr:213
+msgid "About Archive Installer"
+msgstr "À propos d’Archive Installer"
+
+#: src/window.cr:214
+msgid "Close"
+msgstr "Fermer"
+
+#: src/window.cr:232 src/window.cr:347 src/window.cr:478 src/window.cr:494
+#: src/window.cr:509
+msgid "Install"
+msgstr "Installer"
+
+#: src/window.cr:239 src/window.cr:707 src/window.cr:804 src/window.cr:1003
+#: src/window.cr:1224
+msgid "Installed"
+msgstr "Installés"
+
+#: src/window.cr:242
+msgid "Log"
+msgstr "Journal"
+
+#: src/window.cr:281
+msgid "Drop a Linux archive here"
+msgstr "Déposez une archive Linux ici"
+
+#: src/window.cr:287
+msgid ""
+"Click anywhere in this area to choose a file, or right-click an archive and "
+"select Open With Archive Installer."
+msgstr ""
+"Cliquez n’importe où dans cette zone pour choisir un fichier, ou faites un "
+"clic droit sur une archive et sélectionnez Ouvrir avec Archive Installer."
+
+#: src/window.cr:298
+msgid "Choose Archive…"
+msgstr "Choisir une archive…"
+
+#: src/window.cr:337
+msgid ""
+"Archives are safely unpacked into %{root} with automatic timestamped backups "
+"on overwrite."
+msgstr ""
+"Les archives sont extraites en toute sécurité dans %{root} avec des "
+"sauvegardes horodatées automatiques en cas d’écrasement."
+
+#: src/window.cr:376
+msgid "Archive Information"
+msgstr "Informations sur l’archive"
+
+#: src/window.cr:379
+msgid "Archive"
+msgstr "Archive"
+
+#: src/window.cr:385
+msgid "Format & Size"
+msgstr "Format et taille"
+
+#: src/window.cr:388
+msgid "%{free} free"
+msgstr "%{free} libre"
+
+#: src/window.cr:395
+msgid "Detected Version"
+msgstr "Version détectée"
+
+#: src/window.cr:401
+msgid "Archive Structure"
+msgstr "Structure de l’archive"
+
+#: src/window.cr:403
+msgid ""
+"Single top-level folder (%{dir}) — contents will be extracted cleanly into "
+"target"
+msgstr ""
+"Dossier racine unique (%{dir}) — le contenu sera extrait proprement dans la "
+"cible"
+
+#: src/window.cr:405
+msgid "Flat archive (%{count} files) — target directory will be created"
+msgstr ""
+"Archive sans dossier racine (%{count} fichiers) — le répertoire cible sera "
+"créé"
+
+#: src/window.cr:413
+msgid "Installation Target"
+msgstr "Cible d’installation"
+
+#: src/window.cr:415
+msgid "Restored your previously customized folder name for %{norm}."
+msgstr "Nom de dossier précédemment personnalisé restauré pour %{norm}."
+
+#: src/window.cr:420
+msgid "Folder Name"
+msgstr "Nom du dossier"
+
+#: src/window.cr:426
+msgid "Target Directory"
+msgstr "Répertoire cible"
+
+#: src/window.cr:432
+msgid "Action"
+msgstr "Action"
+
+#: src/window.cr:440
+msgid "Archive Contents"
+msgstr "Contenu de l’archive"
+
+#: src/window.cr:441
+msgid "%{files} files in %{dirs} folders"
+msgstr "%{files} fichiers dans %{dirs} dossiers"
+
+#: src/window.cr:445
+msgid "Included .desktop files"
+msgstr "Fichiers .desktop inclus"
+
+#: src/window.cr:452
+msgid "Detected executables"
+msgstr "Exécutables détectés"
+
+#: src/window.cr:464
+msgid "… and %{more} more entries"
+msgstr "… et %{more} autres éléments"
+
+#: src/window.cr:474
+msgid "Back"
+msgstr "Retour"
+
+#: src/window.cr:490
+msgid "Invalid folder name"
+msgstr "Nom de dossier non valide"
+
+#: src/window.cr:491
+msgid ""
+"Use letters, numbers, hyphens, underscores, or dots (not starting with a "
+"dot)."
+msgstr ""
+"Utilisez des lettres, des chiffres, des tirets, des tirets bas ou des points "
+"(sans commencer par un point)."
+
+#: src/window.cr:502
+msgid "Overwrite existing installation (previous version backed up to %{bak})"
+msgstr ""
+"Écraser l’installation existante (version précédente sauvegardée dans %{bak})"
+
+#: src/window.cr:503
+msgid "%{path} already exists — will be moved to %{bak}"
+msgstr "%{path} existe déjà — sera déplacé vers %{bak}"
+
+#: src/window.cr:505
+msgid "Overwrite"
+msgstr "Écraser"
+
+#: src/window.cr:507
+msgid "Fresh installation into %{path}"
+msgstr "Nouvelle installation dans %{path}"
+
+#: src/window.cr:542
+msgid "Installing %{name}…"
+msgstr "Installation de %{name}…"
+
+#: src/window.cr:543
+msgid "Extracting archive safely and preparing target directory."
+msgstr ""
+"Extraction sécurisée de l’archive et préparation du répertoire cible."
+
+#: src/window.cr:557
+msgid "Installing"
+msgstr "Installation en cours"
+
+#: src/window.cr:589
+msgid "Installation failed."
+msgstr "Échec de l’installation."
+
+#: src/window.cr:591
+msgid "Installation Cancelled"
+msgstr "Installation annulée"
+
+#: src/window.cr:591
+msgid "Installation Failed"
+msgstr "Échec de l’installation"
+
+#: src/window.cr:593
+msgid "Back to Archive Details"
+msgstr "Retour aux détails de l’archive"
+
+#: src/window.cr:609
+msgid "Updated %{name}"
+msgstr "%{name} mis à jour"
+
+#: src/window.cr:609
+msgid "Installed %{name}"
+msgstr "%{name} installé"
+
+#: src/window.cr:611
+msgid "Installed to %{path}"
+msgstr "Installé dans %{path}"
+
+#: src/window.cr:613
+msgid "Previous version backed up to %{bak}"
+msgstr "Version précédente sauvegardée dans %{bak}"
+
+#: src/window.cr:616
+msgid "Cleaned up %{count} expired backup(s) older than 7 days."
+msgstr "%{count} sauvegarde(s) expirée(s) de plus de 7 jours nettoyée(s)."
+
+#: src/window.cr:623
+msgid "Open Folder"
+msgstr "Ouvrir le dossier"
+
+#: src/window.cr:628
+msgid "Launcher & Symlinks"
+msgstr "Lanceur et liens symboliques"
+
+#: src/window.cr:637
+msgid "Install Another"
+msgstr "Installer une autre archive"
+
+#: src/window.cr:670
+msgid "Clean Up"
+msgstr "Nettoyer"
+
+#: src/window.cr:683
+msgid "Search installed programs by name, folder, or version…"
+msgstr "Rechercher des programmes installés par nom, dossier ou version…"
+
+#: src/window.cr:718
+msgid ""
+"%{count} backup(s) are older than 7 days and can be removed to free disk "
+"space."
+msgstr ""
+"%{count} sauvegarde(s) datent de plus de 7 jours et peuvent être supprimées "
+"pour libérer de l’espace disque."
+
+#: src/window.cr:728
+msgid "No Installed Programs Yet"
+msgstr "Aucun programme installé pour l’instant"
+
+#: src/window.cr:729
+msgid ""
+"Programs you install with Archive Installer will appear here with their "
+"history and backups."
+msgstr ""
+"Les programmes installés avec Archive Installer apparaîtront ici avec leur "
+"historique et leurs sauvegardes."
+
+#: src/window.cr:730
+msgid "Install an Archive"
+msgstr "Installer une archive"
+
+#: src/window.cr:761
+msgid "No Matching Programs"
+msgstr "Aucun programme correspondant"
+
+#: src/window.cr:762
+msgid "No installed programs match “%{query}”."
+msgstr "Aucun programme installé ne correspond à « %{query} »."
+
+#: src/window.cr:763
+msgid "Clear Search"
+msgstr "Effacer la recherche"
+
+#: src/window.cr:773
+msgid "Installed Programs"
+msgstr "Programmes installés"
+
+#: src/window.cr:774
+msgid ""
+"Click a program to view its history, manage backups, or configure launchers "
+"and symlinks."
+msgstr ""
+"Cliquez sur un programme pour consulter son historique, gérer ses "
+"sauvegardes ou configurer les lanceurs et liens symboliques."
+
+#: src/window.cr:798
+msgid "Missing"
+msgstr "Manquant"
+
+#: src/window.cr:801
+msgid "%{count} backup(s)"
+msgstr "%{count} sauvegarde(s)"
+
+#: src/window.cr:843
+msgid "Overview"
+msgstr "Vue d’ensemble"
+
+#: src/window.cr:846
+msgid "Installation Folder"
+msgstr "Dossier d’installation"
+
+#: src/window.cr:847
+msgid "%{path} (removed externally)"
+msgstr "%{path} (supprimé en dehors de l’application)"
+
+#: src/window.cr:851
+msgid "Open folder"
+msgstr "Ouvrir le dossier"
+
+#: src/window.cr:861
+msgid "Current Version"
+msgstr "Version actuelle"
+
+#: src/window.cr:867
+msgid "Last Installed Archive"
+msgstr "Dernière archive installée"
+
+#: src/window.cr:872
+msgid "Installed / Updated"
+msgstr "Installé / Mis à jour"
+
+#: src/window.cr:877 src/post_install_dialog.cr:120
+msgid "Application Launcher"
+msgstr "Lanceur d’application"
+
+#: src/window.cr:879
+msgid "Not configured"
+msgstr "Non configuré"
+
+#: src/window.cr:883
+msgid "CLI Symlinks"
+msgstr "Liens symboliques CLI"
+
+#: src/window.cr:884
+msgid "None"
+msgstr "Aucun"
+
+#: src/window.cr:891
+msgid "Actions"
+msgstr "Actions"
+
+#: src/window.cr:896
+msgid "Configure Launcher & Symlinks"
+msgstr "Configurer le lanceur et les liens symboliques"
+
+#: src/window.cr:897
+msgid "Edit the desktop shortcut or toggle command-line symlinks."
+msgstr ""
+"Modifier le raccourci bureau ou activer/désactiver les liens symboliques en "
+"ligne de commande."
+
+#: src/window.cr:907
+msgid "Uninstall %{name}"
+msgstr "Désinstaller %{name}"
+
+#: src/window.cr:908
+msgid "Remove installation folder, backups, desktop launcher, and symlinks."
+msgstr ""
+"Supprimer le dossier d’installation, les sauvegardes, le lanceur bureau et "
+"les liens symboliques."
+
+#: src/window.cr:919 src/window.cr:1007
+msgid "Backups"
+msgstr "Sauvegardes"
+
+#: src/window.cr:920
+msgid ""
+"Backups older than 7 days are cleaned up automatically during installations."
+msgstr ""
+"Les sauvegardes de plus de 7 jours sont nettoyées automatiquement lors des "
+"installations."
+
+#: src/window.cr:924
+msgid "No backups stored"
+msgstr "Aucune sauvegarde enregistrée"
+
+#: src/window.cr:925
+msgid ""
+"A timestamped backup will be created automatically the next time this "
+"program is overwritten."
+msgstr ""
+"Une sauvegarde horodatée sera créée automatiquement lors du prochain "
+"écrasement de ce programme."
+
+#: src/window.cr:931
+msgid "Older than 7 days"
+msgstr "Plus de 7 jours"
+
+#: src/window.cr:931
+msgid "Created %{date}"
+msgstr "Créée le %{date}"
+
+#: src/window.cr:936
+msgid "Restore this backup (Rollback)"
+msgstr "Restaurer cette sauvegarde (retour en arrière)"
+
+#: src/window.cr:943
+msgid "Delete backup"
+msgstr "Supprimer la sauvegarde"
+
+#: src/window.cr:956
+msgid "Program History"
+msgstr "Historique du programme"
+
+#: src/window.cr:959
+msgid "No history entries"
+msgstr "Aucune entrée d’historique"
+
+#: src/window.cr:997
+msgid "Filter log by program, archive, or path…"
+msgstr "Filtrer le journal par programme, archive ou chemin…"
+
+#: src/window.cr:1002
+msgid "All Events"
+msgstr "Tous les événements"
+
+#: src/window.cr:1004 src/window.cr:1225
+msgid "Overwritten"
+msgstr "Écrasé"
+
+#: src/window.cr:1005 src/window.cr:1226
+msgid "Rolled Back"
+msgstr "Restauré"
+
+#: src/window.cr:1006 src/window.cr:1227
+msgid "Uninstalled"
+msgstr "Désinstallé"
+
+#: src/window.cr:1008
+msgid "Integration"
+msgstr "Intégration"
+
+#: src/window.cr:1058
+msgid "No Log Entries"
+msgstr "Aucune entrée de journal"
+
+#: src/window.cr:1059
+msgid ""
+"All installations, updates, rollbacks, and removals will be logged here."
+msgstr ""
+"Toutes les installations, mises à jour, restaurations et suppressions seront "
+"journalisées ici."
+
+#: src/window.cr:1059
+msgid "No log entries match your filter."
+msgstr "Aucune entrée du journal ne correspond à votre filtre."
+
+#: src/window.cr:1065
+msgid "Activity Log"
+msgstr "Journal d’activité"
+
+#: src/window.cr:1076
+msgid "Restore Backup?"
+msgstr "Restaurer la sauvegarde ?"
+
+#: src/window.cr:1077
+msgid ""
+"Restore %{bak} to %{target}? The current version will be kept as a new "
+"backup."
+msgstr ""
+"Restaurer %{bak} vers %{target} ? La version actuelle sera conservée comme "
+"nouvelle sauvegarde."
+
+#: src/window.cr:1079 src/window.cr:1135
+msgid "Cancel"
+msgstr "Annuler"
+
+#: src/window.cr:1080
+msgid "Restore Backup"
+msgstr "Restaurer la sauvegarde"
+
+#: src/window.cr:1089
+msgid "Restored backup %{bak} for %{name}."
+msgstr "Sauvegarde %{bak} restaurée pour %{name}."
+
+#: src/window.cr:1091 src/window.cr:1105 src/window.cr:1124 src/window.cr:1149
+#: src/post_install_dialog.cr:689
+msgid "Authorization was cancelled."
+msgstr "L’autorisation a été annulée."
+
+#: src/window.cr:1091 src/window.cr:1093
+msgid "Rollback failed."
+msgstr "Échec de la restauration."
+
+#: src/window.cr:1103
+msgid "Deleted backup %{bak}."
+msgstr "Sauvegarde %{bak} supprimée."
+
+#: src/window.cr:1105 src/window.cr:1107
+msgid "Could not delete backup."
+msgstr "Impossible de supprimer la sauvegarde."
+
+#: src/window.cr:1115
+msgid "No backups older than 7 days found."
+msgstr "Aucune sauvegarde de plus de 7 jours trouvée."
+
+#: src/window.cr:1122
+msgid "Removed %{count} expired backup(s)."
+msgstr "%{count} sauvegarde(s) expirée(s) supprimée(s)."
+
+#: src/window.cr:1124 src/window.cr:1126
+msgid "Cleanup failed."
+msgstr "Échec du nettoyage."
+
+#: src/window.cr:1132
+msgid "Uninstall %{name}?"
+msgstr "Désinstaller %{name} ?"
+
+#: src/window.cr:1133
+msgid ""
+"This removes %{path}, all associated backups, desktop launcher, and managed "
+"symlinks."
+msgstr ""
+"Cela supprime %{path}, toutes les sauvegardes associées, le lanceur bureau "
+"et les liens symboliques gérés."
+
+#: src/window.cr:1136
+msgid "Uninstall"
+msgstr "Désinstaller"
+
+#: src/window.cr:1147
+msgid "Uninstalled %{name}."
+msgstr "%{name} désinstallé."
+
+#: src/window.cr:1149 src/window.cr:1151
+msgid "Uninstall failed."
+msgstr "Échec de la désinstallation."
+
+#: src/window.cr:1159
+msgid "Choose Archive to Install"
+msgstr "Choisir une archive à installer"
+
+#: src/window.cr:1161
+msgid "Tar archives"
+msgstr "Archives tar"
+
+#: src/window.cr:1189
+msgid "Install, update, and manage Linux tar archives cleanly in /opt."
+msgstr ""
+"Installez, mettez à jour et gérez proprement vos archives tar Linux dans /opt."
+
+#: src/window.cr:1212
+msgid "Backup: %{name}"
+msgstr "Sauvegarde : %{name}"
+
+#: src/window.cr:1228
+msgid "Backup Deleted"
+msgstr "Sauvegarde supprimée"
+
+#: src/window.cr:1229
+msgid "Expired Backups Cleaned"
+msgstr "Sauvegardes expirées nettoyées"
+
+#: src/window.cr:1230
+msgid "Launcher Updated"
+msgstr "Lanceur mis à jour"
+
+#: src/window.cr:1231
+msgid "Symlinks Updated"
+msgstr "Liens symboliques mis à jour"
+
+#: src/window.cr:1288
+msgid "Could not open folder %{path}."
+msgstr "Impossible d’ouvrir le dossier %{path}."
+
+#: src/post_install_dialog.cr:56
+msgid "Desktop & CLI Integration"
+msgstr "Intégration bureau et CLI"
+
+#: src/post_install_dialog.cr:82
+msgid "Skip"
+msgstr "Ignorer"
+
+#: src/post_install_dialog.cr:87
+msgid "Apply"
+msgstr "Appliquer"
+
+#: src/post_install_dialog.cr:121
+msgid "Make %{name} available in your application menu."
+msgstr "Rendre %{name} disponible dans votre menu d’applications."
+
+#: src/post_install_dialog.cr:126
+msgid "Replace existing application launcher"
+msgstr "Remplacer le lanceur d’application existant"
+
+#: src/post_install_dialog.cr:127
+msgid ""
+"An existing launcher was found and will be kept unchanged unless enabled."
+msgstr ""
+"Un lanceur existant a été trouvé et sera conservé tel quel sauf si cette "
+"option est activée."
+
+#: src/post_install_dialog.cr:130
+msgid "Install application launcher"
+msgstr "Installer le lanceur d’application"
+
+#: src/post_install_dialog.cr:131
+msgid "This archive includes a .desktop launcher file."
+msgstr "Cette archive inclut un fichier lanceur .desktop."
+
+#: src/post_install_dialog.cr:134
+msgid "Create application launcher"
+msgstr "Créer un lanceur d’application"
+
+#: src/post_install_dialog.cr:135
+msgid "Generate a .desktop entry in your user applications folder."
+msgstr ""
+"Générer une entrée .desktop dans votre dossier d’applications utilisateur."
+
+#: src/post_install_dialog.cr:152
+msgid "Use included .desktop file"
+msgstr "Utiliser le fichier .desktop inclus"
+
+#: src/post_install_dialog.cr:160
+msgid "Included launcher file"
+msgstr "Fichier lanceur inclus"
+
+#: src/post_install_dialog.cr:168
+msgid "Create custom launcher instead"
+msgstr "Créer un lanceur personnalisé à la place"
+
+#: src/post_install_dialog.cr:169
+msgid "Customize display name, executable, categories, and icon."
+msgstr ""
+"Personnaliser le nom affiché, l’exécutable, les catégories et l’icône."
+
+#: src/post_install_dialog.cr:208
+msgid "Launcher Details"
+msgstr "Détails du lanceur"
+
+#: src/post_install_dialog.cr:214
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#: src/post_install_dialog.cr:228
+msgid "Executable"
+msgstr "Exécutable"
+
+#: src/post_install_dialog.cr:250
+msgid "Executable Path"
+msgstr "Chemin de l’exécutable"
+
+#: src/post_install_dialog.cr:270
+msgid "Window Class (StartupWMClass)"
+msgstr "Classe de fenêtre (StartupWMClass)"
+
+#: src/post_install_dialog.cr:271
+msgid "Matches running windows to this launcher icon in the taskbar and dock."
+msgstr ""
+"Associe les fenêtres en cours d’exécution à cette icône de lanceur dans la "
+"barre des tâches et le dock."
+
+#: src/post_install_dialog.cr:289
+msgid "Description (optional)"
+msgstr "Description (facultatif)"
+
+#: src/post_install_dialog.cr:295
+msgid "Run in Terminal"
+msgstr "Exécuter dans un terminal"
+
+#: src/post_install_dialog.cr:307
+msgid "Categories"
+msgstr "Catégories"
+
+#: src/post_install_dialog.cr:386
+msgid "Icon"
+msgstr "Icône"
+
+#: src/post_install_dialog.cr:399
+msgid ""
+"Choose a detected icon below, browse, or drag & drop an image onto the "
+"preview."
+msgstr ""
+"Choisissez une icône détectée ci-dessous, parcourez vos fichiers ou glissez-"
+"déposez une image sur l’aperçu."
+
+#: src/post_install_dialog.cr:409
+msgid "Browse…"
+msgstr "Parcourir…"
+
+#: src/post_install_dialog.cr:414
+msgid "Clear icon"
+msgstr "Effacer l’icône"
+
+#: src/post_install_dialog.cr:460
+msgid "Command-Line Symlinks"
+msgstr "Liens symboliques en ligne de commande"
+
+#: src/post_install_dialog.cr:461
+msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
+msgstr ""
+"Créer des liens symboliques dans %{dir} pour les exécutables situés dans le "
+"dossier principal ou bin/."
+
+#: src/post_install_dialog.cr:465
+msgid "No executables detected"
+msgstr "Aucun exécutable détecté"
+
+#: src/post_install_dialog.cr:466
+msgid ""
+"No executable files were found directly in the install directory or bin/."
+msgstr ""
+"Aucun fichier exécutable n’a été trouvé directement dans le répertoire "
+"d’installation ou bin/."
+
+#: src/post_install_dialog.cr:476
+msgid "Select all executables"
+msgstr "Tout sélectionner"
+
+#: src/post_install_dialog.cr:477
+msgid "Toggle all available command-line binaries at once."
+msgstr ""
+"Activer ou désactiver tous les binaires en ligne de commande disponibles en "
+"une seule fois."
+
+#: src/post_install_dialog.cr:491
+msgid "%{rel} — blocked by an existing file at %{link}"
+msgstr "%{rel} — bloqué par un fichier existant à %{link}"
+
+#: src/post_install_dialog.cr:560
+msgid "No icon selected"
+msgstr "Aucune icône sélectionnée"
+
+#: src/post_install_dialog.cr:572
+msgid "Choose Icon Image"
+msgstr "Choisir une image d’icône"
+
+#: src/post_install_dialog.cr:574
+msgid "Image files"
+msgstr "Fichiers image"
+
+#: src/post_install_dialog.cr:686
+msgid "Integration settings applied for %{name}."
+msgstr "Paramètres d’intégration appliqués pour %{name}."
+
+#: src/post_install_dialog.cr:691 src/post_install_dialog.cr:694
+msgid "Could not apply integration settings."
+msgstr "Impossible d’appliquer les paramètres d’intégration."
+
+#: src/post_install_dialog.cr:717
+msgid "Utility"
+msgstr "Utilitaires"
+
+#: src/post_install_dialog.cr:718
+msgid "Development"
+msgstr "Développement"
+
+#: src/post_install_dialog.cr:719
+msgid "Graphics"
+msgstr "Graphisme"
+
+#: src/post_install_dialog.cr:720
+msgid "Network"
+msgstr "Réseau"
+
+#: src/post_install_dialog.cr:721
+msgid "Audio & Video"
+msgstr "Audio et vidéo"
+
+#: src/post_install_dialog.cr:722
+msgid "Office"
+msgstr "Bureautique"
+
+#: src/post_install_dialog.cr:723
+msgid "System"
+msgstr "Système"
+
+#: src/post_install_dialog.cr:724
+msgid "Games"
+msgstr "Jeux"
+
+#: src/post_install_dialog.cr:725
+msgid "Education"
+msgstr "Éducation"
+
+#: src/post_install_dialog.cr:726
+msgid "Science"
+msgstr "Sciences"

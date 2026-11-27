@@ -1,0 +1,779 @@
+# Korean translation for Archive Installer.
+# Copyright (C) 2026 Matthäus J. N. Beyrle
+# This file is distributed under the same license as the Archive Installer package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Archive Installer 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
+"issues\n"
+"POT-Creation-Date: 2026-11-27 16:21+0100\n"
+"PO-Revision-Date: 2026-11-27 16:45+0100\n"
+"Last-Translator: Archive Installer Translators\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/window.cr:130
+msgid "Unsafe archive rejected: %{reason}"
+msgstr "안전하지 않은 아카이브가 거부되었습니다: %{reason}"
+
+#: src/window.cr:132 src/window.cr:134
+msgid "Could not open archive: %{reason}"
+msgstr "아카이브를 열 수 없습니다: %{reason}"
+
+#: src/window.cr:208
+msgid "Main menu"
+msgstr "주 메뉴"
+
+#: src/window.cr:211
+msgid "Refresh"
+msgstr "새로 고침"
+
+#: src/window.cr:212
+msgid "Clean Up Expired Backups"
+msgstr "만료된 백업 정리"
+
+#: src/window.cr:213
+msgid "About Archive Installer"
+msgstr "Archive Installer 정보"
+
+#: src/window.cr:214
+msgid "Close"
+msgstr "닫기"
+
+#: src/window.cr:232 src/window.cr:347 src/window.cr:478 src/window.cr:494
+#: src/window.cr:509
+msgid "Install"
+msgstr "설치"
+
+#: src/window.cr:239 src/window.cr:707 src/window.cr:804 src/window.cr:1003
+#: src/window.cr:1224
+msgid "Installed"
+msgstr "설치됨"
+
+#: src/window.cr:242
+msgid "Log"
+msgstr "로그"
+
+#: src/window.cr:281
+msgid "Drop a Linux archive here"
+msgstr "여기에 Linux 아카이브를 끌어다 놓으세요"
+
+#: src/window.cr:287
+msgid ""
+"Click anywhere in this area to choose a file, or right-click an archive and "
+"select Open With Archive Installer."
+msgstr ""
+"이 영역의 아무 곳이나 클릭하여 파일을 선택하거나, 아카이브를 마우스 오른쪽 버"
+"튼으로 클릭하고 “Archive Installer로 열기”를 선택하세요."
+
+#: src/window.cr:298
+msgid "Choose Archive…"
+msgstr "아카이브 선택…"
+
+#: src/window.cr:337
+msgid ""
+"Archives are safely unpacked into %{root} with automatic timestamped backups "
+"on overwrite."
+msgstr ""
+"아카이브는 %{root}에 안전하게 압축 해제되며, 덮어쓰기 시 타임스탬프가 포함된 "
+"백업이 자동으로 생성됩니다."
+
+#: src/window.cr:376
+msgid "Archive Information"
+msgstr "아카이브 정보"
+
+#: src/window.cr:379
+msgid "Archive"
+msgstr "아카이브"
+
+#: src/window.cr:385
+msgid "Format & Size"
+msgstr "형식 및 크기"
+
+#: src/window.cr:388
+msgid "%{free} free"
+msgstr "%{free} 사용 가능"
+
+#: src/window.cr:395
+msgid "Detected Version"
+msgstr "감지된 버전"
+
+#: src/window.cr:401
+msgid "Archive Structure"
+msgstr "아카이브 구조"
+
+#: src/window.cr:403
+msgid ""
+"Single top-level folder (%{dir}) — contents will be extracted cleanly into "
+"target"
+msgstr "단일 최상위 폴더 (%{dir}) — 대상 경로에 내용만 깔끔하게 추출됩니다"
+
+#: src/window.cr:405
+msgid "Flat archive (%{count} files) — target directory will be created"
+msgstr "단일 계층 아카이브 (파일 %{count}개) — 대상 디렉터리가 생성됩니다"
+
+#: src/window.cr:413
+msgid "Installation Target"
+msgstr "설치 대상"
+
+#: src/window.cr:415
+msgid "Restored your previously customized folder name for %{norm}."
+msgstr "%{norm}에 대해 이전에 사용자 지정한 폴더 이름을 복원했습니다."
+
+#: src/window.cr:420
+msgid "Folder Name"
+msgstr "폴더 이름"
+
+#: src/window.cr:426
+msgid "Target Directory"
+msgstr "대상 디렉터리"
+
+#: src/window.cr:432
+msgid "Action"
+msgstr "작업"
+
+#: src/window.cr:440
+msgid "Archive Contents"
+msgstr "아카이브 내용"
+
+#: src/window.cr:441
+msgid "%{files} files in %{dirs} folders"
+msgstr "폴더 %{dirs}개에 파일 %{files}개"
+
+#: src/window.cr:445
+msgid "Included .desktop files"
+msgstr "포함된 .desktop 파일"
+
+#: src/window.cr:452
+msgid "Detected executables"
+msgstr "감지된 실행 파일"
+
+#: src/window.cr:464
+msgid "… and %{more} more entries"
+msgstr "… 외 %{more}개 항목"
+
+#: src/window.cr:474
+msgid "Back"
+msgstr "뒤로"
+
+#: src/window.cr:490
+msgid "Invalid folder name"
+msgstr "유효하지 않은 폴더 이름"
+
+#: src/window.cr:491
+msgid ""
+"Use letters, numbers, hyphens, underscores, or dots (not starting with a "
+"dot)."
+msgstr ""
+"문자, 숫자, 하이픈, 밑줄 또는 마침표를 사용하세요 (마침표로 시작할 수 없습니"
+"다)."
+
+#: src/window.cr:502
+msgid "Overwrite existing installation (previous version backed up to %{bak})"
+msgstr "기존 설치 덮어쓰기 (이전 버전은 %{bak}에 백업됨)"
+
+#: src/window.cr:503
+msgid "%{path} already exists — will be moved to %{bak}"
+msgstr "%{path} 경로가 이미 존재합니다 — %{bak}(으)로 이동됩니다"
+
+#: src/window.cr:505
+msgid "Overwrite"
+msgstr "덮어쓰기"
+
+#: src/window.cr:507
+msgid "Fresh installation into %{path}"
+msgstr "%{path}에 새로 설치"
+
+#: src/window.cr:542
+msgid "Installing %{name}…"
+msgstr "%{name} 설치 중…"
+
+#: src/window.cr:543
+msgid "Extracting archive safely and preparing target directory."
+msgstr "아카이브를 안전하게 압축 해제하고 대상 디렉터리를 준비하는 중입니다."
+
+#: src/window.cr:557
+msgid "Installing"
+msgstr "설치 중"
+
+#: src/window.cr:589
+msgid "Installation failed."
+msgstr "설치에 실패했습니다."
+
+#: src/window.cr:591
+msgid "Installation Cancelled"
+msgstr "설치 취소됨"
+
+#: src/window.cr:591
+msgid "Installation Failed"
+msgstr "설치 실패"
+
+#: src/window.cr:593
+msgid "Back to Archive Details"
+msgstr "아카이브 세부 정보로 돌아가기"
+
+#: src/window.cr:609
+msgid "Updated %{name}"
+msgstr "%{name} 업데이트 완료"
+
+#: src/window.cr:609
+msgid "Installed %{name}"
+msgstr "%{name} 설치 완료"
+
+#: src/window.cr:611
+msgid "Installed to %{path}"
+msgstr "%{path}에 설치되었습니다"
+
+#: src/window.cr:613
+msgid "Previous version backed up to %{bak}"
+msgstr "이전 버전이 %{bak}에 백업되었습니다"
+
+#: src/window.cr:616
+msgid "Cleaned up %{count} expired backup(s) older than 7 days."
+msgstr "7일이 지난 만료된 백업 %{count}개를 정리했습니다."
+
+#: src/window.cr:623
+msgid "Open Folder"
+msgstr "폴더 열기"
+
+#: src/window.cr:628
+msgid "Launcher & Symlinks"
+msgstr "실행기 및 심볼릭 링크"
+
+#: src/window.cr:637
+msgid "Install Another"
+msgstr "다른 아카이브 설치"
+
+#: src/window.cr:670
+msgid "Clean Up"
+msgstr "정리"
+
+#: src/window.cr:683
+msgid "Search installed programs by name, folder, or version…"
+msgstr "이름, 폴더 또는 버전으로 설치된 프로그램 검색…"
+
+#: src/window.cr:718
+msgid ""
+"%{count} backup(s) are older than 7 days and can be removed to free disk "
+"space."
+msgstr ""
+"백업 %{count}개가 7일이 지났습니다. 제거하여 디스크 공간을 확보할 수 있습니"
+"다."
+
+#: src/window.cr:728
+msgid "No Installed Programs Yet"
+msgstr "설치된 프로그램이 아직 없습니다"
+
+#: src/window.cr:729
+msgid ""
+"Programs you install with Archive Installer will appear here with their "
+"history and backups."
+msgstr ""
+"Archive Installer로 설치한 프로그램이 기록 및 백업과 함께 여기에 표시됩니다."
+
+#: src/window.cr:730
+msgid "Install an Archive"
+msgstr "아카이브 설치"
+
+#: src/window.cr:761
+msgid "No Matching Programs"
+msgstr "일치하는 프로그램 없음"
+
+#: src/window.cr:762
+msgid "No installed programs match “%{query}”."
+msgstr "“%{query}”와 일치하는 설치된 프로그램이 없습니다."
+
+#: src/window.cr:763
+msgid "Clear Search"
+msgstr "검색 지우기"
+
+#: src/window.cr:773
+msgid "Installed Programs"
+msgstr "설치된 프로그램"
+
+#: src/window.cr:774
+msgid ""
+"Click a program to view its history, manage backups, or configure launchers "
+"and symlinks."
+msgstr ""
+"프로그램을 클릭하여 기록을 확인하거나, 백업을 관리하거나, 실행기 및 심볼릭 링"
+"크를 설정하세요."
+
+#: src/window.cr:798
+msgid "Missing"
+msgstr "누락됨"
+
+#: src/window.cr:801
+msgid "%{count} backup(s)"
+msgstr "백업 %{count}개"
+
+#: src/window.cr:843
+msgid "Overview"
+msgstr "개요"
+
+#: src/window.cr:846
+msgid "Installation Folder"
+msgstr "설치 폴더"
+
+#: src/window.cr:847
+msgid "%{path} (removed externally)"
+msgstr "%{path} (외부에서 제거됨)"
+
+#: src/window.cr:851
+msgid "Open folder"
+msgstr "폴더 열기"
+
+#: src/window.cr:861
+msgid "Current Version"
+msgstr "현재 버전"
+
+#: src/window.cr:867
+msgid "Last Installed Archive"
+msgstr "마지막으로 설치한 아카이브"
+
+#: src/window.cr:872
+msgid "Installed / Updated"
+msgstr "설치 / 업데이트 일시"
+
+#: src/window.cr:877 src/post_install_dialog.cr:120
+msgid "Application Launcher"
+msgstr "애플리케이션 실행기"
+
+#: src/window.cr:879
+msgid "Not configured"
+msgstr "설정되지 않음"
+
+#: src/window.cr:883
+msgid "CLI Symlinks"
+msgstr "CLI 심볼릭 링크"
+
+#: src/window.cr:884
+msgid "None"
+msgstr "없음"
+
+#: src/window.cr:891
+msgid "Actions"
+msgstr "작업"
+
+#: src/window.cr:896
+msgid "Configure Launcher & Symlinks"
+msgstr "실행기 및 심볼릭 링크 설정"
+
+#: src/window.cr:897
+msgid "Edit the desktop shortcut or toggle command-line symlinks."
+msgstr "데스크톱 바로 가기를 편집하거나 명령줄 심볼릭 링크를 전환합니다."
+
+#: src/window.cr:907
+msgid "Uninstall %{name}"
+msgstr "%{name} 제거"
+
+#: src/window.cr:908
+msgid "Remove installation folder, backups, desktop launcher, and symlinks."
+msgstr "설치 폴더, 백업, 데스크톱 실행기 및 심볼릭 링크를 제거합니다."
+
+#: src/window.cr:919 src/window.cr:1007
+msgid "Backups"
+msgstr "백업"
+
+#: src/window.cr:920
+msgid ""
+"Backups older than 7 days are cleaned up automatically during installations."
+msgstr "7일이 지난 백업은 이후 설치 시 자동으로 정리됩니다."
+
+#: src/window.cr:924
+msgid "No backups stored"
+msgstr "저장된 백업 없음"
+
+#: src/window.cr:925
+msgid ""
+"A timestamped backup will be created automatically the next time this "
+"program is overwritten."
+msgstr ""
+"다음에 이 프로그램을 덮어쓸 때 타임스탬프가 포함된 백업이 자동으로 생성됩니"
+"다."
+
+#: src/window.cr:931
+msgid "Older than 7 days"
+msgstr "7일 이상 경과"
+
+#: src/window.cr:931
+msgid "Created %{date}"
+msgstr "생성일: %{date}"
+
+#: src/window.cr:936
+msgid "Restore this backup (Rollback)"
+msgstr "이 백업 복원 (롤백)"
+
+#: src/window.cr:943
+msgid "Delete backup"
+msgstr "백업 삭제"
+
+#: src/window.cr:956
+msgid "Program History"
+msgstr "프로그램 기록"
+
+#: src/window.cr:959
+msgid "No history entries"
+msgstr "기록 항목 없음"
+
+#: src/window.cr:997
+msgid "Filter log by program, archive, or path…"
+msgstr "프로그램, 아카이브 또는 경로로 로그 필터링…"
+
+#: src/window.cr:1002
+msgid "All Events"
+msgstr "모든 이벤트"
+
+#: src/window.cr:1004 src/window.cr:1225
+msgid "Overwritten"
+msgstr "덮어씀"
+
+#: src/window.cr:1005 src/window.cr:1226
+msgid "Rolled Back"
+msgstr "롤백됨"
+
+#: src/window.cr:1006 src/window.cr:1227
+msgid "Uninstalled"
+msgstr "제거됨"
+
+#: src/window.cr:1008
+msgid "Integration"
+msgstr "시스템 통합"
+
+#: src/window.cr:1058
+msgid "No Log Entries"
+msgstr "로그 항목 없음"
+
+#: src/window.cr:1059
+msgid ""
+"All installations, updates, rollbacks, and removals will be logged here."
+msgstr "모든 설치, 업데이트, 롤백 및 제거 작업이 여기에 기록됩니다."
+
+#: src/window.cr:1059
+msgid "No log entries match your filter."
+msgstr "필터와 일치하는 로그 항목이 없습니다."
+
+#: src/window.cr:1065
+msgid "Activity Log"
+msgstr "활동 로그"
+
+#: src/window.cr:1076
+msgid "Restore Backup?"
+msgstr "백업을 복원할까요?"
+
+#: src/window.cr:1077
+msgid ""
+"Restore %{bak} to %{target}? The current version will be kept as a new "
+"backup."
+msgstr ""
+"%{bak}을(를) %{target}(으)로 복원할까요? 현재 버전은 새 백업으로 보관됩니다."
+
+#: src/window.cr:1079 src/window.cr:1135
+msgid "Cancel"
+msgstr "취소"
+
+#: src/window.cr:1080
+msgid "Restore Backup"
+msgstr "백업 복원"
+
+#: src/window.cr:1089
+msgid "Restored backup %{bak} for %{name}."
+msgstr "%{name}의 백업 %{bak}을(를) 복원했습니다."
+
+#: src/window.cr:1091 src/window.cr:1105 src/window.cr:1124 src/window.cr:1149
+#: src/post_install_dialog.cr:689
+msgid "Authorization was cancelled."
+msgstr "인증이 취소되었습니다."
+
+#: src/window.cr:1091 src/window.cr:1093
+msgid "Rollback failed."
+msgstr "롤백에 실패했습니다."
+
+#: src/window.cr:1103
+msgid "Deleted backup %{bak}."
+msgstr "백업 %{bak}을(를) 삭제했습니다."
+
+#: src/window.cr:1105 src/window.cr:1107
+msgid "Could not delete backup."
+msgstr "백업을 삭제할 수 없습니다."
+
+#: src/window.cr:1115
+msgid "No backups older than 7 days found."
+msgstr "7일이 지난 백업을 찾을 수 없습니다."
+
+#: src/window.cr:1122
+msgid "Removed %{count} expired backup(s)."
+msgstr "만료된 백업 %{count}개를 제거했습니다."
+
+#: src/window.cr:1124 src/window.cr:1126
+msgid "Cleanup failed."
+msgstr "정리에 실패했습니다."
+
+#: src/window.cr:1132
+msgid "Uninstall %{name}?"
+msgstr "%{name}을(를) 제거할까요?"
+
+#: src/window.cr:1133
+msgid ""
+"This removes %{path}, all associated backups, desktop launcher, and managed "
+"symlinks."
+msgstr ""
+"%{path}, 관련된 모든 백업, 데스크톱 실행기 및 관리 중인 심볼릭 링크를 제거합"
+"니다."
+
+#: src/window.cr:1136
+msgid "Uninstall"
+msgstr "제거"
+
+#: src/window.cr:1147
+msgid "Uninstalled %{name}."
+msgstr "%{name}을(를) 제거했습니다."
+
+#: src/window.cr:1149 src/window.cr:1151
+msgid "Uninstall failed."
+msgstr "제거에 실패했습니다."
+
+#: src/window.cr:1159
+msgid "Choose Archive to Install"
+msgstr "설치할 아카이브 선택"
+
+#: src/window.cr:1161
+msgid "Tar archives"
+msgstr "Tar 아카이브"
+
+#: src/window.cr:1189
+msgid "Install, update, and manage Linux tar archives cleanly in /opt."
+msgstr "/opt에 Linux tar 아카이브를 깔끔하게 설치, 업데이트 및 관리합니다."
+
+#: src/window.cr:1212
+msgid "Backup: %{name}"
+msgstr "백업: %{name}"
+
+#: src/window.cr:1228
+msgid "Backup Deleted"
+msgstr "백업 삭제됨"
+
+#: src/window.cr:1229
+msgid "Expired Backups Cleaned"
+msgstr "만료된 백업 정리됨"
+
+#: src/window.cr:1230
+msgid "Launcher Updated"
+msgstr "실행기 업데이트됨"
+
+#: src/window.cr:1231
+msgid "Symlinks Updated"
+msgstr "심볼릭 링크 업데이트됨"
+
+#: src/window.cr:1288
+msgid "Could not open folder %{path}."
+msgstr "폴더 %{path}을(를) 열 수 없습니다."
+
+#: src/post_install_dialog.cr:56
+msgid "Desktop & CLI Integration"
+msgstr "데스크톱 및 CLI 통합"
+
+#: src/post_install_dialog.cr:82
+msgid "Skip"
+msgstr "건너뛰기"
+
+#: src/post_install_dialog.cr:87
+msgid "Apply"
+msgstr "적용"
+
+#: src/post_install_dialog.cr:121
+msgid "Make %{name} available in your application menu."
+msgstr "%{name}을(를) 애플리케이션 메뉴에서 사용할 수 있도록 합니다."
+
+#: src/post_install_dialog.cr:126
+msgid "Replace existing application launcher"
+msgstr "기존 애플리케이션 실행기 교체"
+
+#: src/post_install_dialog.cr:127
+msgid ""
+"An existing launcher was found and will be kept unchanged unless enabled."
+msgstr ""
+"기존 실행기가 발견되었습니다. 활성화하지 않으면 변경 없이 그대로 유지됩니다."
+
+#: src/post_install_dialog.cr:130
+msgid "Install application launcher"
+msgstr "애플리케이션 실행기 설치"
+
+#: src/post_install_dialog.cr:131
+msgid "This archive includes a .desktop launcher file."
+msgstr "이 아카이브에는 .desktop 실행기 파일이 포함되어 있습니다."
+
+#: src/post_install_dialog.cr:134
+msgid "Create application launcher"
+msgstr "애플리케이션 실행기 만들기"
+
+#: src/post_install_dialog.cr:135
+msgid "Generate a .desktop entry in your user applications folder."
+msgstr "사용자 애플리케이션 폴더에 .desktop 항목을 생성합니다."
+
+#: src/post_install_dialog.cr:152
+msgid "Use included .desktop file"
+msgstr "포함된 .desktop 파일 사용"
+
+#: src/post_install_dialog.cr:160
+msgid "Included launcher file"
+msgstr "포함된 실행기 파일"
+
+#: src/post_install_dialog.cr:168
+msgid "Create custom launcher instead"
+msgstr "대신 사용자 지정 실행기 만들기"
+
+#: src/post_install_dialog.cr:169
+msgid "Customize display name, executable, categories, and icon."
+msgstr "표시 이름, 실행 파일, 카테고리 및 아이콘을 사용자 지정합니다."
+
+#: src/post_install_dialog.cr:208
+msgid "Launcher Details"
+msgstr "실행기 세부 정보"
+
+#: src/post_install_dialog.cr:214
+msgid "Display Name"
+msgstr "표시 이름"
+
+#: src/post_install_dialog.cr:228
+msgid "Executable"
+msgstr "실행 파일"
+
+#: src/post_install_dialog.cr:250
+msgid "Executable Path"
+msgstr "실행 파일 경로"
+
+#: src/post_install_dialog.cr:270
+msgid "Window Class (StartupWMClass)"
+msgstr "창 클래스 (StartupWMClass)"
+
+#: src/post_install_dialog.cr:271
+msgid "Matches running windows to this launcher icon in the taskbar and dock."
+msgstr "작업 표시줄과 독에서 실행 중인 창을 이 실행기 아이콘과 일치시킵니다."
+
+#: src/post_install_dialog.cr:289
+msgid "Description (optional)"
+msgstr "설명 (선택 사항)"
+
+#: src/post_install_dialog.cr:295
+msgid "Run in Terminal"
+msgstr "터미널에서 실행"
+
+#: src/post_install_dialog.cr:307
+msgid "Categories"
+msgstr "카테고리"
+
+#: src/post_install_dialog.cr:386
+msgid "Icon"
+msgstr "아이콘"
+
+#: src/post_install_dialog.cr:399
+msgid ""
+"Choose a detected icon below, browse, or drag & drop an image onto the "
+"preview."
+msgstr ""
+"아래에서 감지된 아이콘을 선택하거나, 찾아보거나, 미리 보기에 이미지를 끌어다 "
+"놓으세요."
+
+#: src/post_install_dialog.cr:409
+msgid "Browse…"
+msgstr "찾아보기…"
+
+#: src/post_install_dialog.cr:414
+msgid "Clear icon"
+msgstr "아이콘 지우기"
+
+#: src/post_install_dialog.cr:460
+msgid "Command-Line Symlinks"
+msgstr "명령줄 심볼릭 링크"
+
+#: src/post_install_dialog.cr:461
+msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
+msgstr ""
+"기본 폴더 또는 bin/ 내의 실행 파일에 대한 심볼릭 링크를 %{dir}에 생성합니다."
+
+#: src/post_install_dialog.cr:465
+msgid "No executables detected"
+msgstr "감지된 실행 파일 없음"
+
+#: src/post_install_dialog.cr:466
+msgid ""
+"No executable files were found directly in the install directory or bin/."
+msgstr "설치 디렉터리 바로 아래 또는 bin/에서 실행 파일을 찾을 수 없습니다."
+
+#: src/post_install_dialog.cr:476
+msgid "Select all executables"
+msgstr "모든 실행 파일 선택"
+
+#: src/post_install_dialog.cr:477
+msgid "Toggle all available command-line binaries at once."
+msgstr "사용 가능한 모든 명령줄 바이너리를 한 번에 전환합니다."
+
+#: src/post_install_dialog.cr:491
+msgid "%{rel} — blocked by an existing file at %{link}"
+msgstr "%{rel} — %{link}의 기존 파일로 인해 차단됨"
+
+#: src/post_install_dialog.cr:560
+msgid "No icon selected"
+msgstr "선택된 아이콘 없음"
+
+#: src/post_install_dialog.cr:572
+msgid "Choose Icon Image"
+msgstr "아이콘 이미지 선택"
+
+#: src/post_install_dialog.cr:574
+msgid "Image files"
+msgstr "이미지 파일"
+
+#: src/post_install_dialog.cr:686
+msgid "Integration settings applied for %{name}."
+msgstr "%{name}의 시스템 통합 설정이 적용되었습니다."
+
+#: src/post_install_dialog.cr:691 src/post_install_dialog.cr:694
+msgid "Could not apply integration settings."
+msgstr "시스템 통합 설정을 적용할 수 없습니다."
+
+#: src/post_install_dialog.cr:717
+msgid "Utility"
+msgstr "유틸리티"
+
+#: src/post_install_dialog.cr:718
+msgid "Development"
+msgstr "개발"
+
+#: src/post_install_dialog.cr:719
+msgid "Graphics"
+msgstr "그래픽"
+
+#: src/post_install_dialog.cr:720
+msgid "Network"
+msgstr "네트워크"
+
+#: src/post_install_dialog.cr:721
+msgid "Audio & Video"
+msgstr "음악 및 비디오"
+
+#: src/post_install_dialog.cr:722
+msgid "Office"
+msgstr "오피스"
+
+#: src/post_install_dialog.cr:723
+msgid "System"
+msgstr "시스템"
+
+#: src/post_install_dialog.cr:724
+msgid "Games"
+msgstr "게임"
+
+#: src/post_install_dialog.cr:725
+msgid "Education"
+msgstr "교육"
+
+#: src/post_install_dialog.cr:726
+msgid "Science"
+msgstr "과학"

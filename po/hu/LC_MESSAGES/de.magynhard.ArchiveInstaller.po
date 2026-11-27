@@ -1,0 +1,789 @@
+# Hungarian translation for Archive Installer.
+# Copyright (C) 2026 Matthäus J. N. Beyrle
+# This file is distributed under the same license as the Archive Installer package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Archive Installer 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/issues\n"
+"POT-Creation-Date: 2026-11-27 16:21+0100\n"
+"PO-Revision-Date: 2026-11-27 17:00+0100\n"
+"Last-Translator: Archive Installer Translators\n"
+"Language-Team: Hungarian\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/window.cr:130
+msgid "Unsafe archive rejected: %{reason}"
+msgstr "Nem biztonságos archívum elutasítva: %{reason}"
+
+#: src/window.cr:132 src/window.cr:134
+msgid "Could not open archive: %{reason}"
+msgstr "Az archívum nem nyitható meg: %{reason}"
+
+#: src/window.cr:208
+msgid "Main menu"
+msgstr "Főmenü"
+
+#: src/window.cr:211
+msgid "Refresh"
+msgstr "Frissítés"
+
+#: src/window.cr:212
+msgid "Clean Up Expired Backups"
+msgstr "Lejárt biztonsági mentések törlése"
+
+#: src/window.cr:213
+msgid "About Archive Installer"
+msgstr "Az Archive Installer névjegye"
+
+#: src/window.cr:214
+msgid "Close"
+msgstr "Bezárás"
+
+#: src/window.cr:232 src/window.cr:347 src/window.cr:478 src/window.cr:494
+#: src/window.cr:509
+msgid "Install"
+msgstr "Telepítés"
+
+#: src/window.cr:239 src/window.cr:707 src/window.cr:804 src/window.cr:1003
+#: src/window.cr:1224
+msgid "Installed"
+msgstr "Telepítve"
+
+#: src/window.cr:242
+msgid "Log"
+msgstr "Napló"
+
+#: src/window.cr:281
+msgid "Drop a Linux archive here"
+msgstr "Húzzon ide egy Linux archívumot"
+
+#: src/window.cr:287
+msgid ""
+"Click anywhere in this area to choose a file, or right-click an archive and "
+"select Open With Archive Installer."
+msgstr ""
+"Kattintson bárhová ezen a területen egy fájl kiválasztásához, vagy "
+"kattintson jobb gombbal egy archívumra, és válassza a „Megnyitás ezzel: "
+"Archive Installer” menüpontot."
+
+#: src/window.cr:298
+msgid "Choose Archive…"
+msgstr "Archívum kiválasztása…"
+
+#: src/window.cr:337
+msgid ""
+"Archives are safely unpacked into %{root} with automatic timestamped backups "
+"on overwrite."
+msgstr ""
+"Az archívumok biztonságosan kicsomagolódnak a(z) %{root} könyvtárba, "
+"felülíráskor automatikus időbélyeges biztonsági mentéssel."
+
+#: src/window.cr:376
+msgid "Archive Information"
+msgstr "Archívum adatai"
+
+#: src/window.cr:379
+msgid "Archive"
+msgstr "Archívum"
+
+#: src/window.cr:385
+msgid "Format & Size"
+msgstr "Formátum és méret"
+
+#: src/window.cr:388
+msgid "%{free} free"
+msgstr "%{free} szabad"
+
+#: src/window.cr:395
+msgid "Detected Version"
+msgstr "Észlelt verzió"
+
+#: src/window.cr:401
+msgid "Archive Structure"
+msgstr "Archívum szerkezete"
+
+#: src/window.cr:403
+msgid ""
+"Single top-level folder (%{dir}) — contents will be extracted cleanly into "
+"target"
+msgstr ""
+"Egyetlen legfelső szintű mappa (%{dir}) — a tartalom tisztán a célmappába "
+"lesz kibontva"
+
+#: src/window.cr:405
+msgid "Flat archive (%{count} files) — target directory will be created"
+msgstr "Lapos archívum (%{count} fájl) — a célkönyvtár létre lesz hozva"
+
+#: src/window.cr:413
+msgid "Installation Target"
+msgstr "Telepítési cél"
+
+#: src/window.cr:415
+msgid "Restored your previously customized folder name for %{norm}."
+msgstr "A(z) %{norm} korábban megadott egyéni mappaneve visszaállítva."
+
+#: src/window.cr:420
+msgid "Folder Name"
+msgstr "Mappanév"
+
+#: src/window.cr:426
+msgid "Target Directory"
+msgstr "Célkönyvtár"
+
+#: src/window.cr:432
+msgid "Action"
+msgstr "Művelet"
+
+#: src/window.cr:440
+msgid "Archive Contents"
+msgstr "Archívum tartalma"
+
+#: src/window.cr:441
+msgid "%{files} files in %{dirs} folders"
+msgstr "%{files} fájl %{dirs} mappában"
+
+#: src/window.cr:445
+msgid "Included .desktop files"
+msgstr "Tartalmazott .desktop fájlok"
+
+#: src/window.cr:452
+msgid "Detected executables"
+msgstr "Észlelt futtatható fájlok"
+
+#: src/window.cr:464
+msgid "… and %{more} more entries"
+msgstr "… és még %{more} bejegyzés"
+
+#: src/window.cr:474
+msgid "Back"
+msgstr "Vissza"
+
+#: src/window.cr:490
+msgid "Invalid folder name"
+msgstr "Érvénytelen mappanév"
+
+#: src/window.cr:491
+msgid ""
+"Use letters, numbers, hyphens, underscores, or dots (not starting with a "
+"dot)."
+msgstr ""
+"Használjon betűket, számokat, kötőjelet, aláhúzást vagy pontot (ponttal nem "
+"kezdődhet)."
+
+#: src/window.cr:502
+msgid "Overwrite existing installation (previous version backed up to %{bak})"
+msgstr ""
+"Meglévő telepítés felülírása (az előző verzió biztonsági mentése ide: %{bak})"
+
+#: src/window.cr:503
+msgid "%{path} already exists — will be moved to %{bak}"
+msgstr "A(z) %{path} már létezik — áthelyezésre kerül ide: %{bak}"
+
+#: src/window.cr:505
+msgid "Overwrite"
+msgstr "Felülírás"
+
+#: src/window.cr:507
+msgid "Fresh installation into %{path}"
+msgstr "Új telepítés ide: %{path}"
+
+#: src/window.cr:542
+msgid "Installing %{name}…"
+msgstr "%{name} telepítése…"
+
+#: src/window.cr:543
+msgid "Extracting archive safely and preparing target directory."
+msgstr "Az archívum biztonságos kibontása és a célkönyvtár előkészítése."
+
+#: src/window.cr:557
+msgid "Installing"
+msgstr "Telepítés"
+
+#: src/window.cr:589
+msgid "Installation failed."
+msgstr "A telepítés sikertelen."
+
+#: src/window.cr:591
+msgid "Installation Cancelled"
+msgstr "Telepítés megszakítva"
+
+#: src/window.cr:591
+msgid "Installation Failed"
+msgstr "Sikertelen telepítés"
+
+#: src/window.cr:593
+msgid "Back to Archive Details"
+msgstr "Vissza az archívum részleteihez"
+
+#: src/window.cr:609
+msgid "Updated %{name}"
+msgstr "%{name} frissítve"
+
+#: src/window.cr:609
+msgid "Installed %{name}"
+msgstr "%{name} telepítve"
+
+#: src/window.cr:611
+msgid "Installed to %{path}"
+msgstr "Telepítve ide: %{path}"
+
+#: src/window.cr:613
+msgid "Previous version backed up to %{bak}"
+msgstr "Az előző verzió biztonsági mentése ide készült: %{bak}"
+
+#: src/window.cr:616
+msgid "Cleaned up %{count} expired backup(s) older than 7 days."
+msgstr "%{count} lejárt, 7 napnál régebbi biztonsági mentés törölve."
+
+#: src/window.cr:623
+msgid "Open Folder"
+msgstr "Mappa megnyitása"
+
+#: src/window.cr:628
+msgid "Launcher & Symlinks"
+msgstr "Indító és szimbolikus linkek"
+
+#: src/window.cr:637
+msgid "Install Another"
+msgstr "Másik telepítése"
+
+#: src/window.cr:670
+msgid "Clean Up"
+msgstr "Tisztítás"
+
+#: src/window.cr:683
+msgid "Search installed programs by name, folder, or version…"
+msgstr "Telepített programok keresése név, mappa vagy verzió alapján…"
+
+#: src/window.cr:718
+msgid ""
+"%{count} backup(s) are older than 7 days and can be removed to free disk "
+"space."
+msgstr ""
+"%{count} biztonsági mentés 7 napnál régebbi, és eltávolítható lemezterület "
+"felszabadításához."
+
+#: src/window.cr:728
+msgid "No Installed Programs Yet"
+msgstr "Még nincsenek telepített programok"
+
+#: src/window.cr:729
+msgid ""
+"Programs you install with Archive Installer will appear here with their "
+"history and backups."
+msgstr ""
+"Az Archive Installer segítségével telepített programok itt jelennek meg az "
+"előzményeikkel és biztonsági mentéseikkel együtt."
+
+#: src/window.cr:730
+msgid "Install an Archive"
+msgstr "Archívum telepítése"
+
+#: src/window.cr:761
+msgid "No Matching Programs"
+msgstr "Nincs találat"
+
+#: src/window.cr:762
+msgid "No installed programs match “%{query}”."
+msgstr "Egyetlen telepített program sem felel meg a(z) „%{query}” keresésnek."
+
+#: src/window.cr:763
+msgid "Clear Search"
+msgstr "Keresés törlése"
+
+#: src/window.cr:773
+msgid "Installed Programs"
+msgstr "Telepített programok"
+
+#: src/window.cr:774
+msgid ""
+"Click a program to view its history, manage backups, or configure launchers "
+"and symlinks."
+msgstr ""
+"Kattintson egy programra az előzményei megtekintéséhez, a biztonsági mentések "
+"kezeléséhez vagy az indítók és szimbolikus linkek beállításához."
+
+#: src/window.cr:798
+msgid "Missing"
+msgstr "Hiányzik"
+
+#: src/window.cr:801
+msgid "%{count} backup(s)"
+msgstr "%{count} biztonsági mentés"
+
+#: src/window.cr:843
+msgid "Overview"
+msgstr "Áttekintés"
+
+#: src/window.cr:846
+msgid "Installation Folder"
+msgstr "Telepítési mappa"
+
+#: src/window.cr:847
+msgid "%{path} (removed externally)"
+msgstr "%{path} (külsőleg eltávolítva)"
+
+#: src/window.cr:851
+msgid "Open folder"
+msgstr "Mappa megnyitása"
+
+#: src/window.cr:861
+msgid "Current Version"
+msgstr "Jelenlegi verzió"
+
+#: src/window.cr:867
+msgid "Last Installed Archive"
+msgstr "Utoljára telepített archívum"
+
+#: src/window.cr:872
+msgid "Installed / Updated"
+msgstr "Telepítve / Frissítve"
+
+#: src/window.cr:877 src/post_install_dialog.cr:120
+msgid "Application Launcher"
+msgstr "Alkalmazásindító"
+
+#: src/window.cr:879
+msgid "Not configured"
+msgstr "Nincs beállítva"
+
+#: src/window.cr:883
+msgid "CLI Symlinks"
+msgstr "CLI szimbolikus linkek"
+
+#: src/window.cr:884
+msgid "None"
+msgstr "Nincs"
+
+#: src/window.cr:891
+msgid "Actions"
+msgstr "Műveletek"
+
+#: src/window.cr:896
+msgid "Configure Launcher & Symlinks"
+msgstr "Indító és szimbolikus linkek beállítása"
+
+#: src/window.cr:897
+msgid "Edit the desktop shortcut or toggle command-line symlinks."
+msgstr "Asztali parancsikon szerkesztése vagy parancssori szimbolikus linkek ki-/bekapcsolása."
+
+#: src/window.cr:907
+msgid "Uninstall %{name}"
+msgstr "%{name} eltávolítása"
+
+#: src/window.cr:908
+msgid "Remove installation folder, backups, desktop launcher, and symlinks."
+msgstr "A telepítési mappa, a biztonsági mentések, az asztali indító és a szimbolikus linkek eltávolítása."
+
+#: src/window.cr:919 src/window.cr:1007
+msgid "Backups"
+msgstr "Biztonsági mentések"
+
+#: src/window.cr:920
+msgid ""
+"Backups older than 7 days are cleaned up automatically during installations."
+msgstr ""
+"A 7 napnál régebbi biztonsági mentések a telepítések során automatikusan "
+"törlődnek."
+
+#: src/window.cr:924
+msgid "No backups stored"
+msgstr "Nincsenek tárolt biztonsági mentések"
+
+#: src/window.cr:925
+msgid ""
+"A timestamped backup will be created automatically the next time this "
+"program is overwritten."
+msgstr ""
+"A program következő felülírásakor automatikusan létrejön egy időbélyeges "
+"biztonsági mentés."
+
+#: src/window.cr:931
+msgid "Older than 7 days"
+msgstr "7 napnál régebbi"
+
+#: src/window.cr:931
+msgid "Created %{date}"
+msgstr "Létrehozva: %{date}"
+
+#: src/window.cr:936
+msgid "Restore this backup (Rollback)"
+msgstr "Biztonsági mentés visszaállítása"
+
+#: src/window.cr:943
+msgid "Delete backup"
+msgstr "Biztonsági mentés törlése"
+
+#: src/window.cr:956
+msgid "Program History"
+msgstr "Programelőzmények"
+
+#: src/window.cr:959
+msgid "No history entries"
+msgstr "Nincsenek előzménybejegyzések"
+
+#: src/window.cr:997
+msgid "Filter log by program, archive, or path…"
+msgstr "Napló szűrése program, archívum vagy útvonal szerint…"
+
+#: src/window.cr:1002
+msgid "All Events"
+msgstr "Minden esemény"
+
+#: src/window.cr:1004 src/window.cr:1225
+msgid "Overwritten"
+msgstr "Felülírva"
+
+#: src/window.cr:1005 src/window.cr:1226
+msgid "Rolled Back"
+msgstr "Visszaállítva"
+
+#: src/window.cr:1006 src/window.cr:1227
+msgid "Uninstalled"
+msgstr "Eltávolítva"
+
+#: src/window.cr:1008
+msgid "Integration"
+msgstr "Integráció"
+
+#: src/window.cr:1058
+msgid "No Log Entries"
+msgstr "Nincsenek naplóbejegyzések"
+
+#: src/window.cr:1059
+msgid ""
+"All installations, updates, rollbacks, and removals will be logged here."
+msgstr ""
+"Minden telepítés, frissítés, visszaállítás és eltávolítás itt lesz "
+"naplózva."
+
+#: src/window.cr:1059
+msgid "No log entries match your filter."
+msgstr "Egyetlen naplóbejegyzés sem felel meg a szűrőnek."
+
+#: src/window.cr:1065
+msgid "Activity Log"
+msgstr "Tevékenységnapló"
+
+#: src/window.cr:1076
+msgid "Restore Backup?"
+msgstr "Visszaállítja a biztonsági mentést?"
+
+#: src/window.cr:1077
+msgid ""
+"Restore %{bak} to %{target}? The current version will be kept as a new "
+"backup."
+msgstr ""
+"Visszaállítja a(z) %{bak} mentést a(z) %{target} helyre? A jelenlegi verzió "
+"új biztonsági mentésként megmarad."
+
+#: src/window.cr:1079 src/window.cr:1135
+msgid "Cancel"
+msgstr "Mégse"
+
+#: src/window.cr:1080
+msgid "Restore Backup"
+msgstr "Mentés visszaállítása"
+
+#: src/window.cr:1089
+msgid "Restored backup %{bak} for %{name}."
+msgstr "A(z) %{bak} biztonsági mentés visszaállítva ehhez: %{name}."
+
+#: src/window.cr:1091 src/window.cr:1105 src/window.cr:1124 src/window.cr:1149
+#: src/post_install_dialog.cr:689
+msgid "Authorization was cancelled."
+msgstr "A hitelesítés meg lett szakítva."
+
+#: src/window.cr:1091 src/window.cr:1093
+msgid "Rollback failed."
+msgstr "A visszaállítás sikertelen."
+
+#: src/window.cr:1103
+msgid "Deleted backup %{bak}."
+msgstr "A(z) %{bak} biztonsági mentés törölve."
+
+#: src/window.cr:1105 src/window.cr:1107
+msgid "Could not delete backup."
+msgstr "A biztonsági mentés nem törölhető."
+
+#: src/window.cr:1115
+msgid "No backups older than 7 days found."
+msgstr "Nem találhatók 7 napnál régebbi biztonsági mentések."
+
+#: src/window.cr:1122
+msgid "Removed %{count} expired backup(s)."
+msgstr "%{count} lejárt biztonsági mentés eltávolítva."
+
+#: src/window.cr:1124 src/window.cr:1126
+msgid "Cleanup failed."
+msgstr "A tisztítás sikertelen."
+
+#: src/window.cr:1132
+msgid "Uninstall %{name}?"
+msgstr "Eltávolítja a(z) %{name} programot?"
+
+#: src/window.cr:1133
+msgid ""
+"This removes %{path}, all associated backups, desktop launcher, and managed "
+"symlinks."
+msgstr ""
+"Ez eltávolítja a(z) %{path} mappát, az összes kapcsolódó biztonsági mentést, "
+"az asztali indítót és a kezelt szimbolikus linkeket."
+
+#: src/window.cr:1136
+msgid "Uninstall"
+msgstr "Eltávolítás"
+
+#: src/window.cr:1147
+msgid "Uninstalled %{name}."
+msgstr "%{name} eltávolítva."
+
+#: src/window.cr:1149 src/window.cr:1151
+msgid "Uninstall failed."
+msgstr "Az eltávolítás sikertelen."
+
+#: src/window.cr:1159
+msgid "Choose Archive to Install"
+msgstr "Telepítendő archívum kiválasztása"
+
+#: src/window.cr:1161
+msgid "Tar archives"
+msgstr "Tar archívumok"
+
+#: src/window.cr:1189
+msgid "Install, update, and manage Linux tar archives cleanly in /opt."
+msgstr "Linux tar archívumok tiszta telepítése, frissítése és kezelése a /opt könyvtárban."
+
+#: src/window.cr:1212
+msgid "Backup: %{name}"
+msgstr "Biztonsági mentés: %{name}"
+
+#: src/window.cr:1228
+msgid "Backup Deleted"
+msgstr "Biztonsági mentés törölve"
+
+#: src/window.cr:1229
+msgid "Expired Backups Cleaned"
+msgstr "Lejárt mentések törölve"
+
+#: src/window.cr:1230
+msgid "Launcher Updated"
+msgstr "Indító frissítve"
+
+#: src/window.cr:1231
+msgid "Symlinks Updated"
+msgstr "Szimbolikus linkek frissítve"
+
+#: src/window.cr:1288
+msgid "Could not open folder %{path}."
+msgstr "A(z) %{path} mappa nem nyitható meg."
+
+#: src/post_install_dialog.cr:56
+msgid "Desktop & CLI Integration"
+msgstr "Asztali és CLI integráció"
+
+#: src/post_install_dialog.cr:82
+msgid "Skip"
+msgstr "Kihagyás"
+
+#: src/post_install_dialog.cr:87
+msgid "Apply"
+msgstr "Alkalmaz"
+
+#: src/post_install_dialog.cr:121
+msgid "Make %{name} available in your application menu."
+msgstr "A(z) %{name} elérhetővé tétele az alkalmazásmenüben."
+
+#: src/post_install_dialog.cr:126
+msgid "Replace existing application launcher"
+msgstr "Meglévő alkalmazásindító cseréje"
+
+#: src/post_install_dialog.cr:127
+msgid ""
+"An existing launcher was found and will be kept unchanged unless enabled."
+msgstr ""
+"Meglévő indító található, amely változatlan marad, hacsak nem engedélyezi ezt."
+
+#: src/post_install_dialog.cr:130
+msgid "Install application launcher"
+msgstr "Alkalmazásindító telepítése"
+
+#: src/post_install_dialog.cr:131
+msgid "This archive includes a .desktop launcher file."
+msgstr "Ez az archívum tartalmaz egy .desktop indítófájlt."
+
+#: src/post_install_dialog.cr:134
+msgid "Create application launcher"
+msgstr "Alkalmazásindító létrehozása"
+
+#: src/post_install_dialog.cr:135
+msgid "Generate a .desktop entry in your user applications folder."
+msgstr ".desktop bejegyzés létrehozása a felhasználói alkalmazások mappájában."
+
+#: src/post_install_dialog.cr:152
+msgid "Use included .desktop file"
+msgstr "Mellékelt .desktop fájl használata"
+
+#: src/post_install_dialog.cr:160
+msgid "Included launcher file"
+msgstr "Mellékelt indítófájl"
+
+#: src/post_install_dialog.cr:168
+msgid "Create custom launcher instead"
+msgstr "Egyéni indító létrehozása ehelyett"
+
+#: src/post_install_dialog.cr:169
+msgid "Customize display name, executable, categories, and icon."
+msgstr "Megjelenített név, futtatható fájl, kategóriák és ikon testreszabása."
+
+#: src/post_install_dialog.cr:208
+msgid "Launcher Details"
+msgstr "Indító részletei"
+
+#: src/post_install_dialog.cr:214
+msgid "Display Name"
+msgstr "Megjelenített név"
+
+#: src/post_install_dialog.cr:228
+msgid "Executable"
+msgstr "Futtatható fájl"
+
+#: src/post_install_dialog.cr:250
+msgid "Executable Path"
+msgstr "Futtatható fájl útvonala"
+
+#: src/post_install_dialog.cr:270
+msgid "Window Class (StartupWMClass)"
+msgstr "Ablakosztály (StartupWMClass)"
+
+#: src/post_install_dialog.cr:271
+msgid "Matches running windows to this launcher icon in the taskbar and dock."
+msgstr "A futó ablakokat ehhez az indítóikonhoz rendeli a tálcán és a dokkon."
+
+#: src/post_install_dialog.cr:289
+msgid "Description (optional)"
+msgstr "Leírás (nem kötelező)"
+
+#: src/post_install_dialog.cr:295
+msgid "Run in Terminal"
+msgstr "Futtatás terminálban"
+
+#: src/post_install_dialog.cr:307
+msgid "Categories"
+msgstr "Kategóriák"
+
+#: src/post_install_dialog.cr:386
+msgid "Icon"
+msgstr "Ikon"
+
+#: src/post_install_dialog.cr:399
+msgid ""
+"Choose a detected icon below, browse, or drag & drop an image onto the "
+"preview."
+msgstr ""
+"Válasszon egy észlelt ikont alább, tallózzon, vagy húzzon egy képet az "
+"előnézetre."
+
+#: src/post_install_dialog.cr:409
+msgid "Browse…"
+msgstr "Tallózás…"
+
+#: src/post_install_dialog.cr:414
+msgid "Clear icon"
+msgstr "Ikon törlése"
+
+#: src/post_install_dialog.cr:460
+msgid "Command-Line Symlinks"
+msgstr "Parancssori szimbolikus linkek"
+
+#: src/post_install_dialog.cr:461
+msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
+msgstr "Szimbolikus linkek létrehozása a(z) %{dir} könyvtárban a főmappa vagy a bin/ futtatható fájljaihoz."
+
+#: src/post_install_dialog.cr:465
+msgid "No executables detected"
+msgstr "Nem találhatók futtatható fájlok"
+
+#: src/post_install_dialog.cr:466
+msgid ""
+"No executable files were found directly in the install directory or bin/."
+msgstr ""
+"Nem találhatók futtatható fájlok közvetlenül a telepítési könyvtárban vagy a "
+"bin/ mappában."
+
+#: src/post_install_dialog.cr:476
+msgid "Select all executables"
+msgstr "Összes futtatható fájl kijelölése"
+
+#: src/post_install_dialog.cr:477
+msgid "Toggle all available command-line binaries at once."
+msgstr "Az összes elérhető parancssori bináris egyidejű ki-/bekapcsolása."
+
+#: src/post_install_dialog.cr:491
+msgid "%{rel} — blocked by an existing file at %{link}"
+msgstr "%{rel} — egy meglévő fájl blokkolja itt: %{link}"
+
+#: src/post_install_dialog.cr:560
+msgid "No icon selected"
+msgstr "Nincs ikon kiválasztva"
+
+#: src/post_install_dialog.cr:572
+msgid "Choose Icon Image"
+msgstr "Ikonkép kiválasztása"
+
+#: src/post_install_dialog.cr:574
+msgid "Image files"
+msgstr "Képfájlok"
+
+#: src/post_install_dialog.cr:686
+msgid "Integration settings applied for %{name}."
+msgstr "Integrációs beállítások alkalmazva ehhez: %{name}."
+
+#: src/post_install_dialog.cr:691 src/post_install_dialog.cr:694
+msgid "Could not apply integration settings."
+msgstr "Nem sikerült alkalmazni az integrációs beállításokat."
+
+#: src/post_install_dialog.cr:717
+msgid "Utility"
+msgstr "Segédprogramok"
+
+#: src/post_install_dialog.cr:718
+msgid "Development"
+msgstr "Fejlesztés"
+
+#: src/post_install_dialog.cr:719
+msgid "Graphics"
+msgstr "Grafika"
+
+#: src/post_install_dialog.cr:720
+msgid "Network"
+msgstr "Hálózat"
+
+#: src/post_install_dialog.cr:721
+msgid "Audio & Video"
+msgstr "Hang és videó"
+
+#: src/post_install_dialog.cr:722
+msgid "Office"
+msgstr "Iroda"
+
+#: src/post_install_dialog.cr:723
+msgid "System"
+msgstr "Rendszer"
+
+#: src/post_install_dialog.cr:724
+msgid "Games"
+msgstr "Játékok"
+
+#: src/post_install_dialog.cr:725
+msgid "Education"
+msgstr "Oktatás"
+
+#: src/post_install_dialog.cr:726
+msgid "Science"
+msgstr "Tudomány"

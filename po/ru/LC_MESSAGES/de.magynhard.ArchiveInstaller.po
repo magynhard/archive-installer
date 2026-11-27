@@ -1,0 +1,786 @@
+# Russian translation for Archive Installer.
+# Copyright (C) 2026 Matthäus J. N. Beyrle
+# This file is distributed under the same license as the Archive Installer package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Archive Installer 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/issues\n"
+"POT-Creation-Date: 2026-11-27 16:21+0100\n"
+"PO-Revision-Date: 2026-11-27 17:00+0100\n"
+"Last-Translator: Archive Installer Translators\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#: src/window.cr:130
+msgid "Unsafe archive rejected: %{reason}"
+msgstr "Небезопасный архив отклонён: %{reason}"
+
+#: src/window.cr:132 src/window.cr:134
+msgid "Could not open archive: %{reason}"
+msgstr "Не удалось открыть архив: %{reason}"
+
+#: src/window.cr:208
+msgid "Main menu"
+msgstr "Главное меню"
+
+#: src/window.cr:211
+msgid "Refresh"
+msgstr "Обновить"
+
+#: src/window.cr:212
+msgid "Clean Up Expired Backups"
+msgstr "Очистить устаревшие резервные копии"
+
+#: src/window.cr:213
+msgid "About Archive Installer"
+msgstr "О программе Archive Installer"
+
+#: src/window.cr:214
+msgid "Close"
+msgstr "Закрыть"
+
+#: src/window.cr:232 src/window.cr:347 src/window.cr:478 src/window.cr:494
+#: src/window.cr:509
+msgid "Install"
+msgstr "Установить"
+
+#: src/window.cr:239 src/window.cr:707 src/window.cr:804 src/window.cr:1003
+#: src/window.cr:1224
+msgid "Installed"
+msgstr "Установленные"
+
+#: src/window.cr:242
+msgid "Log"
+msgstr "Журнал"
+
+#: src/window.cr:281
+msgid "Drop a Linux archive here"
+msgstr "Перетащите сюда архив Linux"
+
+#: src/window.cr:287
+msgid ""
+"Click anywhere in this area to choose a file, or right-click an archive and "
+"select Open With Archive Installer."
+msgstr ""
+"Нажмите в любом месте этой области, чтобы выбрать файл, или нажмите правой "
+"кнопкой мыши на архиве и выберите «Открыть в Archive Installer»."
+
+#: src/window.cr:298
+msgid "Choose Archive…"
+msgstr "Выбрать архив…"
+
+#: src/window.cr:337
+msgid ""
+"Archives are safely unpacked into %{root} with automatic timestamped backups "
+"on overwrite."
+msgstr ""
+"Архивы безопасно распаковываются в %{root} с автоматическим созданием "
+"резервных копий с отметкой времени при перезаписи."
+
+#: src/window.cr:376
+msgid "Archive Information"
+msgstr "Сведения об архиве"
+
+#: src/window.cr:379
+msgid "Archive"
+msgstr "Архив"
+
+#: src/window.cr:385
+msgid "Format & Size"
+msgstr "Формат и размер"
+
+#: src/window.cr:388
+msgid "%{free} free"
+msgstr "свободно %{free}"
+
+#: src/window.cr:395
+msgid "Detected Version"
+msgstr "Обнаруженная версия"
+
+#: src/window.cr:401
+msgid "Archive Structure"
+msgstr "Структура архива"
+
+#: src/window.cr:403
+msgid ""
+"Single top-level folder (%{dir}) — contents will be extracted cleanly into "
+"target"
+msgstr ""
+"Одна корневая папка (%{dir}) — содержимое будет аккуратно извлечено в "
+"целевой каталог"
+
+#: src/window.cr:405
+msgid "Flat archive (%{count} files) — target directory will be created"
+msgstr "Плоский архив (файлов: %{count}) — целевой каталог будет создан"
+
+#: src/window.cr:413
+msgid "Installation Target"
+msgstr "Место установки"
+
+#: src/window.cr:415
+msgid "Restored your previously customized folder name for %{norm}."
+msgstr "Восстановлено ранее заданное имя папки для %{norm}."
+
+#: src/window.cr:420
+msgid "Folder Name"
+msgstr "Имя папки"
+
+#: src/window.cr:426
+msgid "Target Directory"
+msgstr "Целевой каталог"
+
+#: src/window.cr:432
+msgid "Action"
+msgstr "Действие"
+
+#: src/window.cr:440
+msgid "Archive Contents"
+msgstr "Содержимое архива"
+
+#: src/window.cr:441
+msgid "%{files} files in %{dirs} folders"
+msgstr "Файлов: %{files}, папок: %{dirs}"
+
+#: src/window.cr:445
+msgid "Included .desktop files"
+msgstr "Включённые файлы .desktop"
+
+#: src/window.cr:452
+msgid "Detected executables"
+msgstr "Обнаруженные исполняемые файлы"
+
+#: src/window.cr:464
+msgid "… and %{more} more entries"
+msgstr "… и ещё записей: %{more}"
+
+#: src/window.cr:474
+msgid "Back"
+msgstr "Назад"
+
+#: src/window.cr:490
+msgid "Invalid folder name"
+msgstr "Недопустимое имя папки"
+
+#: src/window.cr:491
+msgid ""
+"Use letters, numbers, hyphens, underscores, or dots (not starting with a "
+"dot)."
+msgstr ""
+"Используйте буквы, цифры, дефисы, подчёркивания или точки (не начиная с "
+"точки)."
+
+#: src/window.cr:502
+msgid "Overwrite existing installation (previous version backed up to %{bak})"
+msgstr ""
+"Перезаписать существующую установку (предыдущая версия сохранится в %{bak})"
+
+#: src/window.cr:503
+msgid "%{path} already exists — will be moved to %{bak}"
+msgstr "%{path} уже существует — будет перемещено в %{bak}"
+
+#: src/window.cr:505
+msgid "Overwrite"
+msgstr "Перезаписать"
+
+#: src/window.cr:507
+msgid "Fresh installation into %{path}"
+msgstr "Новая установка в %{path}"
+
+#: src/window.cr:542
+msgid "Installing %{name}…"
+msgstr "Установка %{name}…"
+
+#: src/window.cr:543
+msgid "Extracting archive safely and preparing target directory."
+msgstr "Безопасная распаковка архива и подготовка целевого каталога."
+
+#: src/window.cr:557
+msgid "Installing"
+msgstr "Установка"
+
+#: src/window.cr:589
+msgid "Installation failed."
+msgstr "Ошибка установки."
+
+#: src/window.cr:591
+msgid "Installation Cancelled"
+msgstr "Установка отменена"
+
+#: src/window.cr:591
+msgid "Installation Failed"
+msgstr "Сбой установки"
+
+#: src/window.cr:593
+msgid "Back to Archive Details"
+msgstr "Назад к сведениям об архиве"
+
+#: src/window.cr:609
+msgid "Updated %{name}"
+msgstr "Обновлено: %{name}"
+
+#: src/window.cr:609
+msgid "Installed %{name}"
+msgstr "Установлено: %{name}"
+
+#: src/window.cr:611
+msgid "Installed to %{path}"
+msgstr "Установлено в %{path}"
+
+#: src/window.cr:613
+msgid "Previous version backed up to %{bak}"
+msgstr "Резервная копия предыдущей версии сохранена в %{bak}"
+
+#: src/window.cr:616
+msgid "Cleaned up %{count} expired backup(s) older than 7 days."
+msgstr "Удалено устаревших резервных копий (старше 7 дней): %{count}."
+
+#: src/window.cr:623
+msgid "Open Folder"
+msgstr "Открыть папку"
+
+#: src/window.cr:628
+msgid "Launcher & Symlinks"
+msgstr "Ярлык и симлинки"
+
+#: src/window.cr:637
+msgid "Install Another"
+msgstr "Установить ещё"
+
+#: src/window.cr:670
+msgid "Clean Up"
+msgstr "Очистить"
+
+#: src/window.cr:683
+msgid "Search installed programs by name, folder, or version…"
+msgstr "Поиск установленных программ по имени, папке или версии…"
+
+#: src/window.cr:718
+msgid ""
+"%{count} backup(s) are older than 7 days and can be removed to free disk "
+"space."
+msgstr ""
+"Резервных копий старше 7 дней: %{count}. Их можно удалить, чтобы освободить "
+"место на диске."
+
+#: src/window.cr:728
+msgid "No Installed Programs Yet"
+msgstr "Установленных программ пока нет"
+
+#: src/window.cr:729
+msgid ""
+"Programs you install with Archive Installer will appear here with their "
+"history and backups."
+msgstr ""
+"Программы, установленные через Archive Installer, появятся здесь вместе с "
+"историей и резервными копиями."
+
+#: src/window.cr:730
+msgid "Install an Archive"
+msgstr "Установить архив"
+
+#: src/window.cr:761
+msgid "No Matching Programs"
+msgstr "Подходящие программы не найдены"
+
+#: src/window.cr:762
+msgid "No installed programs match “%{query}”."
+msgstr "Нет установленных программ, соответствующих запросу «%{query}»."
+
+#: src/window.cr:763
+msgid "Clear Search"
+msgstr "Очистить поиск"
+
+#: src/window.cr:773
+msgid "Installed Programs"
+msgstr "Установленные программы"
+
+#: src/window.cr:774
+msgid ""
+"Click a program to view its history, manage backups, or configure launchers "
+"and symlinks."
+msgstr ""
+"Нажмите на программу, чтобы просмотреть историю, управлять резервными "
+"копиями или настроить ярлыки и симлинки."
+
+#: src/window.cr:798
+msgid "Missing"
+msgstr "Отсутствует"
+
+#: src/window.cr:801
+msgid "%{count} backup(s)"
+msgstr "Резервных копий: %{count}"
+
+#: src/window.cr:843
+msgid "Overview"
+msgstr "Обзор"
+
+#: src/window.cr:846
+msgid "Installation Folder"
+msgstr "Папка установки"
+
+#: src/window.cr:847
+msgid "%{path} (removed externally)"
+msgstr "%{path} (удалено извне)"
+
+#: src/window.cr:851
+msgid "Open folder"
+msgstr "Открыть папку"
+
+#: src/window.cr:861
+msgid "Current Version"
+msgstr "Текущая версия"
+
+#: src/window.cr:867
+msgid "Last Installed Archive"
+msgstr "Последний установленный архив"
+
+#: src/window.cr:872
+msgid "Installed / Updated"
+msgstr "Установлено / обновлено"
+
+#: src/window.cr:877 src/post_install_dialog.cr:120
+msgid "Application Launcher"
+msgstr "Ярлык приложения"
+
+#: src/window.cr:879
+msgid "Not configured"
+msgstr "Не настроено"
+
+#: src/window.cr:883
+msgid "CLI Symlinks"
+msgstr "Симлинки CLI"
+
+#: src/window.cr:884
+msgid "None"
+msgstr "Нет"
+
+#: src/window.cr:891
+msgid "Actions"
+msgstr "Действия"
+
+#: src/window.cr:896
+msgid "Configure Launcher & Symlinks"
+msgstr "Настроить ярлык и симлинки"
+
+#: src/window.cr:897
+msgid "Edit the desktop shortcut or toggle command-line symlinks."
+msgstr "Изменить ярлык рабочего стола или переключить симлинки командной строки."
+
+#: src/window.cr:907
+msgid "Uninstall %{name}"
+msgstr "Удалить %{name}"
+
+#: src/window.cr:908
+msgid "Remove installation folder, backups, desktop launcher, and symlinks."
+msgstr "Удалить папку установки, резервные копии, ярлык и симлинки."
+
+#: src/window.cr:919 src/window.cr:1007
+msgid "Backups"
+msgstr "Резервные копии"
+
+#: src/window.cr:920
+msgid ""
+"Backups older than 7 days are cleaned up automatically during installations."
+msgstr ""
+"Резервные копии старше 7 дней автоматически удаляются при новых установках."
+
+#: src/window.cr:924
+msgid "No backups stored"
+msgstr "Сохранённых резервных копий нет"
+
+#: src/window.cr:925
+msgid ""
+"A timestamped backup will be created automatically the next time this "
+"program is overwritten."
+msgstr ""
+"Резервная копия с отметкой времени будет создана автоматически при следующей "
+"перезаписи этой программы."
+
+#: src/window.cr:931
+msgid "Older than 7 days"
+msgstr "Старше 7 дней"
+
+#: src/window.cr:931
+msgid "Created %{date}"
+msgstr "Создано %{date}"
+
+#: src/window.cr:936
+msgid "Restore this backup (Rollback)"
+msgstr "Восстановить эту резервную копию (откат)"
+
+#: src/window.cr:943
+msgid "Delete backup"
+msgstr "Удалить резервную копию"
+
+#: src/window.cr:956
+msgid "Program History"
+msgstr "История программы"
+
+#: src/window.cr:959
+msgid "No history entries"
+msgstr "Записей истории нет"
+
+#: src/window.cr:997
+msgid "Filter log by program, archive, or path…"
+msgstr "Фильтровать журнал по программе, архиву или пути…"
+
+#: src/window.cr:1002
+msgid "All Events"
+msgstr "Все события"
+
+#: src/window.cr:1004 src/window.cr:1225
+msgid "Overwritten"
+msgstr "Перезаписано"
+
+#: src/window.cr:1005 src/window.cr:1226
+msgid "Rolled Back"
+msgstr "Выполнен откат"
+
+#: src/window.cr:1006 src/window.cr:1227
+msgid "Uninstalled"
+msgstr "Удалено"
+
+#: src/window.cr:1008
+msgid "Integration"
+msgstr "Интеграция"
+
+#: src/window.cr:1058
+msgid "No Log Entries"
+msgstr "Нет записей в журнале"
+
+#: src/window.cr:1059
+msgid ""
+"All installations, updates, rollbacks, and removals will be logged here."
+msgstr ""
+"Все установки, обновления, откаты и удаления будут записываться здесь."
+
+#: src/window.cr:1059
+msgid "No log entries match your filter."
+msgstr "Нет записей журнала, соответствующих фильтру."
+
+#: src/window.cr:1065
+msgid "Activity Log"
+msgstr "Журнал действий"
+
+#: src/window.cr:1076
+msgid "Restore Backup?"
+msgstr "Восстановить резервную копию?"
+
+#: src/window.cr:1077
+msgid ""
+"Restore %{bak} to %{target}? The current version will be kept as a new "
+"backup."
+msgstr ""
+"Восстановить %{bak} в %{target}? Текущая версия будет сохранена как новая "
+"резервная копия."
+
+#: src/window.cr:1079 src/window.cr:1135
+msgid "Cancel"
+msgstr "Отмена"
+
+#: src/window.cr:1080
+msgid "Restore Backup"
+msgstr "Восстановить копию"
+
+#: src/window.cr:1089
+msgid "Restored backup %{bak} for %{name}."
+msgstr "Восстановлена резервная копия %{bak} для %{name}."
+
+#: src/window.cr:1091 src/window.cr:1105 src/window.cr:1124 src/window.cr:1149
+#: src/post_install_dialog.cr:689
+msgid "Authorization was cancelled."
+msgstr "Авторизация отменена."
+
+#: src/window.cr:1091 src/window.cr:1093
+msgid "Rollback failed."
+msgstr "Не удалось выполнить откат."
+
+#: src/window.cr:1103
+msgid "Deleted backup %{bak}."
+msgstr "Резервная копия %{bak} удалена."
+
+#: src/window.cr:1105 src/window.cr:1107
+msgid "Could not delete backup."
+msgstr "Не удалось удалить резервную копию."
+
+#: src/window.cr:1115
+msgid "No backups older than 7 days found."
+msgstr "Резервных копий старше 7 дней не найдено."
+
+#: src/window.cr:1122
+msgid "Removed %{count} expired backup(s)."
+msgstr "Удалено устаревших резервных копий: %{count}."
+
+#: src/window.cr:1124 src/window.cr:1126
+msgid "Cleanup failed."
+msgstr "Не удалось выполнить очистку."
+
+#: src/window.cr:1132
+msgid "Uninstall %{name}?"
+msgstr "Удалить %{name}?"
+
+#: src/window.cr:1133
+msgid ""
+"This removes %{path}, all associated backups, desktop launcher, and managed "
+"symlinks."
+msgstr ""
+"Это удалит %{path}, все связанные резервные копии, ярлык рабочего стола и "
+"управляемые симлинки."
+
+#: src/window.cr:1136
+msgid "Uninstall"
+msgstr "Удалить"
+
+#: src/window.cr:1147
+msgid "Uninstalled %{name}."
+msgstr "Программа %{name} удалена."
+
+#: src/window.cr:1149 src/window.cr:1151
+msgid "Uninstall failed."
+msgstr "Не удалось удалить программу."
+
+#: src/window.cr:1159
+msgid "Choose Archive to Install"
+msgstr "Выберите архив для установки"
+
+#: src/window.cr:1161
+msgid "Tar archives"
+msgstr "Архивы tar"
+
+#: src/window.cr:1189
+msgid "Install, update, and manage Linux tar archives cleanly in /opt."
+msgstr "Устанавливайте, обновляйте и аккуратно управляйте tar-архивами Linux в /opt."
+
+#: src/window.cr:1212
+msgid "Backup: %{name}"
+msgstr "Резервная копия: %{name}"
+
+#: src/window.cr:1228
+msgid "Backup Deleted"
+msgstr "Резервная копия удалена"
+
+#: src/window.cr:1229
+msgid "Expired Backups Cleaned"
+msgstr "Устаревшие копии очищены"
+
+#: src/window.cr:1230
+msgid "Launcher Updated"
+msgstr "Ярлык обновлён"
+
+#: src/window.cr:1231
+msgid "Symlinks Updated"
+msgstr "Симлинки обновлены"
+
+#: src/window.cr:1288
+msgid "Could not open folder %{path}."
+msgstr "Не удалось открыть папку %{path}."
+
+#: src/post_install_dialog.cr:56
+msgid "Desktop & CLI Integration"
+msgstr "Интеграция с рабочим столом и CLI"
+
+#: src/post_install_dialog.cr:82
+msgid "Skip"
+msgstr "Пропустить"
+
+#: src/post_install_dialog.cr:87
+msgid "Apply"
+msgstr "Применить"
+
+#: src/post_install_dialog.cr:121
+msgid "Make %{name} available in your application menu."
+msgstr "Сделать %{name} доступным в меню приложений."
+
+#: src/post_install_dialog.cr:126
+msgid "Replace existing application launcher"
+msgstr "Заменить существующий ярлык приложения"
+
+#: src/post_install_dialog.cr:127
+msgid ""
+"An existing launcher was found and will be kept unchanged unless enabled."
+msgstr ""
+"Найден существующий ярлык; он останется без изменений, если не включить эту "
+"настройку."
+
+#: src/post_install_dialog.cr:130
+msgid "Install application launcher"
+msgstr "Установить ярлык приложения"
+
+#: src/post_install_dialog.cr:131
+msgid "This archive includes a .desktop launcher file."
+msgstr "Этот архив содержит файл ярлыка .desktop."
+
+#: src/post_install_dialog.cr:134
+msgid "Create application launcher"
+msgstr "Создать ярлык приложения"
+
+#: src/post_install_dialog.cr:135
+msgid "Generate a .desktop entry in your user applications folder."
+msgstr "Создать файл .desktop в пользовательской папке приложений."
+
+#: src/post_install_dialog.cr:152
+msgid "Use included .desktop file"
+msgstr "Использовать включённый файл .desktop"
+
+#: src/post_install_dialog.cr:160
+msgid "Included launcher file"
+msgstr "Включённый файл ярлыка"
+
+#: src/post_install_dialog.cr:168
+msgid "Create custom launcher instead"
+msgstr "Создать собственный ярлык"
+
+#: src/post_install_dialog.cr:169
+msgid "Customize display name, executable, categories, and icon."
+msgstr "Настроить отображаемое имя, исполняемый файл, категории и значок."
+
+#: src/post_install_dialog.cr:208
+msgid "Launcher Details"
+msgstr "Параметры ярлыка"
+
+#: src/post_install_dialog.cr:214
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#: src/post_install_dialog.cr:228
+msgid "Executable"
+msgstr "Исполняемый файл"
+
+#: src/post_install_dialog.cr:250
+msgid "Executable Path"
+msgstr "Путь к исполняемому файлу"
+
+#: src/post_install_dialog.cr:270
+msgid "Window Class (StartupWMClass)"
+msgstr "Класс окна (StartupWMClass)"
+
+#: src/post_install_dialog.cr:271
+msgid "Matches running windows to this launcher icon in the taskbar and dock."
+msgstr "Сопоставляет запущенные окна с этим значком на панели задач и в доке."
+
+#: src/post_install_dialog.cr:289
+msgid "Description (optional)"
+msgstr "Описание (необязательно)"
+
+#: src/post_install_dialog.cr:295
+msgid "Run in Terminal"
+msgstr "Запускать в терминале"
+
+#: src/post_install_dialog.cr:307
+msgid "Categories"
+msgstr "Категории"
+
+#: src/post_install_dialog.cr:386
+msgid "Icon"
+msgstr "Значок"
+
+#: src/post_install_dialog.cr:399
+msgid ""
+"Choose a detected icon below, browse, or drag & drop an image onto the "
+"preview."
+msgstr ""
+"Выберите обнаруженный значок ниже, укажите файл или перетащите изображение "
+"на область предпросмотра."
+
+#: src/post_install_dialog.cr:409
+msgid "Browse…"
+msgstr "Обзор…"
+
+#: src/post_install_dialog.cr:414
+msgid "Clear icon"
+msgstr "Очистить значок"
+
+#: src/post_install_dialog.cr:460
+msgid "Command-Line Symlinks"
+msgstr "Симлинки командной строки"
+
+#: src/post_install_dialog.cr:461
+msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
+msgstr "Создать симлинки в %{dir} для исполняемых файлов из корневой папки или bin/."
+
+#: src/post_install_dialog.cr:465
+msgid "No executables detected"
+msgstr "Исполняемые файлы не обнаружены"
+
+#: src/post_install_dialog.cr:466
+msgid ""
+"No executable files were found directly in the install directory or bin/."
+msgstr ""
+"Непосредственно в каталоге установки или в bin/ исполняемые файлы не найдены."
+
+#: src/post_install_dialog.cr:476
+msgid "Select all executables"
+msgstr "Выбрать все исполняемые файлы"
+
+#: src/post_install_dialog.cr:477
+msgid "Toggle all available command-line binaries at once."
+msgstr "Переключить сразу все доступные исполняемые файлы командной строки."
+
+#: src/post_install_dialog.cr:491
+msgid "%{rel} — blocked by an existing file at %{link}"
+msgstr "%{rel} — заблокировано существующим файлом в %{link}"
+
+#: src/post_install_dialog.cr:560
+msgid "No icon selected"
+msgstr "Значок не выбран"
+
+#: src/post_install_dialog.cr:572
+msgid "Choose Icon Image"
+msgstr "Выберите изображение значка"
+
+#: src/post_install_dialog.cr:574
+msgid "Image files"
+msgstr "Файлы изображений"
+
+#: src/post_install_dialog.cr:686
+msgid "Integration settings applied for %{name}."
+msgstr "Настройки интеграции применены для %{name}."
+
+#: src/post_install_dialog.cr:691 src/post_install_dialog.cr:694
+msgid "Could not apply integration settings."
+msgstr "Не удалось применить настройки интеграции."
+
+#: src/post_install_dialog.cr:717
+msgid "Utility"
+msgstr "Утилиты"
+
+#: src/post_install_dialog.cr:718
+msgid "Development"
+msgstr "Разработка"
+
+#: src/post_install_dialog.cr:719
+msgid "Graphics"
+msgstr "Графика"
+
+#: src/post_install_dialog.cr:720
+msgid "Network"
+msgstr "Сеть"
+
+#: src/post_install_dialog.cr:721
+msgid "Audio & Video"
+msgstr "Аудио и видео"
+
+#: src/post_install_dialog.cr:722
+msgid "Office"
+msgstr "Офис"
+
+#: src/post_install_dialog.cr:723
+msgid "System"
+msgstr "Система"
+
+#: src/post_install_dialog.cr:724
+msgid "Games"
+msgstr "Игры"
+
+#: src/post_install_dialog.cr:725
+msgid "Education"
+msgstr "Образование"
+
+#: src/post_install_dialog.cr:726
+msgid "Science"
+msgstr "Наука"

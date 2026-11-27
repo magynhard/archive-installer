@@ -1,0 +1,797 @@
+# Japanese translation for Archive Installer.
+# Copyright (C) 2026 Matthäus J. N. Beyrle
+# This file is distributed under the same license as the Archive Installer package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Archive Installer 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
+"issues\n"
+"POT-Creation-Date: 2026-11-27 16:21+0100\n"
+"PO-Revision-Date: 2026-11-27 16:45+0100\n"
+"Last-Translator: Archive Installer Translators\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/window.cr:130
+msgid "Unsafe archive rejected: %{reason}"
+msgstr "安全でないアーカイブを拒否しました: %{reason}"
+
+#: src/window.cr:132 src/window.cr:134
+msgid "Could not open archive: %{reason}"
+msgstr "アーカイブを開けませんでした: %{reason}"
+
+#: src/window.cr:208
+msgid "Main menu"
+msgstr "メインメニュー"
+
+#: src/window.cr:211
+msgid "Refresh"
+msgstr "再読み込み"
+
+#: src/window.cr:212
+msgid "Clean Up Expired Backups"
+msgstr "期限切れのバックアップを削除"
+
+#: src/window.cr:213
+msgid "About Archive Installer"
+msgstr "Archive Installer について"
+
+#: src/window.cr:214
+msgid "Close"
+msgstr "閉じる"
+
+#: src/window.cr:232 src/window.cr:347 src/window.cr:478 src/window.cr:494
+#: src/window.cr:509
+msgid "Install"
+msgstr "インストール"
+
+#: src/window.cr:239 src/window.cr:707 src/window.cr:804 src/window.cr:1003
+#: src/window.cr:1224
+msgid "Installed"
+msgstr "インストール済み"
+
+#: src/window.cr:242
+msgid "Log"
+msgstr "ログ"
+
+#: src/window.cr:281
+msgid "Drop a Linux archive here"
+msgstr "Linux アーカイブをここにドロップ"
+
+#: src/window.cr:287
+msgid ""
+"Click anywhere in this area to choose a file, or right-click an archive and "
+"select Open With Archive Installer."
+msgstr ""
+"この領域の任意の場所をクリックしてファイルを選択するか、アーカイブを右クリッ"
+"クして「Archive Installer で開く」を選択してください。"
+
+#: src/window.cr:298
+msgid "Choose Archive…"
+msgstr "アーカイブを選択…"
+
+#: src/window.cr:337
+msgid ""
+"Archives are safely unpacked into %{root} with automatic timestamped backups "
+"on overwrite."
+msgstr ""
+"アーカイブは %{root} に安全に展開され、上書き時にはタイムスタンプ付きバック"
+"アップが自動的に作成されます。"
+
+#: src/window.cr:376
+msgid "Archive Information"
+msgstr "アーカイブ情報"
+
+#: src/window.cr:379
+msgid "Archive"
+msgstr "アーカイブ"
+
+#: src/window.cr:385
+msgid "Format & Size"
+msgstr "形式とサイズ"
+
+#: src/window.cr:388
+msgid "%{free} free"
+msgstr "空き %{free}"
+
+#: src/window.cr:395
+msgid "Detected Version"
+msgstr "検出されたバージョン"
+
+#: src/window.cr:401
+msgid "Archive Structure"
+msgstr "アーカイブ構造"
+
+#: src/window.cr:403
+msgid ""
+"Single top-level folder (%{dir}) — contents will be extracted cleanly into "
+"target"
+msgstr ""
+"単一の最上位フォルダー (%{dir}) — 中身がインストール先に直接展開されます"
+
+#: src/window.cr:405
+msgid "Flat archive (%{count} files) — target directory will be created"
+msgstr ""
+"フラットなアーカイブ (%{count} 個のファイル) — インストール先ディレクトリを作"
+"成します"
+
+#: src/window.cr:413
+msgid "Installation Target"
+msgstr "インストール先"
+
+#: src/window.cr:415
+msgid "Restored your previously customized folder name for %{norm}."
+msgstr "%{norm} に対して以前設定したフォルダー名を復元しました。"
+
+#: src/window.cr:420
+msgid "Folder Name"
+msgstr "フォルダー名"
+
+#: src/window.cr:426
+msgid "Target Directory"
+msgstr "対象ディレクトリ"
+
+#: src/window.cr:432
+msgid "Action"
+msgstr "操作"
+
+#: src/window.cr:440
+msgid "Archive Contents"
+msgstr "アーカイブの内容"
+
+#: src/window.cr:441
+msgid "%{files} files in %{dirs} folders"
+msgstr "%{dirs} 個のフォルダー内に %{files} 個のファイル"
+
+#: src/window.cr:445
+msgid "Included .desktop files"
+msgstr "含まれる .desktop ファイル"
+
+#: src/window.cr:452
+msgid "Detected executables"
+msgstr "検出された実行可能ファイル"
+
+#: src/window.cr:464
+msgid "… and %{more} more entries"
+msgstr "… ほか %{more} 件"
+
+#: src/window.cr:474
+msgid "Back"
+msgstr "戻る"
+
+#: src/window.cr:490
+msgid "Invalid folder name"
+msgstr "無効なフォルダー名です"
+
+#: src/window.cr:491
+msgid ""
+"Use letters, numbers, hyphens, underscores, or dots (not starting with a "
+"dot)."
+msgstr ""
+"英数字、ハイフン、アンダースコア、またはドットを使用してください (先頭をドッ"
+"トにすることはできません)。"
+
+#: src/window.cr:502
+msgid "Overwrite existing installation (previous version backed up to %{bak})"
+msgstr "既存のインストールを上書き (旧バージョンは %{bak} にバックアップ)"
+
+#: src/window.cr:503
+msgid "%{path} already exists — will be moved to %{bak}"
+msgstr "%{path} は既に存在します — %{bak} に移動されます"
+
+#: src/window.cr:505
+msgid "Overwrite"
+msgstr "上書き"
+
+#: src/window.cr:507
+msgid "Fresh installation into %{path}"
+msgstr "%{path} へ新規インストール"
+
+#: src/window.cr:542
+msgid "Installing %{name}…"
+msgstr "%{name} をインストール中…"
+
+#: src/window.cr:543
+msgid "Extracting archive safely and preparing target directory."
+msgstr "アーカイブを安全に展開し、対象ディレクトリを準備しています。"
+
+#: src/window.cr:557
+msgid "Installing"
+msgstr "インストール中"
+
+#: src/window.cr:589
+msgid "Installation failed."
+msgstr "インストールに失敗しました。"
+
+#: src/window.cr:591
+msgid "Installation Cancelled"
+msgstr "インストールをキャンセルしました"
+
+#: src/window.cr:591
+msgid "Installation Failed"
+msgstr "インストール失敗"
+
+#: src/window.cr:593
+msgid "Back to Archive Details"
+msgstr "アーカイブ詳細に戻る"
+
+#: src/window.cr:609
+msgid "Updated %{name}"
+msgstr "%{name} を更新しました"
+
+#: src/window.cr:609
+msgid "Installed %{name}"
+msgstr "%{name} をインストールしました"
+
+#: src/window.cr:611
+msgid "Installed to %{path}"
+msgstr "%{path} にインストールしました"
+
+#: src/window.cr:613
+msgid "Previous version backed up to %{bak}"
+msgstr "旧バージョンを %{bak} にバックアップしました"
+
+#: src/window.cr:616
+msgid "Cleaned up %{count} expired backup(s) older than 7 days."
+msgstr "7 日以上経過した %{count} 件の期限切れバックアップを削除しました。"
+
+#: src/window.cr:623
+msgid "Open Folder"
+msgstr "フォルダーを開く"
+
+#: src/window.cr:628
+msgid "Launcher & Symlinks"
+msgstr "ランチャーとシンボリックリンク"
+
+#: src/window.cr:637
+msgid "Install Another"
+msgstr "別のアーカイブをインストール"
+
+#: src/window.cr:670
+msgid "Clean Up"
+msgstr "削除"
+
+#: src/window.cr:683
+msgid "Search installed programs by name, folder, or version…"
+msgstr "名前、フォルダー、バージョンでインストール済みプログラムを検索…"
+
+#: src/window.cr:718
+msgid ""
+"%{count} backup(s) are older than 7 days and can be removed to free disk "
+"space."
+msgstr ""
+"%{count} 件のバックアップが 7 日以上経過しています。削除してディスク容量を確"
+"保できます。"
+
+#: src/window.cr:728
+msgid "No Installed Programs Yet"
+msgstr "インストール済みのプログラムはありません"
+
+#: src/window.cr:729
+msgid ""
+"Programs you install with Archive Installer will appear here with their "
+"history and backups."
+msgstr ""
+"Archive Installer でインストールしたプログラムとその履歴やバックアップがここ"
+"に表示されます。"
+
+#: src/window.cr:730
+msgid "Install an Archive"
+msgstr "アーカイブをインストール"
+
+#: src/window.cr:761
+msgid "No Matching Programs"
+msgstr "一致するプログラムがありません"
+
+#: src/window.cr:762
+msgid "No installed programs match “%{query}”."
+msgstr "「%{query}」に一致するインストール済みプログラムはありません。"
+
+#: src/window.cr:763
+msgid "Clear Search"
+msgstr "検索をクリア"
+
+#: src/window.cr:773
+msgid "Installed Programs"
+msgstr "インストール済みのプログラム"
+
+#: src/window.cr:774
+msgid ""
+"Click a program to view its history, manage backups, or configure launchers "
+"and symlinks."
+msgstr ""
+"プログラムをクリックすると、履歴の確認、バックアップ管理、ランチャーやシンボ"
+"リックリンクの設定ができます。"
+
+#: src/window.cr:798
+msgid "Missing"
+msgstr "見つかりません"
+
+#: src/window.cr:801
+msgid "%{count} backup(s)"
+msgstr "バックアップ %{count} 件"
+
+#: src/window.cr:843
+msgid "Overview"
+msgstr "概要"
+
+#: src/window.cr:846
+msgid "Installation Folder"
+msgstr "インストールフォルダー"
+
+#: src/window.cr:847
+msgid "%{path} (removed externally)"
+msgstr "%{path} (外部から削除済み)"
+
+#: src/window.cr:851
+msgid "Open folder"
+msgstr "フォルダーを開く"
+
+#: src/window.cr:861
+msgid "Current Version"
+msgstr "現在のバージョン"
+
+#: src/window.cr:867
+msgid "Last Installed Archive"
+msgstr "最後にインストールしたアーカイブ"
+
+#: src/window.cr:872
+msgid "Installed / Updated"
+msgstr "インストール / 更新日時"
+
+#: src/window.cr:877 src/post_install_dialog.cr:120
+msgid "Application Launcher"
+msgstr "アプリケーションランチャー"
+
+#: src/window.cr:879
+msgid "Not configured"
+msgstr "未設定"
+
+#: src/window.cr:883
+msgid "CLI Symlinks"
+msgstr "CLI シンボリックリンク"
+
+#: src/window.cr:884
+msgid "None"
+msgstr "なし"
+
+#: src/window.cr:891
+msgid "Actions"
+msgstr "操作"
+
+#: src/window.cr:896
+msgid "Configure Launcher & Symlinks"
+msgstr "ランチャーとシンボリックリンクを設定"
+
+#: src/window.cr:897
+msgid "Edit the desktop shortcut or toggle command-line symlinks."
+msgstr ""
+"デスクトップショートカットの編集やコマンドライン用シンボリックリンクの切り替"
+"えを行います。"
+
+#: src/window.cr:907
+msgid "Uninstall %{name}"
+msgstr "%{name} をアンインストール"
+
+#: src/window.cr:908
+msgid "Remove installation folder, backups, desktop launcher, and symlinks."
+msgstr ""
+"インストールフォルダー、バックアップ、デスクトップランチャー、シンボリックリ"
+"ンクを削除します。"
+
+#: src/window.cr:919 src/window.cr:1007
+msgid "Backups"
+msgstr "バックアップ"
+
+#: src/window.cr:920
+msgid ""
+"Backups older than 7 days are cleaned up automatically during installations."
+msgstr ""
+"7 日以上経過したバックアップは、今後のインストール時に自動的に削除されます。"
+
+#: src/window.cr:924
+msgid "No backups stored"
+msgstr "保存されたバックアップはありません"
+
+#: src/window.cr:925
+msgid ""
+"A timestamped backup will be created automatically the next time this "
+"program is overwritten."
+msgstr ""
+"次回このプログラムを上書きインストールする際、タイムスタンプ付きバックアップ"
+"が自動的に作成されます。"
+
+#: src/window.cr:931
+msgid "Older than 7 days"
+msgstr "7 日以上前"
+
+#: src/window.cr:931
+msgid "Created %{date}"
+msgstr "作成日: %{date}"
+
+#: src/window.cr:936
+msgid "Restore this backup (Rollback)"
+msgstr "このバックアップを復元 (ロールバック)"
+
+#: src/window.cr:943
+msgid "Delete backup"
+msgstr "バックアップを削除"
+
+#: src/window.cr:956
+msgid "Program History"
+msgstr "プログラム履歴"
+
+#: src/window.cr:959
+msgid "No history entries"
+msgstr "履歴項目はありません"
+
+#: src/window.cr:997
+msgid "Filter log by program, archive, or path…"
+msgstr "プログラム、アーカイブ、またはパスでログを絞り込み…"
+
+#: src/window.cr:1002
+msgid "All Events"
+msgstr "すべてのイベント"
+
+#: src/window.cr:1004 src/window.cr:1225
+msgid "Overwritten"
+msgstr "上書き"
+
+#: src/window.cr:1005 src/window.cr:1226
+msgid "Rolled Back"
+msgstr "ロールバック"
+
+#: src/window.cr:1006 src/window.cr:1227
+msgid "Uninstalled"
+msgstr "アンインストール"
+
+#: src/window.cr:1008
+msgid "Integration"
+msgstr "システム統合"
+
+#: src/window.cr:1058
+msgid "No Log Entries"
+msgstr "ログ項目はありません"
+
+#: src/window.cr:1059
+msgid ""
+"All installations, updates, rollbacks, and removals will be logged here."
+msgstr ""
+"インストール、更新、ロールバック、削除の操作はすべてここに記録されます。"
+
+#: src/window.cr:1059
+msgid "No log entries match your filter."
+msgstr "絞り込み条件に一致するログ項目はありません。"
+
+#: src/window.cr:1065
+msgid "Activity Log"
+msgstr "アクティビティログ"
+
+#: src/window.cr:1076
+msgid "Restore Backup?"
+msgstr "バックアップを復元しますか？"
+
+#: src/window.cr:1077
+msgid ""
+"Restore %{bak} to %{target}? The current version will be kept as a new "
+"backup."
+msgstr ""
+"%{bak} を %{target} に復元しますか？現在のバージョンは新しいバックアップとし"
+"て保持されます。"
+
+#: src/window.cr:1079 src/window.cr:1135
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: src/window.cr:1080
+msgid "Restore Backup"
+msgstr "バックアップを復元"
+
+#: src/window.cr:1089
+msgid "Restored backup %{bak} for %{name}."
+msgstr "%{name} のバックアップ %{bak} を復元しました。"
+
+#: src/window.cr:1091 src/window.cr:1105 src/window.cr:1124 src/window.cr:1149
+#: src/post_install_dialog.cr:689
+msgid "Authorization was cancelled."
+msgstr "認証がキャンセルされました。"
+
+#: src/window.cr:1091 src/window.cr:1093
+msgid "Rollback failed."
+msgstr "ロールバックに失敗しました。"
+
+#: src/window.cr:1103
+msgid "Deleted backup %{bak}."
+msgstr "バックアップ %{bak} を削除しました。"
+
+#: src/window.cr:1105 src/window.cr:1107
+msgid "Could not delete backup."
+msgstr "バックアップを削除できませんでした。"
+
+#: src/window.cr:1115
+msgid "No backups older than 7 days found."
+msgstr "7 日以上経過したバックアップは見つかりませんでした。"
+
+#: src/window.cr:1122
+msgid "Removed %{count} expired backup(s)."
+msgstr "期限切れのバックアップ %{count} 件を削除しました。"
+
+#: src/window.cr:1124 src/window.cr:1126
+msgid "Cleanup failed."
+msgstr "削除に失敗しました。"
+
+#: src/window.cr:1132
+msgid "Uninstall %{name}?"
+msgstr "%{name} をアンインストールしますか？"
+
+#: src/window.cr:1133
+msgid ""
+"This removes %{path}, all associated backups, desktop launcher, and managed "
+"symlinks."
+msgstr ""
+"%{path}、関連するすべてのバックアップ、デスクトップランチャー、および管理対象"
+"のシンボリックリンクを削除します。"
+
+#: src/window.cr:1136
+msgid "Uninstall"
+msgstr "アンインストール"
+
+#: src/window.cr:1147
+msgid "Uninstalled %{name}."
+msgstr "%{name} をアンインストールしました。"
+
+#: src/window.cr:1149 src/window.cr:1151
+msgid "Uninstall failed."
+msgstr "アンインストールに失敗しました。"
+
+#: src/window.cr:1159
+msgid "Choose Archive to Install"
+msgstr "インストールするアーカイブを選択"
+
+#: src/window.cr:1161
+msgid "Tar archives"
+msgstr "Tar アーカイブ"
+
+#: src/window.cr:1189
+msgid "Install, update, and manage Linux tar archives cleanly in /opt."
+msgstr ""
+"Linux の tar アーカイブを /opt にすっきりとインストール・更新・管理します。"
+
+#: src/window.cr:1212
+msgid "Backup: %{name}"
+msgstr "バックアップ: %{name}"
+
+#: src/window.cr:1228
+msgid "Backup Deleted"
+msgstr "バックアップ削除"
+
+#: src/window.cr:1229
+msgid "Expired Backups Cleaned"
+msgstr "期限切れバックアップ削除"
+
+#: src/window.cr:1230
+msgid "Launcher Updated"
+msgstr "ランチャー更新"
+
+#: src/window.cr:1231
+msgid "Symlinks Updated"
+msgstr "シンボリックリンク更新"
+
+#: src/window.cr:1288
+msgid "Could not open folder %{path}."
+msgstr "フォルダー %{path} を開けませんでした。"
+
+#: src/post_install_dialog.cr:56
+msgid "Desktop & CLI Integration"
+msgstr "デスクトップと CLI の統合"
+
+#: src/post_install_dialog.cr:82
+msgid "Skip"
+msgstr "スキップ"
+
+#: src/post_install_dialog.cr:87
+msgid "Apply"
+msgstr "適用"
+
+#: src/post_install_dialog.cr:121
+msgid "Make %{name} available in your application menu."
+msgstr "%{name} をアプリケーションメニューから起動できるようにします。"
+
+#: src/post_install_dialog.cr:126
+msgid "Replace existing application launcher"
+msgstr "既存のアプリケーションランチャーを置き換える"
+
+#: src/post_install_dialog.cr:127
+msgid ""
+"An existing launcher was found and will be kept unchanged unless enabled."
+msgstr ""
+"既存のランチャーが見つかりました。有効にしない限り現在の設定が維持されます。"
+
+#: src/post_install_dialog.cr:130
+msgid "Install application launcher"
+msgstr "アプリケーションランチャーをインストール"
+
+#: src/post_install_dialog.cr:131
+msgid "This archive includes a .desktop launcher file."
+msgstr "このアーカイブには .desktop ランチャーファイルが含まれています。"
+
+#: src/post_install_dialog.cr:134
+msgid "Create application launcher"
+msgstr "アプリケーションランチャーを作成"
+
+#: src/post_install_dialog.cr:135
+msgid "Generate a .desktop entry in your user applications folder."
+msgstr ""
+"ユーザー用アプリケーションフォルダーに .desktop エントリを生成します。"
+
+#: src/post_install_dialog.cr:152
+msgid "Use included .desktop file"
+msgstr "同梱の .desktop ファイルを使用"
+
+#: src/post_install_dialog.cr:160
+msgid "Included launcher file"
+msgstr "同梱のランチャーファイル"
+
+#: src/post_install_dialog.cr:168
+msgid "Create custom launcher instead"
+msgstr "代わりにカスタムランチャーを作成"
+
+#: src/post_install_dialog.cr:169
+msgid "Customize display name, executable, categories, and icon."
+msgstr "表示名、実行可能ファイル、カテゴリー、アイコンをカスタマイズします。"
+
+#: src/post_install_dialog.cr:208
+msgid "Launcher Details"
+msgstr "ランチャーの詳細"
+
+#: src/post_install_dialog.cr:214
+msgid "Display Name"
+msgstr "表示名"
+
+#: src/post_install_dialog.cr:228
+msgid "Executable"
+msgstr "実行可能ファイル"
+
+#: src/post_install_dialog.cr:250
+msgid "Executable Path"
+msgstr "実行可能ファイルのパス"
+
+#: src/post_install_dialog.cr:270
+msgid "Window Class (StartupWMClass)"
+msgstr "ウィンドウクラス (StartupWMClass)"
+
+#: src/post_install_dialog.cr:271
+msgid "Matches running windows to this launcher icon in the taskbar and dock."
+msgstr ""
+"タスクバーやドックで実行中のウィンドウをこのランチャーアイコンと対応付けま"
+"す。"
+
+#: src/post_install_dialog.cr:289
+msgid "Description (optional)"
+msgstr "説明 (任意)"
+
+#: src/post_install_dialog.cr:295
+msgid "Run in Terminal"
+msgstr "端末で実行"
+
+#: src/post_install_dialog.cr:307
+msgid "Categories"
+msgstr "カテゴリー"
+
+#: src/post_install_dialog.cr:386
+msgid "Icon"
+msgstr "アイコン"
+
+#: src/post_install_dialog.cr:399
+msgid ""
+"Choose a detected icon below, browse, or drag & drop an image onto the "
+"preview."
+msgstr ""
+"下から検出されたアイコンを選ぶか、ファイルを参照するか、プレビューに画像をド"
+"ラッグ＆ドロップしてください。"
+
+#: src/post_install_dialog.cr:409
+msgid "Browse…"
+msgstr "参照…"
+
+#: src/post_install_dialog.cr:414
+msgid "Clear icon"
+msgstr "アイコンをクリア"
+
+#: src/post_install_dialog.cr:460
+msgid "Command-Line Symlinks"
+msgstr "コマンドライン用シンボリックリンク"
+
+#: src/post_install_dialog.cr:461
+msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
+msgstr ""
+"メインフォルダーまたは bin/ 内の実行可能ファイルに対するシンボリックリンクを "
+"%{dir} に作成します。"
+
+#: src/post_install_dialog.cr:465
+msgid "No executables detected"
+msgstr "実行可能ファイルが検出されませんでした"
+
+#: src/post_install_dialog.cr:466
+msgid ""
+"No executable files were found directly in the install directory or bin/."
+msgstr ""
+"インストールディレクトリ直下または bin/ 内に実行可能ファイルが見つかりません"
+"でした。"
+
+#: src/post_install_dialog.cr:476
+msgid "Select all executables"
+msgstr "すべての実行可能ファイルを選択"
+
+#: src/post_install_dialog.cr:477
+msgid "Toggle all available command-line binaries at once."
+msgstr "利用可能なすべてのコマンドラインバイナリを一括で切り替えます。"
+
+#: src/post_install_dialog.cr:491
+msgid "%{rel} — blocked by an existing file at %{link}"
+msgstr "%{rel} — %{link} に既存のファイルがあるため作成できません"
+
+#: src/post_install_dialog.cr:560
+msgid "No icon selected"
+msgstr "アイコン未選択"
+
+#: src/post_install_dialog.cr:572
+msgid "Choose Icon Image"
+msgstr "アイコン画像を選択"
+
+#: src/post_install_dialog.cr:574
+msgid "Image files"
+msgstr "画像ファイル"
+
+#: src/post_install_dialog.cr:686
+msgid "Integration settings applied for %{name}."
+msgstr "%{name} のシステム統合設定を適用しました。"
+
+#: src/post_install_dialog.cr:691 src/post_install_dialog.cr:694
+msgid "Could not apply integration settings."
+msgstr "システム統合設定を適用できませんでした。"
+
+#: src/post_install_dialog.cr:717
+msgid "Utility"
+msgstr "ユーティリティ"
+
+#: src/post_install_dialog.cr:718
+msgid "Development"
+msgstr "開発"
+
+#: src/post_install_dialog.cr:719
+msgid "Graphics"
+msgstr "グラフィックス"
+
+#: src/post_install_dialog.cr:720
+msgid "Network"
+msgstr "ネットワーク"
+
+#: src/post_install_dialog.cr:721
+msgid "Audio & Video"
+msgstr "サウンドとビデオ"
+
+#: src/post_install_dialog.cr:722
+msgid "Office"
+msgstr "オフィス"
+
+#: src/post_install_dialog.cr:723
+msgid "System"
+msgstr "システム"
+
+#: src/post_install_dialog.cr:724
+msgid "Games"
+msgstr "ゲーム"
+
+#: src/post_install_dialog.cr:725
+msgid "Education"
+msgstr "教育"
+
+#: src/post_install_dialog.cr:726
+msgid "Science"
+msgstr "科学"

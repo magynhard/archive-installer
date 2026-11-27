@@ -1,0 +1,790 @@
+# Irish translation for Archive Installer.
+# Copyright (C) 2026 Matthäus J. N. Beyrle
+# This file is distributed under the same license as the Archive Installer package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Archive Installer 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/issues\n"
+"POT-Creation-Date: 2026-11-27 16:21+0100\n"
+"PO-Revision-Date: 2026-11-27 16:45+0100\n"
+"Last-Translator: Archive Installer Localization Team\n"
+"Language-Team: Irish\n"
+"Language: ga\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=5; plural=(n==1 ? 0 : n==2 ? 1 : n<7 ? 2 : n<11 ? 3 : 4);\n"
+
+#: src/window.cr:130
+msgid "Unsafe archive rejected: %{reason}"
+msgstr "Diúltaíodh do chartlann neamhshábháilte: %{reason}"
+
+#: src/window.cr:132 src/window.cr:134
+msgid "Could not open archive: %{reason}"
+msgstr "Níorbh fhéidir an chartlann a oscailt: %{reason}"
+
+#: src/window.cr:208
+msgid "Main menu"
+msgstr "Príomhroghchlár"
+
+#: src/window.cr:211
+msgid "Refresh"
+msgstr "Athnuaigh"
+
+#: src/window.cr:212
+msgid "Clean Up Expired Backups"
+msgstr "Glan Cúltacaí atá Imithe in Éag"
+
+#: src/window.cr:213
+msgid "About Archive Installer"
+msgstr "Maidir le Archive Installer"
+
+#: src/window.cr:214
+msgid "Close"
+msgstr "Dún"
+
+#: src/window.cr:232 src/window.cr:347 src/window.cr:478 src/window.cr:494
+#: src/window.cr:509
+msgid "Install"
+msgstr "Suiteáil"
+
+#: src/window.cr:239 src/window.cr:707 src/window.cr:804 src/window.cr:1003
+#: src/window.cr:1224
+msgid "Installed"
+msgstr "Suiteáilte"
+
+#: src/window.cr:242
+msgid "Log"
+msgstr "Loga"
+
+#: src/window.cr:281
+msgid "Drop a Linux archive here"
+msgstr "Scaoil cartlann Linux anseo"
+
+#: src/window.cr:287
+msgid ""
+"Click anywhere in this area to choose a file, or right-click an archive and "
+"select Open With Archive Installer."
+msgstr ""
+"Cliceáil áit ar bith sa cheantar seo chun comhad a roghnú, nó deaschliceáil "
+"ar chartlann agus roghnaigh Oscail le Archive Installer."
+
+#: src/window.cr:298
+msgid "Choose Archive…"
+msgstr "Roghnaigh Cartlann…"
+
+#: src/window.cr:337
+msgid ""
+"Archives are safely unpacked into %{root} with automatic timestamped backups "
+"on overwrite."
+msgstr ""
+"Díphacáiltear cartlanna go sábháilte isteach i %{root} le cúltacaí uathoibríocha "
+"le stampa ama nuair a fhorscríobhtar iad."
+
+#: src/window.cr:376
+msgid "Archive Information"
+msgstr "Eolas faoin gCartlann"
+
+#: src/window.cr:379
+msgid "Archive"
+msgstr "Cartlann"
+
+#: src/window.cr:385
+msgid "Format & Size"
+msgstr "Formáid & Méid"
+
+#: src/window.cr:388
+msgid "%{free} free"
+msgstr "%{free} saor"
+
+#: src/window.cr:395
+msgid "Detected Version"
+msgstr "Leagan Braite"
+
+#: src/window.cr:401
+msgid "Archive Structure"
+msgstr "Struchtúr na Cartlainne"
+
+#: src/window.cr:403
+msgid ""
+"Single top-level folder (%{dir}) — contents will be extracted cleanly into "
+"target"
+msgstr ""
+"Aon fhillteán barrleibhéil amháin (%{dir}) — bainfear an t-ábhar go glan "
+"isteach sa sprioc"
+
+#: src/window.cr:405
+msgid "Flat archive (%{count} files) — target directory will be created"
+msgstr "Cartlann chothrom (%{count} comhad) — cruthófar an sprioc-eolaire"
+
+#: src/window.cr:413
+msgid "Installation Target"
+msgstr "Sprioc Suiteála"
+
+#: src/window.cr:415
+msgid "Restored your previously customized folder name for %{norm}."
+msgstr "Athchóiríodh d'ainm fillteáin saincheaptha roimhe seo le haghaidh %{norm}."
+
+#: src/window.cr:420
+msgid "Folder Name"
+msgstr "Ainm an Fhillteáin"
+
+#: src/window.cr:426
+msgid "Target Directory"
+msgstr "Sprioc-eolaire"
+
+#: src/window.cr:432
+msgid "Action"
+msgstr "Gníomh"
+
+#: src/window.cr:440
+msgid "Archive Contents"
+msgstr "Ábhar na Cartlainne"
+
+#: src/window.cr:441
+msgid "%{files} files in %{dirs} folders"
+msgstr "%{files} comhad i %{dirs} fillteán"
+
+#: src/window.cr:445
+msgid "Included .desktop files"
+msgstr "Comhaid .desktop atá san áireamh"
+
+#: src/window.cr:452
+msgid "Detected executables"
+msgstr "Comhaid inrite braite"
+
+#: src/window.cr:464
+msgid "… and %{more} more entries"
+msgstr "… agus %{more} iontráil eile"
+
+#: src/window.cr:474
+msgid "Back"
+msgstr "Siar"
+
+#: src/window.cr:490
+msgid "Invalid folder name"
+msgstr "Ainm fillteáin neamhbhailí"
+
+#: src/window.cr:491
+msgid ""
+"Use letters, numbers, hyphens, underscores, or dots (not starting with a "
+"dot)."
+msgstr ""
+"Úsáid litreacha, uimhreacha, fleiscíní, fostríoca, nó poncanna (gan tosú le "
+"ponc)."
+
+#: src/window.cr:502
+msgid "Overwrite existing installation (previous version backed up to %{bak})"
+msgstr ""
+"Forscríobh an tsuiteáil atá ann cheana (cúltacófar an leagan roimhe seo go "
+"%{bak})"
+
+#: src/window.cr:503
+msgid "%{path} already exists — will be moved to %{bak}"
+msgstr "Tá %{path} ann cheana — bogfar go %{bak} é"
+
+#: src/window.cr:505
+msgid "Overwrite"
+msgstr "Forscríobh"
+
+#: src/window.cr:507
+msgid "Fresh installation into %{path}"
+msgstr "Suiteáil úr isteach i %{path}"
+
+#: src/window.cr:542
+msgid "Installing %{name}…"
+msgstr "Ag suiteáil %{name}…"
+
+#: src/window.cr:543
+msgid "Extracting archive safely and preparing target directory."
+msgstr "Ag baint na cartlainne go sábháilte agus ag ullmhú an sprioc-eolaire."
+
+#: src/window.cr:557
+msgid "Installing"
+msgstr "Ag suiteáil"
+
+#: src/window.cr:589
+msgid "Installation failed."
+msgstr "Theip ar an tsuiteáil."
+
+#: src/window.cr:591
+msgid "Installation Cancelled"
+msgstr "Cealaíodh an tSuiteáil"
+
+#: src/window.cr:591
+msgid "Installation Failed"
+msgstr "Theip ar an tSuiteáil"
+
+#: src/window.cr:593
+msgid "Back to Archive Details"
+msgstr "Ar Ais chuig Sonraí na Cartlainne"
+
+#: src/window.cr:609
+msgid "Updated %{name}"
+msgstr "Nuashonraíodh %{name}"
+
+#: src/window.cr:609
+msgid "Installed %{name}"
+msgstr "Suiteáladh %{name}"
+
+#: src/window.cr:611
+msgid "Installed to %{path}"
+msgstr "Suiteáilte i %{path}"
+
+#: src/window.cr:613
+msgid "Previous version backed up to %{bak}"
+msgstr "Cúltacaíodh an leagan roimhe seo go %{bak}"
+
+#: src/window.cr:616
+msgid "Cleaned up %{count} expired backup(s) older than 7 days."
+msgstr "Glanadh %{count} cúltaca atá imithe in éag (níos sine ná 7 lá)."
+
+#: src/window.cr:623
+msgid "Open Folder"
+msgstr "Oscail Fillteán"
+
+#: src/window.cr:628
+msgid "Launcher & Symlinks"
+msgstr "Tosaitheoir & Naisc Shiombalacha"
+
+#: src/window.cr:637
+msgid "Install Another"
+msgstr "Suiteáil Ceann Eile"
+
+#: src/window.cr:670
+msgid "Clean Up"
+msgstr "Glan Suas"
+
+#: src/window.cr:683
+msgid "Search installed programs by name, folder, or version…"
+msgstr "Cuardaigh cláir shuiteáilte de réir ainm, fillteáin, nó leagain…"
+
+#: src/window.cr:718
+msgid ""
+"%{count} backup(s) are older than 7 days and can be removed to free disk "
+"space."
+msgstr ""
+"Tá %{count} cúltaca níos sine ná 7 lá agus is féidir iad a bhaint chun spás "
+"diosca a shaoradh."
+
+#: src/window.cr:728
+msgid "No Installed Programs Yet"
+msgstr "Níl aon Chláir Shuiteáilte Fós"
+
+#: src/window.cr:729
+msgid ""
+"Programs you install with Archive Installer will appear here with their "
+"history and backups."
+msgstr ""
+"Taispeánfar cláir a shuiteálann tú le Archive Installer anseo in éineacht "
+"lena stair agus lena gcúltacaí."
+
+#: src/window.cr:730
+msgid "Install an Archive"
+msgstr "Suiteáil Cartlann"
+
+#: src/window.cr:761
+msgid "No Matching Programs"
+msgstr "Níl aon Chláir Chomhoiriúnacha ann"
+
+#: src/window.cr:762
+msgid "No installed programs match “%{query}”."
+msgstr "Ní mheaitseálann aon chlár suiteáilte le “%{query}”."
+
+#: src/window.cr:763
+msgid "Clear Search"
+msgstr "Glan an Cuardach"
+
+#: src/window.cr:773
+msgid "Installed Programs"
+msgstr "Cláir Shuiteáilte"
+
+#: src/window.cr:774
+msgid ""
+"Click a program to view its history, manage backups, or configure launchers "
+"and symlinks."
+msgstr ""
+"Cliceáil ar chlár chun a stair a fheiceáil, cúltacaí a bhainistiú, nó "
+"tosaitheoirí agus naisc shiombalacha a chumrú."
+
+#: src/window.cr:798
+msgid "Missing"
+msgstr "Ar iarraidh"
+
+#: src/window.cr:801
+msgid "%{count} backup(s)"
+msgstr "%{count} cúltaca"
+
+#: src/window.cr:843
+msgid "Overview"
+msgstr "Forbhreathnú"
+
+#: src/window.cr:846
+msgid "Installation Folder"
+msgstr "Fillteán Suiteála"
+
+#: src/window.cr:847
+msgid "%{path} (removed externally)"
+msgstr "%{path} (bainte go seachtrach)"
+
+#: src/window.cr:851
+msgid "Open folder"
+msgstr "Oscail fillteán"
+
+#: src/window.cr:861
+msgid "Current Version"
+msgstr "Leagan Reatha"
+
+#: src/window.cr:867
+msgid "Last Installed Archive"
+msgstr "Cartlann Suiteáilte is Déanaí"
+
+#: src/window.cr:872
+msgid "Installed / Updated"
+msgstr "Suiteáilte / Nuashonraithe"
+
+#: src/window.cr:877 src/post_install_dialog.cr:120
+msgid "Application Launcher"
+msgstr "Tosaitheoir Feidhmchláir"
+
+#: src/window.cr:879
+msgid "Not configured"
+msgstr "Neamhchumraithe"
+
+#: src/window.cr:883
+msgid "CLI Symlinks"
+msgstr "Naisc Shiombalacha CLI"
+
+#: src/window.cr:884
+msgid "None"
+msgstr "Ceann ar bith"
+
+#: src/window.cr:891
+msgid "Actions"
+msgstr "Gníomhartha"
+
+#: src/window.cr:896
+msgid "Configure Launcher & Symlinks"
+msgstr "Cumraigh Tosaitheoir & Naisc Shiombalacha"
+
+#: src/window.cr:897
+msgid "Edit the desktop shortcut or toggle command-line symlinks."
+msgstr "Cuir an aicearra deisce in eagar nó scoránaigh naisc shiombalacha líne ordaithe."
+
+#: src/window.cr:907
+msgid "Uninstall %{name}"
+msgstr "Díshuiteáil %{name}"
+
+#: src/window.cr:908
+msgid "Remove installation folder, backups, desktop launcher, and symlinks."
+msgstr "Bain an fillteán suiteála, cúltacaí, tosaitheoir deisce, agus naisc shiombalacha."
+
+#: src/window.cr:919 src/window.cr:1007
+msgid "Backups"
+msgstr "Cúltacaí"
+
+#: src/window.cr:920
+msgid ""
+"Backups older than 7 days are cleaned up automatically during installations."
+msgstr ""
+"Glantar cúltacaí atá níos sine ná 7 lá go huathoibríoch le linn suiteálacha."
+
+#: src/window.cr:924
+msgid "No backups stored"
+msgstr "Níl aon chúltacaí stóráilte"
+
+#: src/window.cr:925
+msgid ""
+"A timestamped backup will be created automatically the next time this "
+"program is overwritten."
+msgstr ""
+"Cruthófar cúltaca le stampa ama go huathoibríoch an chéad uair eile a "
+"fhorscríobhfar an clár seo."
+
+#: src/window.cr:931
+msgid "Older than 7 days"
+msgstr "Níos sine ná 7 lá"
+
+#: src/window.cr:931
+msgid "Created %{date}"
+msgstr "Cruthaithe %{date}"
+
+#: src/window.cr:936
+msgid "Restore this backup (Rollback)"
+msgstr "Athchóirigh an cúltaca seo (Rolladh siar)"
+
+#: src/window.cr:943
+msgid "Delete backup"
+msgstr "Scrios cúltaca"
+
+#: src/window.cr:956
+msgid "Program History"
+msgstr "Stair an Chláir"
+
+#: src/window.cr:959
+msgid "No history entries"
+msgstr "Níl aon iontrálacha staire ann"
+
+#: src/window.cr:997
+msgid "Filter log by program, archive, or path…"
+msgstr "Scag an loga de réir cláir, cartlainne, nó conaire…"
+
+#: src/window.cr:1002
+msgid "All Events"
+msgstr "Gach Imeacht"
+
+#: src/window.cr:1004 src/window.cr:1225
+msgid "Overwritten"
+msgstr "Forscríofa"
+
+#: src/window.cr:1005 src/window.cr:1226
+msgid "Rolled Back"
+msgstr "Rollta Siar"
+
+#: src/window.cr:1006 src/window.cr:1227
+msgid "Uninstalled"
+msgstr "Díshuiteáilte"
+
+#: src/window.cr:1008
+msgid "Integration"
+msgstr "Comhtháthú"
+
+#: src/window.cr:1058
+msgid "No Log Entries"
+msgstr "Níl aon Iontrálacha Loga ann"
+
+#: src/window.cr:1059
+msgid ""
+"All installations, updates, rollbacks, and removals will be logged here."
+msgstr ""
+"Logálfar gach suiteáil, nuashonrú, rolladh siar, agus baint anseo."
+
+#: src/window.cr:1059
+msgid "No log entries match your filter."
+msgstr "Ní mheaitseálann aon iontráil loga le do scagaire."
+
+#: src/window.cr:1065
+msgid "Activity Log"
+msgstr "Loga Gníomhaíochta"
+
+#: src/window.cr:1076
+msgid "Restore Backup?"
+msgstr "Athchóirigh an Cúltaca?"
+
+#: src/window.cr:1077
+msgid ""
+"Restore %{bak} to %{target}? The current version will be kept as a new "
+"backup."
+msgstr ""
+"Athchóirigh %{bak} go %{target}? Coinneofar an leagan reatha mar chúltaca nua."
+
+#: src/window.cr:1079 src/window.cr:1135
+msgid "Cancel"
+msgstr "Cealaigh"
+
+#: src/window.cr:1080
+msgid "Restore Backup"
+msgstr "Athchóirigh Cúltaca"
+
+#: src/window.cr:1089
+msgid "Restored backup %{bak} for %{name}."
+msgstr "Athchóiríodh cúltaca %{bak} le haghaidh %{name}."
+
+#: src/window.cr:1091 src/window.cr:1105 src/window.cr:1124 src/window.cr:1149
+#: src/post_install_dialog.cr:689
+msgid "Authorization was cancelled."
+msgstr "Cealaíodh an t-údarú."
+
+#: src/window.cr:1091 src/window.cr:1093
+msgid "Rollback failed."
+msgstr "Theip ar an rolladh siar."
+
+#: src/window.cr:1103
+msgid "Deleted backup %{bak}."
+msgstr "Scriosadh cúltaca %{bak}."
+
+#: src/window.cr:1105 src/window.cr:1107
+msgid "Could not delete backup."
+msgstr "Níorbh fhéidir an cúltaca a scriosadh."
+
+#: src/window.cr:1115
+msgid "No backups older than 7 days found."
+msgstr "Níor aimsíodh aon chúltaca atá níos sine ná 7 lá."
+
+#: src/window.cr:1122
+msgid "Removed %{count} expired backup(s)."
+msgstr "Baineadh %{count} cúltaca atá imithe in éag."
+
+#: src/window.cr:1124 src/window.cr:1126
+msgid "Cleanup failed."
+msgstr "Theip ar an nglanadh suas."
+
+#: src/window.cr:1132
+msgid "Uninstall %{name}?"
+msgstr "Díshuiteáil %{name}?"
+
+#: src/window.cr:1133
+msgid ""
+"This removes %{path}, all associated backups, desktop launcher, and managed "
+"symlinks."
+msgstr ""
+"Baineann seo %{path}, na cúltacaí gaolmhara go léir, an tosaitheoir deisce, "
+"agus naisc shiombalacha bhainistithe."
+
+#: src/window.cr:1136
+msgid "Uninstall"
+msgstr "Díshuiteáil"
+
+#: src/window.cr:1147
+msgid "Uninstalled %{name}."
+msgstr "Díshuiteáladh %{name}."
+
+#: src/window.cr:1149 src/window.cr:1151
+msgid "Uninstall failed."
+msgstr "Theip ar an díshuiteáil."
+
+#: src/window.cr:1159
+msgid "Choose Archive to Install"
+msgstr "Roghnaigh Cartlann le Suiteáil"
+
+#: src/window.cr:1161
+msgid "Tar archives"
+msgstr "Cartlanna tar"
+
+#: src/window.cr:1189
+msgid "Install, update, and manage Linux tar archives cleanly in /opt."
+msgstr "Suiteáil, nuashonraigh, agus bainistigh cartlanna tar Linux go glan i /opt."
+
+#: src/window.cr:1212
+msgid "Backup: %{name}"
+msgstr "Cúltaca: %{name}"
+
+#: src/window.cr:1228
+msgid "Backup Deleted"
+msgstr "Cúltaca Scriosta"
+
+#: src/window.cr:1229
+msgid "Expired Backups Cleaned"
+msgstr "Cúltacaí Imithe in Éag Glanta"
+
+#: src/window.cr:1230
+msgid "Launcher Updated"
+msgstr "Tosaitheoir Nuashonraithe"
+
+#: src/window.cr:1231
+msgid "Symlinks Updated"
+msgstr "Naisc Shiombalacha Nuashonraithe"
+
+#: src/window.cr:1288
+msgid "Could not open folder %{path}."
+msgstr "Níorbh fhéidir an fillteán %{path} a oscailt."
+
+#: src/post_install_dialog.cr:56
+msgid "Desktop & CLI Integration"
+msgstr "Comhtháthú Deisce & CLI"
+
+#: src/post_install_dialog.cr:82
+msgid "Skip"
+msgstr "Scipeáil"
+
+#: src/post_install_dialog.cr:87
+msgid "Apply"
+msgstr "Cuir i bhFeidhm"
+
+#: src/post_install_dialog.cr:121
+msgid "Make %{name} available in your application menu."
+msgstr "Cuir %{name} ar fáil i do roghchlár feidhmchlár."
+
+#: src/post_install_dialog.cr:126
+msgid "Replace existing application launcher"
+msgstr "Ionadaigh an tosaitheoir feidhmchláir atá ann cheana"
+
+#: src/post_install_dialog.cr:127
+msgid ""
+"An existing launcher was found and will be kept unchanged unless enabled."
+msgstr ""
+"Aimsíodh tosaitheoir atá ann cheana agus coinneofar gan athrú é mura "
+"gcumasaítear seo."
+
+#: src/post_install_dialog.cr:130
+msgid "Install application launcher"
+msgstr "Suiteáil tosaitheoir feidhmchláir"
+
+#: src/post_install_dialog.cr:131
+msgid "This archive includes a .desktop launcher file."
+msgstr "Áirítear comhad tosaitheora .desktop sa chartlann seo."
+
+#: src/post_install_dialog.cr:134
+msgid "Create application launcher"
+msgstr "Cruthaigh tosaitheoir feidhmchláir"
+
+#: src/post_install_dialog.cr:135
+msgid "Generate a .desktop entry in your user applications folder."
+msgstr "Gin iontráil .desktop i d'fhillteán feidhmchlár úsáideora."
+
+#: src/post_install_dialog.cr:152
+msgid "Use included .desktop file"
+msgstr "Úsáid an comhad .desktop atá san áireamh"
+
+#: src/post_install_dialog.cr:160
+msgid "Included launcher file"
+msgstr "Comhad tosaitheora san áireamh"
+
+#: src/post_install_dialog.cr:168
+msgid "Create custom launcher instead"
+msgstr "Cruthaigh tosaitheoir saincheaptha ina ionad"
+
+#: src/post_install_dialog.cr:169
+msgid "Customize display name, executable, categories, and icon."
+msgstr "Saincheap an t-ainm taispeána, comhad inrite, catagóirí, agus deilbhín."
+
+#: src/post_install_dialog.cr:208
+msgid "Launcher Details"
+msgstr "Sonraí an Tosaitheora"
+
+#: src/post_install_dialog.cr:214
+msgid "Display Name"
+msgstr "Ainm Taispeána"
+
+#: src/post_install_dialog.cr:228
+msgid "Executable"
+msgstr "Comhad Inrite"
+
+#: src/post_install_dialog.cr:250
+msgid "Executable Path"
+msgstr "Conair an Chomhaid Inrite"
+
+#: src/post_install_dialog.cr:270
+msgid "Window Class (StartupWMClass)"
+msgstr "Aicme Fuinneoige (StartupWMClass)"
+
+#: src/post_install_dialog.cr:271
+msgid "Matches running windows to this launcher icon in the taskbar and dock."
+msgstr ""
+"Meaitseálann fuinneoga atá ag rith leis an deilbhín tosaitheora seo sa bharra "
+"tascanna agus sa duga."
+
+#: src/post_install_dialog.cr:289
+msgid "Description (optional)"
+msgstr "Cur síos (roghnach)"
+
+#: src/post_install_dialog.cr:295
+msgid "Run in Terminal"
+msgstr "Rith i dTeirminéal"
+
+#: src/post_install_dialog.cr:307
+msgid "Categories"
+msgstr "Catagóirí"
+
+#: src/post_install_dialog.cr:386
+msgid "Icon"
+msgstr "Deilbhín"
+
+#: src/post_install_dialog.cr:399
+msgid ""
+"Choose a detected icon below, browse, or drag & drop an image onto the "
+"preview."
+msgstr ""
+"Roghnaigh deilbhín braite thíos, brabhsáil, nó tarraing & scaoil íomhá ar an "
+"réamhamharc."
+
+#: src/post_install_dialog.cr:409
+msgid "Browse…"
+msgstr "Brabhsáil…"
+
+#: src/post_install_dialog.cr:414
+msgid "Clear icon"
+msgstr "Glan deilbhín"
+
+#: src/post_install_dialog.cr:460
+msgid "Command-Line Symlinks"
+msgstr "Naisc Shiombalacha Líne Ordaithe"
+
+#: src/post_install_dialog.cr:461
+msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
+msgstr ""
+"Cruthaigh naisc shiombalacha i %{dir} le haghaidh comhaid inrite sa "
+"phríomhfhillteán nó i bin/."
+
+#: src/post_install_dialog.cr:465
+msgid "No executables detected"
+msgstr "Níor braitheadh aon chomhaid inrite"
+
+#: src/post_install_dialog.cr:466
+msgid ""
+"No executable files were found directly in the install directory or bin/."
+msgstr ""
+"Níor aimsíodh aon chomhaid inrite go díreach san eolaire suiteála nó i bin/."
+
+#: src/post_install_dialog.cr:476
+msgid "Select all executables"
+msgstr "Roghnaigh gach comhad inrite"
+
+#: src/post_install_dialog.cr:477
+msgid "Toggle all available command-line binaries at once."
+msgstr "Scoránaigh gach comhad dénártha líne ordaithe atá ar fáil in aon iarracht."
+
+#: src/post_install_dialog.cr:491
+msgid "%{rel} — blocked by an existing file at %{link}"
+msgstr "%{rel} — curtha i mbac ag comhad atá ann cheana ag %{link}"
+
+#: src/post_install_dialog.cr:560
+msgid "No icon selected"
+msgstr "Níl aon deilbhín roghnaithe"
+
+#: src/post_install_dialog.cr:572
+msgid "Choose Icon Image"
+msgstr "Roghnaigh Íomhá Deilbhín"
+
+#: src/post_install_dialog.cr:574
+msgid "Image files"
+msgstr "Comhaid íomhá"
+
+#: src/post_install_dialog.cr:686
+msgid "Integration settings applied for %{name}."
+msgstr "Cuireadh socruithe comhtháthaithe i bhfeidhm le haghaidh %{name}."
+
+#: src/post_install_dialog.cr:691 src/post_install_dialog.cr:694
+msgid "Could not apply integration settings."
+msgstr "Níorbh fhéidir socruithe comhtháthaithe a chur i bhfeidhm."
+
+#: src/post_install_dialog.cr:717
+msgid "Utility"
+msgstr "Uirlisí"
+
+#: src/post_install_dialog.cr:718
+msgid "Development"
+msgstr "Forbairt"
+
+#: src/post_install_dialog.cr:719
+msgid "Graphics"
+msgstr "Grafaic"
+
+#: src/post_install_dialog.cr:720
+msgid "Network"
+msgstr "Líonra"
+
+#: src/post_install_dialog.cr:721
+msgid "Audio & Video"
+msgstr "Fuaim & Físeán"
+
+#: src/post_install_dialog.cr:722
+msgid "Office"
+msgstr "Oifig"
+
+#: src/post_install_dialog.cr:723
+msgid "System"
+msgstr "Córas"
+
+#: src/post_install_dialog.cr:724
+msgid "Games"
+msgstr "Cluichí"
+
+#: src/post_install_dialog.cr:725
+msgid "Education"
+msgstr "Oideachas"
+
+#: src/post_install_dialog.cr:726
+msgid "Science"
+msgstr "Eolaíocht"

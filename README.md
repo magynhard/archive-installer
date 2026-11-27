@@ -16,7 +16,7 @@ A native GTK4 and libadwaita application for cleanly installing, updating, and m
   - Install an included `.desktop` launcher (with rewritten `/opt/<name>` paths) or create a custom one with pre-filled name, executable, categories, and automatic icon discovery (plus custom icon browsing or drag & drop). Existing launchers are preserved on updates by default.
   - Link executables found in the main folder or `bin/` into `/usr/local/bin` with a select-all checkbox.
 - **Installed list & Activity Log:** Inspect every installed program, view its per-app history, restore backups (rollback), clean up backups, uninstall cleanly, and browse a searchable chronological log.
-- **Localized:** Ships with English and German translations via `gettext`.
+- **Localized:** Ships with 44 languages via `gettext` (see `po/LINGUAS`).
 
 ## Build & Run
 

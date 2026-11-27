@@ -1,0 +1,788 @@
+# Finnish translation for Archive Installer.
+# Copyright (C) 2026 Matthäus J. N. Beyrle
+# This file is distributed under the same license as the Archive Installer package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Archive Installer 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/issues\n"
+"POT-Creation-Date: 2026-11-27 16:21+0100\n"
+"PO-Revision-Date: 2026-11-27 17:00+0100\n"
+"Last-Translator: Archive Installer Localization Team\n"
+"Language-Team: Finnish <fi@li.org>\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/window.cr:130
+msgid "Unsafe archive rejected: %{reason}"
+msgstr "Turvaton arkisto hylättiin: %{reason}"
+
+#: src/window.cr:132 src/window.cr:134
+msgid "Could not open archive: %{reason}"
+msgstr "Arkistoa ei voitu avata: %{reason}"
+
+#: src/window.cr:208
+msgid "Main menu"
+msgstr "Päävalikko"
+
+#: src/window.cr:211
+msgid "Refresh"
+msgstr "Päivitä"
+
+#: src/window.cr:212
+msgid "Clean Up Expired Backups"
+msgstr "Poista vanhentuneet varmuuskopiot"
+
+#: src/window.cr:213
+msgid "About Archive Installer"
+msgstr "Tietoja Archive Installerista"
+
+#: src/window.cr:214
+msgid "Close"
+msgstr "Sulje"
+
+#: src/window.cr:232 src/window.cr:347 src/window.cr:478 src/window.cr:494
+#: src/window.cr:509
+msgid "Install"
+msgstr "Asenna"
+
+#: src/window.cr:239 src/window.cr:707 src/window.cr:804 src/window.cr:1003
+#: src/window.cr:1224
+msgid "Installed"
+msgstr "Asennetut"
+
+#: src/window.cr:242
+msgid "Log"
+msgstr "Loki"
+
+#: src/window.cr:281
+msgid "Drop a Linux archive here"
+msgstr "Pudota Linux-arkisto tähän"
+
+#: src/window.cr:287
+msgid ""
+"Click anywhere in this area to choose a file, or right-click an archive and "
+"select Open With Archive Installer."
+msgstr ""
+"Napsauta mitä tahansa kohtaa tästä alueesta valitaksesi tiedoston tai "
+"napsauta arkistoa hiiren oikealla painikkeella ja valitse Avaa sovelluksella "
+"Archive Installer."
+
+#: src/window.cr:298
+msgid "Choose Archive…"
+msgstr "Valitse arkisto…"
+
+#: src/window.cr:337
+msgid ""
+"Archives are safely unpacked into %{root} with automatic timestamped backups "
+"on overwrite."
+msgstr ""
+"Arkistot puretaan turvallisesti hakemistoon %{root}, ja päällekirjoitettaessa "
+"luodaan automaattisesti aikaleimatut varmuuskopiot."
+
+#: src/window.cr:376
+msgid "Archive Information"
+msgstr "Arkiston tiedot"
+
+#: src/window.cr:379
+msgid "Archive"
+msgstr "Arkisto"
+
+#: src/window.cr:385
+msgid "Format & Size"
+msgstr "Muoto ja koko"
+
+#: src/window.cr:388
+msgid "%{free} free"
+msgstr "%{free} vapaana"
+
+#: src/window.cr:395
+msgid "Detected Version"
+msgstr "Havaittu versio"
+
+#: src/window.cr:401
+msgid "Archive Structure"
+msgstr "Arkiston rakenne"
+
+#: src/window.cr:403
+msgid ""
+"Single top-level folder (%{dir}) — contents will be extracted cleanly into "
+"target"
+msgstr ""
+"Yksi juurikansio (%{dir}) — sisältö puretaan siististi kohdekansioon"
+
+#: src/window.cr:405
+msgid "Flat archive (%{count} files) — target directory will be created"
+msgstr "Litteä arkisto (%{count} tiedostoa) — kohdekansio luodaan automaattisesti"
+
+#: src/window.cr:413
+msgid "Installation Target"
+msgstr "Asennuskohde"
+
+#: src/window.cr:415
+msgid "Restored your previously customized folder name for %{norm}."
+msgstr "Aiemmin mukautettu kansion nimi kohteelle %{norm} palautettiin."
+
+#: src/window.cr:420
+msgid "Folder Name"
+msgstr "Kansion nimi"
+
+#: src/window.cr:426
+msgid "Target Directory"
+msgstr "Kohdekansio"
+
+#: src/window.cr:432
+msgid "Action"
+msgstr "Toiminto"
+
+#: src/window.cr:440
+msgid "Archive Contents"
+msgstr "Arkiston sisältö"
+
+#: src/window.cr:441
+msgid "%{files} files in %{dirs} folders"
+msgstr "%{files} tiedostoa %{dirs} kansiossa"
+
+#: src/window.cr:445
+msgid "Included .desktop files"
+msgstr "Mukana tulevat .desktop-tiedostot"
+
+#: src/window.cr:452
+msgid "Detected executables"
+msgstr "Havaitut suoritettavat tiedostot"
+
+#: src/window.cr:464
+msgid "… and %{more} more entries"
+msgstr "… ja %{more} muuta kohdetta"
+
+#: src/window.cr:474
+msgid "Back"
+msgstr "Takaisin"
+
+#: src/window.cr:490
+msgid "Invalid folder name"
+msgstr "Virheellinen kansion nimi"
+
+#: src/window.cr:491
+msgid ""
+"Use letters, numbers, hyphens, underscores, or dots (not starting with a "
+"dot)."
+msgstr ""
+"Käytä kirjaimia, numeroita, yhdysmerkkejä, alaviivoja tai pisteitä (ei saa "
+"alkaa pisteellä)."
+
+#: src/window.cr:502
+msgid "Overwrite existing installation (previous version backed up to %{bak})"
+msgstr ""
+"Korvaa nykyinen asennus (edellinen versio varmuuskopioidaan kohteeseen %{bak})"
+
+#: src/window.cr:503
+msgid "%{path} already exists — will be moved to %{bak}"
+msgstr "%{path} on jo olemassa — siirretään kohteeseen %{bak}"
+
+#: src/window.cr:505
+msgid "Overwrite"
+msgstr "Korvaa"
+
+#: src/window.cr:507
+msgid "Fresh installation into %{path}"
+msgstr "Uusi asennus kohteeseen %{path}"
+
+#: src/window.cr:542
+msgid "Installing %{name}…"
+msgstr "Asennetaan %{name}…"
+
+#: src/window.cr:543
+msgid "Extracting archive safely and preparing target directory."
+msgstr "Puretaan arkistoa turvallisesti ja valmistellaan kohdekansiota."
+
+#: src/window.cr:557
+msgid "Installing"
+msgstr "Asennetaan"
+
+#: src/window.cr:589
+msgid "Installation failed."
+msgstr "Asennus epäonnistui."
+
+#: src/window.cr:591
+msgid "Installation Cancelled"
+msgstr "Asennus peruutettiin"
+
+#: src/window.cr:591
+msgid "Installation Failed"
+msgstr "Asennus epäonnistui"
+
+#: src/window.cr:593
+msgid "Back to Archive Details"
+msgstr "Takaisin arkiston tietoihin"
+
+#: src/window.cr:609
+msgid "Updated %{name}"
+msgstr "%{name} päivitettiin"
+
+#: src/window.cr:609
+msgid "Installed %{name}"
+msgstr "%{name} asennettiin"
+
+#: src/window.cr:611
+msgid "Installed to %{path}"
+msgstr "Asennettu kohteeseen %{path}"
+
+#: src/window.cr:613
+msgid "Previous version backed up to %{bak}"
+msgstr "Edellinen versio varmuuskopioitiin kohteeseen %{bak}"
+
+#: src/window.cr:616
+msgid "Cleaned up %{count} expired backup(s) older than 7 days."
+msgstr "Poistettiin %{count} yli 7 päivää vanhaa varmuuskopiota."
+
+#: src/window.cr:623
+msgid "Open Folder"
+msgstr "Avaa kansio"
+
+#: src/window.cr:628
+msgid "Launcher & Symlinks"
+msgstr "Käynnistin ja symboliset linkit"
+
+#: src/window.cr:637
+msgid "Install Another"
+msgstr "Asenna toinen"
+
+#: src/window.cr:670
+msgid "Clean Up"
+msgstr "Siivoa"
+
+#: src/window.cr:683
+msgid "Search installed programs by name, folder, or version…"
+msgstr "Hae asennettuja ohjelmia nimen, kansion tai version mukaan…"
+
+#: src/window.cr:718
+msgid ""
+"%{count} backup(s) are older than 7 days and can be removed to free disk "
+"space."
+msgstr ""
+"%{count} varmuuskopiota on yli 7 päivää vanhoja ja ne voidaan poistaa "
+"levytilan vapauttamiseksi."
+
+#: src/window.cr:728
+msgid "No Installed Programs Yet"
+msgstr "Ei vielä asennettuja ohjelmia"
+
+#: src/window.cr:729
+msgid ""
+"Programs you install with Archive Installer will appear here with their "
+"history and backups."
+msgstr ""
+"Archive Installerilla asentamasi ohjelmat näkyvät täällä historioineen ja "
+"varmuuskopioineen."
+
+#: src/window.cr:730
+msgid "Install an Archive"
+msgstr "Asenna arkisto"
+
+#: src/window.cr:761
+msgid "No Matching Programs"
+msgstr "Ei hakua vastaavia ohjelmia"
+
+#: src/window.cr:762
+msgid "No installed programs match “%{query}”."
+msgstr "Yksikään asennettu ohjelma ei vastaa hakua ”%{query}”."
+
+#: src/window.cr:763
+msgid "Clear Search"
+msgstr "Tyhjennä haku"
+
+#: src/window.cr:773
+msgid "Installed Programs"
+msgstr "Asennetut ohjelmat"
+
+#: src/window.cr:774
+msgid ""
+"Click a program to view its history, manage backups, or configure launchers "
+"and symlinks."
+msgstr ""
+"Napsauta ohjelmaa tarkastellaksesi sen historiaa, hallitaksesi "
+"varmuuskopioita tai määrittääksesi käynnistimiä ja symbolisia linkkejä."
+
+#: src/window.cr:798
+msgid "Missing"
+msgstr "Puuttuu"
+
+#: src/window.cr:801
+msgid "%{count} backup(s)"
+msgstr "%{count} varmuuskopio(ta)"
+
+#: src/window.cr:843
+msgid "Overview"
+msgstr "Yleiskatsaus"
+
+#: src/window.cr:846
+msgid "Installation Folder"
+msgstr "Asennuskansio"
+
+#: src/window.cr:847
+msgid "%{path} (removed externally)"
+msgstr "%{path} (poistettu ulkoisesti)"
+
+#: src/window.cr:851
+msgid "Open folder"
+msgstr "Avaa kansio"
+
+#: src/window.cr:861
+msgid "Current Version"
+msgstr "Nykyinen versio"
+
+#: src/window.cr:867
+msgid "Last Installed Archive"
+msgstr "Viimeksi asennettu arkisto"
+
+#: src/window.cr:872
+msgid "Installed / Updated"
+msgstr "Asennettu / päivitetty"
+
+#: src/window.cr:877 src/post_install_dialog.cr:120
+msgid "Application Launcher"
+msgstr "Sovelluskäynnistin"
+
+#: src/window.cr:879
+msgid "Not configured"
+msgstr "Ei määritetty"
+
+#: src/window.cr:883
+msgid "CLI Symlinks"
+msgstr "CLI-symboliset linkit"
+
+#: src/window.cr:884
+msgid "None"
+msgstr "Ei mitään"
+
+#: src/window.cr:891
+msgid "Actions"
+msgstr "Toiminnot"
+
+#: src/window.cr:896
+msgid "Configure Launcher & Symlinks"
+msgstr "Määritä käynnistin ja symboliset linkit"
+
+#: src/window.cr:897
+msgid "Edit the desktop shortcut or toggle command-line symlinks."
+msgstr "Muokkaa työpöytäpikakuvaketta tai ota komentorivilinkkejä käyttöön."
+
+#: src/window.cr:907
+msgid "Uninstall %{name}"
+msgstr "Poista asennus: %{name}"
+
+#: src/window.cr:908
+msgid "Remove installation folder, backups, desktop launcher, and symlinks."
+msgstr ""
+"Poista asennuskansio, varmuuskopiot, sovelluskäynnistin ja symboliset linkit."
+
+#: src/window.cr:919 src/window.cr:1007
+msgid "Backups"
+msgstr "Varmuuskopiot"
+
+#: src/window.cr:920
+msgid ""
+"Backups older than 7 days are cleaned up automatically during installations."
+msgstr ""
+"Yli 7 päivää vanhat varmuuskopiot poistetaan automaattisesti asennusten "
+"yhteydessä."
+
+#: src/window.cr:924
+msgid "No backups stored"
+msgstr "Ei tallennettuja varmuuskopioita"
+
+#: src/window.cr:925
+msgid ""
+"A timestamped backup will be created automatically the next time this "
+"program is overwritten."
+msgstr ""
+"Aikaleimattu varmuuskopio luodaan automaattisesti seuraavan kerran, kun tämä "
+"ohjelma korvataan."
+
+#: src/window.cr:931
+msgid "Older than 7 days"
+msgstr "Yli 7 päivää vanha"
+
+#: src/window.cr:931
+msgid "Created %{date}"
+msgstr "Luotu %{date}"
+
+#: src/window.cr:936
+msgid "Restore this backup (Rollback)"
+msgstr "Palauta tämä varmuuskopio (palautus)"
+
+#: src/window.cr:943
+msgid "Delete backup"
+msgstr "Poista varmuuskopio"
+
+#: src/window.cr:956
+msgid "Program History"
+msgstr "Ohjelman historia"
+
+#: src/window.cr:959
+msgid "No history entries"
+msgstr "Ei historiamerkintöjä"
+
+#: src/window.cr:997
+msgid "Filter log by program, archive, or path…"
+msgstr "Suodata lokia ohjelman, arkiston tai polun mukaan…"
+
+#: src/window.cr:1002
+msgid "All Events"
+msgstr "Kaikki tapahtumat"
+
+#: src/window.cr:1004 src/window.cr:1225
+msgid "Overwritten"
+msgstr "Korvattu"
+
+#: src/window.cr:1005 src/window.cr:1226
+msgid "Rolled Back"
+msgstr "Palautettu"
+
+#: src/window.cr:1006 src/window.cr:1227
+msgid "Uninstalled"
+msgstr "Poistettu"
+
+#: src/window.cr:1008
+msgid "Integration"
+msgstr "Integraatio"
+
+#: src/window.cr:1058
+msgid "No Log Entries"
+msgstr "Ei lokimerkintöjä"
+
+#: src/window.cr:1059
+msgid ""
+"All installations, updates, rollbacks, and removals will be logged here."
+msgstr ""
+"Kaikki asennukset, päivitykset, palautukset ja poistot kirjataan tänne."
+
+#: src/window.cr:1059
+msgid "No log entries match your filter."
+msgstr "Mikään lokimerkintä ei vastaa suodatintasi."
+
+#: src/window.cr:1065
+msgid "Activity Log"
+msgstr "Tapahtumaloki"
+
+#: src/window.cr:1076
+msgid "Restore Backup?"
+msgstr "Palautetaanko varmuuskopio?"
+
+#: src/window.cr:1077
+msgid ""
+"Restore %{bak} to %{target}? The current version will be kept as a new "
+"backup."
+msgstr ""
+"Palautetaanko %{bak} kohteeseen %{target}? Nykyinen versio säilytetään "
+"uutena varmuuskopiona."
+
+#: src/window.cr:1079 src/window.cr:1135
+msgid "Cancel"
+msgstr "Peruuta"
+
+#: src/window.cr:1080
+msgid "Restore Backup"
+msgstr "Palauta varmuuskopio"
+
+#: src/window.cr:1089
+msgid "Restored backup %{bak} for %{name}."
+msgstr "Varmuuskopio %{bak} palautettiin ohjelmalle %{name}."
+
+#: src/window.cr:1091 src/window.cr:1105 src/window.cr:1124 src/window.cr:1149
+#: src/post_install_dialog.cr:689
+msgid "Authorization was cancelled."
+msgstr "Valtuutus peruutettiin."
+
+#: src/window.cr:1091 src/window.cr:1093
+msgid "Rollback failed."
+msgstr "Palautus epäonnistui."
+
+#: src/window.cr:1103
+msgid "Deleted backup %{bak}."
+msgstr "Varmuuskopio %{bak} poistettiin."
+
+#: src/window.cr:1105 src/window.cr:1107
+msgid "Could not delete backup."
+msgstr "Varmuuskopiota ei voitu poistaa."
+
+#: src/window.cr:1115
+msgid "No backups older than 7 days found."
+msgstr "Yli 7 päivää vanhoja varmuuskopioita ei löytynyt."
+
+#: src/window.cr:1122
+msgid "Removed %{count} expired backup(s)."
+msgstr "Poistettiin %{count} vanhentunutta varmuuskopiota."
+
+#: src/window.cr:1124 src/window.cr:1126
+msgid "Cleanup failed."
+msgstr "Siivous epäonnistui."
+
+#: src/window.cr:1132
+msgid "Uninstall %{name}?"
+msgstr "Poistetaanko %{name}?"
+
+#: src/window.cr:1133
+msgid ""
+"This removes %{path}, all associated backups, desktop launcher, and managed "
+"symlinks."
+msgstr ""
+"Tämä poistaa kohteen %{path}, kaikki siihen liittyvät varmuuskopiot, "
+"sovelluskäynnistimen ja hallitut symboliset linkit."
+
+#: src/window.cr:1136
+msgid "Uninstall"
+msgstr "Poista asennus"
+
+#: src/window.cr:1147
+msgid "Uninstalled %{name}."
+msgstr "%{name} poistettiin."
+
+#: src/window.cr:1149 src/window.cr:1151
+msgid "Uninstall failed."
+msgstr "Asennuksen poisto epäonnistui."
+
+#: src/window.cr:1159
+msgid "Choose Archive to Install"
+msgstr "Valitse asennettava arkisto"
+
+#: src/window.cr:1161
+msgid "Tar archives"
+msgstr "Tar-arkistot"
+
+#: src/window.cr:1189
+msgid "Install, update, and manage Linux tar archives cleanly in /opt."
+msgstr "Asenna, päivitä ja hallitse Linuxin tar-arkistoja siististi /opt-hakemistossa."
+
+#: src/window.cr:1212
+msgid "Backup: %{name}"
+msgstr "Varmuuskopio: %{name}"
+
+#: src/window.cr:1228
+msgid "Backup Deleted"
+msgstr "Varmuuskopio poistettu"
+
+#: src/window.cr:1229
+msgid "Expired Backups Cleaned"
+msgstr "Vanhentuneet varmuuskopiot siivottu"
+
+#: src/window.cr:1230
+msgid "Launcher Updated"
+msgstr "Käynnistin päivitetty"
+
+#: src/window.cr:1231
+msgid "Symlinks Updated"
+msgstr "Symboliset linkit päivitetty"
+
+#: src/window.cr:1288
+msgid "Could not open folder %{path}."
+msgstr "Kansiota %{path} ei voitu avata."
+
+#: src/post_install_dialog.cr:56
+msgid "Desktop & CLI Integration"
+msgstr "Työpöytä- ja CLI-integraatio"
+
+#: src/post_install_dialog.cr:82
+msgid "Skip"
+msgstr "Ohita"
+
+#: src/post_install_dialog.cr:87
+msgid "Apply"
+msgstr "Käytä"
+
+#: src/post_install_dialog.cr:121
+msgid "Make %{name} available in your application menu."
+msgstr "Lisää %{name} saataville sovellusvalikkoon."
+
+#: src/post_install_dialog.cr:126
+msgid "Replace existing application launcher"
+msgstr "Korvaa nykyinen sovelluskäynnistin"
+
+#: src/post_install_dialog.cr:127
+msgid ""
+"An existing launcher was found and will be kept unchanged unless enabled."
+msgstr ""
+"Olemassa oleva käynnistin löytyi ja se säilytetään muuttumattomana, ellei "
+"tätä oteta käyttöön."
+
+#: src/post_install_dialog.cr:130
+msgid "Install application launcher"
+msgstr "Asenna sovelluskäynnistin"
+
+#: src/post_install_dialog.cr:131
+msgid "This archive includes a .desktop launcher file."
+msgstr "Tämä arkisto sisältää .desktop-käynnistintiedoston."
+
+#: src/post_install_dialog.cr:134
+msgid "Create application launcher"
+msgstr "Luo sovelluskäynnistin"
+
+#: src/post_install_dialog.cr:135
+msgid "Generate a .desktop entry in your user applications folder."
+msgstr "Luo .desktop-merkintä käyttäjän sovelluskansioon."
+
+#: src/post_install_dialog.cr:152
+msgid "Use included .desktop file"
+msgstr "Käytä mukana tulevaa .desktop-tiedostoa"
+
+#: src/post_install_dialog.cr:160
+msgid "Included launcher file"
+msgstr "Mukana tuleva käynnistintiedosto"
+
+#: src/post_install_dialog.cr:168
+msgid "Create custom launcher instead"
+msgstr "Luo mukautettu käynnistin sen sijaan"
+
+#: src/post_install_dialog.cr:169
+msgid "Customize display name, executable, categories, and icon."
+msgstr "Mukauta näyttönimi, suoritettava tiedosto, luokat ja kuvake."
+
+#: src/post_install_dialog.cr:208
+msgid "Launcher Details"
+msgstr "Käynnistimen tiedot"
+
+#: src/post_install_dialog.cr:214
+msgid "Display Name"
+msgstr "Näyttönimi"
+
+#: src/post_install_dialog.cr:228
+msgid "Executable"
+msgstr "Suoritettava tiedosto"
+
+#: src/post_install_dialog.cr:250
+msgid "Executable Path"
+msgstr "Suoritettavan tiedoston polku"
+
+#: src/post_install_dialog.cr:270
+msgid "Window Class (StartupWMClass)"
+msgstr "Ikkunaluokka (StartupWMClass)"
+
+#: src/post_install_dialog.cr:271
+msgid "Matches running windows to this launcher icon in the taskbar and dock."
+msgstr "Yhdistää käynnissä olevat ikkunat tähän käynnistinkuvakkeeseen tehtäväpalkissa ja telakassa."
+
+#: src/post_install_dialog.cr:289
+msgid "Description (optional)"
+msgstr "Kuvaus (valinnainen)"
+
+#: src/post_install_dialog.cr:295
+msgid "Run in Terminal"
+msgstr "Suorita päätteessä"
+
+#: src/post_install_dialog.cr:307
+msgid "Categories"
+msgstr "Luokat"
+
+#: src/post_install_dialog.cr:386
+msgid "Icon"
+msgstr "Kuvake"
+
+#: src/post_install_dialog.cr:399
+msgid ""
+"Choose a detected icon below, browse, or drag & drop an image onto the "
+"preview."
+msgstr ""
+"Valitse havaittu kuvake alta, selaa tai vedä ja pudota kuva esikatselun "
+"päälle."
+
+#: src/post_install_dialog.cr:409
+msgid "Browse…"
+msgstr "Selaa…"
+
+#: src/post_install_dialog.cr:414
+msgid "Clear icon"
+msgstr "Tyhjennä kuvake"
+
+#: src/post_install_dialog.cr:460
+msgid "Command-Line Symlinks"
+msgstr "Komentorivin symboliset linkit"
+
+#: src/post_install_dialog.cr:461
+msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
+msgstr "Luo symboliset linkit hakemistoon %{dir} pääkansion tai bin/-kansion suoritettaville tiedostoille."
+
+#: src/post_install_dialog.cr:465
+msgid "No executables detected"
+msgstr "Suoritettavia tiedostoja ei havaittu"
+
+#: src/post_install_dialog.cr:466
+msgid ""
+"No executable files were found directly in the install directory or bin/."
+msgstr ""
+"Suoritettavia tiedostoja ei löytynyt suoraan asennuskansiosta tai bin/-kansiosta."
+
+#: src/post_install_dialog.cr:476
+msgid "Select all executables"
+msgstr "Valitse kaikki suoritettavat tiedostot"
+
+#: src/post_install_dialog.cr:477
+msgid "Toggle all available command-line binaries at once."
+msgstr "Valitse tai poista valinta kaikista komentoriviohjelmista kerralla."
+
+#: src/post_install_dialog.cr:491
+msgid "%{rel} — blocked by an existing file at %{link}"
+msgstr "%{rel} — olemassa oleva tiedosto kohteessa %{link} estää luonnin"
+
+#: src/post_install_dialog.cr:560
+msgid "No icon selected"
+msgstr "Kuvaketta ei ole valittu"
+
+#: src/post_install_dialog.cr:572
+msgid "Choose Icon Image"
+msgstr "Valitse kuvaketiedosto"
+
+#: src/post_install_dialog.cr:574
+msgid "Image files"
+msgstr "Kuvatiedostot"
+
+#: src/post_install_dialog.cr:686
+msgid "Integration settings applied for %{name}."
+msgstr "Integraatioasetukset otettiin käyttöön ohjelmalle %{name}."
+
+#: src/post_install_dialog.cr:691 src/post_install_dialog.cr:694
+msgid "Could not apply integration settings."
+msgstr "Integraatioasetuksia ei voitu ottaa käyttöön."
+
+#: src/post_install_dialog.cr:717
+msgid "Utility"
+msgstr "Apuohjelmat"
+
+#: src/post_install_dialog.cr:718
+msgid "Development"
+msgstr "Sovelluskehitys"
+
+#: src/post_install_dialog.cr:719
+msgid "Graphics"
+msgstr "Grafiikka"
+
+#: src/post_install_dialog.cr:720
+msgid "Network"
+msgstr "Verkko"
+
+#: src/post_install_dialog.cr:721
+msgid "Audio & Video"
+msgstr "Ääni ja video"
+
+#: src/post_install_dialog.cr:722
+msgid "Office"
+msgstr "Toimisto"
+
+#: src/post_install_dialog.cr:723
+msgid "System"
+msgstr "Järjestelmä"
+
+#: src/post_install_dialog.cr:724
+msgid "Games"
+msgstr "Pelit"
+
+#: src/post_install_dialog.cr:725
+msgid "Education"
+msgstr "Opetus"
+
+#: src/post_install_dialog.cr:726
+msgid "Science"
+msgstr "Tiede"

@@ -1,0 +1,782 @@
+# Urdu translation for Archive Installer.
+# Copyright (C) 2026 Matthäus J. N. Beyrle
+# This file is distributed under the same license as the Archive Installer package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Archive Installer 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/issues\n"
+"POT-Creation-Date: 2026-11-27 16:21+0100\n"
+"PO-Revision-Date: 2026-11-27 16:45+0100\n"
+"Last-Translator: Archive Installer Localization Team\n"
+"Language-Team: Urdu\n"
+"Language: ur\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/window.cr:130
+msgid "Unsafe archive rejected: %{reason}"
+msgstr "غیر محفوظ آرکائیو مسترد کر دیا گیا: %{reason}"
+
+#: src/window.cr:132 src/window.cr:134
+msgid "Could not open archive: %{reason}"
+msgstr "آرکائیو کھولا نہیں جا سکا: %{reason}"
+
+#: src/window.cr:208
+msgid "Main menu"
+msgstr "مرکزی مینو"
+
+#: src/window.cr:211
+msgid "Refresh"
+msgstr "تازہ کریں"
+
+#: src/window.cr:212
+msgid "Clean Up Expired Backups"
+msgstr "میعاد ختم شدہ بیک اپ صاف کریں"
+
+#: src/window.cr:213
+msgid "About Archive Installer"
+msgstr "Archive Installer کے بارے میں"
+
+#: src/window.cr:214
+msgid "Close"
+msgstr "بند کریں"
+
+#: src/window.cr:232 src/window.cr:347 src/window.cr:478 src/window.cr:494
+#: src/window.cr:509
+msgid "Install"
+msgstr "انسٹال کریں"
+
+#: src/window.cr:239 src/window.cr:707 src/window.cr:804 src/window.cr:1003
+#: src/window.cr:1224
+msgid "Installed"
+msgstr "انسٹال شدہ"
+
+#: src/window.cr:242
+msgid "Log"
+msgstr "لاگ"
+
+#: src/window.cr:281
+msgid "Drop a Linux archive here"
+msgstr "لینکس آرکائیو یہاں ڈراپ کریں"
+
+#: src/window.cr:287
+msgid ""
+"Click anywhere in this area to choose a file, or right-click an archive and "
+"select Open With Archive Installer."
+msgstr ""
+"فائل منتخب کرنے کے لیے اس حصے میں کہیں بھی کلک کریں، یا کسی آرکائیو پر دائیں "
+"کلک کر کے \"Archive Installer کے ساتھ کھولیں\" منتخب کریں۔"
+
+#: src/window.cr:298
+msgid "Choose Archive…"
+msgstr "آرکائیو منتخب کریں…"
+
+#: src/window.cr:337
+msgid ""
+"Archives are safely unpacked into %{root} with automatic timestamped backups "
+"on overwrite."
+msgstr ""
+"آرکائیوز محفوظ طریقے سے %{root} میں کھولے جاتے ہیں اور اوور رائٹ ہونے پر "
+"تاریخ کے ساتھ خودکار بیک اپ بنایا جاتا ہے۔"
+
+#: src/window.cr:376
+msgid "Archive Information"
+msgstr "آرکائیو کی معلومات"
+
+#: src/window.cr:379
+msgid "Archive"
+msgstr "آرکائیو"
+
+#: src/window.cr:385
+msgid "Format & Size"
+msgstr "فارمیٹ اور سائز"
+
+#: src/window.cr:388
+msgid "%{free} free"
+msgstr "%{free} خالی"
+
+#: src/window.cr:395
+msgid "Detected Version"
+msgstr "پتہ چلا ورژن"
+
+#: src/window.cr:401
+msgid "Archive Structure"
+msgstr "آرکائیو کی ساخت"
+
+#: src/window.cr:403
+msgid ""
+"Single top-level folder (%{dir}) — contents will be extracted cleanly into "
+"target"
+msgstr ""
+"واحد اعلیٰ سطحی فولڈر (%{dir}) — مواد صاف طریقے سے ہدف میں نکالا جائے گا"
+
+#: src/window.cr:405
+msgid "Flat archive (%{count} files) — target directory will be created"
+msgstr "سادہ آرکائیو (%{count} فائلیں) — ہدف ڈائریکٹری بنائی جائے گی"
+
+#: src/window.cr:413
+msgid "Installation Target"
+msgstr "انسٹالیشن کا ہدف"
+
+#: src/window.cr:415
+msgid "Restored your previously customized folder name for %{norm}."
+msgstr "%{norm} کے لیے آپ کا پہلے سے تخصیص کردہ فولڈر نام بحال کر دیا گیا۔"
+
+#: src/window.cr:420
+msgid "Folder Name"
+msgstr "فولڈر کا نام"
+
+#: src/window.cr:426
+msgid "Target Directory"
+msgstr "ہدف ڈائریکٹری"
+
+#: src/window.cr:432
+msgid "Action"
+msgstr "عمل"
+
+#: src/window.cr:440
+msgid "Archive Contents"
+msgstr "آرکائیو کے مندرجات"
+
+#: src/window.cr:441
+msgid "%{files} files in %{dirs} folders"
+msgstr "%{dirs} فولڈرز میں %{files} فائلیں"
+
+#: src/window.cr:445
+msgid "Included .desktop files"
+msgstr "شامل .desktop فائلیں"
+
+#: src/window.cr:452
+msgid "Detected executables"
+msgstr "دریافت شدہ قابلِ عمل فائلیں"
+
+#: src/window.cr:464
+msgid "… and %{more} more entries"
+msgstr "… اور %{more} مزید اندراجات"
+
+#: src/window.cr:474
+msgid "Back"
+msgstr "واپس"
+
+#: src/window.cr:490
+msgid "Invalid folder name"
+msgstr "فولڈر کا نام غلط ہے"
+
+#: src/window.cr:491
+msgid ""
+"Use letters, numbers, hyphens, underscores, or dots (not starting with a "
+"dot)."
+msgstr ""
+"حروف، اعداد، ہائفن، انڈرسکور یا نقطے استعمال کریں (نقطے سے شروع نہ ہو)۔"
+
+#: src/window.cr:502
+msgid "Overwrite existing installation (previous version backed up to %{bak})"
+msgstr "موجودہ انسٹالیشن کو اوور رائٹ کریں (پچھلا ورژن %{bak} میں محفوظ ہو جائے گا)"
+
+#: src/window.cr:503
+msgid "%{path} already exists — will be moved to %{bak}"
+msgstr "%{path} پہلے سے موجود ہے — %{bak} میں منتقل کر دیا جائے گا"
+
+#: src/window.cr:505
+msgid "Overwrite"
+msgstr "اوور رائٹ کریں"
+
+#: src/window.cr:507
+msgid "Fresh installation into %{path}"
+msgstr "%{path} میں نئی انسٹالیشن"
+
+#: src/window.cr:542
+msgid "Installing %{name}…"
+msgstr "%{name} انسٹال ہو رہا ہے…"
+
+#: src/window.cr:543
+msgid "Extracting archive safely and preparing target directory."
+msgstr "آرکائیو محفوظ طریقے سے نکالا جا رہا ہے اور ہدف ڈائریکٹری تیار کی جا رہی ہے۔"
+
+#: src/window.cr:557
+msgid "Installing"
+msgstr "انسٹال ہو رہا ہے"
+
+#: src/window.cr:589
+msgid "Installation failed."
+msgstr "انسٹالیشن ناکام ہو گئی۔"
+
+#: src/window.cr:591
+msgid "Installation Cancelled"
+msgstr "انسٹالیشن منسوخ کر دی گئی"
+
+#: src/window.cr:591
+msgid "Installation Failed"
+msgstr "انسٹالیشن ناکام"
+
+#: src/window.cr:593
+msgid "Back to Archive Details"
+msgstr "آرکائیو کی تفصیلات پر واپس جائیں"
+
+#: src/window.cr:609
+msgid "Updated %{name}"
+msgstr "%{name} اپ ڈیٹ ہو گیا"
+
+#: src/window.cr:609
+msgid "Installed %{name}"
+msgstr "%{name} انسٹال ہو گیا"
+
+#: src/window.cr:611
+msgid "Installed to %{path}"
+msgstr "%{path} میں انسٹال کیا گیا"
+
+#: src/window.cr:613
+msgid "Previous version backed up to %{bak}"
+msgstr "پچھلا ورژن %{bak} میں بیک اپ کیا گیا"
+
+#: src/window.cr:616
+msgid "Cleaned up %{count} expired backup(s) older than 7 days."
+msgstr "7 دن سے پرانے %{count} میعاد ختم شدہ بیک اپ صاف کر دیے گئے۔"
+
+#: src/window.cr:623
+msgid "Open Folder"
+msgstr "فولڈر کھولیں"
+
+#: src/window.cr:628
+msgid "Launcher & Symlinks"
+msgstr "لانچر اور سملنکس"
+
+#: src/window.cr:637
+msgid "Install Another"
+msgstr "ایک اور انسٹال کریں"
+
+#: src/window.cr:670
+msgid "Clean Up"
+msgstr "صاف کریں"
+
+#: src/window.cr:683
+msgid "Search installed programs by name, folder, or version…"
+msgstr "انسٹال شدہ پروگرام نام، فولڈر یا ورژن سے تلاش کریں…"
+
+#: src/window.cr:718
+msgid ""
+"%{count} backup(s) are older than 7 days and can be removed to free disk "
+"space."
+msgstr ""
+"%{count} بیک اپ 7 دن سے پرانے ہیں اور ڈسک کی جگہ خالی کرنے کے لیے ہٹائے جا "
+"سکتے ہیں۔"
+
+#: src/window.cr:728
+msgid "No Installed Programs Yet"
+msgstr "ابھی تک کوئی پروگرام انسٹال نہیں ہے"
+
+#: src/window.cr:729
+msgid ""
+"Programs you install with Archive Installer will appear here with their "
+"history and backups."
+msgstr ""
+"جو پروگرام آپ Archive Installer سے انسٹال کریں گے وہ اپنی تاریخ اور بیک اپ "
+"کے ساتھ یہاں ظاہر ہوں گے۔"
+
+#: src/window.cr:730
+msgid "Install an Archive"
+msgstr "آرکائیو انسٹال کریں"
+
+#: src/window.cr:761
+msgid "No Matching Programs"
+msgstr "کوئی مماثل پروگرام نہیں ملا"
+
+#: src/window.cr:762
+msgid "No installed programs match “%{query}”."
+msgstr "کوئی بھی انسٹال شدہ پروگرام \"%{query}\" سے میل نہیں کھاتا۔"
+
+#: src/window.cr:763
+msgid "Clear Search"
+msgstr "تلاش صاف کریں"
+
+#: src/window.cr:773
+msgid "Installed Programs"
+msgstr "انسٹال شدہ پروگرام"
+
+#: src/window.cr:774
+msgid ""
+"Click a program to view its history, manage backups, or configure launchers "
+"and symlinks."
+msgstr ""
+"کسی پروگرام کی تاریخ دیکھنے، بیک اپ منظم کرنے یا لانچر اور سملنکس ترتیب دینے "
+"کے لیے اس پر کلک کریں۔"
+
+#: src/window.cr:798
+msgid "Missing"
+msgstr "غائب"
+
+#: src/window.cr:801
+msgid "%{count} backup(s)"
+msgstr "%{count} بیک اپ"
+
+#: src/window.cr:843
+msgid "Overview"
+msgstr "جائزہ"
+
+#: src/window.cr:846
+msgid "Installation Folder"
+msgstr "انسٹالیشن فولڈر"
+
+#: src/window.cr:847
+msgid "%{path} (removed externally)"
+msgstr "%{path} (بیرونی طور پر ہٹا دیا گیا)"
+
+#: src/window.cr:851
+msgid "Open folder"
+msgstr "فولڈر کھولیں"
+
+#: src/window.cr:861
+msgid "Current Version"
+msgstr "موجودہ ورژن"
+
+#: src/window.cr:867
+msgid "Last Installed Archive"
+msgstr "آخری انسٹال شدہ آرکائیو"
+
+#: src/window.cr:872
+msgid "Installed / Updated"
+msgstr "انسٹال / اپ ڈیٹ شدہ"
+
+#: src/window.cr:877 src/post_install_dialog.cr:120
+msgid "Application Launcher"
+msgstr "ایپلیکیشن لانچر"
+
+#: src/window.cr:879
+msgid "Not configured"
+msgstr "ترتیب نہیں دی گئی"
+
+#: src/window.cr:883
+msgid "CLI Symlinks"
+msgstr "CLI سملنکس"
+
+#: src/window.cr:884
+msgid "None"
+msgstr "کوئی نہیں"
+
+#: src/window.cr:891
+msgid "Actions"
+msgstr "اعمال"
+
+#: src/window.cr:896
+msgid "Configure Launcher & Symlinks"
+msgstr "لانچر اور سملنکس ترتیب دیں"
+
+#: src/window.cr:897
+msgid "Edit the desktop shortcut or toggle command-line symlinks."
+msgstr "ڈیسک ٹاپ شارٹ کٹ میں ترمیم کریں یا کمانڈ لائن سملنکس کو فعال/غیر فعال کریں۔"
+
+#: src/window.cr:907
+msgid "Uninstall %{name}"
+msgstr "%{name} ان انسٹال کریں"
+
+#: src/window.cr:908
+msgid "Remove installation folder, backups, desktop launcher, and symlinks."
+msgstr "انسٹالیشن فولڈر، بیک اپ، ڈیسک ٹاپ لانچر اور سملنکس ہٹائیں۔"
+
+#: src/window.cr:919 src/window.cr:1007
+msgid "Backups"
+msgstr "بیک اپس"
+
+#: src/window.cr:920
+msgid ""
+"Backups older than 7 days are cleaned up automatically during installations."
+msgstr ""
+"7 دن سے پرانے بیک اپ انسٹالیشن کے دوران خودکار طور پر صاف ہو جاتے ہیں۔"
+
+#: src/window.cr:924
+msgid "No backups stored"
+msgstr "کوئی بیک اپ محفوظ نہیں"
+
+#: src/window.cr:925
+msgid ""
+"A timestamped backup will be created automatically the next time this "
+"program is overwritten."
+msgstr ""
+"اگلی بار جب یہ پروگرام اوور رائٹ ہو گا تو تاریخ کے ساتھ خودکار بیک اپ بنایا "
+"جائے گا۔"
+
+#: src/window.cr:931
+msgid "Older than 7 days"
+msgstr "7 دن سے پرانا"
+
+#: src/window.cr:931
+msgid "Created %{date}"
+msgstr "%{date} کو بنایا گیا"
+
+#: src/window.cr:936
+msgid "Restore this backup (Rollback)"
+msgstr "اس بیک اپ کو بحال کریں (رول بیک)"
+
+#: src/window.cr:943
+msgid "Delete backup"
+msgstr "بیک اپ حذف کریں"
+
+#: src/window.cr:956
+msgid "Program History"
+msgstr "پروگرام کی تاریخ"
+
+#: src/window.cr:959
+msgid "No history entries"
+msgstr "تاریخ کا کوئی اندراج نہیں"
+
+#: src/window.cr:997
+msgid "Filter log by program, archive, or path…"
+msgstr "پروگرام، آرکائیو یا راستے کے لحاظ سے لاگ فلٹر کریں…"
+
+#: src/window.cr:1002
+msgid "All Events"
+msgstr "تمام واقعات"
+
+#: src/window.cr:1004 src/window.cr:1225
+msgid "Overwritten"
+msgstr "اوور رائٹ شدہ"
+
+#: src/window.cr:1005 src/window.cr:1226
+msgid "Rolled Back"
+msgstr "رول بیک کیا گیا"
+
+#: src/window.cr:1006 src/window.cr:1227
+msgid "Uninstalled"
+msgstr "ان انسٹال شدہ"
+
+#: src/window.cr:1008
+msgid "Integration"
+msgstr "انضمام"
+
+#: src/window.cr:1058
+msgid "No Log Entries"
+msgstr "کوئی لاگ اندراج نہیں"
+
+#: src/window.cr:1059
+msgid ""
+"All installations, updates, rollbacks, and removals will be logged here."
+msgstr ""
+"تمام انسٹالیشنز، اپ ڈیٹس، رول بیکس اور حذف کرنے کے اعمال یہاں درج ہوں گے۔"
+
+#: src/window.cr:1059
+msgid "No log entries match your filter."
+msgstr "آپ کے فلٹر سے کوئی لاگ اندراج میل نہیں کھاتا۔"
+
+#: src/window.cr:1065
+msgid "Activity Log"
+msgstr "سرگرمی کا لاگ"
+
+#: src/window.cr:1076
+msgid "Restore Backup?"
+msgstr "بیک اپ بحال کریں؟"
+
+#: src/window.cr:1077
+msgid ""
+"Restore %{bak} to %{target}? The current version will be kept as a new "
+"backup."
+msgstr ""
+"کیا %{bak} کو %{target} میں بحال کیا جائے؟ موجودہ ورژن نئے بیک اپ کے طور پر "
+"محفوظ رکھا جائے گا۔"
+
+#: src/window.cr:1079 src/window.cr:1135
+msgid "Cancel"
+msgstr "منسوخ کریں"
+
+#: src/window.cr:1080
+msgid "Restore Backup"
+msgstr "بیک اپ بحال کریں"
+
+#: src/window.cr:1089
+msgid "Restored backup %{bak} for %{name}."
+msgstr "%{name} کے لیے بیک اپ %{bak} بحال کر دیا گیا۔"
+
+#: src/window.cr:1091 src/window.cr:1105 src/window.cr:1124 src/window.cr:1149
+#: src/post_install_dialog.cr:689
+msgid "Authorization was cancelled."
+msgstr "اجازت منسوخ کر دی گئی۔"
+
+#: src/window.cr:1091 src/window.cr:1093
+msgid "Rollback failed."
+msgstr "رول بیک ناکام ہو گیا۔"
+
+#: src/window.cr:1103
+msgid "Deleted backup %{bak}."
+msgstr "بیک اپ %{bak} حذف کر دیا گیا۔"
+
+#: src/window.cr:1105 src/window.cr:1107
+msgid "Could not delete backup."
+msgstr "بیک اپ حذف نہیں کیا جا سکا۔"
+
+#: src/window.cr:1115
+msgid "No backups older than 7 days found."
+msgstr "7 دن سے پرانا کوئی بیک اپ نہیں ملا۔"
+
+#: src/window.cr:1122
+msgid "Removed %{count} expired backup(s)."
+msgstr "%{count} میعاد ختم شدہ بیک اپ ہٹا دیے گئے۔"
+
+#: src/window.cr:1124 src/window.cr:1126
+msgid "Cleanup failed."
+msgstr "صفائی ناکام ہو گئی۔"
+
+#: src/window.cr:1132
+msgid "Uninstall %{name}?"
+msgstr "کیا %{name} ان انسٹال کریں؟"
+
+#: src/window.cr:1133
+msgid ""
+"This removes %{path}, all associated backups, desktop launcher, and managed "
+"symlinks."
+msgstr ""
+"اس سے %{path}، تمام متعلقہ بیک اپ، ڈیسک ٹاپ لانچر اور منظم سملنکس ہٹا دیے "
+"جائیں گے۔"
+
+#: src/window.cr:1136
+msgid "Uninstall"
+msgstr "ان انسٹال کریں"
+
+#: src/window.cr:1147
+msgid "Uninstalled %{name}."
+msgstr "%{name} ان انسٹال کر دیا گیا۔"
+
+#: src/window.cr:1149 src/window.cr:1151
+msgid "Uninstall failed."
+msgstr "ان انسٹالیشن ناکام ہو گئی۔"
+
+#: src/window.cr:1159
+msgid "Choose Archive to Install"
+msgstr "انسٹال کرنے کے لیے آرکائیو منتخب کریں"
+
+#: src/window.cr:1161
+msgid "Tar archives"
+msgstr "Tar آرکائیوز"
+
+#: src/window.cr:1189
+msgid "Install, update, and manage Linux tar archives cleanly in /opt."
+msgstr "لینکس tar آرکائیوز کو صاف طریقے سے /opt میں انسٹال، اپ ڈیٹ اور منظم کریں۔"
+
+#: src/window.cr:1212
+msgid "Backup: %{name}"
+msgstr "بیک اپ: %{name}"
+
+#: src/window.cr:1228
+msgid "Backup Deleted"
+msgstr "بیک اپ حذف ہوا"
+
+#: src/window.cr:1229
+msgid "Expired Backups Cleaned"
+msgstr "میعاد ختم شدہ بیک اپ صاف ہوئے"
+
+#: src/window.cr:1230
+msgid "Launcher Updated"
+msgstr "لانچر اپ ڈیٹ ہوا"
+
+#: src/window.cr:1231
+msgid "Symlinks Updated"
+msgstr "سملنکس اپ ڈیٹ ہوئے"
+
+#: src/window.cr:1288
+msgid "Could not open folder %{path}."
+msgstr "فولڈر %{path} کھولا نہیں جا سکا۔"
+
+#: src/post_install_dialog.cr:56
+msgid "Desktop & CLI Integration"
+msgstr "ڈیسک ٹاپ اور CLI انضمام"
+
+#: src/post_install_dialog.cr:82
+msgid "Skip"
+msgstr "چھوڑ دیں"
+
+#: src/post_install_dialog.cr:87
+msgid "Apply"
+msgstr "لاگو کریں"
+
+#: src/post_install_dialog.cr:121
+msgid "Make %{name} available in your application menu."
+msgstr "%{name} کو اپنے ایپلیکیشن مینو میں دستیاب بنائیں۔"
+
+#: src/post_install_dialog.cr:126
+msgid "Replace existing application launcher"
+msgstr "موجودہ ایپلیکیشن لانچر تبدیل کریں"
+
+#: src/post_install_dialog.cr:127
+msgid ""
+"An existing launcher was found and will be kept unchanged unless enabled."
+msgstr ""
+"ایک موجودہ لانچر ملا ہے اور جب تک اسے فعال نہ کیا جائے وہ جوں کا توں رہے گا۔"
+
+#: src/post_install_dialog.cr:130
+msgid "Install application launcher"
+msgstr "ایپلیکیشن لانچر انسٹال کریں"
+
+#: src/post_install_dialog.cr:131
+msgid "This archive includes a .desktop launcher file."
+msgstr "اس آرکائیو میں ایک .desktop لانچر فائل شامل ہے۔"
+
+#: src/post_install_dialog.cr:134
+msgid "Create application launcher"
+msgstr "ایپلیکیشن لانچر بنائیں"
+
+#: src/post_install_dialog.cr:135
+msgid "Generate a .desktop entry in your user applications folder."
+msgstr "اپنے صارف کے ایپلیکیشنز فولڈر میں ایک .desktop اندراج بنائیں۔"
+
+#: src/post_install_dialog.cr:152
+msgid "Use included .desktop file"
+msgstr "شامل .desktop فائل استعمال کریں"
+
+#: src/post_install_dialog.cr:160
+msgid "Included launcher file"
+msgstr "شامل لانچر فائل"
+
+#: src/post_install_dialog.cr:168
+msgid "Create custom launcher instead"
+msgstr "اس کے بجائے حسبِ منشا لانچر بنائیں"
+
+#: src/post_install_dialog.cr:169
+msgid "Customize display name, executable, categories, and icon."
+msgstr "ڈسپلے نام، قابلِ عمل فائل، زمرے اور آئیکن حسبِ منشا بنائیں۔"
+
+#: src/post_install_dialog.cr:208
+msgid "Launcher Details"
+msgstr "لانچر کی تفصیلات"
+
+#: src/post_install_dialog.cr:214
+msgid "Display Name"
+msgstr "ڈسپلے نام"
+
+#: src/post_install_dialog.cr:228
+msgid "Executable"
+msgstr "قابلِ عمل فائل"
+
+#: src/post_install_dialog.cr:250
+msgid "Executable Path"
+msgstr "قابلِ عمل فائل کا راستہ"
+
+#: src/post_install_dialog.cr:270
+msgid "Window Class (StartupWMClass)"
+msgstr "ونڈو کلاس (StartupWMClass)"
+
+#: src/post_install_dialog.cr:271
+msgid "Matches running windows to this launcher icon in the taskbar and dock."
+msgstr "ٹاسک بار اور ڈاک میں چلتی ہوئی ونڈوز کو اس لانچر آئیکن سے ملاتا ہے۔"
+
+#: src/post_install_dialog.cr:289
+msgid "Description (optional)"
+msgstr "تفصیل (اختیاری)"
+
+#: src/post_install_dialog.cr:295
+msgid "Run in Terminal"
+msgstr "ٹرمینل میں چلائیں"
+
+#: src/post_install_dialog.cr:307
+msgid "Categories"
+msgstr "زمرے"
+
+#: src/post_install_dialog.cr:386
+msgid "Icon"
+msgstr "آئیکن"
+
+#: src/post_install_dialog.cr:399
+msgid ""
+"Choose a detected icon below, browse, or drag & drop an image onto the "
+"preview."
+msgstr ""
+"نیچے سے کوئی دریافت شدہ آئیکن منتخب کریں، براؤز کریں، یا پیش نظارہ پر کوئی "
+"تصویر کھینچ کر چھوڑیں۔"
+
+#: src/post_install_dialog.cr:409
+msgid "Browse…"
+msgstr "براؤز کریں…"
+
+#: src/post_install_dialog.cr:414
+msgid "Clear icon"
+msgstr "آئیکن صاف کریں"
+
+#: src/post_install_dialog.cr:460
+msgid "Command-Line Symlinks"
+msgstr "کمانڈ لائن سملنکس"
+
+#: src/post_install_dialog.cr:461
+msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
+msgstr "مرکزی فولڈر یا bin/ میں موجود قابلِ عمل فائلوں کے لیے %{dir} میں سملنکس بنائیں۔"
+
+#: src/post_install_dialog.cr:465
+msgid "No executables detected"
+msgstr "کوئی قابلِ عمل فائل نہیں ملی"
+
+#: src/post_install_dialog.cr:466
+msgid ""
+"No executable files were found directly in the install directory or bin/."
+msgstr ""
+"انسٹال ڈائریکٹری یا bin/ میں براہِ راست کوئی قابلِ عمل فائل نہیں ملی۔"
+
+#: src/post_install_dialog.cr:476
+msgid "Select all executables"
+msgstr "تمام قابلِ عمل فائلیں منتخب کریں"
+
+#: src/post_install_dialog.cr:477
+msgid "Toggle all available command-line binaries at once."
+msgstr "دستیاب تمام کمانڈ لائن بائنریز کو ایک ساتھ فعال یا غیر فعال کریں۔"
+
+#: src/post_install_dialog.cr:491
+msgid "%{rel} — blocked by an existing file at %{link}"
+msgstr "%{rel} — %{link} پر موجود فائل کی وجہ سے مسدود ہے"
+
+#: src/post_install_dialog.cr:560
+msgid "No icon selected"
+msgstr "کوئی آئیکن منتخب نہیں کیا گیا"
+
+#: src/post_install_dialog.cr:572
+msgid "Choose Icon Image"
+msgstr "آئیکن تصویر منتخب کریں"
+
+#: src/post_install_dialog.cr:574
+msgid "Image files"
+msgstr "تصویری فائلیں"
+
+#: src/post_install_dialog.cr:686
+msgid "Integration settings applied for %{name}."
+msgstr "%{name} کے لیے انضمام کی ترتیبات لاگو کر دی گئیں۔"
+
+#: src/post_install_dialog.cr:691 src/post_install_dialog.cr:694
+msgid "Could not apply integration settings."
+msgstr "انضمام کی ترتیبات لاگو نہیں کی جا سکیں۔"
+
+#: src/post_install_dialog.cr:717
+msgid "Utility"
+msgstr "یوٹیلیٹی"
+
+#: src/post_install_dialog.cr:718
+msgid "Development"
+msgstr "ڈویلپمنٹ"
+
+#: src/post_install_dialog.cr:719
+msgid "Graphics"
+msgstr "گرافکس"
+
+#: src/post_install_dialog.cr:720
+msgid "Network"
+msgstr "نیٹ ورک"
+
+#: src/post_install_dialog.cr:721
+msgid "Audio & Video"
+msgstr "آڈیو اور ویڈیو"
+
+#: src/post_install_dialog.cr:722
+msgid "Office"
+msgstr "آفس"
+
+#: src/post_install_dialog.cr:723
+msgid "System"
+msgstr "سسٹم"
+
+#: src/post_install_dialog.cr:724
+msgid "Games"
+msgstr "گیمز"
+
+#: src/post_install_dialog.cr:725
+msgid "Education"
+msgstr "تعلیم"
+
+#: src/post_install_dialog.cr:726
+msgid "Science"
+msgstr "سائنس"
