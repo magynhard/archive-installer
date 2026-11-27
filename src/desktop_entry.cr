@@ -1,4 +1,5 @@
 require "file_utils"
+require "json"
 require "./archive_inspector"
 require "./normalizer"
 
@@ -10,7 +11,8 @@ module ArchiveInstaller
     exec_line : String,
     icon : String,
     categories : Array(String),
-    terminal : Bool
+    terminal : Bool,
+    startup_wm_class : String = ""
 
   record DesktopEntryConfig,
     display_name : String,
@@ -19,6 +21,7 @@ module ArchiveInstaller
     categories : Array(String),
     comment : String = "",
     terminal : Bool = false,
+    startup_wm_class : String? = nil,
     included_desktop_source : String? = nil
 
   class DesktopEntryManager
@@ -130,10 +133,51 @@ module ArchiveInstaller
         exec_line: fields["Exec"]? || "",
         icon: fields["Icon"]? || "",
         categories: cats,
-        terminal: fields["Terminal"]?.try(&.downcase) == "true"
+        terminal: fields["Terminal"]?.try(&.downcase) == "true",
+        startup_wm_class: fields["StartupWMClass"]? || ""
       )
     rescue
       nil
+    end
+
+    def detect_startup_wm_class(
+      install_dir : String,
+      exec_path : String? = nil,
+      folder_name : String = "",
+      included_desktop : ParsedDesktopFile? = nil,
+    ) : String?
+      if included_desktop && !included_desktop.startup_wm_class.strip.empty?
+        return included_desktop.startup_wm_class.strip
+      end
+
+      find_included_desktop_files(install_dir).each do |desktop|
+        return desktop.startup_wm_class.strip unless desktop.startup_wm_class.strip.empty?
+      end
+
+      # Electron / VS Code-based apps (e.g. Antigravity IDE, VS Code, Cursor)
+      if wm = read_json_field(File.join(install_dir, "resources", "app", "product.json"), {"applicationName", "linuxIconName", "nameShort"})
+        return wm
+      end
+      if wm = read_json_field(File.join(install_dir, "resources", "app", "package.json"), {"name", "productName"})
+        return wm
+      end
+      if wm = read_json_field(File.join(install_dir, "package.json"), {"name", "productName"})
+        return wm
+      end
+
+      if exec_path && !exec_path.strip.empty?
+        cmd = exec_path.strip.split(/\s+/, 2).first.strip('"').strip('\'')
+        base = File.basename(cmd)
+        {".sh", ".bin", ".AppImage", ".appimage", ".py", ".run"}.each do |ext|
+          if base.ends_with?(ext) && base.size > ext.size
+            base = base[0, base.size - ext.size]
+            break
+          end
+        end
+        return base unless base.empty?
+      end
+
+      folder_name.strip.empty? ? nil : folder_name.strip
     end
 
     def install_included_desktop(
@@ -148,11 +192,13 @@ module ArchiveInstaller
 
       rewritten_exec = rewrite_exec_line(parsed.exec_line, install_dir, fallback_exec)
       rewritten_icon = rewrite_icon_value(parsed.icon, install_dir, fallback_icon)
+      wm_class = detect_startup_wm_class(install_dir, rewritten_exec, folder_name, parsed)
 
       lines = [] of String
       in_entry = false
       wrote_exec = false
       wrote_icon = false
+      wrote_wm_class = false
 
       File.each_line(source_desktop_path) do |raw_line|
         stripped = raw_line.strip
@@ -160,6 +206,7 @@ module ArchiveInstaller
           if in_entry
             lines << "Exec=#{rewritten_exec}" if !wrote_exec && !rewritten_exec.empty?
             lines << "Icon=#{rewritten_icon}" if !wrote_icon && rewritten_icon && !rewritten_icon.empty?
+            lines << "StartupWMClass=#{sanitize_desktop_value(wm_class)}" if !wrote_wm_class && wm_class && !wm_class.empty?
           end
           in_entry = (stripped == "[Desktop Entry]")
           lines << raw_line
@@ -178,6 +225,8 @@ module ArchiveInstaller
               wrote_icon = true
               next
             end
+          elsif key == "StartupWMClass"
+            wrote_wm_class = true
           elsif key == "TryExec"
             next
           end
@@ -189,6 +238,7 @@ module ArchiveInstaller
       if in_entry
         lines << "Exec=#{rewritten_exec}" if !wrote_exec && !rewritten_exec.empty?
         lines << "Icon=#{rewritten_icon}" if !wrote_icon && rewritten_icon && !rewritten_icon.empty?
+        lines << "StartupWMClass=#{sanitize_desktop_value(wm_class)}" if !wrote_wm_class && wm_class && !wm_class.empty?
       end
 
       write_desktop_file(folder_name, lines.join("\n") + "\n")
@@ -199,6 +249,8 @@ module ArchiveInstaller
       exec_value = quote_exec_path(config.exec_path)
       cats = config.categories.reject(&.empty?)
       cats = ["Utility"] if cats.empty?
+      wm_class = config.startup_wm_class.try(&.strip)
+      wm_class = detect_startup_wm_class(install_dir, config.exec_path, folder_name) if wm_class.nil? || wm_class.empty?
 
       content = String.build do |io|
         io << "[Desktop Entry]\n"
@@ -214,6 +266,9 @@ module ArchiveInstaller
         io << "Terminal=" << (config.terminal ? "true" : "false") << "\n"
         io << "Categories=" << cats.join(";") << ";\n"
         io << "StartupNotify=true\n"
+        if wm_class && !wm_class.empty?
+          io << "StartupWMClass=" << sanitize_desktop_value(wm_class) << "\n"
+        end
       end
 
       write_desktop_file(folder_name, content)
@@ -222,6 +277,7 @@ module ArchiveInstaller
     def remove_desktop_entry(path : String?) : Nil
       return unless path && File.file?(path)
       File.delete(path)
+      refresh_desktop_database
     end
 
     def resolve_icon_for_install(folder_name : String, install_dir : String, icon_path : String?) : String?
@@ -251,7 +307,28 @@ module ArchiveInstaller
       target = desktop_file_path_for(folder_name)
       File.write(target, content)
       File.chmod(target, 0o644)
+      refresh_desktop_database
       target
+    end
+
+    private def refresh_desktop_database : Nil
+      return unless updater = Process.find_executable("update-desktop-database")
+      SubprocessOutput.run([updater, "-q", @applications_dir], {"LC_ALL" => "C", "LANG" => "C"})
+    rescue
+      nil
+    end
+
+    private def read_json_field(path : String, keys : Tuple) : String?
+      return nil unless File.file?(path)
+      parsed = JSON.parse(File.read(path))
+      keys.each do |key|
+        if val = parsed[key]?.try(&.as_s?).try(&.strip)
+          return val unless val.empty?
+        end
+      end
+      nil
+    rescue
+      nil
     end
 
     private def rewrite_exec_line(exec_line : String, install_dir : String, fallback_exec : String?) : String

@@ -95,8 +95,17 @@ module ArchiveInstaller
       desired_links.keys.sort
     end
 
+    INTERNAL_HELPER_BINARIES = Set{
+      "chrome-sandbox",
+      "chrome_crashpad_handler",
+      "crashpad_handler",
+      "nacl_helper",
+      "nacl_helper_bootstrap",
+    }
+
     private def skip_file?(filename : String) : Bool
       lower = filename.downcase
+      return true if INTERNAL_HELPER_BINARIES.includes?(lower)
       return true if lower.includes?(".so.") || lower.ends_with?(".so")
       ext = File.extname(lower)
       !ext.empty? && ArchiveInspector::SKIP_EXEC_EXTS.includes?(ext)

@@ -135,6 +135,7 @@ app.window_factory = -> do
         # Verify desktop file and symlinks created
         desktop_file = File.join(apps_dir, "archive-installer-sample-custom.desktop")
         check(File.file?(desktop_file), "custom .desktop launcher created")
+        check(File.read(desktop_file).includes?("StartupWMClass="), "custom .desktop launcher includes StartupWMClass")
         check(File.symlink?(File.join(bin_dir, "sampleapp")), "bin/sampleapp symlink created")
         check(File.symlink?(File.join(bin_dir, "sample-cli")), "sample-cli symlink created")
 
@@ -165,8 +166,15 @@ app.window_factory = -> do
       when 7
         app_row = descendants(window).select(Adw::ActionRow).find { |r| r.name == "installed-app-sample-custom" }
         if app_row
+          search = descendants(window).select(Gtk::SearchEntry).find { |s| s.name == "installed-search-entry" }.not_nil!
+          search.text = "nonexistent-app-xyz"
+          check(descendants(window).select(Adw::ActionRow).none? { |r| r.name == "installed-app-sample-custom" }, "installed search filters out non-matching apps")
+          search.text = "sample"
+          filtered_row = descendants(window).select(Adw::ActionRow).find { |r| r.name == "installed-app-sample-custom" }
+          check(!filtered_row.nil?, "installed search matches program by name")
+          search.text = ""
           screenshot(window, "archive-installer-installed")
-          app_row.activate
+          descendants(window).select(Adw::ActionRow).find { |r| r.name == "installed-app-sample-custom" }.not_nil!.activate
           phase = 8
         end
       when 8

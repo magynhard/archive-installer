@@ -75,6 +75,8 @@ module ArchiveInstaller
     @install_nav = Adw::NavigationView.new
     @installed_nav = Adw::NavigationView.new
     @installed_banner = Adw::Banner.new("")
+    @installed_search = Gtk::SearchEntry.new
+    @installed_search_clamp = Adw::Clamp.new
     @installed_list_box = Gtk::Box.new(:vertical, 18)
     @log_list_box = Gtk::Box.new(:vertical, 12)
     @log_search = Gtk::SearchEntry.new
@@ -168,6 +170,19 @@ module ArchiveInstaller
       cleanup_action = Gio::SimpleAction.new("cleanup-backups", nil)
       cleanup_action.activate_signal.connect { run_expired_backup_cleanup }
       add_action(cleanup_action)
+
+      search_action = Gio::SimpleAction.new("search", nil)
+      search_action.activate_signal.connect do
+        case @view_stack.visible_child_name
+        when "installed"
+          @installed_nav.pop_to_tag("installed-list")
+          @installed_search.grab_focus if @installed_search_clamp.visible?
+        when "log"
+          @log_search.grab_focus
+        end
+      end
+      add_action(search_action)
+      app.set_accels_for_action("win.search", ["<Primary>f"])
 
       about_action = Gio::SimpleAction.new("about", nil)
       about_action.activate_signal.connect { show_about_dialog }
@@ -657,13 +672,30 @@ module ArchiveInstaller
       @installed_banner.button_clicked_signal.connect { run_expired_backup_cleanup }
       outer.append(@installed_banner)
 
+      search_box = Gtk::Box.new(:horizontal, 10)
+      search_box.margin_top = 14
+      search_box.margin_bottom = 6
+      search_box.margin_start = 20
+      search_box.margin_end = 20
+
+      @installed_search.name = "installed-search-entry"
+      @installed_search.hexpand = true
+      @installed_search.placeholder_text = translate("Search installed programs by name, folder, or version…")
+      @installed_search.changed_signal.connect { refresh_installed_view }
+      search_box.append(@installed_search)
+
+      @installed_search_clamp.maximum_size = 760
+      @installed_search_clamp.child = search_box
+      @installed_search_clamp.visible = false
+      outer.append(@installed_search_clamp)
+
       scroll = Gtk::ScrolledWindow.new
       scroll.hscrollbar_policy = :never
       scroll.vexpand = true
 
       clamp = Adw::Clamp.new
       clamp.maximum_size = 760
-      clamp.margin_top = 20
+      clamp.margin_top = 12
       clamp.margin_bottom = 28
       clamp.margin_start = 20
       clamp.margin_end = 20
@@ -688,6 +720,8 @@ module ArchiveInstaller
       end
 
       apps = @store.apps
+      @installed_search_clamp.visible = !apps.empty?
+
       if apps.empty?
         empty = Adw::StatusPage.new
         empty.icon_name = "archive-installer-installed-symbolic"
@@ -703,11 +737,43 @@ module ArchiveInstaller
         return
       end
 
+      query = @installed_search.text.strip.downcase
+      filtered = if query.empty?
+                   apps
+                 else
+                   apps.select do |rec|
+                     haystack = [
+                       rec.display_name,
+                       rec.folder_name,
+                       rec.normalized_name,
+                       rec.target_path,
+                       rec.current_version,
+                       rec.last_archive,
+                       rec.symlinks.join(" "),
+                     ].compact.join(" ").downcase
+                     haystack.includes?(query)
+                   end
+                 end
+
+      if filtered.empty?
+        no_match = Adw::StatusPage.new
+        no_match.icon_name = "archive-installer-installed-symbolic"
+        no_match.title = translate("No Matching Programs")
+        no_match.description = translate("No installed programs match “%{query}”.", query: @installed_search.text.strip)
+        clear_btn = Gtk::Button.new(label: translate("Clear Search"))
+        clear_btn.add_css_class("pill")
+        clear_btn.halign = :center
+        clear_btn.clicked_signal.connect { @installed_search.text = "" }
+        no_match.child = clear_btn
+        @installed_list_box.append(no_match)
+        return
+      end
+
       group = Adw::PreferencesGroup.new
       group.title = translate("Installed Programs")
       group.description = translate("Click a program to view its history, manage backups, or configure launchers and symlinks.")
 
-      apps.each do |rec|
+      filtered.each do |rec|
         exists = Dir.exists?(rec.target_path)
         backups = installer.list_backups(rec.folder_name)
 
@@ -929,7 +995,7 @@ module ArchiveInstaller
 
       @log_search.hexpand = true
       @log_search.placeholder_text = translate("Filter log by program, archive, or path…")
-      @log_search.search_changed_signal.connect { refresh_log_view }
+      @log_search.changed_signal.connect { refresh_log_view }
       controls.append(@log_search)
 
       filter_labels = [

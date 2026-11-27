@@ -2,6 +2,7 @@
 <gresources>
   <gresource prefix="/de/magynhard/ArchiveInstaller">
     <file>icons/de.magynhard.ArchiveInstaller.svg</file>
+    <file alias="icons/scalable/apps/de.magynhard.ArchiveInstaller.svg">icons/de.magynhard.ArchiveInstaller.svg</file>
     <file alias="icons/scalable/actions/archive-installer-install-symbolic.svg">icons/archive-installer-install-symbolic.svg</file>
     <file alias="icons/scalable/actions/archive-installer-installed-symbolic.svg">icons/archive-installer-installed-symbolic.svg</file>
     <file alias="icons/scalable/actions/archive-installer-log-symbolic.svg">icons/archive-installer-log-symbolic.svg</file>

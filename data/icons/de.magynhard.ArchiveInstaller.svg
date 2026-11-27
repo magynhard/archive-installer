@@ -1,28 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <title>Archive Installer</title>
+  <desc>Ein Archivpaket mit Reißverschluss und einem Installationspfeil.</desc>
   <defs>
-    <linearGradient id="box-body" x1="0" y1="0" x2="0" y2="1">
-      <stop stop-color="#e5a50a"/>
-      <stop offset="1" stop-color="#c64600"/>
+    <linearGradient id="box" x1="0" y1="30" x2="0" y2="113" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e9b96e"/>
+      <stop offset="1" stop-color="#c17d36"/>
     </linearGradient>
-    <linearGradient id="box-top" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#f8e45c"/>
-      <stop offset="1" stop-color="#f5c211"/>
+    <linearGradient id="lid" x1="0" y1="17" x2="0" y2="53" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f8d69a"/>
+      <stop offset="1" stop-color="#dfa35a"/>
     </linearGradient>
-    <linearGradient id="badge" x1="0" y1="0" x2="0" y2="1">
-      <stop stop-color="#3584e4"/>
+    <linearGradient id="badge" x1="0" y1="72" x2="0" y2="118" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#62a0ea"/>
       <stop offset="1" stop-color="#1a5fb4"/>
     </linearGradient>
   </defs>
-  <rect x="16" y="42" width="96" height="72" rx="10" fill="#865e3c"/>
-  <rect x="16" y="36" width="96" height="72" rx="10" fill="url(#box-body)"/>
-  <path d="M26 20h76l10 18H16z" fill="url(#box-top)"/>
-  <rect x="56" y="20" width="16" height="40" rx="2" fill="#f6f5f4" opacity="0.9"/>
-  <path d="M58 26h12v4H58zm0 8h12v4H58zm0 8h12v4H58z" fill="#9a9996"/>
-  <rect x="26" y="84" width="32" height="14" rx="4" fill="#f6f5f4" opacity="0.88"/>
-  <path d="M31 91h22" stroke="#5e5c64" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="94" cy="92" r="24" fill="#1c71d8" opacity="0.22"/>
-  <circle cx="94" cy="90" r="22" fill="url(#badge)"/>
-  <path d="M94 78v18m-9-8l9 9 9-9" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M84 102h20" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- The offset silhouettes give the icon the shallow depth of GNOME app icons. -->
+  <path d="M17 43h94v59a11 11 0 0 1-11 11H28a11 11 0 0 1-11-11z" fill="#8f5526"/>
+  <path d="M17 39h94v59a11 11 0 0 1-11 11H28a11 11 0 0 1-11-11z" fill="url(#box)"/>
+  <path d="M17 42h94v8H17z" fill="#9a602f" opacity=".3"/>
+  <path d="M17 34 28 19a8 8 0 0 1 6-3h60a8 8 0 0 1 6 3l11 15v9H17z" fill="#a96b32"/>
+  <path d="M17 32 28 17a8 8 0 0 1 6-3h60a8 8 0 0 1 6 3l11 15v7H17z" fill="url(#lid)"/>
+  <path d="M18 32h92" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>
+  <!-- A chunky zipper makes the package read as an archive at small sizes. -->
+  <path d="M57 14h14v48H57z" fill="#9a602f" opacity=".55"/>
+  <path d="M59 14h10v45H59z" fill="#f9e6bd"/>
+  <path d="M59 20h5v4h-5zm5 7h5v4h-5zm-5 7h5v4h-5zm5 7h5v4h-5zm-5 7h5v4h-5z" fill="#a96b32"/>
+  <rect x="56" y="54" width="16" height="19" rx="4" fill="#8f5526"/>
+  <rect x="56" y="52" width="16" height="18" rx="4" fill="#deddda"/>
+  <rect x="61" y="56" width="6" height="8" rx="2" fill="#77767b"/>
+  <!-- Install badge. -->
+  <circle cx="92" cy="92" r="27" fill="#613583" opacity=".18"/>
+  <circle cx="92" cy="90" r="25" fill="#1a5fb4"/>
+  <circle cx="92" cy="87" r="25" fill="url(#badge)"/>
+  <path d="M92 73v19m-8-7 8 8 8-8M81 100h22" fill="none" stroke="#174b88" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" opacity=".4" transform="translate(0 2)"/>
+  <path d="M92 73v19m-8-7 8 8 8-8M81 100h22" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
 </svg>

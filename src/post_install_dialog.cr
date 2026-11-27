@@ -30,6 +30,8 @@ module ArchiveInstaller
     @exec_combo : Adw::ComboRow? = nil
     @exec_manual_entry : Adw::EntryRow? = nil
     @comment_entry : Adw::EntryRow? = nil
+    @wm_class_entry : Adw::EntryRow? = nil
+    @wm_class_edited = false
     @terminal_switch : Adw::SwitchRow? = nil
     @category_buttons = {} of String => Gtk::ToggleButton
     @selected_icon_path : String? = nil
@@ -214,25 +216,76 @@ module ArchiveInstaller
       @name_entry = name_entry
       form.add(name_entry)
 
+      detected_wm = @desktop_manager.detect_startup_wm_class(
+        @record.target_path,
+        nil,
+        @record.folder_name,
+        existing_parsed
+      )
+
       if !@executables.empty?
-        exec_combo = Adw::ComboRow.new
+        exec_combo = Adw::ComboRow.new(use_markup: false)
         exec_combo.title = translate("Executable")
         exec_labels = @executables.map(&.relative_path)
         exec_combo.model = Gtk::StringList.new(exec_labels)
-        # Prefer executable matching folder name if present
-        preferred_idx = @executables.index { |e| e.name.downcase == @record.folder_name.downcase } || 0
+
+        # Prefer existing launcher binary, then exact/prefix match on folder or WM class
+        existing_exec_base = existing_parsed.try do |p|
+          cmd = p.exec_line.strip.split(/\s+/, 2).first?.try(&.strip('"').strip('\''))
+          cmd && !cmd.empty? ? File.basename(cmd).downcase : nil
+        end
+        folder_lc = @record.folder_name.downcase
+        wm_lc = detected_wm.try(&.downcase)
+
+        preferred_idx = (existing_exec_base ? @executables.index { |e| e.name.downcase == existing_exec_base } : nil) ||
+                        @executables.index { |e| e.name.downcase == folder_lc } ||
+                        (wm_lc ? @executables.index { |e| e.name.downcase == wm_lc } : nil) ||
+                        @executables.index { |e| folder_lc.starts_with?(e.name.downcase) } ||
+                        0
         exec_combo.selected = preferred_idx.to_u32
         @exec_combo = exec_combo
         form.add(exec_combo)
       else
-        manual = Adw::EntryRow.new
+        manual = Adw::EntryRow.new(use_markup: false)
         manual.title = translate("Executable Path")
         manual.text = File.join(@record.target_path, @record.folder_name)
         @exec_manual_entry = manual
         form.add(manual)
       end
 
-      comment_entry = Adw::EntryRow.new
+      initial_exec = if combo = @exec_combo
+                       (@executables[combo.selected.to_i]? || @executables.first).full_path
+                     else
+                       @exec_manual_entry.try(&.text)
+                     end
+      initial_wm = @desktop_manager.detect_startup_wm_class(
+        @record.target_path,
+        initial_exec,
+        @record.folder_name,
+        existing_parsed
+      ) || ""
+
+      wm_class_entry = Adw::EntryRow.new(use_markup: false)
+      wm_class_entry.name = "desktop-wm-class-entry"
+      wm_class_entry.title = translate("Window Class (StartupWMClass)")
+      wm_class_entry.tooltip_text = translate("Matches running windows to this launcher icon in the taskbar and dock.")
+      wm_class_entry.text = initial_wm
+      @wm_class_entry = wm_class_entry
+      wm_class_entry.changed_signal.connect do
+        @wm_class_edited = true
+      end
+      if combo = @exec_combo
+        combo.notify_signal["selected"].connect do
+          next if @wm_class_edited
+          selected_exec = (@executables[combo.selected.to_i]? || @executables.first).full_path
+          updated_wm = @desktop_manager.detect_startup_wm_class(@record.target_path, selected_exec, @record.folder_name, existing_parsed) || ""
+          wm_class_entry.text = updated_wm
+          @wm_class_edited = false
+        end
+      end
+      form.add(wm_class_entry)
+
+      comment_entry = Adw::EntryRow.new(use_markup: false)
       comment_entry.title = translate("Description (optional)")
       comment_entry.text = existing_parsed ? existing_parsed.comment : ""
       @comment_entry = comment_entry
@@ -577,6 +630,8 @@ module ArchiveInstaller
                         @exec_manual_entry.try(&.text.strip) || File.join(@record.target_path, @record.folder_name)
                       end
           comment = @comment_entry.try(&.text.strip) || ""
+          wm_class = @wm_class_entry.try(&.text.strip)
+          wm_class = nil if wm_class && wm_class.empty?
           terminal = @terminal_switch.try(&.active?) || false
           cats = @category_buttons.compact_map { |cat, btn| btn.active? ? cat : nil }
           cats = ["Utility"] if cats.empty?
@@ -587,7 +642,8 @@ module ArchiveInstaller
             icon_path: @selected_icon_path,
             categories: cats,
             comment: comment,
-            terminal: terminal
+            terminal: terminal,
+            startup_wm_class: wm_class
           )
           desktop_path = @desktop_manager.create_desktop_entry(@record.folder_name, @record.target_path, config)
           parsed_new = @desktop_manager.parse_desktop_file(desktop_path)
