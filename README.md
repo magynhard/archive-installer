@@ -4,7 +4,22 @@
 
 # Archive Installer
 
+[![GitHub Release](https://img.shields.io/github/v/release/magynhard/archive-installer.cr?style=plastic&color=blue&label=GitHub&logo=github)](https://github.com/magynhard/archive-installer.cr/releases)
+[![Crystal](https://img.shields.io/badge/_-Crystal-Sub?style=plastic&color=gray&logo=crystal&logoColor=white)](https://crystal-lang.org/)
+[![GTK](https://img.shields.io/badge/_-GTK4-Sub?style=plastic&color=gray&logo=gtk&logoColor=green)](https://www.gtk.org/)
+[![libadwaita](https://img.shields.io/badge/_-libadwaita-Sub?style=plastic&color=gray&logo=gnome&logoColor=white)](https://gnome.pages.gitlab.gnome.org/libadwaita/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-gold.svg?style=plastic&logo=mit)](LICENSE)
+
 A native GTK4 and libadwaita application for cleanly installing, updating, and managing standalone Linux tar releases in `/opt`.
+
+## Download and install
+
+**[Download the latest release](https://github.com/magynhard/archive-installer.cr/releases/latest)** to install a standalone package:
+
+- **AppImage (`x86_64`):** Download the `.AppImage` file, make it executable (`chmod +x Archive_Installer-*.AppImage`), and launch it. Requires glibc 2.39 or newer.
+- **Standalone Flatpak (`x86_64` and `aarch64`):** Download the `.flatpak` file and install it via your software manager or `flatpak install --user Archive_Installer-*.flatpak`. Requires Flatpak 1.17+ and the GNOME 51 runtime from Flathub.
+
+Each release asset ships with a separate `.sha256` checksum file.
 
 ## Features
 

@@ -79,6 +79,27 @@ class PackagingTests(unittest.TestCase):
         self.assertNotRegex(hook, r"(?m)^export (GTK_THEME|GDK_BACKEND)=")
         self.assertIn("GIO_MODULE_DIR", hook)
 
+    def test_release_upload_waits_for_both_read_only_builds(self):
+        import yaml
+
+        workflow = yaml.load((ROOT / ".github/workflows/linux-packages.yml").read_text(), Loader=yaml.BaseLoader)
+        self.assertEqual(workflow["permissions"]["contents"], "read")
+        upload = workflow["jobs"]["release-assets"]
+        self.assertEqual(upload["if"], "github.event_name == 'release'")
+        self.assertEqual(upload["permissions"]["contents"], "write")
+        self.assertCountEqual(upload["needs"], ["appimage", "flatpak"])
+        self.assertEqual(workflow["on"]["release"]["types"], ["published"])
+        flatpak = workflow["jobs"]["flatpak"]
+        self.assertCountEqual(
+            flatpak["strategy"]["matrix"]["include"],
+            [
+                {"arch": "x86_64", "runner": "ubuntu-24.04"},
+                {"arch": "aarch64", "runner": "ubuntu-24.04-arm"},
+            ],
+        )
+        self.assertIn("Archive_Installer-${version}-x86_64.AppImage", upload["steps"][-1]["run"])
+        self.assertIn("Archive_Installer-${version}-aarch64.flatpak.sha256", upload["steps"][-1]["run"])
+
 
 if __name__ == "__main__":
     unittest.main()
