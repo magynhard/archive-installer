@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/magynhard/linux-gz-installer.cr/"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
 "POT-Creation-Date: 2026-11-27 16:08+0100\n"
 "PO-Revision-Date: 2026-11-27 15:15+0100\n"

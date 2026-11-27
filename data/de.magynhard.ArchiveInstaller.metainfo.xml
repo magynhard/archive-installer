@@ -22,9 +22,9 @@
   <provides>
     <binary>archive-installer</binary>
   </provides>
-  <url type="homepage">https://github.com/magynhard/linux-gz-installer.cr</url>
-  <url type="bugtracker">https://github.com/magynhard/linux-gz-installer.cr/issues</url>
-  <url type="vcs-browser">https://github.com/magynhard/linux-gz-installer.cr</url>
+  <url type="homepage">https://github.com/magynhard/archive-installer.cr</url>
+  <url type="bugtracker">https://github.com/magynhard/archive-installer.cr/issues</url>
+  <url type="vcs-browser">https://github.com/magynhard/archive-installer.cr</url>
   <content_rating type="oars-1.1" />
   <branding>
     <color type="primary" scheme_preference="light">#f5c211</color>

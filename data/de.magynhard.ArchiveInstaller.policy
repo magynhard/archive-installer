@@ -4,7 +4,7 @@
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
   <vendor>Matthäus J. N. Beyrle</vendor>
-  <vendor_url>https://github.com/magynhard/linux-gz-installer.cr</vendor_url>
+  <vendor_url>https://github.com/magynhard/archive-installer.cr</vendor_url>
   <action id="de.magynhard.ArchiveInstaller.manage-opt">
     <description>Manage software installations in /opt</description>
     <description xml:lang="de">Software-Installationen in /opt verwalten</description>

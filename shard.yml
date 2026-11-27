@@ -4,7 +4,7 @@ authors:
   - "Matthäus J. N. Beyrle <archive-installer.github.com@mail.magynhard.de>"
 license: MIT
 description: A native GTK4 archive installer for managing Linux tar releases in /opt
-repository: https://github.com/magynhard/linux-gz-installer.cr
+repository: https://github.com/magynhard/archive-installer.cr
 crystal: ">= 1.21.0"
 
 targets:

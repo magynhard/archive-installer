@@ -1184,8 +1184,8 @@ module ArchiveInstaller
       about.developer_name = AUTHOR
       about.copyright = "© 2026 #{AUTHOR}"
       about.license_type = Gtk::License::MitX11
-      about.website = "https://github.com/magynhard/linux-gz-installer.cr"
-      about.issue_url = "https://github.com/magynhard/linux-gz-installer.cr/issues"
+      about.website = "https://github.com/magynhard/archive-installer.cr"
+      about.issue_url = "https://github.com/magynhard/archive-installer.cr/issues"
       about.comments = translate("Install, update, and manage Linux tar archives cleanly in /opt.")
       about.present(self)
     end

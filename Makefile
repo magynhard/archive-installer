@@ -40,7 +40,7 @@ po/%/LC_MESSAGES/$(APP_ID).mo: po/%/LC_MESSAGES/$(APP_ID).po
 	msgfmt --check --check-format $< -o $@
 
 generate_locales:
-	xgettext --from-code=UTF-8 --language=C --keyword=translate --package-name="Archive Installer" --msgid-bugs-address="https://github.com/magynhard/linux-gz-installer.cr/issues" --copyright-holder="Matthäus J. N. Beyrle" --files-from=po/POTFILES -o po/$(APP_ID).pot
+	xgettext --from-code=UTF-8 --language=C --keyword=translate --package-name="Archive Installer" --msgid-bugs-address="https://github.com/magynhard/archive-installer.cr/issues" --copyright-holder="Matthäus J. N. Beyrle" --files-from=po/POTFILES -o po/$(APP_ID).pot
 	@for lang in $(LANGUAGES); do \
 		msgmerge --update --backup=none --no-fuzzy-matching "po/$$lang/LC_MESSAGES/$(APP_ID).po" "po/$(APP_ID).pot" || exit $$?; \
 	done
