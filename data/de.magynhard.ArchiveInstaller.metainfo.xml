@@ -198,6 +198,149 @@
     <color type="primary" scheme_preference="light">#f5c211</color>
     <color type="primary" scheme_preference="dark">#1a5fb4</color>
   </branding>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Drag-and-drop archive installation view in Archive Installer</caption>
+      <caption xml:lang="de">Drag-and-Drop-Installationsansicht in Archive Installer</caption>
+      <caption xml:lang="fr">Vue d’installation par glisser-déposer dans Archive Installer</caption>
+      <caption xml:lang="es">Vista de instalación por arrastrar y soltar en Archive Installer</caption>
+      <caption xml:lang="zh_CN">Archive Installer 中的拖放归档安装视图</caption>
+      <caption xml:lang="ru">Окно установки архивов перетаскиванием в Archive Installer</caption>
+      <caption xml:lang="it">Vista di installazione con trascinamento in Archive Installer</caption>
+      <caption xml:lang="pl">Widok instalacji archiwów metodą przeciągnij i upuść w Archive Installer</caption>
+      <caption xml:lang="ko">Archive Installer의 드래그 앤 드롭 아카이브 설치 화면</caption>
+      <caption xml:lang="ja">Archive Installer のドラッグ＆ドロップによるアーカイブインストール画面</caption>
+      <caption xml:lang="pt">Vista de instalação de arquivos por arrastar e largar no Archive Installer</caption>
+      <caption xml:lang="pt_BR">Tela de instalação de arquivos por arrastar e soltar no Archive Installer</caption>
+      <caption xml:lang="nl">Installatieweergave met slepen en neerzetten in Archive Installer</caption>
+      <caption xml:lang="tr">Archive Installer’da sürükle-bırak arşiv kurulum görünümü</caption>
+      <caption xml:lang="uk">Вікно встановлення архівів перетягуванням в Archive Installer</caption>
+      <caption xml:lang="cs">Zobrazení instalace archivů přetažením v Archive Installer</caption>
+      <caption xml:lang="sv">Installationsvy med dra-och-släpp i Archive Installer</caption>
+      <caption xml:lang="fi">Vedä ja pudota -arkistojen asennusnäkymä Archive Installerissa</caption>
+      <caption xml:lang="da">Træk-og-slip-installationsvisning i Archive Installer</caption>
+      <caption xml:lang="nb">Dra-og-slipp-installasjonsvisning i Archive Installer</caption>
+      <caption xml:lang="hu">Húzd és ejtsd archívumtelepítő nézet az Archive Installerben</caption>
+      <caption xml:lang="ro">Vizualizare de instalare prin glisare și fixare în Archive Installer</caption>
+      <caption xml:lang="el">Προβολή εγκατάστασης αρχείων με μεταφορά και απόθεση στο Archive Installer</caption>
+      <caption xml:lang="id">Tampilan pemasangan arsip seret dan lepas di Archive Installer</caption>
+      <caption xml:lang="vi">Giao diện cài đặt gói lưu trữ bằng kéo thả trong Archive Installer</caption>
+      <caption xml:lang="th">มุมมองการติดตั้งไฟล์เก็บถาวรแบบลากและวางใน Archive Installer</caption>
+      <caption xml:lang="zh_TW">Archive Installer 中的拖放封存檔安裝檢視</caption>
+      <caption xml:lang="ar">واجهة تثبيت الأرشيفات بالسحب والإفلات في Archive Installer</caption>
+      <caption xml:lang="he">תצוגת התקנת ארכיונים בגרירה ושחרור ב־Archive Installer</caption>
+      <caption xml:lang="hi">Archive Installer में ड्रैग-एंड-ड्रॉप आर्काइव इंस्टॉलेशन दृश्य</caption>
+      <caption xml:lang="hr">Prikaz instalacije arhiva povlačenjem i ispuštanjem u aplikaciji Archive Installer</caption>
+      <caption xml:lang="et">Lohistamisega arhiivide paigaldamise vaade rakenduses Archive Installer</caption>
+      <caption xml:lang="is">Draga-og-sleppa uppsetningarsýn í Archive Installer</caption>
+      <caption xml:lang="lt">Archyvų diegimo vilkimo ir numetimo rodinys „Archive Installer“</caption>
+      <caption xml:lang="lv">Arhīvu instalēšanas skats ar vilkšanu un nomešanu programmā Archive Installer</caption>
+      <caption xml:lang="ga">Amharc suiteála cartlann trí tharraingt is scaoileadh in Archive Installer</caption>
+      <caption xml:lang="sk">Zobrazenie inštalácie archívov potiahnutím a pustením v Archive Installer</caption>
+      <caption xml:lang="ms">Paparan pemasangan arkib seret dan lepas dalam Archive Installer</caption>
+      <caption xml:lang="bg">Изглед за инсталиране на архиви чрез плъзгане и пускане в Archive Installer</caption>
+      <caption xml:lang="sr">Приказ инсталације архива превлачењем у апликацији Archive Installer</caption>
+      <caption xml:lang="fa">نمای نصب بایگانی با کشیدن و رها کردن در Archive Installer</caption>
+      <caption xml:lang="bn">Archive Installer-এ ড্র্যাগ-অ্যান্ড-ড্রপ আর্কাইভ ইনস্টলেশন ভিউ</caption>
+      <caption xml:lang="ur">Archive Installer میں ڈریگ اینڈ ڈراپ آرکائیو انسٹالیشن منظر</caption>
+      <caption xml:lang="ta">Archive Installer-இல் இழுத்து விடும் காப்பக நிறுவல் காட்சி</caption>
+      <image type="source" width="900" height="700">https://raw.githubusercontent.com/magynhard/archive-installer.cr/master/doc/screenshot.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Searchable list of installed programs in Archive Installer</caption>
+      <caption xml:lang="de">Durchsuchbare Übersicht installierter Programme in Archive Installer</caption>
+      <caption xml:lang="fr">Liste consultable des programmes installés dans Archive Installer</caption>
+      <caption xml:lang="es">Lista con búsqueda de programas instalados en Archive Installer</caption>
+      <caption xml:lang="zh_CN">Archive Installer 中可搜索的已安装程序列表</caption>
+      <caption xml:lang="ru">Список установленных программ с поиском в Archive Installer</caption>
+      <caption xml:lang="it">Elenco ricercabile dei programmi installati in Archive Installer</caption>
+      <caption xml:lang="pl">Przeszukiwalna lista zainstalowanych programów w Archive Installer</caption>
+      <caption xml:lang="ko">Archive Installer의 검색 가능한 설치된 프로그램 목록</caption>
+      <caption xml:lang="ja">Archive Installer の検索可能なインストール済みプログラム一覧</caption>
+      <caption xml:lang="pt">Lista pesquisável de programas instalados no Archive Installer</caption>
+      <caption xml:lang="pt_BR">Lista pesquisável de programas instalados no Archive Installer</caption>
+      <caption xml:lang="nl">Doorzoekbare lijst van geïnstalleerde programma’s in Archive Installer</caption>
+      <caption xml:lang="tr">Archive Installer’da aranabilir kurulu programlar listesi</caption>
+      <caption xml:lang="uk">Список установлених програм із пошуком в Archive Installer</caption>
+      <caption xml:lang="cs">Prohledávatelný seznam nainstalovaných programů v Archive Installer</caption>
+      <caption xml:lang="sv">Sökbar lista över installerade program i Archive Installer</caption>
+      <caption xml:lang="fi">Haettavissa oleva luettelo asennetuista ohjelmista Archive Installerissa</caption>
+      <caption xml:lang="da">Søgbar liste over installerede programmer i Archive Installer</caption>
+      <caption xml:lang="nb">Søkbar liste over installerte programmer i Archive Installer</caption>
+      <caption xml:lang="hu">Kereshető lista a telepített programokról az Archive Installerben</caption>
+      <caption xml:lang="ro">Listă cu căutare a programelor instalate în Archive Installer</caption>
+      <caption xml:lang="el">Αναζητήσιμη λίστα εγκατεστημένων προγραμμάτων στο Archive Installer</caption>
+      <caption xml:lang="id">Daftar program terpasang yang dapat dicari di Archive Installer</caption>
+      <caption xml:lang="vi">Danh sách chương trình đã cài đặt có hỗ trợ tìm kiếm trong Archive Installer</caption>
+      <caption xml:lang="th">รายการโปรแกรมที่ติดตั้งแล้วซึ่งค้นหาได้ใน Archive Installer</caption>
+      <caption xml:lang="zh_TW">Archive Installer 中可搜尋的已安裝程式清單</caption>
+      <caption xml:lang="ar">قائمة قابلة للبحث للبرامج المثبتة في Archive Installer</caption>
+      <caption xml:lang="he">רשימת תוכנות מותקנות עם חיפוש ב־Archive Installer</caption>
+      <caption xml:lang="hi">Archive Installer में इंस्टॉल किए गए प्रोग्रामों की खोजने योग्य सूची</caption>
+      <caption xml:lang="hr">Pretraživ popis instaliranih programa u aplikaciji Archive Installer</caption>
+      <caption xml:lang="et">Otsitav paigaldatud programmide loend rakenduses Archive Installer</caption>
+      <caption xml:lang="is">Leitanlegur listi yfir uppsett forrit í Archive Installer</caption>
+      <caption xml:lang="lt">Ieškomas įdiegtų programų sąrašas „Archive Installer“</caption>
+      <caption xml:lang="lv">Meklējams instalēto programmu saraksts programmā Archive Installer</caption>
+      <caption xml:lang="ga">Liosta inchuardaithe de chláir shuiteáilte in Archive Installer</caption>
+      <caption xml:lang="sk">Prehľadávateľný zoznam nainštalovaných programov v Archive Installer</caption>
+      <caption xml:lang="ms">Senarai program terpasang yang boleh dicari dalam Archive Installer</caption>
+      <caption xml:lang="bg">Списък с търсене на инсталираните програми в Archive Installer</caption>
+      <caption xml:lang="sr">Претражива листа инсталираних програма у апликацији Archive Installer</caption>
+      <caption xml:lang="fa">فهرست قابل جستجوی برنامه‌های نصب‌شده در Archive Installer</caption>
+      <caption xml:lang="bn">Archive Installer-এ ইনস্টল করা প্রোগ্রামগুলোর অনুসন্ধানযোগ্য তালিকা</caption>
+      <caption xml:lang="ur">Archive Installer میں انسٹال شدہ پروگراموں کی قابلِ تلاش فہرست</caption>
+      <caption xml:lang="ta">Archive Installer-இல் நிறுவப்பட்ட நிரல்களின் தேடக்கூடிய பட்டியல்</caption>
+      <image type="source" width="900" height="700">https://raw.githubusercontent.com/magynhard/archive-installer.cr/master/doc/screenshot-installed.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Searchable and filterable activity log in Archive Installer</caption>
+      <caption xml:lang="de">Durchsuchbares und filterbares Aktivitätsprotokoll in Archive Installer</caption>
+      <caption xml:lang="fr">Journal d’activité consultable et filtrable dans Archive Installer</caption>
+      <caption xml:lang="es">Registro de actividad con búsqueda y filtros en Archive Installer</caption>
+      <caption xml:lang="zh_CN">Archive Installer 中可搜索和筛选的活动日志</caption>
+      <caption xml:lang="ru">Журнал действий с поиском и фильтрацией в Archive Installer</caption>
+      <caption xml:lang="it">Registro attività ricercabile e filtrabile in Archive Installer</caption>
+      <caption xml:lang="pl">Przeszukiwalny i filtrowalny dziennik aktywności w Archive Installer</caption>
+      <caption xml:lang="ko">Archive Installer의 검색 및 필터링 가능한 활동 로그</caption>
+      <caption xml:lang="ja">Archive Installer の検索・絞り込み可能なアクティビティログ</caption>
+      <caption xml:lang="pt">Registo de atividade pesquisável e filtrável no Archive Installer</caption>
+      <caption xml:lang="pt_BR">Registro de atividades pesquisável e filtrável no Archive Installer</caption>
+      <caption xml:lang="nl">Doorzoekbaar en filterbaar activiteitenlogboek in Archive Installer</caption>
+      <caption xml:lang="tr">Archive Installer’da aranabilir ve filtrelenebilir etkinlik günlüğü</caption>
+      <caption xml:lang="uk">Журнал дій із пошуком і фільтрацією в Archive Installer</caption>
+      <caption xml:lang="cs">Prohledávatelný a filtrovatelný protokol aktivit v Archive Installer</caption>
+      <caption xml:lang="sv">Sökbar och filtrerbar aktivitetslogg i Archive Installer</caption>
+      <caption xml:lang="fi">Haettavissa ja suodatettavissa oleva toimintaloki Archive Installerissa</caption>
+      <caption xml:lang="da">Søgbar og filtrerbar aktivitetslog i Archive Installer</caption>
+      <caption xml:lang="nb">Søkbar og filtrerbar aktivitetslogg i Archive Installer</caption>
+      <caption xml:lang="hu">Kereshető és szűrhető tevékenységnapló az Archive Installerben</caption>
+      <caption xml:lang="ro">Jurnal de activitate cu căutare și filtrare în Archive Installer</caption>
+      <caption xml:lang="el">Αναζητήσιμο και φιλτραρίσιμο αρχείο καταγραφής δραστηριότητας στο Archive Installer</caption>
+      <caption xml:lang="id">Log aktivitas yang dapat dicari dan difilter di Archive Installer</caption>
+      <caption xml:lang="vi">Nhật ký hoạt động có thể tìm kiếm và lọc trong Archive Installer</caption>
+      <caption xml:lang="th">บันทึกกิจกรรมที่ค้นหาและกรองได้ใน Archive Installer</caption>
+      <caption xml:lang="zh_TW">Archive Installer 中可搜尋與篩選的活動紀錄</caption>
+      <caption xml:lang="ar">سجل أنشطة قابل للبحث والتصفية في Archive Installer</caption>
+      <caption xml:lang="he">יומן פעילות עם חיפוש וסינון ב־Archive Installer</caption>
+      <caption xml:lang="hi">Archive Installer में खोजने और फ़िल्टर करने योग्य गतिविधि लॉग</caption>
+      <caption xml:lang="hr">Pretraživ i filtrirajući zapisnik aktivnosti u aplikaciji Archive Installer</caption>
+      <caption xml:lang="et">Otsitav ja filtreeritav tegevuslogi rakenduses Archive Installer</caption>
+      <caption xml:lang="is">Leitanleg og síanleg virkniskrá í Archive Installer</caption>
+      <caption xml:lang="lt">Ieškomas ir filtruojamas veiklos žurnalas „Archive Installer“</caption>
+      <caption xml:lang="lv">Meklējams un filtrējams darbību žurnāls programmā Archive Installer</caption>
+      <caption xml:lang="ga">Loga gníomhaíochta inchuardaithe agus in-scagtha in Archive Installer</caption>
+      <caption xml:lang="sk">Prehľadávateľný a filtrovateľný denník aktivít v Archive Installer</caption>
+      <caption xml:lang="ms">Log aktiviti yang boleh dicari dan ditapis dalam Archive Installer</caption>
+      <caption xml:lang="bg">Дневник на активността с търсене и филтриране в Archive Installer</caption>
+      <caption xml:lang="sr">Претражив дневник активности са филтрирањем у апликацији Archive Installer</caption>
+      <caption xml:lang="fa">گزارش فعالیت قابل جستجو و فیلتر در Archive Installer</caption>
+      <caption xml:lang="bn">Archive Installer-এ অনুসন্ধান ও ফিল্টারযোগ্য অ্যাক্টিভিটি লগ</caption>
+      <caption xml:lang="ur">Archive Installer میں تلاش اور فلٹر کے قابل سرگرمی لاگ</caption>
+      <caption xml:lang="ta">Archive Installer-இல் தேடவும் வடிகட்டவும் கூடிய செயல்பாட்டுப் பதிவு</caption>
+      <image type="source" width="900" height="700">https://raw.githubusercontent.com/magynhard/archive-installer.cr/master/doc/screenshot-log.png</image>
+    </screenshot>
+  </screenshots>
   <releases>
     <release version="0.1.2" date="2026-11-28">
       <description>

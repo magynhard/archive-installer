@@ -12,6 +12,8 @@
 
 A native GTK4 and libadwaita application for cleanly installing, updating, and managing standalone Linux tar releases in `/opt`.
 
+![Archive Installer showing the archive drag-and-drop install view](doc/screenshot.png)
+
 ## Download and install
 
 ### Install Flatpak from the signed repository
