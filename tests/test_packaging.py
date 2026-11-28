@@ -99,6 +99,33 @@ class PackagingTests(unittest.TestCase):
         )
         self.assertIn("Archive_Installer-${version}-x86_64.AppImage", upload["steps"][-1]["run"])
         self.assertIn("Archive_Installer-${version}-aarch64.flatpak.sha256", upload["steps"][-1]["run"])
+        self.assertIn("ostree-${{ matrix.arch }}", str(flatpak["steps"]))
+        self.assertEqual(workflow["jobs"]["flatpak-repository-test"]["needs"], ["flatpak"])
+        self.assertIn("appstream2/$arch", str(workflow["jobs"]["flatpak-repository-test"]["steps"]))
+        patterns = [step.get("with", {}).get("pattern") for step in upload["steps"]]
+        self.assertIn("appimage-*", patterns)
+        self.assertIn("flatpak-*", patterns)
+        self.assertNotIn("ostree-*", patterns)
+        publish = workflow["jobs"]["flatpak-publish"]
+        images = [
+            workflow["jobs"][name]["container"]["image"]
+            for name in ("flatpak", "flatpak-repository-test", "flatpak-publish")
+        ]
+        self.assertEqual(len(set(images)), 1)
+        self.assertRegex(images[0], r"@sha256:[a-f0-9]{64}$")
+        self.assertIn("vars.FLATPAK_PUBLISH_ENABLED == 'true'", publish["if"])
+        self.assertIn("github.event.release.prerelease == false", publish["if"])
+        self.assertEqual(publish["environment"], "flatpak-production")
+        self.assertCountEqual(publish["needs"], ["flatpak-repository-test", "release-assets"])
+        self.assertEqual(publish["concurrency"]["cancel-in-progress"], "false")
+        sign = next(step for step in publish["steps"] if step.get("name") == "Sign release repository")
+        deploy = next(step for step in publish["steps"] if step.get("name") == "Stage and activate release")
+        self.assertIn("FLATPAK_SIGNING_KEY", str(sign["env"]))
+        self.assertNotIn("FTPS_PASSWORD", str(sign["env"]))
+        self.assertIn("FTPS_PASSWORD", str(deploy["env"]))
+        self.assertNotIn("FLATPAK_SIGNING_KEY", str(deploy["env"]))
+        self.assertIn("check-flatpak-release.py", deploy["run"])
+        self.assertIn("current-flatpak-index.py", deploy["run"])
 
 
 if __name__ == "__main__":

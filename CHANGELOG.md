@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 - 2026-11-28
+
+- Add signed Flatpak update repository (`.flatpakref`) publishing under `/archive-installer/` for automatic updates via GNOME Software and `flatpak update`.
+- Keep AppImage and standalone Flatpak bundles available as direct GitHub release downloads.
+
 ## 0.1.0 - 2026-11-27
 
 - Add drag-and-drop, file chooser, and file manager "Open With" installation for `.tar.gz`, `.tgz`, `.tar.xz`, `.txz`, `.tar.zst`, `.tzst`, `.tar.bz2`, `.tbz2`, `.tbz`, and `.tar` archives into `/opt`.

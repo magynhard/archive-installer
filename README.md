@@ -14,12 +14,36 @@ A native GTK4 and libadwaita application for cleanly installing, updating, and m
 
 ## Download and install
 
-**[Download the latest release](https://github.com/magynhard/archive-installer.cr/releases/latest)** to install a standalone package:
+### Install Flatpak from the signed repository
+
+Available for x86_64 and ARM64. Both methods below let you receive updates
+through a compatible software manager (such as GNOME Software) or `flatpak update`,
+without downloading each release manually.
+
+The Flatpak requires Flatpak 1.17 or newer and the GNOME 51 runtime from Flathub.
+After installation, open **Archive Installer** from your applications menu or via
+**Open With** on any supported tar archive.
+
+#### Using a software manager
+
+1. Right-click the [Archive Installer `.flatpakref` link](https://flatpak.magynhard.de/archive-installer/de.magynhard.ArchiveInstaller.flatpakref)
+   and choose **Save Link As…**.
+2. Double-click the saved file in your file manager and select **Install**.
+
+#### Using the terminal
+
+```sh
+flatpak install --user --from https://flatpak.magynhard.de/archive-installer/de.magynhard.ArchiveInstaller.flatpakref
+```
+
+### Install standalone packages
+
+**[Download the latest release](https://github.com/magynhard/archive-installer.cr/releases/latest)** to install a standalone package. These packages do not receive automatic updates from the signed repository:
 
 - **AppImage (`x86_64`):** Download the `.AppImage` file, make it executable (`chmod +x Archive_Installer-*.AppImage`), and launch it. Requires glibc 2.39 or newer.
 - **Standalone Flatpak (`x86_64` and `aarch64`):** Download the `.flatpak` file and install it via your software manager or `flatpak install --user Archive_Installer-*.flatpak`. Requires Flatpak 1.17+ and the GNOME 51 runtime from Flathub.
 
-Each release asset ships with a separate `.sha256` checksum file.
+Each standalone package ships with a separate `.sha256` checksum file.
 
 ## Features
 

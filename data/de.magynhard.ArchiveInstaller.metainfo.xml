@@ -199,6 +199,12 @@
     <color type="primary" scheme_preference="dark">#1a5fb4</color>
   </branding>
   <releases>
+    <release version="0.1.1" date="2026-11-28">
+      <description>
+        <p>Add a signed Flatpak repository (.flatpakref) for automatic updates through GNOME Software and flatpak update, alongside direct AppImage and standalone Flatpak downloads.</p>
+        <p xml:lang="de">Signiertes Flatpak-Repository (.flatpakref) für automatische Updates über GNOME Software und flatpak update hinzugefügt – zusätzlich zu direkten AppImage- und Standalone-Flatpak-Downloads.</p>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-11-27">
       <description>
         <p>Initial release with drag-and-drop and Open With archive installation into /opt, folder name normalization with custom path mappings, atomic staging and timestamped backups with automatic 7-day cleanup, post-install desktop launcher and symlink configuration, installed program management with rollback, and a full activity log.</p>
