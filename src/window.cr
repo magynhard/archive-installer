@@ -18,7 +18,7 @@ module ArchiveInstaller
         border: 2px dashed alpha(@borders, 0.9);
         border-radius: 16px;
         background-color: alpha(@card_bg_color, 0.55);
-        padding: 40px 28px;
+        padding: 32px 28px;
         transition: background-color 150ms ease, border-color 150ms ease;
       }
       .drop-zone:hover,
@@ -258,22 +258,41 @@ module ArchiveInstaller
 
       clamp = Adw::Clamp.new
       clamp.maximum_size = 640
-      clamp.margin_top = 36
-      clamp.margin_bottom = 36
+      clamp.margin_top = 0
+      clamp.margin_bottom = 0
       clamp.margin_start = 24
       clamp.margin_end = 24
+      clamp.vexpand = true
+      clamp.valign = :fill
 
-      outer = Gtk::Box.new(:vertical, 20)
-      outer.valign = :center
+      outer = Gtk::Box.new(:vertical, 0)
+      outer.valign = :fill
       outer.vexpand = true
+
+      logo_slot = Gtk::Box.new(:vertical, 0)
+      logo_slot.vexpand = true
+      logo_slot.valign = :fill
+
+      app_logo = Gtk::Image.new_from_icon_name(APP_ID)
+      app_logo.name = "app-logo"
+      app_logo.pixel_size = 84
+      app_logo.halign = :center
+      app_logo.valign = :center
+      app_logo.vexpand = true
+      app_logo.margin_top = 16
+      app_logo.margin_bottom = 16
+      app_logo.add_css_class("icon-dropshadow")
+      logo_slot.append(app_logo)
+      outer.append(logo_slot)
 
       drop_box = Gtk::Box.new(:vertical, 14)
       drop_box.name = "archive-drop-zone"
       drop_box.add_css_class("drop-zone")
       drop_box.halign = :fill
       drop_box.valign = :center
+      drop_box.vexpand = false
 
-      icon = Gtk::Image.new_from_icon_name("archive-installer-archive-symbolic")
+      icon = Gtk::Image.new_from_icon_name("archive-installer-drop-symbolic")
       icon.pixel_size = 64
       icon.add_css_class("dim-label")
       drop_box.append(icon)
@@ -334,12 +353,19 @@ module ArchiveInstaller
 
       outer.append(drop_box)
 
+      bottom_slot = Gtk::Box.new(:vertical, 0)
+      bottom_slot.vexpand = true
+      bottom_slot.valign = :fill
+
       hint = Gtk::Label.new(translate("Archives are safely unpacked into %{root} with automatic timestamped backups on overwrite.", root: @installer.not_nil!.opt_root))
-      hint.add_css_class("caption")
       hint.add_css_class("dim-label")
       hint.wrap = true
       hint.justify = :center
-      outer.append(hint)
+      hint.valign = :start
+      hint.margin_top = 18
+      hint.margin_bottom = 16
+      bottom_slot.append(hint)
+      outer.append(bottom_slot)
 
       clamp.child = outer
       scroll.child = clamp

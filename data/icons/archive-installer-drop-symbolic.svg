@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 32 32">
+  <g fill="#2e3436">
+    <!-- Floating file card being dropped -->
+    <path fill-rule="evenodd" d="M12 2h5.5L22 6.5V15a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v11h8V8h-3a1.5 1.5 0 0 1-1.5-1.5V4H12z"/>
+    <rect x="13.5" y="9.8" width="5" height="1.5" rx="0.75"/>
+    <rect x="13.5" y="12.3" width="3.5" height="1.5" rx="0.75"/>
+    <!-- Downward drop arrow into target -->
+    <path d="M15 18.5h2v3.3l1.6-1.6a1 1 0 0 1 1.4 1.4l-3.3 3.3a1 1 0 0 1-1.4 0L12 21.6a1 1 0 0 1 1.4-1.4l1.6 1.6v-3.3z"/>
+    <!-- Dashed rounded drop target frame -->
+    <path d="M3 16v-1a3 3 0 0 1 3-3h2v2H6a1 1 0 0 0-1 1v1H3z"/>
+    <path d="M24 12h2a3 3 0 0 1 3 3v1h-2v-1a1 1 0 0 0-1-1h-2v-2z"/>
+    <rect x="3" y="18.5" width="2" height="4" rx="1"/>
+    <rect x="27" y="18.5" width="2" height="4" rx="1"/>
+    <path d="M3 25v1a3 3 0 0 0 3 3h2v-2H6a1 1 0 0 1-1-1v-1H3z"/>
+    <path d="M27 25v1a1 1 0 0 1-1 1h-2v2h2a3 3 0 0 0 3-3v-1h-2z"/>
+    <rect x="10.5" y="27" width="4.5" height="2" rx="1"/>
+    <rect x="17" y="27" width="4.5" height="2" rx="1"/>
+  </g>
+</svg>

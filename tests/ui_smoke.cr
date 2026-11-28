@@ -102,11 +102,13 @@ app.window_factory = -> do
       when 0
         # Verify icons load from GResource
         icon_theme = Gtk::IconTheme.for_display(Gdk::Display.default.not_nil!)
-        %w(install installed log archive folder menu warning rollback delete launcher symlink refresh).each do |name|
+        %w(install installed log archive drop folder menu warning rollback delete launcher symlink refresh).each do |name|
           icon = icon_theme.lookup_icon("archive-installer-#{name}-symbolic", nil, 16, 1, Gtk::TextDirection::None, Gtk::IconLookupFlags::None)
           check(icon.file.try(&.uri).try(&.includes?("/icons/scalable/actions/archive-installer-#{name}-symbolic.svg")) == true,
             "#{name} symbolic icon loaded from GResource")
         end
+        check(widgets.select(Gtk::Image).any? { |img| img.name == "app-logo" && img.icon_name == ArchiveInstaller::APP_ID },
+          "app logo displayed on Install screen")
         screenshot(window, "archive-installer-drop")
         window.open_archive(arc_v1)
         phase = 1

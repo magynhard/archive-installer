@@ -199,6 +199,12 @@
     <color type="primary" scheme_preference="dark">#1a5fb4</color>
   </branding>
   <releases>
+    <release version="0.1.2" date="2026-11-28">
+      <description>
+        <p>Polish the Install screen by placing the application logo centered above the drag-and-drop area, using a dedicated monochrome drag-and-drop symbolic icon, and rendering the hint text below at native body font size for sharper legibility.</p>
+        <p xml:lang="de">Startansicht verfeinert: App-Logo mittig über der Drag-and-Drop-Fläche platziert, eigenes monofarbenes Drag-and-Drop-Icon eingesetzt und Hinweistext darunter in nativer Standard-Schriftgröße für schärfere Lesbarkeit dargestellt.</p>
+      </description>
+    </release>
     <release version="0.1.1" date="2026-11-28">
       <description>
         <p>Add a signed Flatpak repository (.flatpakref) for automatic updates through GNOME Software and flatpak update, alongside direct AppImage and standalone Flatpak downloads.</p>

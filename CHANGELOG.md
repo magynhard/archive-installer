@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 - 2026-11-28
+
+- Show the application logo vertically centered above the drag-and-drop area on the Install screen for immediate visual identity.
+- Replace the drop-zone icon with a dedicated monochrome drag-and-drop symbolic icon.
+- Render the hint text below the drag-and-drop area at the native body font size for sharper legibility.
+
 ## 0.1.1 - 2026-11-28
 
 - Add signed Flatpak update repository (`.flatpakref`) publishing under `/archive-installer/` for automatic updates via GNOME Software and `flatpak update`.
