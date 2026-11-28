@@ -342,6 +342,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.1.3" date="2026-11-28">
+      <description>
+        <p>Fix a crash when opening or dropping archives in the Flatpak build caused by an Adw::BreakpointCondition double-free, and add application screenshots for GNOME Software.</p>
+        <p xml:lang="de">Absturz beim Öffnen oder Hineinziehen von Archiven im Flatpak-Build (Double-Free bei Adw::BreakpointCondition) behoben sowie Screenshots für GNOME Software ergänzt.</p>
+      </description>
+    </release>
     <release version="0.1.2" date="2026-11-28">
       <description>
         <p>Polish the Install screen by placing the application logo centered above the drag-and-drop area, using a dedicated monochrome drag-and-drop symbolic icon, and rendering the hint text below at native body font size for sharper legibility.</p>

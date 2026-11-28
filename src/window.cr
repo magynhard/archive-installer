@@ -215,8 +215,12 @@ module ArchiveInstaller
       menu_btn.menu_model = menu_model
       @header.pack_end(menu_btn)
 
-      # Responsive header switcher <-> bottom bar
-      breakpoint = Adw::Breakpoint.new(Adw::BreakpointCondition.new_length(:max_width, 600.0, :sp))
+      # Responsive header switcher <-> bottom bar.
+      # Avoid Adw::Breakpoint.new(cond): gi-crystal calls transfer-full
+      # adw_breakpoint_new without copying the boxed condition, causing a
+      # double-free when BreakpointCondition#finalize runs on GC.
+      breakpoint = Adw::Breakpoint.new
+      breakpoint.condition = Adw::BreakpointCondition.new_length(:max_width, 600.0, :sp)
       breakpoint.apply_signal.connect do
         @header.title_widget = @window_title
         @switcher_bar.reveal = true

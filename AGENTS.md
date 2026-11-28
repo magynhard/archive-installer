@@ -156,7 +156,13 @@ rg 'activated_signal' lib/gi-crystal/src/auto/adw-1/
    `Gtk::DropTarget#drop_signal`. Unwrap with `LibGObject.g_value_get_boxed` /
    `LibGObject.g_value_get_object` using explicit `:none` transfer wrappers.
 5. `Gtk::Image` uses `img.from_file = path` (not `set_from_file`).
-6. GTK4 is not thread-safe. Never touch widgets from background contexts. Pass
+6. Never call `Adw::Breakpoint.new(condition)` (positional or `condition:`
+   keyword — both dispatch to `self.new(condition)` which passes the boxed
+   `Adw::BreakpointCondition` to transfer-full `adw_breakpoint_new` without
+   copying it, causing a double-free when `BreakpointCondition#finalize` runs
+   on GC). Always construct `bp = Adw::Breakpoint.new` and assign
+   `bp.condition = ...` instead.
+7. GTK4 is not thread-safe. Never touch widgets from background contexts. Pass
    results back to the GTK main loop via `Channel` + `GLib.timeout` or
    `GLib.idle_add` (returning `false` for one-shot callbacks).
 

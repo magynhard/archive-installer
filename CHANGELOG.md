@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 - 2026-11-28
+
+- Fix a crash (`SIGABRT` in `g_hash_table_remove_node`) when opening or dragging archives in the Flatpak build caused by a boxed `Adw::BreakpointCondition` double-free in `Adw::Breakpoint.new(condition)`.
+- Add cropped application screenshots for the Install, Installed, and Activity Log views to the README and AppStream metadata for GNOME Software.
+
 ## 0.1.2 - 2026-11-28
 
 - Show the application logo vertically centered above the drag-and-drop area on the Install screen for immediate visual identity.

@@ -110,6 +110,9 @@ app.window_factory = -> do
         check(widgets.select(Gtk::Image).any? { |img| img.name == "app-logo" && img.icon_name == ArchiveInstaller::APP_ID },
           "app logo displayed on Install screen")
         screenshot(window, "archive-installer-drop")
+        # Force GC + finalizer drain to catch boxed/GObject double-frees early
+        GC.collect
+        LibGC.invoke_finalizers
         window.open_archive(arc_v1)
         phase = 1
       when 1
