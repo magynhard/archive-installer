@@ -129,6 +129,59 @@ module ArchiveInstaller
           done
           ;;
 
+        install-dir)
+          opt_root="$1"
+          source_dir="$2"
+          target="$3"
+          staging="$4"
+          backup="$5"
+          shift 5
+
+          assert_under_root "$opt_root" "$target"
+          assert_under_root "$opt_root" "$staging"
+          if [ -n "$backup" ]; then
+            assert_under_root "$opt_root" "$backup"
+          fi
+          case "$source_dir" in
+            */../*|*/..|../*|..) echo "Refusing traversal source_dir: $source_dir" >&2; exit 2 ;;
+          esac
+          if [ ! -d "$source_dir" ]; then
+            echo "Source directory does not exist: $source_dir" >&2
+            exit 4
+          fi
+
+          mkdir -p "$opt_root"
+          rm -rf "$staging"
+          mkdir -p "$staging"
+          cleanup_staging() {
+            if [ -e "$staging" ]; then
+              rm -rf "$staging"
+            fi
+          }
+          trap cleanup_staging EXIT
+
+          cp -a "$source_dir/." "$staging/"
+          chmod -R a+rX "$staging"
+
+          if [ -e "$target" ]; then
+            if [ -z "$backup" ]; then
+              echo "Target exists without backup path" >&2
+              exit 3
+            fi
+            mv "$target" "$backup"
+          fi
+
+          mv "$staging" "$target"
+          trap - EXIT
+
+          for expired in "$@"; do
+            assert_under_root "$opt_root" "$expired"
+            case "$expired" in
+              *.bak.*) rm -rf "$expired" ;;
+            esac
+          done
+          ;;
+
         rollback)
           opt_root="$1"
           target="$2"
@@ -255,6 +308,34 @@ module ArchiveInstaller
       end
     end
 
+    def run_install_directory(
+      source_dir : String,
+      target_path : String,
+      staging_path : String,
+      backup_path : String?,
+      expired_backups : Array(String),
+    ) : Nil
+      validate_child!(@opt_root, target_path)
+      validate_child!(@opt_root, staging_path)
+      validate_child!(@opt_root, backup_path) if backup_path
+      expired_backups.each { |p| validate_child!(@opt_root, p) }
+      raise PrivilegedError.new("Source directory does not exist: #{source_dir}") unless Dir.exists?(source_dir)
+
+      if writable_opt?
+        direct_install_directory(source_dir, target_path, staging_path, backup_path, expired_backups)
+      else
+        args = [
+          "install-dir",
+          @opt_root,
+          source_dir,
+          target_path,
+          staging_path,
+          backup_path || "",
+        ] + expired_backups
+        run_privileged(args)
+      end
+    end
+
     def run_rollback(target_path : String, backup_path : String, stash_path : String) : Nil
       validate_child!(@opt_root, target_path)
       validate_child!(@opt_root, backup_path)
@@ -355,6 +436,42 @@ module ArchiveInstaller
         end
 
         File.rename(extracted, target_path)
+      ensure
+        FileUtils.rm_rf(staging_path) if File.exists?(staging_path)
+      end
+
+      expired_backups.each do |expired|
+        FileUtils.rm_rf(expired) if File.basename(expired).includes?(".bak.") && Dir.exists?(expired)
+      end
+    end
+
+    private def direct_install_directory(
+      source_dir : String,
+      target_path : String,
+      staging_path : String,
+      backup_path : String?,
+      expired_backups : Array(String),
+    ) : Nil
+      Dir.mkdir_p(@opt_root)
+      FileUtils.rm_rf(staging_path) if File.exists?(staging_path)
+      Dir.mkdir_p(staging_path)
+      begin
+        cp = Process.find_executable("cp") || "/bin/cp"
+        res = SubprocessOutput.run([cp, "-a", "#{source_dir}/.", "#{staging_path}/"], {"LC_ALL" => "C", "LANG" => "C"})
+        unless res.success?
+          detail = res.stderr.strip
+          raise PrivilegedError.new(detail.empty? ? "Failed to copy built directory." : detail)
+        end
+
+        chmod = Process.find_executable("chmod") || "/usr/bin/chmod"
+        SubprocessOutput.run([chmod, "-R", "a+rX", staging_path], {"LC_ALL" => "C", "LANG" => "C"})
+
+        if File.exists?(target_path) || File.symlink?(target_path)
+          raise PrivilegedError.new("Target already exists without backup path.") unless backup_path
+          File.rename(target_path, backup_path)
+        end
+
+        File.rename(staging_path, target_path)
       ensure
         FileUtils.rm_rf(staging_path) if File.exists?(staging_path)
       end

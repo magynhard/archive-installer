@@ -1,0 +1,683 @@
+require "compress/zip"
+require "file_utils"
+require "./normalizer"
+require "./privileged_runner"
+require "./subprocess_output"
+
+module ArchiveInstaller
+  enum BuildSystem
+    CMake
+    Meson
+    Autotools
+    Make
+    Cargo
+    Go
+    Crystal
+    Custom
+
+    def display_name : String
+      case self
+      when .c_make?    then "CMake"
+      when .meson?     then "Meson"
+      when .autotools? then "Autotools"
+      when .make?      then "Make"
+      when .cargo?     then "Cargo (Rust)"
+      when .go?        then "Go"
+      when .crystal?   then "Crystal (Shards)"
+      else                  "Custom"
+      end
+    end
+
+    def needs_c_compiler? : Bool
+      case self
+      when .c_make?, .meson?, .autotools?, .make? then true
+      else                                             false
+      end
+    end
+
+    def required_tools(build_file : String = "") : Array(String)
+      base = File.basename(build_file).downcase
+      case self
+      when .c_make?    then ["cmake", "make"]
+      when .meson?     then ["meson", "ninja"]
+      when .autotools? then base.starts_with?("configure.") ? ["autoreconf", "make"] : ["make"]
+      when .make?      then ["make"]
+      when .cargo?     then ["cargo"]
+      when .go?        then ["go"]
+      when .crystal?   then ["shards", "crystal"]
+      else                  ["sh"]
+      end
+    end
+
+    def default_commands(build_file : String = "") : String
+      dir = File.dirname(build_file)
+      subdir_prefix = (dir.empty? || dir == ".") ? "" : "cd \"#{dir.gsub("\"", "\\\"")}\"\n"
+      base = File.basename(build_file).downcase
+
+      body = case self
+             when .c_make?
+               <<-SH
+               cmake -S . -B _build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PREFIX"
+               cmake --build _build -j"$(nproc)"
+               DESTDIR="$STAGE" cmake --install _build || true
+               SH
+             when .meson?
+               <<-SH
+               meson setup _build --prefix="$PREFIX" --buildtype=release
+               meson compile -C _build
+               DESTDIR="$STAGE" meson install -C _build || true
+               SH
+             when .autotools?
+               prep = base.starts_with?("configure.") ? "autoreconf -fi\n" : ""
+               <<-SH
+               #{prep}./configure --prefix="$PREFIX"
+               make -j"$(nproc)"
+               make DESTDIR="$STAGE" install || true
+               SH
+             when .make?
+               <<-SH
+               make -j"$(nproc)" PREFIX="$PREFIX"
+               make DESTDIR="$STAGE" PREFIX="$PREFIX" install || true
+               SH
+             when .cargo?
+               <<-SH
+               cargo build --release
+               mkdir -p "$STAGE$PREFIX/bin"
+               find target/release -maxdepth 1 -type f -executable ! -name '*.so' ! -name '*.d' -exec cp -a {} "$STAGE$PREFIX/bin/" \\;
+               SH
+             when .go?
+               <<-SH
+               mkdir -p "$STAGE$PREFIX/bin"
+               go build -o "$STAGE$PREFIX/bin/" ./...
+               SH
+             when .crystal?
+               <<-SH
+               shards build --release
+               mkdir -p "$STAGE$PREFIX/bin"
+               cp -a bin/* "$STAGE$PREFIX/bin/"
+               SH
+             else
+               <<-SH
+               make -j"$(nproc)" PREFIX="$PREFIX"
+               SH
+             end
+
+      "#{subdir_prefix}#{body}"
+    end
+  end
+
+  enum SourceConfidence
+    None
+    Ambiguous
+    High
+  end
+
+  record SourceProjectInfo,
+    confidence : SourceConfidence,
+    build_system : BuildSystem,
+    build_file : String,
+    score : Int32,
+    pro_reasons : Array(String),
+    contra_reasons : Array(String),
+    readme_files : Array(String),
+    default_commands : String do
+    def likely_source? : Bool
+      confidence.high?
+    end
+
+    def buildable? : Bool
+      !confidence.none?
+    end
+  end
+
+  record ToolCheckResult,
+    available : Array(String),
+    missing : Array(String) do
+    def all_available? : Bool
+      missing.empty?
+    end
+  end
+
+  record SourceBuildOutcome,
+    succeeded : Bool,
+    cancelled : Bool,
+    exit_status : Int32,
+    workspace_dir : String,
+    src_dir : String,
+    install_source_dir : String?,
+    used_prefix_install : Bool,
+    log : String,
+    hints : Array(String)
+
+  module SourceBuilder
+    extend self
+
+    SOURCE_EXTENSIONS = Set{
+      ".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx",
+      ".rs", ".go", ".cr", ".zig", ".vala", ".f90", ".f95", ".s",
+    }
+
+    SOURCE_DIRS = Set{
+      "src", "source", "sources", "include", "deps", "third_party",
+      "thirdparty", "test", "tests", "cmake", "libsrc",
+    }
+
+    # Build/autotools helper scripts commonly marked +x in source tarballs.
+    BUILD_HELPER_SCRIPTS = Set{
+      "configure", "autogen.sh", "bootstrap", "bootstrap.sh", "build.sh",
+      "compile", "depcomp", "install-sh", "missing", "mkinstalldirs",
+      "config.guess", "config.sub", "ltmain.sh", "test-driver", "ylwrap",
+      "gradlew", "mvnw", "waf",
+    }
+
+    PREBUILT_BUNDLE_MARKERS = Set{
+      "apprun", "resources/app.asar",
+    }
+
+    PREBUILT_RUNTIME_DIRS = Set{
+      "jre", "jbr", "jdk",
+    }
+
+    # Priority order for build system descriptors.
+    BUILD_DESCRIPTORS = [
+      {"cmakelists.txt", BuildSystem::CMake},
+      {"meson.build", BuildSystem::Meson},
+      {"configure", BuildSystem::Autotools},
+      {"configure.ac", BuildSystem::Autotools},
+      {"configure.in", BuildSystem::Autotools},
+      {"cargo.toml", BuildSystem::Cargo},
+      {"go.mod", BuildSystem::Go},
+      {"shard.yml", BuildSystem::Crystal},
+      {"gnumakefile", BuildSystem::Make},
+      {"makefile", BuildSystem::Make},
+    ]
+
+    # Evaluates archive entries with pro/contra heuristics to determine whether
+    # the archive is a source-code project that can be built before installing.
+    def detect(
+      entries : Array(ArchiveEntry),
+      single_root : String?,
+      executable_candidates : Array(String),
+    ) : SourceProjectInfo?
+      root_files = {} of String => String   # lower basename => relative path
+      nested_files = {} of String => String # lower basename => relative path (depth 1)
+      source_dirs_found = Set(String).new
+      source_file_count = 0
+      shared_lib_count = 0
+      prebuilt_markers = Set(String).new
+      readme_candidates = [] of String
+
+      entries.each do |entry|
+        rel = strip_root(entry.path, single_root)
+        next if rel.empty?
+
+        parts = rel.split('/')
+        first_lower = parts.first.downcase
+        lower_rel = rel.downcase
+        base_lower = parts.last.downcase
+
+        if entry.is_dir
+          source_dirs_found << parts.first if parts.size == 1 && SOURCE_DIRS.includes?(first_lower)
+          prebuilt_markers << "#{parts.first}/" if parts.size == 1 && PREBUILT_RUNTIME_DIRS.includes?(first_lower)
+          next
+        end
+
+        if parts.size == 1
+          root_files[base_lower] ||= rel
+          if base_lower.starts_with?("readme") || base_lower.starts_with?("install") || base_lower.starts_with?("building")
+            readme_candidates << rel
+          end
+        elsif parts.size == 2
+          nested_files[base_lower] ||= rel
+        end
+
+        if parts.size >= 2 && SOURCE_DIRS.includes?(first_lower)
+          source_dirs_found << parts.first
+        end
+        if parts.size >= 2 && PREBUILT_RUNTIME_DIRS.includes?(first_lower)
+          prebuilt_markers << "#{parts.first}/"
+        end
+
+        ext = File.extname(base_lower)
+        if SOURCE_EXTENSIONS.includes?(ext)
+          source_file_count += 1
+        end
+
+        if base_lower.ends_with?(".so") || base_lower.includes?(".so.")
+          shared_lib_count += 1
+        end
+
+        if PREBUILT_BUNDLE_MARKERS.includes?(lower_rel) || (parts.size <= 2 && ext == ".jar")
+          prebuilt_markers << rel
+        end
+      end
+
+      detected_system : BuildSystem? = nil
+      detected_file : String? = nil
+
+      BUILD_DESCRIPTORS.each do |needle, system|
+        if found = root_files[needle]?
+          detected_system = system
+          detected_file = found
+          break
+        end
+      end
+
+      unless detected_system
+        # Tolerant fallback: allow a build descriptor one folder deep (e.g. src/Makefile)
+        # only when there are also source files.
+        if source_file_count > 0
+          BUILD_DESCRIPTORS.each do |needle, system|
+            if found = nested_files[needle]?
+              detected_system = system
+              detected_file = found
+              break
+            end
+          end
+        end
+      end
+
+      return nil unless detected_system && detected_file
+
+      # Filter out build helper scripts from executable candidates so `./configure`
+      # or `autogen.sh` don't count as prebuilt application binaries.
+      prebuilt_execs = executable_candidates.reject do |cand|
+        BUILD_HELPER_SCRIPTS.includes?(File.basename(cand).downcase)
+      end
+
+      score = 0
+      pro = [] of String
+      contra = [] of String
+
+      score += 40
+      pro << detected_file
+
+      unless source_dirs_found.empty?
+        score += 20
+        pro << source_dirs_found.to_a.sort.first(3).map { |d| "#{d}/" }.join(", ")
+      end
+
+      if source_file_count >= 3
+        score += 20
+        pro << "#{source_file_count} source files"
+      elsif source_file_count >= 1
+        score += 10
+        pro << "#{source_file_count} source file(s)"
+      end
+
+      if prebuilt_execs.empty? && shared_lib_count == 0 && prebuilt_markers.empty?
+        score += 15
+        pro << "no prebuilt binaries"
+      else
+        unless prebuilt_execs.empty?
+          score -= 45
+          contra << "#{prebuilt_execs.size} prebuilt executable(s)"
+        end
+        if shared_lib_count > 0
+          score -= 35
+          contra << "shared libraries (.so)"
+        end
+        unless prebuilt_markers.empty?
+          score -= 35
+          contra << "prebuilt runtime/bundle"
+        end
+      end
+
+      confidence = score >= 45 ? SourceConfidence::High : SourceConfidence::Ambiguous
+
+      sorted_readmes = readme_candidates.uniq.sort_by do |f|
+        lower = File.basename(f).downcase
+        priority = if lower.starts_with?("install")
+                     0
+                   elsif lower.starts_with?("building")
+                     1
+                   else
+                     2
+                   end
+        {priority, lower}
+      end
+
+      SourceProjectInfo.new(
+        confidence: confidence,
+        build_system: detected_system,
+        build_file: detected_file,
+        score: score,
+        pro_reasons: pro,
+        contra_reasons: contra,
+        readme_files: sorted_readmes,
+        default_commands: detected_system.default_commands(detected_file)
+      )
+    end
+
+    def check_tools(build_system : BuildSystem, build_file : String = "") : ToolCheckResult
+      available = [] of String
+      missing = [] of String
+
+      build_system.required_tools(build_file).each do |tool|
+        if tool_available?(tool)
+          available << tool
+        else
+          missing << tool
+        end
+      end
+
+      if build_system.needs_c_compiler?
+        compiler = {"c++", "g++", "clang++", "cc", "gcc", "clang"}.find { |c| tool_available?(c) }
+        if compiler
+          available << compiler
+        else
+          missing << "g++ / clang++"
+        end
+      end
+
+      ToolCheckResult.new(available: available.uniq, missing: missing.uniq)
+    end
+
+    def tool_available?(tool : String) : Bool
+      if PrivilegedRunner.sandboxed? && (spawn = Process.find_executable("flatpak-spawn"))
+        res = SubprocessOutput.run([spawn, "--host", "/bin/sh", "-c", "command -v \"$1\" >/dev/null 2>&1", "--", tool], {"LC_ALL" => "C", "LANG" => "C"})
+        return res.success?
+      end
+      !Process.find_executable(tool).nil?
+    rescue
+      false
+    end
+
+    # Extracts a small documentation file (README / INSTALL) directly from the archive.
+    def extract_doc_file(archive_path : String, single_root : String?, rel_path : String, max_bytes : Int32 = 65_536) : String?
+      member = single_root && !single_root.empty? ? "#{single_root}/#{rel_path}" : rel_path
+
+      if Normalizer.zip_archive?(archive_path)
+        Compress::Zip::File.open(archive_path) do |zip|
+          entry = zip.entries.find { |e| e.filename.lstrip("./") == member }
+          return nil unless entry
+          entry.open do |io|
+            buf = Bytes.new(max_bytes)
+            n = io.read(buf)
+            return String.new(buf[0, n]).scrub
+          end
+        end
+      else
+        tar = Process.find_executable("tar") || "/usr/bin/tar"
+        [member, "./#{member}"].each do |candidate|
+          res = SubprocessOutput.run([tar, "--auto-compress", "-xOf", archive_path, candidate], {"LC_ALL" => "C", "LANG" => "C"})
+          if res.success? && !res.stdout.empty?
+            return res.stdout.byte_slice(0, Math.min(res.stdout.bytesize, max_bytes)).scrub
+          end
+        end
+      end
+      nil
+    rescue
+      nil
+    end
+
+    # Scans a failed build log for common missing-tool or missing-library errors
+    # and returns concise, deduplicated diagnostic hints.
+    def diagnose_failure(log_text : String) : Array(String)
+      hints = [] of String
+      seen = Set(String).new
+
+      add_hint = ->(msg : String) {
+        return if seen.includes?(msg) || hints.size >= 6
+        seen << msg
+        hints << msg
+      }
+
+      log_text.each_line do |raw|
+        line = raw.strip
+        next if line.empty?
+
+        if m = line.match(/Could NOT find ([A-Za-z0-9_+.-]+)/)
+          add_hint.call("Missing CMake dependency: #{m[1]}")
+        elsif m = line.match(/Could not find a package configuration file provided by "([^"]+)"/i)
+          add_hint.call("Missing CMake package: #{m[1]}")
+        elsif line.includes?("No CMAKE_CXX_COMPILER could be found")
+          add_hint.call("Missing C++ compiler (g++ or clang++)")
+        elsif line.includes?("No CMAKE_C_COMPILER could be found")
+          add_hint.call("Missing C compiler (gcc or clang)")
+        elsif m = line.match(/No package '([^']+)' found/i)
+          add_hint.call("Missing pkg-config library: #{m[1]}")
+        elsif m = line.match(/Dependency "([^"]+)" not found/i)
+          add_hint.call("Missing Meson dependency: #{m[1]}")
+        elsif m = line.match(/fatal error:\s*([^:\s]+):\s*No such file or directory/i)
+          add_hint.call("Missing development header: #{m[1]}")
+        elsif m = line.match(/cannot find -l([A-Za-z0-9_+.-]+)/i)
+          add_hint.call("Missing linker library: lib#{m[1]}")
+        elsif m = line.match(/:\s*([A-Za-z0-9_+.-]+):\s*(?:not found|command not found)/i)
+          add_hint.call("Missing command: #{m[1]}")
+        end
+      end
+
+      hints
+    end
+
+    # Extracts the archive into an unprivileged temporary workspace and executes
+    # `commands`, streaming combined stdout/stderr live to `&on_output`.
+    def build(
+      archive_path : String,
+      single_root : String?,
+      folder_name : String,
+      target_path : String,
+      commands : String,
+      cancellable : Gio::Cancellable? = nil,
+      &on_output : String ->
+    ) : SourceBuildOutcome
+      safe_slug = Normalizer.sanitize_slug(folder_name)
+      safe_slug = "source" if safe_slug.empty?
+      workspace = File.join(Dir.tempdir, "archive-installer-build-#{safe_slug}-#{Process.pid}-#{Random.rand(100_000)}")
+      extract_dir = File.join(workspace, "extract")
+      src_dir = File.join(workspace, "src")
+      stage_dir = File.join(workspace, "stage")
+      log_chunks = [] of String
+
+      Dir.mkdir_p(extract_dir)
+      Dir.mkdir_p(stage_dir)
+
+      emit = ->(text : String) {
+        log_chunks << text
+        on_output.call(text)
+      }
+
+      emit.call("==> Extracting #{File.basename(archive_path)}...\n")
+      extract_archive(archive_path, extract_dir, cancellable)
+
+      if single_root && !single_root.empty? && !single_root.includes?("/") && single_root != ".."
+        candidate = File.join(extract_dir, single_root)
+        if Dir.exists?(candidate)
+          File.rename(candidate, src_dir)
+          FileUtils.rm_rf(extract_dir)
+        else
+          File.rename(extract_dir, src_dir)
+        end
+      else
+        File.rename(extract_dir, src_dir)
+      end
+
+      emit.call("==> Running build commands (PREFIX=#{target_path})...\n")
+      script = "set -eu\n#{commands}\n"
+
+      env = {
+        "PREFIX" => target_path,
+        "STAGE"  => stage_dir,
+        "LC_ALL" => "C",
+        "LANG"   => "C",
+      }
+
+      cmd = if PrivilegedRunner.sandboxed? && (spawn = Process.find_executable("flatpak-spawn"))
+              [spawn, "--host", "--watch-bus", "--env=PREFIX=#{target_path}", "--env=STAGE=#{stage_dir}", "--env=LC_ALL=C", "--env=LANG=C", "/bin/sh", "-c", script]
+            else
+              ["/bin/sh", "-c", script]
+            end
+
+      result = SubprocessOutput.stream(cmd, env, cwd: src_dir, cancellable: cancellable) do |chunk|
+        emit.call(chunk)
+      end
+
+      log_str = log_chunks.join
+      if cancellable.try(&.is_cancelled)
+        return SourceBuildOutcome.new(
+          succeeded: false,
+          cancelled: true,
+          exit_status: result.exit_status,
+          workspace_dir: workspace,
+          src_dir: src_dir,
+          install_source_dir: nil,
+          used_prefix_install: false,
+          log: log_str,
+          hints: [] of String
+        )
+      end
+
+      unless result.success?
+        emit.call("\n==> Build failed with exit code #{result.exit_status}.\n")
+        final_log = log_chunks.join
+        return SourceBuildOutcome.new(
+          succeeded: false,
+          cancelled: false,
+          exit_status: result.exit_status,
+          workspace_dir: workspace,
+          src_dir: src_dir,
+          install_source_dir: nil,
+          used_prefix_install: false,
+          log: final_log,
+          hints: diagnose_failure(final_log)
+        )
+      end
+
+      staged_root = resolve_staged_install_dir(stage_dir, target_path)
+      if staged_root
+        emit.call("\n==> Staged clean prefix install ready.\n")
+        SourceBuildOutcome.new(
+          succeeded: true,
+          cancelled: false,
+          exit_status: 0,
+          workspace_dir: workspace,
+          src_dir: src_dir,
+          install_source_dir: staged_root,
+          used_prefix_install: true,
+          log: log_chunks.join,
+          hints: [] of String
+        )
+      else
+        emit.call("\n==> No DESTDIR install output detected; installing built project directory directly.\n")
+        SourceBuildOutcome.new(
+          succeeded: true,
+          cancelled: false,
+          exit_status: 0,
+          workspace_dir: workspace,
+          src_dir: src_dir,
+          install_source_dir: src_dir,
+          used_prefix_install: false,
+          log: log_chunks.join,
+          hints: [] of String
+        )
+      end
+    rescue ex
+      log_str = log_chunks ? log_chunks.join : ""
+      was_cancelled = cancellable.try(&.is_cancelled) == true
+      unless was_cancelled
+        msg = ex.message || ex.class.name
+        log_str += "\n==> Error: #{msg}\n"
+        on_output.call("\n==> Error: #{msg}\n")
+      end
+      SourceBuildOutcome.new(
+        succeeded: false,
+        cancelled: was_cancelled,
+        exit_status: 1,
+        workspace_dir: workspace || "",
+        src_dir: src_dir || "",
+        install_source_dir: nil,
+        used_prefix_install: false,
+        log: log_str,
+        hints: was_cancelled ? [] of String : diagnose_failure(log_str)
+      )
+    end
+
+    def cleanup_workspace(workspace_dir : String?) : Nil
+      return unless workspace_dir && !workspace_dir.empty?
+      return unless File.basename(workspace_dir).starts_with?("archive-installer-build-")
+      FileUtils.rm_rf(workspace_dir) if Dir.exists?(workspace_dir)
+    rescue
+      nil
+    end
+
+    # Resolves the cleanest populated directory inside `stage_dir` produced by
+    # `DESTDIR="$STAGE"` install steps, or returns `nil` when nothing was staged.
+    def resolve_staged_install_dir(stage_dir : String, target_path : String) : String?
+      rel_target = target_path.lstrip("/")
+      candidates = [
+        File.join(stage_dir, rel_target),
+        File.join(stage_dir, "usr", "local"),
+        File.join(stage_dir, "usr"),
+        stage_dir,
+      ]
+      candidates.each do |cand|
+        return cand if Dir.exists?(cand) && dir_has_files?(cand)
+      end
+      nil
+    end
+
+    private def dir_has_files?(root : String) : Bool
+      stack = [root]
+      while dir = stack.pop?
+        begin
+          Dir.each_child(dir) do |entry|
+            full = File.join(dir, entry)
+            info = File.info(full, follow_symlinks: false)
+            return true if info.file? || info.symlink?
+            stack << full if info.directory?
+          end
+        rescue File::Error
+          next
+        end
+      end
+      false
+    end
+
+    private def extract_archive(archive_path : String, dest : String, cancellable : Gio::Cancellable?) : Nil
+      if Normalizer.zip_archive?(archive_path)
+        if unzip = Process.find_executable("unzip")
+          res = SubprocessOutput.run([unzip, "-q", "-o", archive_path, "-d", dest], {"LC_ALL" => "C", "LANG" => "C"}, cancellable: cancellable)
+          unless res.success?
+            detail = res.stderr.strip
+            raise ArchiveError.new(detail.empty? ? "Zip extraction failed." : detail)
+          end
+        elsif bsdtar = Process.find_executable("bsdtar")
+          res = SubprocessOutput.run([bsdtar, "--no-same-owner", "-xf", archive_path, "-C", dest], {"LC_ALL" => "C", "LANG" => "C"}, cancellable: cancellable)
+          unless res.success?
+            detail = res.stderr.strip
+            raise ArchiveError.new(detail.empty? ? "Zip extraction failed." : detail)
+          end
+        else
+          Compress::Zip::File.open(archive_path) do |zip|
+            zip.entries.each do |entry|
+              out_path = File.join(dest, entry.filename)
+              if entry.dir?
+                Dir.mkdir_p(out_path)
+              else
+                Dir.mkdir_p(File.dirname(out_path))
+                entry.open do |io|
+                  File.open(out_path, "wb") { |out_io| IO.copy(io, out_io) }
+                end
+              end
+            end
+          end
+        end
+      else
+        tar = Process.find_executable("tar") || "/usr/bin/tar"
+        res = SubprocessOutput.run([tar, "--auto-compress", "--no-same-owner", "-xf", archive_path, "-C", dest], {"LC_ALL" => "C", "LANG" => "C"}, cancellable: cancellable)
+        unless res.success?
+          detail = res.stderr.strip
+          raise ArchiveError.new(detail.empty? ? "Archive extraction failed." : detail)
+        end
+      end
+    end
+
+    private def strip_root(path : String, single_root : String?) : String
+      return path unless single_root
+      return "" if path == single_root
+      prefix = "#{single_root}/"
+      path.starts_with?(prefix) ? path[prefix.size..] : path
+    end
+  end
+end

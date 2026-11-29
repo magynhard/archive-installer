@@ -2,6 +2,7 @@ require "compress/zip"
 require "json"
 require "./normalizer"
 require "./subprocess_output"
+require "./source_builder"
 
 module ArchiveInstaller
   class ArchiveError < Exception
@@ -33,7 +34,8 @@ module ArchiveInstaller
     detected_version : String?,
     desktop_files : Array(String),
     executable_candidates : Array(String),
-    icon_candidates : Array(String)
+    icon_candidates : Array(String),
+    source_project : SourceProjectInfo? = nil
 
   module ArchiveInspector
     extend self
@@ -94,6 +96,9 @@ module ArchiveInstaller
 
       normalized = Normalizer.normalize(File.basename(archive_path), single_root)
 
+      sorted_execs = executables.sort!
+      source_project = SourceBuilder.detect(entries, single_root, sorted_execs)
+
       ArchiveInfo.new(
         archive_path: File.expand_path(archive_path),
         archive_name: File.basename(archive_path),
@@ -108,8 +113,9 @@ module ArchiveInstaller
         display_name: normalized.display_name,
         detected_version: normalized.detected_version,
         desktop_files: desktop_files.sort!,
-        executable_candidates: executables.sort!,
-        icon_candidates: rank_icons(icons, normalized.folder_name)
+        executable_candidates: sorted_execs,
+        icon_candidates: rank_icons(icons, normalized.folder_name),
+        source_project: source_project
       )
     end
 

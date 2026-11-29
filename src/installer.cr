@@ -426,6 +426,65 @@ module ArchiveInstaller
       )
     end
 
+    # Atomically installs a pre-built (or preserved failed-build) directory
+    # into `@opt_root/<folder_name>` with the same backup and state tracking as
+    # regular archive installs.
+    def install_built_directory(
+      info : ArchiveInfo,
+      folder_name : String,
+      source_dir : String,
+      now : Time = Time.utc,
+    ) : InstallResult
+      unless Normalizer.valid_folder_name?(folder_name)
+        raise ArchiveError.new("Invalid target folder name: #{folder_name}")
+      end
+
+      target = target_path_for(folder_name)
+      overwritten = File.exists?(target) || File.symlink?(target)
+      backup = overwritten ? backup_path_for(folder_name, now) : nil
+      staging = staging_path_for(folder_name)
+      expired = expired_backups(now).map(&.path)
+
+      @runner.run_install_directory(
+        source_dir: source_dir,
+        target_path: target,
+        staging_path: staging,
+        backup_path: backup,
+        expired_backups: expired
+      )
+
+      display = if existing = @store.app(folder_name)
+                  existing.display_name
+                elsif folder_name == info.normalized_name
+                  info.display_name
+                else
+                  Normalizer.normalize(folder_name).display_name
+                end
+
+      record = @store.record_install(
+        folder_name: folder_name,
+        normalized_name: info.normalized_name,
+        display_name: display,
+        target_path: target,
+        archive_name: info.archive_name,
+        version: info.detected_version,
+        overwritten: overwritten,
+        backup_path: backup,
+        now: now
+      )
+
+      @store.record_backup_cleanup(expired, "*", now) unless expired.empty?
+
+      InstallResult.new(
+        folder_name: folder_name,
+        target_path: target,
+        overwritten: overwritten,
+        backup_path: backup,
+        cleaned_backups: expired,
+        app_record: record
+      )
+    end
+
     def rollback(folder_name : String, backup : BackupInfo, now : Time = Time.utc) : String
       unless Normalizer.valid_folder_name?(folder_name)
         raise ArchiveError.new("Invalid folder name: #{folder_name}")

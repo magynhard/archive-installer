@@ -1,4 +1,5 @@
 require "json"
+require "sync"
 require "uuid"
 
 module ArchiveInstaller
@@ -78,7 +79,7 @@ module ArchiveInstaller
     getter data_dir : String
     getter state_path : String
     getter state : StateData
-    @mutex = Mutex.new(:reentrant)
+    @mutex = Sync::Mutex.new(:reentrant)
 
     def self.default_data_dir : String
       base = ENV["XDG_DATA_HOME"]?

@@ -29,11 +29,34 @@ module ArchiveInstaller
       seen_names = Set(String).new
 
       scan_dirs = [
-        {File.join(install_dir, "bin"), "bin"},
-        {install_dir, ""},
+        {File.join(install_dir, "bin"), "bin", false},
+        {install_dir, "", false},
       ]
 
-      scan_dirs.each do |dir, rel_prefix|
+      scan_executable_dirs(scan_dirs, seen_names, candidates)
+
+      # Fallback for in-tree source builds (no `make install` target): look for
+      # compiled ELF binaries inside `_build/`, `build/`, or `src/`.
+      if candidates.empty?
+        fallback_dirs = [
+          {File.join(install_dir, "_build"), "_build", true},
+          {File.join(install_dir, "_build", "src"), "_build/src", true},
+          {File.join(install_dir, "build"), "build", true},
+          {File.join(install_dir, "build", "src"), "build/src", true},
+          {File.join(install_dir, "src"), "src", true},
+        ]
+        scan_executable_dirs(fallback_dirs, seen_names, candidates)
+      end
+
+      candidates.sort_by(&.name)
+    end
+
+    private def scan_executable_dirs(
+      scan_dirs : Array({String, String, Bool}),
+      seen_names : Set(String),
+      candidates : Array(ExecutableCandidate),
+    ) : Nil
+      scan_dirs.each do |dir, rel_prefix, elf_only|
         entries = begin
           next unless Dir.exists?(dir)
           Dir.children(dir).sort
@@ -51,6 +74,7 @@ module ArchiveInstaller
           end
           next unless is_exec
           next if skip_file?(entry)
+          next if elf_only && !elf_binary?(full)
           next if seen_names.includes?(entry)
 
           seen_names << entry
@@ -82,8 +106,15 @@ module ArchiveInstaller
           )
         end
       end
+    end
 
-      candidates.sort_by(&.name)
+    private def elf_binary?(path : String) : Bool
+      File.open(path, "rb") do |io|
+        buf = Bytes.new(4)
+        io.read(buf) == 4 && buf[0] == 0x7f_u8 && buf[1] == 'E'.ord.to_u8 && buf[2] == 'L'.ord.to_u8 && buf[3] == 'F'.ord.to_u8
+      end
+    rescue File::Error
+      false
     end
 
     # Applies the desired set of selected executable candidates and removes any

@@ -70,6 +70,19 @@ module ArchiveInstaller
         background-color: alpha(@error_bg_color, 0.18);
         color: @error_color;
       }
+      .build-log-view {
+        padding: 12px;
+        border-radius: 10px;
+        background-color: alpha(@card_bg_color, 0.75);
+        border: 1px solid alpha(@borders, 0.7);
+        font-size: 0.9em;
+      }
+      .build-hints-card {
+        padding: 12px 14px;
+        border-radius: 10px;
+        background-color: alpha(@warning_bg_color, 0.16);
+        border: 1px solid alpha(@warning_color, 0.35);
+      }
     CSS
 
     @toast_overlay = Adw::ToastOverlay.new
@@ -113,6 +126,8 @@ module ArchiveInstaller
     @inspecting_archive = false
     @inspect_gen = 0_i64
     @inspect_cancellable : Gio::Cancellable? = nil
+    @build_cancellable : Gio::Cancellable? = nil
+    @pending_build_workspace : String? = nil
     @adopting_existing = false
     @opening_integration_dialog = false
     @busy_privileged_op = false
@@ -145,6 +160,9 @@ module ArchiveInstaller
       close_request_signal.connect do
         @closed = true
         @inspect_cancellable.try(&.cancel)
+        @build_cancellable.try(&.cancel)
+        SourceBuilder.cleanup_workspace(@pending_build_workspace)
+        @pending_build_workspace = nil
         false
       end
       refresh_installed_view
@@ -619,6 +637,119 @@ module ArchiveInstaller
 
       body.append(info_group)
 
+      # Optional source-code build section when build files are detected
+      build_switch : Adw::SwitchRow? = nil
+      build_commands_view : Gtk::TextView? = nil
+      if (src = info.source_project) && src.buildable?
+        build_group = Adw::PreferencesGroup.new
+        build_group.title = translate("Source Code Build")
+        build_group.description = if src.likely_source?
+                                    translate("This archive appears to contain source code (%{system}) rather than prebuilt binaries.", system: src.build_system.display_name)
+                                  else
+                                    translate("Build files (%{system}) were detected alongside existing executables. You can extract as-is or build from source.", system: src.build_system.display_name)
+                                  end
+
+        sw = Adw::SwitchRow.new(use_markup: false)
+        sw.name = "build-from-source-switch"
+        sw.title = translate("Build from source before installing")
+        signal_parts = src.pro_reasons.dup
+        unless src.contra_reasons.empty?
+          signal_parts << src.contra_reasons.join(", ")
+        end
+        sw.subtitle = "#{src.build_system.display_name} · #{signal_parts.join(" · ")}"
+        sw.active = src.likely_source?
+        build_switch = sw
+        build_group.add(sw)
+
+        tools_row = Adw::ActionRow.new(use_markup: false)
+        tools_row.name = "build-tools-row"
+        tools_row.title = translate("Build Tools")
+        tools_row.subtitle = translate("Checking installed build tools…")
+        tools_row.visible = sw.active?
+        build_group.add(tools_row)
+
+        tool_ch = Channel(ToolCheckResult).new(1)
+        build_sys = src.build_system
+        build_file = src.build_file
+        Fiber::ExecutionContext::Isolated.new("check-build-tools") do
+          res = begin
+            SourceBuilder.check_tools(build_sys, build_file)
+          rescue
+            ToolCheckResult.new([] of String, [] of String)
+          end
+          tool_ch.send(res)
+        end
+
+        GLib.timeout(40.milliseconds) do
+          next false if @closed
+          select
+          when res = tool_ch.receive
+            if res.all_available?
+              tools_row.subtitle = translate("Available: %{tools}", tools: res.available.join(", "))
+            else
+              tools_row.add_prefix(Gtk::Image.new_from_icon_name("archive-installer-warning-symbolic"))
+              tools_row.subtitle = translate("Missing required tools: %{tools}", tools: res.missing.join(", "))
+            end
+            false
+          else
+            true
+          end
+        end
+
+        unless src.readme_files.empty?
+          readme_row = Adw::ActionRow.new(use_markup: false)
+          readme_row.name = "view-source-readme-row"
+          readme_row.title = translate("View Build Instructions")
+          readme_row.subtitle = src.readme_files.first(2).join(" · ")
+          readme_row.activatable = true
+          readme_row.add_suffix(Gtk::Image.new_from_icon_name("go-next-symbolic"))
+          readmes = src.readme_files
+          readme_row.activated_signal.connect { open_source_doc_dialog(info, readmes) }
+          build_group.add(readme_row)
+        end
+
+        cmd_expander = Adw::ExpanderRow.new(use_markup: false)
+        cmd_expander.name = "build-commands-expander"
+        cmd_expander.title = translate("Customize Build Commands")
+        cmd_expander.subtitle = translate("Runs unprivileged with $PREFIX set to target folder and $STAGE for staging")
+        cmd_expander.visible = sw.active?
+
+        cmd_box = Gtk::Box.new(:vertical, 8)
+        cmd_box.margin_top = 10
+        cmd_box.margin_bottom = 10
+        cmd_box.margin_start = 12
+        cmd_box.margin_end = 12
+
+        cmd_scroll = Gtk::ScrolledWindow.new
+        cmd_scroll.set_size_request(-1, 110)
+
+        cmd_view = Gtk::TextView.new
+        cmd_view.name = "build-commands-view"
+        cmd_view.editable = true
+        cmd_view.monospace = true
+        cmd_view.wrap_mode = Gtk::WrapMode::None
+        cmd_view.add_css_class("build-log-view")
+        cmd_view.buffer.text = src.default_commands
+        build_commands_view = cmd_view
+
+        cmd_scroll.child = cmd_view
+        cmd_box.append(cmd_scroll)
+
+        cmd_row = Adw::PreferencesRow.new
+        cmd_row.activatable = false
+        cmd_row.child = cmd_box
+        cmd_expander.add_row(cmd_row)
+        build_group.add(cmd_expander)
+
+        sw.notify_signal["active"].connect do
+          active = sw.active?
+          tools_row.visible = active
+          cmd_expander.visible = active
+        end
+
+        body.append(build_group)
+      end
+
       # Target installation group
       target_group = Adw::PreferencesGroup.new
       target_group.title = translate("Installation Target")
@@ -697,12 +828,13 @@ module ArchiveInstaller
       update_target_state = -> do
         raw_name = folder_entry.text.strip
         valid = Normalizer.valid_folder_name?(raw_name)
+        build_mode = build_switch.try(&.active?) == true
         if !valid
           path_row.subtitle = translate("Invalid folder name")
           status_row.subtitle = translate("Use letters, numbers, hyphens, underscores, or dots (not starting with a dot).")
           conflict_banner.revealed = false
           install_btn.sensitive = false
-          install_btn.label = translate("Install")
+          install_btn.label = build_mode ? translate("Build & Install") : translate("Install")
         else
           target_path = installer.target_path_for(raw_name)
           path_row.subtitle = target_path
@@ -713,22 +845,28 @@ module ArchiveInstaller
             status_row.subtitle = translate("Overwrite existing installation (previous version backed up to %{bak})", bak: bak_name)
             conflict_banner.title = translate("%{path} already exists — will be moved to %{bak}", path: target_path, bak: bak_name)
             conflict_banner.revealed = true
-            install_btn.label = translate("Overwrite")
+            install_btn.label = build_mode ? translate("Build & Overwrite") : translate("Overwrite")
           else
             status_row.subtitle = translate("Fresh installation into %{path}", path: target_path)
             conflict_banner.revealed = false
-            install_btn.label = translate("Install")
+            install_btn.label = build_mode ? translate("Build & Install") : translate("Install")
           end
         end
       end
 
       folder_entry.notify_signal["text"].connect { update_target_state.call }
+      build_switch.try(&.notify_signal["active"].connect { update_target_state.call })
       update_target_state.call
 
       install_btn.clicked_signal.connect do
         chosen = folder_entry.text.strip
         next unless Normalizer.valid_folder_name?(chosen)
-        start_installation(info, chosen)
+        if build_switch.try(&.active?) == true
+          commands_text = build_commands_view.try(&.buffer.text.strip) || ""
+          start_source_build(info, chosen, commands_text)
+        else
+          start_installation(info, chosen)
+        end
       end
 
       clamp.child = body
@@ -743,6 +881,396 @@ module ArchiveInstaller
 
       page = Adw::NavigationPage.new(child: page_toolbar, title: info.display_name, tag: "preview")
       @install_nav.push(page)
+    end
+
+    private def open_source_doc_dialog(info : ArchiveInfo, readme_files : Array(String)) : Nil
+      dialog = Adw::Dialog.new(
+        title: translate("Build Instructions"),
+        content_width: 640,
+        content_height: 540
+      )
+      dialog_closed = false
+      dialog.closed_signal.connect { dialog_closed = true }
+
+      toolbar = Adw::ToolbarView.new
+      header = Adw::HeaderBar.new
+      header.show_start_title_buttons = false
+      header.show_end_title_buttons = false
+
+      close_btn = Gtk::Button.new(label: translate("Close"))
+      close_btn.clicked_signal.connect { dialog.close }
+      header.pack_end(close_btn)
+      toolbar.add_top_bar(header)
+
+      scroll = Gtk::ScrolledWindow.new
+      scroll.vexpand = true
+
+      text_view = Gtk::TextView.new
+      text_view.editable = false
+      text_view.cursor_visible = false
+      text_view.monospace = true
+      text_view.wrap_mode = Gtk::WrapMode::WordChar
+      text_view.margin_top = 14
+      text_view.margin_bottom = 14
+      text_view.margin_start = 16
+      text_view.margin_end = 16
+      text_view.buffer.text = translate("Loading documentation…")
+
+      scroll.child = text_view
+      toolbar.content = scroll
+      dialog.child = toolbar
+      dialog.present(self)
+
+      ch = Channel(String).new(1)
+      archive_path = info.archive_path
+      single_root = info.single_root_dir
+      files = readme_files.first(2)
+      Fiber::ExecutionContext::Isolated.new("read-source-docs") do
+        sections = [] of String
+        files.each do |rel|
+          if content = SourceBuilder.extract_doc_file(archive_path, single_root, rel)
+            sections << "=== #{rel} ===\n\n#{content.strip}"
+          end
+        end
+        ch.send(sections.join("\n\n"))
+      end
+
+      GLib.timeout(40.milliseconds) do
+        next false if @closed || dialog_closed
+        select
+        when content = ch.receive
+          text_view.buffer.text = content.empty? ? translate("Could not read documentation files from archive.") : content
+          false
+        else
+          true
+        end
+      end
+    end
+
+    private def start_source_build(info : ArchiveInfo, folder_name : String, commands : String, replace_page : Bool = false) : Nil
+      return if @current_install_busy
+      @current_install_busy = true
+
+      SourceBuilder.cleanup_workspace(@pending_build_workspace)
+      @pending_build_workspace = nil
+
+      installer = @installer
+      target_path = installer.target_path_for(folder_name)
+      cancellable = Gio::Cancellable.new
+      @build_cancellable = cancellable
+
+      outer = Gtk::Box.new(:vertical, 14)
+      outer.margin_top = 18
+      outer.margin_bottom = 22
+      outer.margin_start = 20
+      outer.margin_end = 20
+      outer.vexpand = true
+
+      header_box = Gtk::Box.new(:horizontal, 14)
+      header_box.valign = :center
+
+      spinner = Gtk::Spinner.new
+      spinner.spinning = true
+      spinner.set_size_request(36, 36)
+      spinner.valign = :center
+      header_box.append(spinner)
+
+      warn_icon = Gtk::Image.new_from_icon_name("archive-installer-warning-symbolic")
+      warn_icon.pixel_size = 36
+      warn_icon.valign = :center
+      warn_icon.visible = false
+      header_box.append(warn_icon)
+
+      title_box = Gtk::Box.new(:vertical, 4)
+      title_box.hexpand = true
+
+      status_title = Gtk::Label.new(translate("Building %{name}…", name: folder_name))
+      status_title.halign = :start
+      status_title.add_css_class("title-2")
+      title_box.append(status_title)
+
+      status_subtitle = Gtk::Label.new(translate("Extracting source archive and compiling unprivileged…"))
+      status_subtitle.halign = :start
+      status_subtitle.wrap = true
+      status_subtitle.add_css_class("dim-label")
+      title_box.append(status_subtitle)
+
+      header_box.append(title_box)
+      outer.append(header_box)
+
+      # Failure diagnostic summary (revealed only if build or install fails)
+      hints_box = Gtk::Box.new(:vertical, 6)
+      hints_box.name = "build-failure-hints"
+      hints_box.add_css_class("build-hints-card")
+      hints_box.visible = false
+
+      failure_summary_lbl = Gtk::Label.new(
+        translate("The build failed. Required build tools, development libraries/headers, or custom flags may be missing — inspect the build log below for details.")
+      )
+      failure_summary_lbl.halign = :start
+      failure_summary_lbl.wrap = true
+      hints_box.append(failure_summary_lbl)
+
+      hints_detail_lbl = Gtk::Label.new("")
+      hints_detail_lbl.halign = :start
+      hints_detail_lbl.wrap = true
+      hints_detail_lbl.add_css_class("caption")
+      hints_detail_lbl.visible = false
+      hints_box.append(hints_detail_lbl)
+      outer.append(hints_box)
+
+      # Live scrolling monospace build output
+      log_scroll = Gtk::ScrolledWindow.new
+      log_scroll.vexpand = true
+      log_scroll.set_size_request(-1, 260)
+
+      log_view = Gtk::TextView.new
+      log_view.name = "build-output-view"
+      log_view.editable = false
+      log_view.cursor_visible = false
+      log_view.monospace = true
+      log_view.wrap_mode = Gtk::WrapMode::WordChar
+      log_view.add_css_class("build-log-view")
+      log_buffer = log_view.buffer
+      end_mark = log_buffer.create_mark("end", log_buffer.end_iter, false)
+
+      log_scroll.child = log_view
+      outer.append(log_scroll)
+
+      actions_box = Gtk::Box.new(:horizontal, 10)
+      actions_box.halign = :end
+
+      copy_log_btn = Gtk::Button.new(label: translate("Copy Log"))
+      copy_log_btn.name = "build-copy-log-button"
+      copy_log_btn.add_css_class("pill")
+      copy_log_btn.clicked_signal.connect do
+        if display = Gdk::Display.default
+          display.clipboard.set(log_buffer.text)
+          show_toast(translate("Build log copied to clipboard."))
+        end
+      end
+      actions_box.append(copy_log_btn)
+
+      cancel_btn = Gtk::Button.new(label: translate("Cancel"))
+      cancel_btn.name = "cancel-build-button"
+      cancel_btn.add_css_class("destructive-action")
+      cancel_btn.add_css_class("pill")
+      cancel_btn.clicked_signal.connect do
+        cancel_btn.sensitive = false
+        status_subtitle.text = translate("Cancelling build…")
+        cancellable.cancel
+      end
+      actions_box.append(cancel_btn)
+
+      outer.append(actions_box)
+
+      clamp = Adw::Clamp.new
+      clamp.maximum_size = 780
+      clamp.child = outer
+
+      page_toolbar = Adw::ToolbarView.new
+      page_header = Adw::HeaderBar.new
+      page_header.show_end_title_buttons = false
+      page_header.show_start_title_buttons = false
+      page_toolbar.add_top_bar(page_header)
+      page_toolbar.content = clamp
+
+      @install_nav.pop if replace_page
+      progress_page = Adw::NavigationPage.new(child: page_toolbar, title: translate("Building"))
+      progress_page.can_pop = false
+      @install_nav.push(progress_page)
+
+      chunk_ch = Channel(String).new(256)
+      outcome_ch = Channel({SourceBuildOutcome, InstallResult?, Exception?}).new(1)
+
+      Fiber::ExecutionContext::Isolated.new("source-build") do
+        build_outcome = SourceBuilder.build(
+          archive_path: info.archive_path,
+          single_root: info.single_root_dir,
+          folder_name: folder_name,
+          target_path: target_path,
+          commands: commands,
+          cancellable: cancellable
+        ) do |chunk|
+          chunk_ch.send(chunk)
+        end
+
+        install_res : InstallResult? = nil
+        install_err : Exception? = nil
+
+        if build_outcome.succeeded && (src_to_install = build_outcome.install_source_dir)
+          chunk_ch.send("\n==> Installing into #{target_path}...\n")
+          begin
+            install_res = installer.install_built_directory(info, folder_name, src_to_install)
+            SourceBuilder.cleanup_workspace(build_outcome.workspace_dir)
+          rescue ex : Exception
+            install_err = ex
+            chunk_ch.send("\n==> Installation error: #{ex.message || ex.class.name}\n")
+          end
+        end
+
+        outcome_ch.send({build_outcome, install_res, install_err})
+      end
+
+      drain_chunks = -> do
+        pending = String::Builder.new
+        loop do
+          select
+          when chunk = chunk_ch.receive
+            pending << chunk
+          else
+            break
+          end
+        end
+        text = pending.to_s
+        unless text.empty?
+          iter = log_buffer.end_iter
+          log_buffer.insert(iter, text, text.bytesize)
+          log_view.scroll_to_mark(end_mark, 0.0, false, 0.0, 1.0)
+        end
+      end
+
+      GLib.timeout(40.milliseconds) do
+        drain_chunks.call
+        if @closed
+          cancellable.cancel
+          next false
+        end
+
+        select
+        when finished = outcome_ch.receive
+          drain_chunks.call
+          @current_install_busy = false
+          @build_cancellable = nil
+          progress_page.can_pop = true
+          spinner.spinning = false
+          spinner.visible = false
+
+          build_outcome, install_res, install_err = finished
+
+          if install_res
+            refresh_all
+            complete_page = Adw::StatusPage.new
+            page_toolbar.content = complete_page
+            show_install_complete_page(complete_page, install_res)
+            open_post_install_dialog(install_res.app_record, is_update: install_res.overwritten)
+          else
+            @pending_build_workspace = build_outcome.workspace_dir unless build_outcome.workspace_dir.empty?
+            warn_icon.visible = true
+            cancel_btn.visible = false
+
+            if build_outcome.cancelled
+              status_title.text = translate("Build Cancelled")
+              status_subtitle.text = translate("The source build was cancelled before completion.")
+            elsif install_err
+              was_auth_cancel = install_err.is_a?(PrivilegedError) && install_err.cancelled?
+              status_title.text = was_auth_cancel ? translate("Installation Cancelled") : translate("Installation Failed")
+              status_subtitle.text = install_err.message || translate("Installation failed.")
+            else
+              status_title.text = translate("Build Failed")
+              status_subtitle.text = translate("Build exited with status %{code}.", code: build_outcome.exit_status)
+              hints_box.visible = true
+              unless build_outcome.hints.empty?
+                hints_detail_lbl.text = build_outcome.hints.map { |h| "• #{h}" }.join("\n")
+                hints_detail_lbl.visible = true
+              end
+            end
+
+            retry_btn = Gtk::Button.new(label: translate("Retry Build"))
+            retry_btn.name = "build-retry-button"
+            retry_btn.add_css_class("pill")
+            retry_btn.clicked_signal.connect do
+              start_source_build(info, folder_name, commands, replace_page: true)
+            end
+            actions_box.append(retry_btn)
+
+            cleanup_btn = Gtk::Button.new(label: translate("Clean Up"))
+            cleanup_btn.name = "build-cleanup-button"
+            cleanup_btn.add_css_class("pill")
+            cleanup_btn.clicked_signal.connect do
+              SourceBuilder.cleanup_workspace(@pending_build_workspace)
+              @pending_build_workspace = nil
+              @install_nav.pop
+              show_toast(translate("Temporary build files cleaned up."))
+            end
+            actions_box.append(cleanup_btn)
+
+            keep_src = build_outcome.install_source_dir || build_outcome.src_dir
+            if !keep_src.empty? && Dir.exists?(keep_src)
+              root_display = installer.opt_root.size <= 16 ? installer.opt_root : "/#{File.basename(installer.opt_root)}"
+              keep_btn = Gtk::Button.new(label: translate("Keep in %{root}", root: root_display))
+              keep_btn.name = "build-keep-in-opt-button"
+              keep_btn.add_css_class("suggested-action")
+              keep_btn.add_css_class("pill")
+              keep_btn.tooltip_text = translate("Copy the unpacked source directory into %{path} so you can fix and finish building manually.", path: target_path)
+              keep_btn.clicked_signal.connect do
+                keep_btn.sensitive = false
+                cleanup_btn.sensitive = false
+                retry_btn.sensitive = false
+                ws_to_clean = @pending_build_workspace
+                kept_res : InstallResult? = nil
+
+                run_privileged_background(
+                  "keep-failed-build-#{folder_name}",
+                  translate("Could not copy build directory."),
+                  -> {
+                    SourceBuilder.cleanup_workspace(ws_to_clean)
+                    @pending_build_workspace = nil
+                    refresh_all
+                    if res = kept_res
+                      show_kept_source_page(page_toolbar, res)
+                    end
+                    show_toast(translate("Saved source folder to %{path}.", path: target_path))
+                  }
+                ) do
+                  kept_res = installer.install_built_directory(info, folder_name, keep_src)
+                end
+
+                # Re-enable buttons if privileged authorization fails or is cancelled
+                GLib.timeout(200.milliseconds) do
+                  next false if @closed || !@pending_build_workspace
+                  unless @busy_privileged_op
+                    keep_btn.sensitive = true
+                    cleanup_btn.sensitive = true
+                    retry_btn.sensitive = true
+                    next false
+                  end
+                  true
+                end
+              end
+              actions_box.append(keep_btn)
+            end
+          end
+
+          false
+        else
+          true
+        end
+      end
+    end
+
+    private def show_kept_source_page(page_toolbar : Adw::ToolbarView, res : InstallResult) : Nil
+      kept_page = Adw::StatusPage.new
+      kept_page.icon_name = "archive-installer-folder-symbolic"
+      kept_page.title = translate("Kept in %{path}", path: res.target_path)
+      kept_page.description = translate("The source files were placed in %{path} so you can inspect dependencies and finish building manually.", path: res.target_path)
+
+      kept_btns = Gtk::Box.new(:horizontal, 12)
+      kept_btns.halign = :center
+
+      open_btn = Gtk::Button.new(label: translate("Open Folder"))
+      open_btn.add_css_class("suggested-action")
+      open_btn.add_css_class("pill")
+      open_btn.clicked_signal.connect { @folder_opener.call(res.target_path) }
+      kept_btns.append(open_btn)
+
+      done_btn = Gtk::Button.new(label: translate("Done"))
+      done_btn.add_css_class("pill")
+      done_btn.clicked_signal.connect { @install_nav.pop_to_tag("drop") }
+      kept_btns.append(done_btn)
+
+      kept_page.child = kept_btns
+      page_toolbar.content = kept_page
     end
 
     private def start_installation(info : ArchiveInfo, folder_name : String) : Nil

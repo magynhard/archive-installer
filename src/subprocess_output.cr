@@ -9,13 +9,56 @@ module ArchiveInstaller::SubprocessOutput
     end
   end
 
-  def run(arguments : Array(String), environment : Hash(String, String) = {} of String => String, stdin_data : String? = nil, cancellable : Gio::Cancellable? = nil) : CommandResult
+  def run(arguments : Array(String), environment : Hash(String, String) = {} of String => String, stdin_data : String? = nil, cancellable : Gio::Cancellable? = nil, cwd : String? = nil) : CommandResult
     flags = Gio::SubprocessFlags::StdoutPipe | Gio::SubprocessFlags::StderrPipe
     flags |= Gio::SubprocessFlags::StdinPipe if stdin_data
     launcher = Gio::SubprocessLauncher.new(flags)
+    launcher.cwd = cwd if cwd
     environment.each { |name, value| launcher.setenv(name, value, true) }
     process = launcher.spawnv(arguments)
     communicate(process, stdin_data, cancellable)
+  end
+
+  # Runs a subprocess merging stderr into stdout and streams chunks to the
+  # callback as they arrive. Safe to call from `Fiber::ExecutionContext::Isolated`
+  # while GTK occupies the main thread.
+  def stream(
+    arguments : Array(String),
+    environment : Hash(String, String) = {} of String => String,
+    cwd : String? = nil,
+    cancellable : Gio::Cancellable? = nil,
+    &on_chunk : String ->
+  ) : CommandResult
+    flags = Gio::SubprocessFlags::StdoutPipe | Gio::SubprocessFlags::StderrMerge
+    launcher = Gio::SubprocessLauncher.new(flags)
+    launcher.cwd = cwd if cwd
+    environment.each { |name, value| launcher.setenv(name, value, true) }
+    process = launcher.spawnv(arguments)
+
+    output = String::Builder.new
+    if pipe = process.stdout_pipe
+      begin
+        loop do
+          gbytes = pipe.read_bytes(4096_u64, cancellable)
+          chunk = extract_bytes(gbytes.to_unsafe)
+          break if chunk.empty?
+          output << chunk
+          on_chunk.call(chunk)
+        end
+      rescue ex
+        if cancellable.try(&.is_cancelled)
+          process.force_exit
+        end
+        raise ex
+      end
+    end
+
+    if cancellable.try(&.is_cancelled)
+      process.force_exit
+    end
+    process.wait(cancellable)
+    status = process.if_exited ? process.exit_status : (process.successful ? 0 : 1)
+    CommandResult.new(status, output.to_s, "")
   end
 
   # Process.run with IO::Memory spawns Crystal copy fibers on the default
