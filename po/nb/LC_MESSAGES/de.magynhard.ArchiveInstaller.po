@@ -5,8 +5,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/issues\n"
-"POT-Creation-Date: 2026-11-27 16:21+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
+"issues\n"
+"POT-Creation-Date: 2026-11-28 22:52+0100\n"
 "PO-Revision-Date: 2026-11-27 17:00+0100\n"
 "Last-Translator: Archive Installer Localization Team\n"
 "Language-Team: Norwegian Bokmål <nb@li.org>\n"
@@ -44,25 +45,25 @@ msgstr "Om Archive Installer"
 msgid "Close"
 msgstr "Lukk"
 
-#: src/window.cr:232 src/window.cr:347 src/window.cr:478 src/window.cr:494
-#: src/window.cr:509
+#: src/window.cr:236 src/window.cr:377 src/window.cr:508 src/window.cr:524
+#: src/window.cr:539
 msgid "Install"
 msgstr "Installer"
 
-#: src/window.cr:239 src/window.cr:707 src/window.cr:804 src/window.cr:1003
-#: src/window.cr:1224
+#: src/window.cr:243 src/window.cr:743 src/window.cr:851 src/window.cr:1060
+#: src/window.cr:1453
 msgid "Installed"
 msgstr "Installert"
 
-#: src/window.cr:242
+#: src/window.cr:246
 msgid "Log"
 msgstr "Logg"
 
-#: src/window.cr:281
+#: src/window.cr:304
 msgid "Drop a Linux archive here"
 msgstr "Slipp et Linux-arkiv her"
 
-#: src/window.cr:287
+#: src/window.cr:310
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
@@ -70,11 +71,11 @@ msgstr ""
 "Klikk hvor som helst i dette området for å velge en fil, eller høyreklikk på "
 "et arkiv og velg Åpne med Archive Installer."
 
-#: src/window.cr:298
+#: src/window.cr:321
 msgid "Choose Archive…"
 msgstr "Velg arkiv…"
 
-#: src/window.cr:337
+#: src/window.cr:364
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
@@ -82,90 +83,89 @@ msgstr ""
 "Arkiver pakkes trygt ut i %{root} med automatiske tidsstemplede "
 "sikkerhetskopier ved overskriving."
 
-#: src/window.cr:376
+#: src/window.cr:406
 msgid "Archive Information"
 msgstr "Arkivinformasjon"
 
-#: src/window.cr:379
+#: src/window.cr:409
 msgid "Archive"
 msgstr "Arkiv"
 
-#: src/window.cr:385
+#: src/window.cr:415
 msgid "Format & Size"
 msgstr "Format og størrelse"
 
-#: src/window.cr:388
+#: src/window.cr:418
 msgid "%{free} free"
 msgstr "%{free} ledig"
 
-#: src/window.cr:395
+#: src/window.cr:425
 msgid "Detected Version"
 msgstr "Oppdaget versjon"
 
-#: src/window.cr:401
+#: src/window.cr:431
 msgid "Archive Structure"
 msgstr "Arkivstruktur"
 
-#: src/window.cr:403
+#: src/window.cr:433
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
-msgstr ""
-"Enkelt toppnivåmappe (%{dir}) — innholdet pakkes rent ut i målmappen"
+msgstr "Enkelt toppnivåmappe (%{dir}) — innholdet pakkes rent ut i målmappen"
 
-#: src/window.cr:405
+#: src/window.cr:435
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "Flatt arkiv (%{count} filer) — målmappen opprettes automatisk"
 
-#: src/window.cr:413
+#: src/window.cr:443
 msgid "Installation Target"
 msgstr "Installasjonsmål"
 
-#: src/window.cr:415
+#: src/window.cr:445
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "Gjenopprettet ditt tidligere tilpassede mappenavn for %{norm}."
 
-#: src/window.cr:420
+#: src/window.cr:450
 msgid "Folder Name"
 msgstr "Mappenavn"
 
-#: src/window.cr:426
+#: src/window.cr:456
 msgid "Target Directory"
 msgstr "Målmappe"
 
-#: src/window.cr:432
+#: src/window.cr:462
 msgid "Action"
 msgstr "Handling"
 
-#: src/window.cr:440
+#: src/window.cr:470
 msgid "Archive Contents"
 msgstr "Arkivinnhold"
 
-#: src/window.cr:441
+#: src/window.cr:471
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{files} filer i %{dirs} mapper"
 
-#: src/window.cr:445
+#: src/window.cr:475
 msgid "Included .desktop files"
 msgstr "Inkluderte .desktop-filer"
 
-#: src/window.cr:452
+#: src/window.cr:482
 msgid "Detected executables"
 msgstr "Oppdagede kjørbare filer"
 
-#: src/window.cr:464
+#: src/window.cr:494
 msgid "… and %{more} more entries"
 msgstr "… og %{more} flere oppføringer"
 
-#: src/window.cr:474
+#: src/window.cr:504
 msgid "Back"
 msgstr "Tilbake"
 
-#: src/window.cr:490
+#: src/window.cr:520
 msgid "Invalid folder name"
 msgstr "Ugyldig mappenavn"
 
-#: src/window.cr:491
+#: src/window.cr:521
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
@@ -173,93 +173,101 @@ msgstr ""
 "Bruk bokstaver, tall, bindestreker, understreker eller punktum (ikke "
 "begynnende med punktum)."
 
-#: src/window.cr:502
+#: src/window.cr:532
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr ""
-"Overskriv eksisterende installasjon (forrige versjon sikkerhetskopieres til "
-"%{bak})"
+"Overskriv eksisterende installasjon (forrige versjon sikkerhetskopieres til %"
+"{bak})"
 
-#: src/window.cr:503
+#: src/window.cr:533
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} finnes allerede — flyttes til %{bak}"
 
-#: src/window.cr:505
+#: src/window.cr:535
 msgid "Overwrite"
 msgstr "Overskriv"
 
-#: src/window.cr:507
+#: src/window.cr:537
 msgid "Fresh installation into %{path}"
 msgstr "Ny installasjon i %{path}"
 
-#: src/window.cr:542
+#: src/window.cr:572
 msgid "Installing %{name}…"
 msgstr "Installerer %{name}…"
 
-#: src/window.cr:543
+#: src/window.cr:573
 msgid "Extracting archive safely and preparing target directory."
 msgstr "Pakker ut arkivet trygt og klargjør målmappen."
 
-#: src/window.cr:557
+#: src/window.cr:587
 msgid "Installing"
 msgstr "Installerer"
 
-#: src/window.cr:589
+#: src/window.cr:619
 msgid "Installation failed."
 msgstr "Installasjonen mislyktes."
 
-#: src/window.cr:591
+#: src/window.cr:621
 msgid "Installation Cancelled"
 msgstr "Installasjon avbrutt"
 
-#: src/window.cr:591
+#: src/window.cr:621
 msgid "Installation Failed"
 msgstr "Installasjon mislyktes"
 
-#: src/window.cr:593
+#: src/window.cr:623
 msgid "Back to Archive Details"
 msgstr "Tilbake til arkivdetaljer"
 
-#: src/window.cr:609
+#: src/window.cr:639
 msgid "Updated %{name}"
 msgstr "Oppdaterte %{name}"
 
-#: src/window.cr:609
+#: src/window.cr:639
 msgid "Installed %{name}"
 msgstr "Installerte %{name}"
 
-#: src/window.cr:611
+#: src/window.cr:641
 msgid "Installed to %{path}"
 msgstr "Installert i %{path}"
 
-#: src/window.cr:613
+#: src/window.cr:643
 msgid "Previous version backed up to %{bak}"
 msgstr "Forrige versjon sikkerhetskopiert til %{bak}"
 
-#: src/window.cr:616
+#: src/window.cr:646
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "Ryddet opp %{count} utløpte sikkerhetskopier eldre enn 7 dager."
 
-#: src/window.cr:623
+#: src/window.cr:653
 msgid "Open Folder"
 msgstr "Åpne mappe"
 
-#: src/window.cr:628
+#: src/window.cr:658
 msgid "Launcher & Symlinks"
 msgstr "Programstarter og symlenker"
 
-#: src/window.cr:637
+#: src/window.cr:667
 msgid "Install Another"
 msgstr "Installer et annet"
 
-#: src/window.cr:670
+#: src/window.cr:700
 msgid "Clean Up"
 msgstr "Rydd opp"
 
-#: src/window.cr:683
+#: src/window.cr:713
 msgid "Search installed programs by name, folder, or version…"
 msgstr "Søk i installerte programmer etter navn, mappe eller versjon…"
 
-#: src/window.cr:718
+#: src/window.cr:717 src/window.cr:776
+msgid "Add Existing…"
+msgstr "Legg til eksisterende…"
+
+#: src/window.cr:719
+msgid "Add an already installed program from disk"
+msgstr "Legg til et allerede installert program fra disken"
+
+#: src/window.cr:754
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
@@ -267,11 +275,11 @@ msgstr ""
 "%{count} sikkerhetskopi(er) er eldre enn 7 dager og kan fjernes for å "
 "frigjøre diskplass."
 
-#: src/window.cr:728
+#: src/window.cr:764
 msgid "No Installed Programs Yet"
 msgstr "Ingen installerte programmer ennå"
 
-#: src/window.cr:729
+#: src/window.cr:765
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -279,27 +287,27 @@ msgstr ""
 "Programmer du installerer med Archive Installer vises her med historikk og "
 "sikkerhetskopier."
 
-#: src/window.cr:730
+#: src/window.cr:770
 msgid "Install an Archive"
 msgstr "Installer et arkiv"
 
-#: src/window.cr:761
+#: src/window.cr:808
 msgid "No Matching Programs"
 msgstr "Ingen samsvarende programmer"
 
-#: src/window.cr:762
+#: src/window.cr:809
 msgid "No installed programs match “%{query}”."
 msgstr "Ingen installerte programmer samsvarer med «%{query}»."
 
-#: src/window.cr:763
+#: src/window.cr:810
 msgid "Clear Search"
 msgstr "Tøm søk"
 
-#: src/window.cr:773
+#: src/window.cr:820
 msgid "Installed Programs"
 msgstr "Installerte programmer"
 
-#: src/window.cr:774
+#: src/window.cr:821
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -307,95 +315,109 @@ msgstr ""
 "Klikk på et program for å se historikken, administrere sikkerhetskopier "
 "eller konfigurere programstartere og symlenker."
 
-#: src/window.cr:798
+#: src/window.cr:845
 msgid "Missing"
 msgstr "Mangler"
 
-#: src/window.cr:801
+#: src/window.cr:848
 msgid "%{count} backup(s)"
 msgstr "%{count} sikkerhetskopi(er)"
 
-#: src/window.cr:843
+#: src/window.cr:890
 msgid "Overview"
 msgstr "Oversikt"
 
-#: src/window.cr:846
+#: src/window.cr:893
 msgid "Installation Folder"
 msgstr "Installasjonsmappe"
 
-#: src/window.cr:847
+#: src/window.cr:894
 msgid "%{path} (removed externally)"
 msgstr "%{path} (fjernet eksternt)"
 
-#: src/window.cr:851
+#: src/window.cr:898
 msgid "Open folder"
 msgstr "Åpne mappe"
 
-#: src/window.cr:861
+#: src/window.cr:908
 msgid "Current Version"
 msgstr "Gjeldende versjon"
 
-#: src/window.cr:867
+#: src/window.cr:914
 msgid "Last Installed Archive"
 msgstr "Sist installerte arkiv"
 
-#: src/window.cr:872
+#: src/window.cr:915
+msgid "Added manually"
+msgstr "Lagt til manuelt"
+
+#: src/window.cr:919
 msgid "Installed / Updated"
 msgstr "Installert / oppdatert"
 
-#: src/window.cr:877 src/post_install_dialog.cr:120
+#: src/window.cr:924 src/post_install_dialog.cr:120
 msgid "Application Launcher"
 msgstr "Programstarter"
 
-#: src/window.cr:879
+#: src/window.cr:926
 msgid "Not configured"
 msgstr "Ikke konfigurert"
 
-#: src/window.cr:883
+#: src/window.cr:930
 msgid "CLI Symlinks"
 msgstr "CLI-symlenker"
 
-#: src/window.cr:884
+#: src/window.cr:931
 msgid "None"
 msgstr "Ingen"
 
-#: src/window.cr:891
+#: src/window.cr:938
 msgid "Actions"
 msgstr "Handlinger"
 
-#: src/window.cr:896
+#: src/window.cr:943
 msgid "Configure Launcher & Symlinks"
 msgstr "Konfigurer programstarter og symlenker"
 
-#: src/window.cr:897
+#: src/window.cr:944
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr "Rediger skrivebordssnarveien eller slå kommandolinjesymlenker av/på."
 
-#: src/window.cr:907
+#: src/window.cr:957
 msgid "Uninstall %{name}"
 msgstr "Avinstaller %{name}"
 
-#: src/window.cr:908
+#: src/window.cr:958
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr ""
 "Fjern installasjonsmappe, sikkerhetskopier, programstarter og symlenker."
 
-#: src/window.cr:919 src/window.cr:1007
+#: src/window.cr:961
+msgid "Remove %{name} from List"
+msgstr "Fjern %{name} fra listen"
+
+#: src/window.cr:962
+msgid ""
+"Remove from Archive Installer and clean up managed launcher and symlinks "
+"without deleting %{path}."
+msgstr "Fjern fra Archive Installer og rydd opp i administrert programstarter og symlenker uten å slette %{path}."
+
+#: src/window.cr:975 src/window.cr:1064
 msgid "Backups"
 msgstr "Sikkerhetskopier"
 
-#: src/window.cr:920
+#: src/window.cr:976
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr ""
 "Sikkerhetskopier eldre enn 7 dager ryddes automatisk opp under "
 "installasjoner."
 
-#: src/window.cr:924
+#: src/window.cr:980
 msgid "No backups stored"
 msgstr "Ingen lagrede sikkerhetskopier"
 
-#: src/window.cr:925
+#: src/window.cr:981
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -403,78 +425,78 @@ msgstr ""
 "En tidsstemplet sikkerhetskopi opprettes automatisk neste gang dette "
 "programmet overskrives."
 
-#: src/window.cr:931
+#: src/window.cr:987
 msgid "Older than 7 days"
 msgstr "Eldre enn 7 dager"
 
-#: src/window.cr:931
+#: src/window.cr:987
 msgid "Created %{date}"
 msgstr "Opprettet %{date}"
 
-#: src/window.cr:936
+#: src/window.cr:992
 msgid "Restore this backup (Rollback)"
 msgstr "Gjenopprett denne sikkerhetskopien (tilbakerulling)"
 
-#: src/window.cr:943
+#: src/window.cr:999
 msgid "Delete backup"
 msgstr "Slett sikkerhetskopi"
 
-#: src/window.cr:956
+#: src/window.cr:1013
 msgid "Program History"
 msgstr "Programhistorikk"
 
-#: src/window.cr:959
+#: src/window.cr:1016
 msgid "No history entries"
 msgstr "Ingen historikkoppføringer"
 
-#: src/window.cr:997
+#: src/window.cr:1054
 msgid "Filter log by program, archive, or path…"
 msgstr "Filtrer logg etter program, arkiv eller sti…"
 
-#: src/window.cr:1002
+#: src/window.cr:1059
 msgid "All Events"
 msgstr "Alle hendelser"
 
-#: src/window.cr:1004 src/window.cr:1225
+#: src/window.cr:1061 src/window.cr:1455
 msgid "Overwritten"
 msgstr "Overskrevet"
 
-#: src/window.cr:1005 src/window.cr:1226
+#: src/window.cr:1062 src/window.cr:1456
 msgid "Rolled Back"
 msgstr "Rullet tilbake"
 
-#: src/window.cr:1006 src/window.cr:1227
+#: src/window.cr:1063 src/window.cr:1457
 msgid "Uninstalled"
 msgstr "Avinstallert"
 
-#: src/window.cr:1008
+#: src/window.cr:1065
 msgid "Integration"
 msgstr "Integrasjon"
 
-#: src/window.cr:1058
+#: src/window.cr:1116
 msgid "No Log Entries"
 msgstr "Ingen loggoppføringer"
 
-#: src/window.cr:1059
+#: src/window.cr:1117
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "Alle installasjoner, oppdateringer, tilbakerullinger og fjerninger logges "
 "her."
 
-#: src/window.cr:1059
+#: src/window.cr:1117
 msgid "No log entries match your filter."
 msgstr "Ingen loggoppføringer samsvarer med filteret ditt."
 
-#: src/window.cr:1065
+#: src/window.cr:1123
 msgid "Activity Log"
 msgstr "Aktivitetslogg"
 
-#: src/window.cr:1076
+#: src/window.cr:1134
 msgid "Restore Backup?"
 msgstr "Gjenopprette sikkerhetskopi?"
 
-#: src/window.cr:1077
+#: src/window.cr:1135
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -482,52 +504,52 @@ msgstr ""
 "Gjenopprette %{bak} til %{target}? Gjeldende versjon beholdes som en ny "
 "sikkerhetskopi."
 
-#: src/window.cr:1079 src/window.cr:1135
+#: src/window.cr:1137 src/window.cr:1193 src/window.cr:1220 src/window.cr:1258
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: src/window.cr:1080
+#: src/window.cr:1138
 msgid "Restore Backup"
 msgstr "Gjenopprett sikkerhetskopi"
 
-#: src/window.cr:1089
+#: src/window.cr:1147
 msgid "Restored backup %{bak} for %{name}."
 msgstr "Gjenopprettet sikkerhetskopien %{bak} for %{name}."
 
-#: src/window.cr:1091 src/window.cr:1105 src/window.cr:1124 src/window.cr:1149
-#: src/post_install_dialog.cr:689
+#: src/window.cr:1149 src/window.cr:1163 src/window.cr:1182 src/window.cr:1207
+#: src/window.cr:1234 src/post_install_dialog.cr:689
 msgid "Authorization was cancelled."
 msgstr "Autorisasjonen ble avbrutt."
 
-#: src/window.cr:1091 src/window.cr:1093
+#: src/window.cr:1149 src/window.cr:1151
 msgid "Rollback failed."
 msgstr "Tilbakerullingen mislyktes."
 
-#: src/window.cr:1103
+#: src/window.cr:1161
 msgid "Deleted backup %{bak}."
 msgstr "Slettet sikkerhetskopien %{bak}."
 
-#: src/window.cr:1105 src/window.cr:1107
+#: src/window.cr:1163 src/window.cr:1165
 msgid "Could not delete backup."
 msgstr "Kunne ikke slette sikkerhetskopien."
 
-#: src/window.cr:1115
+#: src/window.cr:1173
 msgid "No backups older than 7 days found."
 msgstr "Ingen sikkerhetskopier eldre enn 7 dager ble funnet."
 
-#: src/window.cr:1122
+#: src/window.cr:1180
 msgid "Removed %{count} expired backup(s)."
 msgstr "Fjernet %{count} utløpte sikkerhetskopier."
 
-#: src/window.cr:1124 src/window.cr:1126
+#: src/window.cr:1182 src/window.cr:1184
 msgid "Cleanup failed."
 msgstr "Oppryddingen mislyktes."
 
-#: src/window.cr:1132
+#: src/window.cr:1190
 msgid "Uninstall %{name}?"
 msgstr "Avinstallere %{name}?"
 
-#: src/window.cr:1133
+#: src/window.cr:1191
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -535,51 +557,141 @@ msgstr ""
 "Dette fjerner %{path}, alle tilhørende sikkerhetskopier, programstarter og "
 "administrerte symlenker."
 
-#: src/window.cr:1136
+#: src/window.cr:1194
 msgid "Uninstall"
 msgstr "Avinstaller"
 
-#: src/window.cr:1147
+#: src/window.cr:1205
 msgid "Uninstalled %{name}."
 msgstr "Avinstallerte %{name}."
 
-#: src/window.cr:1149 src/window.cr:1151
+#: src/window.cr:1207 src/window.cr:1209
 msgid "Uninstall failed."
 msgstr "Avinstallasjonen mislyktes."
 
-#: src/window.cr:1159
+#: src/window.cr:1217
+msgid "Remove %{name} from List?"
+msgstr "Fjerne %{name} fra listen?"
+
+#: src/window.cr:1218
+msgid ""
+"This removes %{name} from Archive Installer and cleans up any managed "
+"launcher and symlinks. Files inside %{path} will not be deleted."
+msgstr "Dette fjerner %{name} fra Archive Installer og rydder opp i administrerte programstartere og symlenker. Filer i %{path} blir ikke slettet."
+
+#: src/window.cr:1221
+msgid "Remove"
+msgstr "Fjern"
+
+#: src/window.cr:1232
+msgid "Removed %{name} from Installed Programs."
+msgstr "Fjernet %{name} fra Installerte programmer."
+
+#: src/window.cr:1234 src/window.cr:1236
+msgid "Could not remove program."
+msgstr "Kunne ikke fjerne programmet."
+
+#: src/window.cr:1248
+msgid "Add Existing Program"
+msgstr "Legg til eksisterende program"
+
+#: src/window.cr:1262
+msgid "Browse Folder…"
+msgstr "Bla gjennom mappe…"
+
+#: src/window.cr:1284
+msgid "Found in %{root}"
+msgstr "Funnet i %{root}"
+
+#: src/window.cr:1285
+msgid ""
+"Select a previously installed program to add it to Archive Installer, link "
+"executables, or create a desktop launcher."
+msgstr "Velg et tidligere installert program for å legge det til i Archive Installer, koble kjørbare filer eller opprette en programstarter."
+
+#: src/window.cr:1289
+msgid "No unmanaged folders found in %{root}"
+msgstr "Ingen uadministrerte mapper funnet i %{root}"
+
+#: src/window.cr:1290
+msgid "Use Browse Folder to add a program from another directory."
+msgstr "Bruk «Bla gjennom mappe» for å legge til et program fra en annen katalog."
+
+#: src/window.cr:1305
+msgid "%{count} executable(s)"
+msgstr "%{count} kjørbar(e) fil(er)"
+
+#: src/window.cr:1308
+msgid "Launcher found"
+msgstr "Programstarter funnet"
+
+#: src/window.cr:1320
+msgid "Add"
+msgstr "Legg til"
+
+#: src/window.cr:1334
+msgid "Other Location"
+msgstr "Annen plassering"
+
+#: src/window.cr:1338
+msgid "Choose Another Folder…"
+msgstr "Velg en annen mappe…"
+
+#: src/window.cr:1339
+msgid ""
+"Pick any existing program directory to track, link CLI binaries, or create a "
+"desktop launcher."
+msgstr "Velg en hvilken som helst eksisterende programkatalog for å spore, koble CLI-binærfiler eller opprette en programstarter."
+
+#: src/window.cr:1356
+msgid "Choose Installed Program Folder"
+msgstr "Velg mappe for installert program"
+
+#: src/window.cr:1378
+msgid "Added %{name} to Installed Programs."
+msgstr "La til %{name} i Installerte programmer."
+
+#: src/window.cr:1381 src/window.cr:1383
+msgid "Could not add folder."
+msgstr "Kunne ikke legge til mappen."
+
+#: src/window.cr:1388
 msgid "Choose Archive to Install"
 msgstr "Velg arkiv å installere"
 
-#: src/window.cr:1161
+#: src/window.cr:1390
 msgid "Tar archives"
 msgstr "Tar-arkiver"
 
-#: src/window.cr:1189
+#: src/window.cr:1418
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr "Installer, oppdater og administrer Linux tar-arkiver ryddig i /opt."
 
-#: src/window.cr:1212
+#: src/window.cr:1441
 msgid "Backup: %{name}"
 msgstr "Sikkerhetskopi: %{name}"
 
-#: src/window.cr:1228
+#: src/window.cr:1454
+msgid "Added Existing"
+msgstr "Eksisterende lagt til"
+
+#: src/window.cr:1458
 msgid "Backup Deleted"
 msgstr "Sikkerhetskopi slettet"
 
-#: src/window.cr:1229
+#: src/window.cr:1459
 msgid "Expired Backups Cleaned"
 msgstr "Utløpte sikkerhetskopier ryddet opp"
 
-#: src/window.cr:1230
+#: src/window.cr:1460
 msgid "Launcher Updated"
 msgstr "Programstarter oppdatert"
 
-#: src/window.cr:1231
+#: src/window.cr:1461
 msgid "Symlinks Updated"
 msgstr "Symlenker oppdatert"
 
-#: src/window.cr:1288
+#: src/window.cr:1519
 msgid "Could not open folder %{path}."
 msgstr "Kunne ikke åpne mappen %{path}."
 
@@ -664,7 +776,8 @@ msgstr "Vindusklasse (StartupWMClass)"
 
 #: src/post_install_dialog.cr:271
 msgid "Matches running windows to this launcher icon in the taskbar and dock."
-msgstr "Kobler kjørende vinduer til dette starterikonet i oppgavelinjen og dokken."
+msgstr ""
+"Kobler kjørende vinduer til dette starterikonet i oppgavelinjen og dokken."
 
 #: src/post_install_dialog.cr:289
 msgid "Description (optional)"
@@ -704,7 +817,8 @@ msgstr "Kommandolinjesymlenker"
 
 #: src/post_install_dialog.cr:461
 msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
-msgstr "Opprett symlenker i %{dir} for kjørbare filer i hovedmappen eller bin/."
+msgstr ""
+"Opprett symlenker i %{dir} for kjørbare filer i hovedmappen eller bin/."
 
 #: src/post_install_dialog.cr:465
 msgid "No executables detected"

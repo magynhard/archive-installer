@@ -714,6 +714,12 @@ module ArchiveInstaller
       @installed_search.changed_signal.connect { refresh_installed_view }
       search_box.append(@installed_search)
 
+      add_existing_btn = Gtk::Button.new(label: translate("Add Existing…"))
+      add_existing_btn.name = "add-existing-button"
+      add_existing_btn.tooltip_text = translate("Add an already installed program from disk")
+      add_existing_btn.clicked_signal.connect { open_add_existing_dialog }
+      search_box.append(add_existing_btn)
+
       @installed_search_clamp.maximum_size = 760
       @installed_search_clamp.child = search_box
       @installed_search_clamp.visible = false
@@ -757,12 +763,23 @@ module ArchiveInstaller
         empty.icon_name = "archive-installer-installed-symbolic"
         empty.title = translate("No Installed Programs Yet")
         empty.description = translate("Programs you install with Archive Installer will appear here with their history and backups.")
+
+        btn_box = Gtk::Box.new(:horizontal, 12)
+        btn_box.halign = :center
+
         go_btn = Gtk::Button.new(label: translate("Install an Archive"))
         go_btn.add_css_class("suggested-action")
         go_btn.add_css_class("pill")
-        go_btn.halign = :center
         go_btn.clicked_signal.connect { switch_to_tab("install") }
-        empty.child = go_btn
+        btn_box.append(go_btn)
+
+        add_btn = Gtk::Button.new(label: translate("Add Existing…"))
+        add_btn.name = "empty-add-existing-button"
+        add_btn.add_css_class("pill")
+        add_btn.clicked_signal.connect { open_add_existing_dialog }
+        btn_box.append(add_btn)
+
+        empty.child = btn_box
         @installed_list_box.append(empty)
         return
       end
@@ -895,7 +912,7 @@ module ArchiveInstaller
 
       archive_row = Adw::ActionRow.new(use_markup: false)
       archive_row.title = translate("Last Installed Archive")
-      archive_row.subtitle = rec.last_archive
+      archive_row.subtitle = rec.last_archive.empty? ? translate("Added manually") : rec.last_archive
       summary_group.add(archive_row)
 
       dates_row = Adw::ActionRow.new(use_markup: false)
@@ -932,54 +949,64 @@ module ArchiveInstaller
         actions_group.add(config_row)
       end
 
+      in_opt = installer.managed_in_opt_root?(rec.target_path)
+
       uninstall_row = Adw::ActionRow.new(use_markup: false)
       uninstall_row.name = "detail-uninstall-row"
-      uninstall_row.title = translate("Uninstall %{name}", name: rec.display_name)
-      uninstall_row.subtitle = translate("Remove installation folder, backups, desktop launcher, and symlinks.")
+      if in_opt
+        uninstall_row.title = translate("Uninstall %{name}", name: rec.display_name)
+        uninstall_row.subtitle = translate("Remove installation folder, backups, desktop launcher, and symlinks.")
+        uninstall_row.activated_signal.connect { confirm_uninstall(rec) }
+      else
+        uninstall_row.title = translate("Remove %{name} from List", name: rec.display_name)
+        uninstall_row.subtitle = translate("Remove from Archive Installer and clean up managed launcher and symlinks without deleting %{path}.", path: rec.target_path)
+        uninstall_row.activated_signal.connect { confirm_remove_from_list(rec) }
+      end
       uninstall_row.activatable = true
       uninstall_row.add_css_class("error")
       uninstall_row.add_prefix(Gtk::Image.new_from_icon_name("archive-installer-delete-symbolic"))
-      uninstall_row.activated_signal.connect { confirm_uninstall(rec) }
       actions_group.add(uninstall_row)
 
       body.append(actions_group)
 
       # Backups group
-      backups_group = Adw::PreferencesGroup.new
-      backups_group.title = translate("Backups")
-      backups_group.description = translate("Backups older than 7 days are cleaned up automatically during installations.")
+      if in_opt || !backups.empty?
+        backups_group = Adw::PreferencesGroup.new
+        backups_group.title = translate("Backups")
+        backups_group.description = translate("Backups older than 7 days are cleaned up automatically during installations.")
 
-      if backups.empty?
-        no_bak = Adw::ActionRow.new(use_markup: false)
-        no_bak.title = translate("No backups stored")
-        no_bak.subtitle = translate("A timestamped backup will be created automatically the next time this program is overwritten.")
-        backups_group.add(no_bak)
-      else
-        backups.each do |bak|
-          b_row = Adw::ActionRow.new(use_markup: false)
-          b_row.title = bak.name
-          status_txt = bak.expired ? translate("Older than 7 days") : translate("Created %{date}", date: bak.created_at.to_local.to_s("%Y-%m-%d %H:%M"))
-          b_row.subtitle = "#{bak.path} · #{status_txt}"
+        if backups.empty?
+          no_bak = Adw::ActionRow.new(use_markup: false)
+          no_bak.title = translate("No backups stored")
+          no_bak.subtitle = translate("A timestamped backup will be created automatically the next time this program is overwritten.")
+          backups_group.add(no_bak)
+        else
+          backups.each do |bak|
+            b_row = Adw::ActionRow.new(use_markup: false)
+            b_row.title = bak.name
+            status_txt = bak.expired ? translate("Older than 7 days") : translate("Created %{date}", date: bak.created_at.to_local.to_s("%Y-%m-%d %H:%M"))
+            b_row.subtitle = "#{bak.path} · #{status_txt}"
 
-          rollback_btn = Gtk::Button.new(icon_name: "archive-installer-rollback-symbolic")
-          rollback_btn.name = "rollback-backup-#{bak.name}"
-          rollback_btn.tooltip_text = translate("Restore this backup (Rollback)")
-          rollback_btn.valign = :center
-          rollback_btn.add_css_class("flat")
-          rollback_btn.clicked_signal.connect { confirm_rollback(rec, bak) }
-          b_row.add_suffix(rollback_btn)
+            rollback_btn = Gtk::Button.new(icon_name: "archive-installer-rollback-symbolic")
+            rollback_btn.name = "rollback-backup-#{bak.name}"
+            rollback_btn.tooltip_text = translate("Restore this backup (Rollback)")
+            rollback_btn.valign = :center
+            rollback_btn.add_css_class("flat")
+            rollback_btn.clicked_signal.connect { confirm_rollback(rec, bak) }
+            b_row.add_suffix(rollback_btn)
 
-          del_btn = Gtk::Button.new(icon_name: "archive-installer-delete-symbolic")
-          del_btn.tooltip_text = translate("Delete backup")
-          del_btn.valign = :center
-          del_btn.add_css_class("flat")
-          del_btn.clicked_signal.connect { delete_single_backup(rec, bak) }
-          b_row.add_suffix(del_btn)
+            del_btn = Gtk::Button.new(icon_name: "archive-installer-delete-symbolic")
+            del_btn.tooltip_text = translate("Delete backup")
+            del_btn.valign = :center
+            del_btn.add_css_class("flat")
+            del_btn.clicked_signal.connect { delete_single_backup(rec, bak) }
+            b_row.add_suffix(del_btn)
 
-          backups_group.add(b_row)
+            backups_group.add(b_row)
+          end
         end
+        body.append(backups_group)
       end
-      body.append(backups_group)
 
       # Per-App History group
       history_group = Adw::PreferencesGroup.new
@@ -1072,6 +1099,7 @@ module ArchiveInstaller
       events = @store.all_events.select do |ev|
         matches_filter = case selected_key
                          when "all"         then true
+                         when "installed"   then ev.action == "installed" || ev.action == "added"
                          when "backups"     then ev.action == "backup_deleted" || ev.action == "backups_cleaned"
                          when "integration" then ev.action == "desktop_updated" || ev.action == "symlinks_updated"
                          else                    ev.action == selected_key
@@ -1184,6 +1212,186 @@ module ArchiveInstaller
       dialog.present(self)
     end
 
+    private def confirm_remove_from_list(rec : InstalledAppRecord) : Nil
+      dialog = Adw::AlertDialog.new(
+        heading: translate("Remove %{name} from List?", name: rec.display_name),
+        body: translate("This removes %{name} from Archive Installer and cleans up any managed launcher and symlinks. Files inside %{path} will not be deleted.", name: rec.display_name, path: rec.target_path)
+      )
+      dialog.add_response("cancel", translate("Cancel"))
+      dialog.add_response("remove", translate("Remove"))
+      dialog.set_response_appearance("remove", :destructive)
+      dialog.default_response = "cancel"
+      dialog.close_response = "cancel"
+      dialog.response_signal.connect do |response|
+        next unless response == "remove"
+        begin
+          @installer.not_nil!.uninstall(rec.folder_name, remove_backups: false, remove_files: false)
+          @selected_detail_folder = nil
+          @installed_nav.pop_to_tag("installed-list")
+          refresh_all
+          show_toast(translate("Removed %{name} from Installed Programs.", name: rec.display_name))
+        rescue ex : PrivilegedError
+          show_toast(ex.cancelled? ? translate("Authorization was cancelled.") : (ex.message || translate("Could not remove program.")))
+        rescue ex
+          show_toast(ex.message || translate("Could not remove program."))
+        end
+      end
+      dialog.present(self)
+    end
+
+    private def open_add_existing_dialog : Nil
+      installer = @installer.not_nil!
+      symlink_mgr = @symlink_manager.not_nil!
+      unmanaged = installer.discover_unmanaged_folders
+
+      dialog = Adw::Dialog.new(
+        title: translate("Add Existing Program"),
+        content_width: 560,
+        content_height: 520
+      )
+
+      toolbar = Adw::ToolbarView.new
+      header = Adw::HeaderBar.new
+      header.show_start_title_buttons = false
+      header.show_end_title_buttons = false
+
+      cancel_btn = Gtk::Button.new(label: translate("Cancel"))
+      cancel_btn.clicked_signal.connect { dialog.close }
+      header.pack_start(cancel_btn)
+
+      browse_btn = Gtk::Button.new(label: translate("Browse Folder…"))
+      browse_btn.name = "add-existing-browse-button"
+      browse_btn.add_css_class("suggested-action")
+      browse_btn.clicked_signal.connect { open_existing_folder_dialog(dialog) }
+      header.pack_end(browse_btn)
+
+      toolbar.add_top_bar(header)
+
+      scroll = Gtk::ScrolledWindow.new
+      scroll.hscrollbar_policy = :never
+      scroll.vexpand = true
+
+      clamp = Adw::Clamp.new
+      clamp.maximum_size = 540
+      clamp.margin_top = 18
+      clamp.margin_bottom = 24
+      clamp.margin_start = 16
+      clamp.margin_end = 16
+
+      body = Gtk::Box.new(:vertical, 20)
+
+      found_group = Adw::PreferencesGroup.new
+      found_group.title = translate("Found in %{root}", root: installer.opt_root)
+      found_group.description = translate("Select a previously installed program to add it to Archive Installer, link executables, or create a desktop launcher.")
+
+      if unmanaged.empty?
+        empty_row = Adw::ActionRow.new(use_markup: false)
+        empty_row.title = translate("No unmanaged folders found in %{root}", root: installer.opt_root)
+        empty_row.subtitle = translate("Use Browse Folder to add a program from another directory.")
+        found_group.add(empty_row)
+      else
+        unmanaged.each do |folder|
+          row = Adw::ActionRow.new(use_markup: false)
+          row.name = "unmanaged-folder-#{folder.folder_name}"
+          row.title = folder.display_name
+          row.activatable = true
+
+          execs = symlink_mgr.discover_executables(folder.target_path)
+          existing_launcher = @desktop_manager.find_existing_launcher_for(folder.target_path, folder.folder_name)
+          icon_path = @desktop_manager.find_icons(folder.target_path, folder.folder_name).first?
+
+          parts = [folder.target_path]
+          if !execs.empty?
+            parts << translate("%{count} executable(s)", count: execs.size)
+          end
+          if existing_launcher
+            parts << translate("Launcher found")
+          end
+          row.subtitle = parts.join(" · ")
+
+          readable_icon = if icon_path
+                            begin
+                              File.file?(icon_path) && File::Info.readable?(icon_path)
+                            rescue File::Error
+                              false
+                            end
+                          else
+                            false
+                          end
+          icon_img = if readable_icon && icon_path
+                       Gtk::Image.new_from_file(icon_path)
+                     else
+                       Gtk::Image.new_from_icon_name("archive-installer-folder-symbolic")
+                     end
+          icon_img.pixel_size = 32
+          row.add_prefix(icon_img)
+
+          add_btn = Gtk::Button.new(label: translate("Add"))
+          add_btn.name = "adopt-folder-#{folder.folder_name}"
+          add_btn.valign = :center
+          add_btn.add_css_class("pill")
+          add_btn.clicked_signal.connect { adopt_existing_folder(folder.target_path, dialog) }
+          row.add_suffix(add_btn)
+
+          row.activated_signal.connect { adopt_existing_folder(folder.target_path, dialog) }
+          found_group.add(row)
+        end
+      end
+      body.append(found_group)
+
+      other_group = Adw::PreferencesGroup.new
+      other_group.title = translate("Other Location")
+
+      browse_row = Adw::ActionRow.new(use_markup: false)
+      browse_row.name = "browse-existing-folder-row"
+      browse_row.title = translate("Choose Another Folder…")
+      browse_row.subtitle = translate("Pick any existing program directory to track, link CLI binaries, or create a desktop launcher.")
+      browse_row.activatable = true
+      browse_row.add_prefix(Gtk::Image.new_from_icon_name("archive-installer-folder-symbolic"))
+      browse_row.add_suffix(Gtk::Image.new_from_icon_name("go-next-symbolic"))
+      browse_row.activated_signal.connect { open_existing_folder_dialog(dialog) }
+      other_group.add(browse_row)
+      body.append(other_group)
+
+      clamp.child = body
+      scroll.child = clamp
+      toolbar.content = scroll
+      dialog.child = toolbar
+      dialog.present(self)
+    end
+
+    private def open_existing_folder_dialog(parent_dialog : Adw::Dialog) : Nil
+      file_dialog = Gtk::FileDialog.new
+      file_dialog.title = translate("Choose Installed Program Folder")
+      opt_root = @installer.not_nil!.opt_root
+      if Dir.exists?(opt_root)
+        file_dialog.initial_folder = Gio::File.new_for_path(opt_root)
+      end
+
+      file_dialog.select_folder(self, nil) do |_source, result|
+        begin
+          folder = file_dialog.select_folder_finish(result)
+          if path = folder.try(&.path).try(&.to_s)
+            adopt_existing_folder(path, parent_dialog)
+          end
+        rescue
+          # User cancelled folder chooser
+        end
+      end
+    end
+
+    private def adopt_existing_folder(path : String, parent_dialog : Adw::Dialog? = nil) : Nil
+      record = @installer.not_nil!.adopt_existing(path, @desktop_manager, @symlink_manager.not_nil!)
+      parent_dialog.try(&.close)
+      refresh_all
+      show_toast(translate("Added %{name} to Installed Programs.", name: record.display_name))
+      open_post_install_dialog(record, is_update: true)
+    rescue ex : ArchiveError
+      show_toast(ex.message || translate("Could not add folder."))
+    rescue ex
+      show_toast(ex.message || translate("Could not add folder."))
+    end
+
     private def open_archive_file_dialog : Nil
       dialog = Gtk::FileDialog.new
       dialog.title = translate("Choose Archive to Install")
@@ -1252,6 +1460,7 @@ module ArchiveInstaller
     private def localized_action(action : String) : String
       case action
       when "installed"        then translate("Installed")
+      when "added"            then translate("Added Existing")
       when "overwritten"      then translate("Overwritten")
       when "rolled_back"      then translate("Rolled Back")
       when "uninstalled"      then translate("Uninstalled")
@@ -1266,6 +1475,7 @@ module ArchiveInstaller
     private def icon_for_action(action : String) : String
       case action
       when "installed", "overwritten" then "archive-installer-install-symbolic"
+      when "added"                    then "archive-installer-folder-symbolic"
       when "rolled_back"              then "archive-installer-rollback-symbolic"
       when "uninstalled", "backup_deleted", "backups_cleaned"
         "archive-installer-delete-symbolic"

@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
-"POT-Creation-Date: 2026-11-27 16:21+0100\n"
+"POT-Creation-Date: 2026-11-28 22:52+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Translators\n"
 "Language-Team: Vietnamese\n"
@@ -45,25 +45,25 @@ msgstr "Giới thiệu về Archive Installer"
 msgid "Close"
 msgstr "Đóng"
 
-#: src/window.cr:232 src/window.cr:347 src/window.cr:478 src/window.cr:494
-#: src/window.cr:509
+#: src/window.cr:236 src/window.cr:377 src/window.cr:508 src/window.cr:524
+#: src/window.cr:539
 msgid "Install"
 msgstr "Cài đặt"
 
-#: src/window.cr:239 src/window.cr:707 src/window.cr:804 src/window.cr:1003
-#: src/window.cr:1224
+#: src/window.cr:243 src/window.cr:743 src/window.cr:851 src/window.cr:1060
+#: src/window.cr:1453
 msgid "Installed"
 msgstr "Đã cài đặt"
 
-#: src/window.cr:242
+#: src/window.cr:246
 msgid "Log"
 msgstr "Nhật ký"
 
-#: src/window.cr:281
+#: src/window.cr:304
 msgid "Drop a Linux archive here"
 msgstr "Thả tệp lưu trữ Linux vào đây"
 
-#: src/window.cr:287
+#: src/window.cr:310
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
@@ -71,11 +71,11 @@ msgstr ""
 "Nhấp vào bất kỳ đâu trong vùng này để chọn tệp, hoặc nhấp chuột phải vào tệp "
 "lưu trữ và chọn Mở bằng Archive Installer."
 
-#: src/window.cr:298
+#: src/window.cr:321
 msgid "Choose Archive…"
 msgstr "Chọn tệp lưu trữ…"
 
-#: src/window.cr:337
+#: src/window.cr:364
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
@@ -83,31 +83,31 @@ msgstr ""
 "Tệp lưu trữ được giải nén an toàn vào %{root} với bản sao lưu gắn dấu thời "
 "gian tự động khi ghi đè."
 
-#: src/window.cr:376
+#: src/window.cr:406
 msgid "Archive Information"
 msgstr "Thông tin tệp lưu trữ"
 
-#: src/window.cr:379
+#: src/window.cr:409
 msgid "Archive"
 msgstr "Tệp lưu trữ"
 
-#: src/window.cr:385
+#: src/window.cr:415
 msgid "Format & Size"
 msgstr "Định dạng & Dung lượng"
 
-#: src/window.cr:388
+#: src/window.cr:418
 msgid "%{free} free"
 msgstr "Còn trống %{free}"
 
-#: src/window.cr:395
+#: src/window.cr:425
 msgid "Detected Version"
 msgstr "Phiên bản phát hiện được"
 
-#: src/window.cr:401
+#: src/window.cr:431
 msgid "Archive Structure"
 msgstr "Cấu trúc tệp lưu trữ"
 
-#: src/window.cr:403
+#: src/window.cr:433
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
@@ -115,59 +115,59 @@ msgstr ""
 "Một thư mục cấp cao nhất (%{dir}) — nội dung sẽ được giải nén gọn gàng vào "
 "thư mục đích"
 
-#: src/window.cr:405
+#: src/window.cr:435
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "Tệp lưu trữ phẳng (%{count} tệp) — thư mục đích sẽ được tạo"
 
-#: src/window.cr:413
+#: src/window.cr:443
 msgid "Installation Target"
 msgstr "Đích cài đặt"
 
-#: src/window.cr:415
+#: src/window.cr:445
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "Đã khôi phục tên thư mục tùy chỉnh trước đó của bạn cho %{norm}."
 
-#: src/window.cr:420
+#: src/window.cr:450
 msgid "Folder Name"
 msgstr "Tên thư mục"
 
-#: src/window.cr:426
+#: src/window.cr:456
 msgid "Target Directory"
 msgstr "Thư mục đích"
 
-#: src/window.cr:432
+#: src/window.cr:462
 msgid "Action"
 msgstr "Hành động"
 
-#: src/window.cr:440
+#: src/window.cr:470
 msgid "Archive Contents"
 msgstr "Nội dung tệp lưu trữ"
 
-#: src/window.cr:441
+#: src/window.cr:471
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{files} tệp trong %{dirs} thư mục"
 
-#: src/window.cr:445
+#: src/window.cr:475
 msgid "Included .desktop files"
 msgstr "Tệp .desktop đi kèm"
 
-#: src/window.cr:452
+#: src/window.cr:482
 msgid "Detected executables"
 msgstr "Tệp thực thi phát hiện được"
 
-#: src/window.cr:464
+#: src/window.cr:494
 msgid "… and %{more} more entries"
 msgstr "… và %{more} mục khác"
 
-#: src/window.cr:474
+#: src/window.cr:504
 msgid "Back"
 msgstr "Quay lại"
 
-#: src/window.cr:490
+#: src/window.cr:520
 msgid "Invalid folder name"
 msgstr "Tên thư mục không hợp lệ"
 
-#: src/window.cr:491
+#: src/window.cr:521
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
@@ -175,91 +175,99 @@ msgstr ""
 "Sử dụng chữ cái, chữ số, dấu gạch nối, dấu gạch dưới hoặc dấu chấm (không "
 "bắt đầu bằng dấu chấm)."
 
-#: src/window.cr:502
+#: src/window.cr:532
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr "Ghi đè bản cài đặt hiện có (phiên bản trước được sao lưu tại %{bak})"
 
-#: src/window.cr:503
+#: src/window.cr:533
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} đã tồn tại — sẽ được chuyển sang %{bak}"
 
-#: src/window.cr:505
+#: src/window.cr:535
 msgid "Overwrite"
 msgstr "Ghi đè"
 
-#: src/window.cr:507
+#: src/window.cr:537
 msgid "Fresh installation into %{path}"
 msgstr "Cài đặt mới vào %{path}"
 
-#: src/window.cr:542
+#: src/window.cr:572
 msgid "Installing %{name}…"
 msgstr "Đang cài đặt %{name}…"
 
-#: src/window.cr:543
+#: src/window.cr:573
 msgid "Extracting archive safely and preparing target directory."
 msgstr "Đang giải nén an toàn tệp lưu trữ và chuẩn bị thư mục đích."
 
-#: src/window.cr:557
+#: src/window.cr:587
 msgid "Installing"
 msgstr "Đang cài đặt"
 
-#: src/window.cr:589
+#: src/window.cr:619
 msgid "Installation failed."
 msgstr "Cài đặt thất bại."
 
-#: src/window.cr:591
+#: src/window.cr:621
 msgid "Installation Cancelled"
 msgstr "Đã hủy cài đặt"
 
-#: src/window.cr:591
+#: src/window.cr:621
 msgid "Installation Failed"
 msgstr "Cài đặt thất bại"
 
-#: src/window.cr:593
+#: src/window.cr:623
 msgid "Back to Archive Details"
 msgstr "Quay lại chi tiết tệp lưu trữ"
 
-#: src/window.cr:609
+#: src/window.cr:639
 msgid "Updated %{name}"
 msgstr "Đã cập nhật %{name}"
 
-#: src/window.cr:609
+#: src/window.cr:639
 msgid "Installed %{name}"
 msgstr "Đã cài đặt %{name}"
 
-#: src/window.cr:611
+#: src/window.cr:641
 msgid "Installed to %{path}"
 msgstr "Đã cài đặt vào %{path}"
 
-#: src/window.cr:613
+#: src/window.cr:643
 msgid "Previous version backed up to %{bak}"
 msgstr "Phiên bản trước đã được sao lưu tại %{bak}"
 
-#: src/window.cr:616
+#: src/window.cr:646
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "Đã dọn dẹp %{count} bản sao lưu hết hạn quá 7 ngày."
 
-#: src/window.cr:623
+#: src/window.cr:653
 msgid "Open Folder"
 msgstr "Mở thư mục"
 
-#: src/window.cr:628
+#: src/window.cr:658
 msgid "Launcher & Symlinks"
 msgstr "Trình khởi chạy & Liên kết"
 
-#: src/window.cr:637
+#: src/window.cr:667
 msgid "Install Another"
 msgstr "Cài đặt tệp khác"
 
-#: src/window.cr:670
+#: src/window.cr:700
 msgid "Clean Up"
 msgstr "Dọn dẹp"
 
-#: src/window.cr:683
+#: src/window.cr:713
 msgid "Search installed programs by name, folder, or version…"
 msgstr "Tìm chương trình đã cài đặt theo tên, thư mục hoặc phiên bản…"
 
-#: src/window.cr:718
+#: src/window.cr:717 src/window.cr:776
+msgid "Add Existing…"
+msgstr "Thêm mục có sẵn…"
+
+#: src/window.cr:719
+msgid "Add an already installed program from disk"
+msgstr "Thêm một chương trình đã cài đặt sẵn từ đĩa"
+
+#: src/window.cr:754
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
@@ -267,11 +275,11 @@ msgstr ""
 "Có %{count} bản sao lưu đã quá 7 ngày và có thể xóa để giải phóng dung lượng "
 "đĩa."
 
-#: src/window.cr:728
+#: src/window.cr:764
 msgid "No Installed Programs Yet"
 msgstr "Chưa có chương trình nào được cài đặt"
 
-#: src/window.cr:729
+#: src/window.cr:765
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -279,27 +287,27 @@ msgstr ""
 "Các chương trình bạn cài đặt bằng Archive Installer sẽ xuất hiện tại đây "
 "cùng lịch sử và bản sao lưu."
 
-#: src/window.cr:730
+#: src/window.cr:770
 msgid "Install an Archive"
 msgstr "Cài đặt tệp lưu trữ"
 
-#: src/window.cr:761
+#: src/window.cr:808
 msgid "No Matching Programs"
 msgstr "Không có chương trình phù hợp"
 
-#: src/window.cr:762
+#: src/window.cr:809
 msgid "No installed programs match “%{query}”."
 msgstr "Không có chương trình đã cài đặt nào khớp với “%{query}”."
 
-#: src/window.cr:763
+#: src/window.cr:810
 msgid "Clear Search"
 msgstr "Xóa tìm kiếm"
 
-#: src/window.cr:773
+#: src/window.cr:820
 msgid "Installed Programs"
 msgstr "Chương trình đã cài đặt"
 
-#: src/window.cr:774
+#: src/window.cr:821
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -307,96 +315,110 @@ msgstr ""
 "Nhấp vào một chương trình để xem lịch sử, quản lý bản sao lưu hoặc cấu hình "
 "trình khởi chạy và liên kết tượng trưng."
 
-#: src/window.cr:798
+#: src/window.cr:845
 msgid "Missing"
 msgstr "Bị thiếu"
 
-#: src/window.cr:801
+#: src/window.cr:848
 msgid "%{count} backup(s)"
 msgstr "%{count} bản sao lưu"
 
-#: src/window.cr:843
+#: src/window.cr:890
 msgid "Overview"
 msgstr "Tổng quan"
 
-#: src/window.cr:846
+#: src/window.cr:893
 msgid "Installation Folder"
 msgstr "Thư mục cài đặt"
 
-#: src/window.cr:847
+#: src/window.cr:894
 msgid "%{path} (removed externally)"
 msgstr "%{path} (đã bị xóa từ bên ngoài)"
 
-#: src/window.cr:851
+#: src/window.cr:898
 msgid "Open folder"
 msgstr "Mở thư mục"
 
-#: src/window.cr:861
+#: src/window.cr:908
 msgid "Current Version"
 msgstr "Phiên bản hiện tại"
 
-#: src/window.cr:867
+#: src/window.cr:914
 msgid "Last Installed Archive"
 msgstr "Tệp lưu trữ cài đặt gần nhất"
 
-#: src/window.cr:872
+#: src/window.cr:915
+msgid "Added manually"
+msgstr "Đã thêm thủ công"
+
+#: src/window.cr:919
 msgid "Installed / Updated"
 msgstr "Cài đặt / Cập nhật"
 
-#: src/window.cr:877 src/post_install_dialog.cr:120
+#: src/window.cr:924 src/post_install_dialog.cr:120
 msgid "Application Launcher"
 msgstr "Trình khởi chạy ứng dụng"
 
-#: src/window.cr:879
+#: src/window.cr:926
 msgid "Not configured"
 msgstr "Chưa cấu hình"
 
-#: src/window.cr:883
+#: src/window.cr:930
 msgid "CLI Symlinks"
 msgstr "Liên kết tượng trưng CLI"
 
-#: src/window.cr:884
+#: src/window.cr:931
 msgid "None"
 msgstr "Không có"
 
-#: src/window.cr:891
+#: src/window.cr:938
 msgid "Actions"
 msgstr "Hành động"
 
-#: src/window.cr:896
+#: src/window.cr:943
 msgid "Configure Launcher & Symlinks"
 msgstr "Cấu hình trình khởi chạy & Liên kết"
 
-#: src/window.cr:897
+#: src/window.cr:944
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr ""
 "Chỉnh sửa lối tắt màn hình nền hoặc bật/tắt liên kết tượng trưng dòng lệnh."
 
-#: src/window.cr:907
+#: src/window.cr:957
 msgid "Uninstall %{name}"
 msgstr "Gỡ cài đặt %{name}"
 
-#: src/window.cr:908
+#: src/window.cr:958
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr ""
 "Xóa thư mục cài đặt, bản sao lưu, trình khởi chạy và các liên kết tượng "
 "trưng."
 
-#: src/window.cr:919 src/window.cr:1007
+#: src/window.cr:961
+msgid "Remove %{name} from List"
+msgstr "Xóa %{name} khỏi danh sách"
+
+#: src/window.cr:962
+msgid ""
+"Remove from Archive Installer and clean up managed launcher and symlinks "
+"without deleting %{path}."
+msgstr "Xóa khỏi Archive Installer và dọn dẹp trình khởi chạy cùng liên kết tượng trưng được quản lý mà không xóa %{path}."
+
+#: src/window.cr:975 src/window.cr:1064
 msgid "Backups"
 msgstr "Bản sao lưu"
 
-#: src/window.cr:920
+#: src/window.cr:976
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr ""
 "Các bản sao lưu quá 7 ngày sẽ tự động được dọn dẹp trong quá trình cài đặt."
 
-#: src/window.cr:924
+#: src/window.cr:980
 msgid "No backups stored"
 msgstr "Chưa lưu bản sao lưu nào"
 
-#: src/window.cr:925
+#: src/window.cr:981
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -404,77 +426,77 @@ msgstr ""
 "Một bản sao lưu gắn dấu thời gian sẽ tự động được tạo trong lần ghi đè "
 "chương trình tiếp theo."
 
-#: src/window.cr:931
+#: src/window.cr:987
 msgid "Older than 7 days"
 msgstr "Quá 7 ngày"
 
-#: src/window.cr:931
+#: src/window.cr:987
 msgid "Created %{date}"
 msgstr "Tạo ngày %{date}"
 
-#: src/window.cr:936
+#: src/window.cr:992
 msgid "Restore this backup (Rollback)"
 msgstr "Khôi phục bản sao lưu này (Hoàn tác)"
 
-#: src/window.cr:943
+#: src/window.cr:999
 msgid "Delete backup"
 msgstr "Xóa bản sao lưu"
 
-#: src/window.cr:956
+#: src/window.cr:1013
 msgid "Program History"
 msgstr "Lịch sử chương trình"
 
-#: src/window.cr:959
+#: src/window.cr:1016
 msgid "No history entries"
 msgstr "Chưa có mục lịch sử nào"
 
-#: src/window.cr:997
+#: src/window.cr:1054
 msgid "Filter log by program, archive, or path…"
 msgstr "Lọc nhật ký theo chương trình, tệp lưu trữ hoặc đường dẫn…"
 
-#: src/window.cr:1002
+#: src/window.cr:1059
 msgid "All Events"
 msgstr "Tất cả sự kiện"
 
-#: src/window.cr:1004 src/window.cr:1225
+#: src/window.cr:1061 src/window.cr:1455
 msgid "Overwritten"
 msgstr "Đã ghi đè"
 
-#: src/window.cr:1005 src/window.cr:1226
+#: src/window.cr:1062 src/window.cr:1456
 msgid "Rolled Back"
 msgstr "Đã hoàn tác"
 
-#: src/window.cr:1006 src/window.cr:1227
+#: src/window.cr:1063 src/window.cr:1457
 msgid "Uninstalled"
 msgstr "Đã gỡ cài đặt"
 
-#: src/window.cr:1008
+#: src/window.cr:1065
 msgid "Integration"
 msgstr "Tích hợp hệ thống"
 
-#: src/window.cr:1058
+#: src/window.cr:1116
 msgid "No Log Entries"
 msgstr "Chưa có mục nhật ký nào"
 
-#: src/window.cr:1059
+#: src/window.cr:1117
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "Mọi thao tác cài đặt, cập nhật, hoàn tác và gỡ bỏ sẽ được ghi nhận tại đây."
 
-#: src/window.cr:1059
+#: src/window.cr:1117
 msgid "No log entries match your filter."
 msgstr "Không có mục nhật ký nào khớp với bộ lọc của bạn."
 
-#: src/window.cr:1065
+#: src/window.cr:1123
 msgid "Activity Log"
 msgstr "Nhật ký hoạt động"
 
-#: src/window.cr:1076
+#: src/window.cr:1134
 msgid "Restore Backup?"
 msgstr "Khôi phục bản sao lưu?"
 
-#: src/window.cr:1077
+#: src/window.cr:1135
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -482,52 +504,52 @@ msgstr ""
 "Khôi phục %{bak} về %{target}? Phiên bản hiện tại sẽ được giữ lại thành một "
 "bản sao lưu mới."
 
-#: src/window.cr:1079 src/window.cr:1135
+#: src/window.cr:1137 src/window.cr:1193 src/window.cr:1220 src/window.cr:1258
 msgid "Cancel"
 msgstr "Hủy"
 
-#: src/window.cr:1080
+#: src/window.cr:1138
 msgid "Restore Backup"
 msgstr "Khôi phục bản sao lưu"
 
-#: src/window.cr:1089
+#: src/window.cr:1147
 msgid "Restored backup %{bak} for %{name}."
 msgstr "Đã khôi phục bản sao lưu %{bak} cho %{name}."
 
-#: src/window.cr:1091 src/window.cr:1105 src/window.cr:1124 src/window.cr:1149
-#: src/post_install_dialog.cr:689
+#: src/window.cr:1149 src/window.cr:1163 src/window.cr:1182 src/window.cr:1207
+#: src/window.cr:1234 src/post_install_dialog.cr:689
 msgid "Authorization was cancelled."
 msgstr "Đã hủy xác thực."
 
-#: src/window.cr:1091 src/window.cr:1093
+#: src/window.cr:1149 src/window.cr:1151
 msgid "Rollback failed."
 msgstr "Hoàn tác thất bại."
 
-#: src/window.cr:1103
+#: src/window.cr:1161
 msgid "Deleted backup %{bak}."
 msgstr "Đã xóa bản sao lưu %{bak}."
 
-#: src/window.cr:1105 src/window.cr:1107
+#: src/window.cr:1163 src/window.cr:1165
 msgid "Could not delete backup."
 msgstr "Không thể xóa bản sao lưu."
 
-#: src/window.cr:1115
+#: src/window.cr:1173
 msgid "No backups older than 7 days found."
 msgstr "Không tìm thấy bản sao lưu nào quá 7 ngày."
 
-#: src/window.cr:1122
+#: src/window.cr:1180
 msgid "Removed %{count} expired backup(s)."
 msgstr "Đã xóa %{count} bản sao lưu hết hạn."
 
-#: src/window.cr:1124 src/window.cr:1126
+#: src/window.cr:1182 src/window.cr:1184
 msgid "Cleanup failed."
 msgstr "Dọn dẹp thất bại."
 
-#: src/window.cr:1132
+#: src/window.cr:1190
 msgid "Uninstall %{name}?"
 msgstr "Gỡ cài đặt %{name}?"
 
-#: src/window.cr:1133
+#: src/window.cr:1191
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -535,51 +557,142 @@ msgstr ""
 "Thao tác này sẽ xóa %{path}, toàn bộ bản sao lưu liên quan, trình khởi chạy "
 "và các liên kết tượng trưng được quản lý."
 
-#: src/window.cr:1136
+#: src/window.cr:1194
 msgid "Uninstall"
 msgstr "Gỡ cài đặt"
 
-#: src/window.cr:1147
+#: src/window.cr:1205
 msgid "Uninstalled %{name}."
 msgstr "Đã gỡ cài đặt %{name}."
 
-#: src/window.cr:1149 src/window.cr:1151
+#: src/window.cr:1207 src/window.cr:1209
 msgid "Uninstall failed."
 msgstr "Gỡ cài đặt thất bại."
 
-#: src/window.cr:1159
+#: src/window.cr:1217
+msgid "Remove %{name} from List?"
+msgstr "Xóa %{name} khỏi danh sách?"
+
+#: src/window.cr:1218
+msgid ""
+"This removes %{name} from Archive Installer and cleans up any managed "
+"launcher and symlinks. Files inside %{path} will not be deleted."
+msgstr "Thao tác này sẽ xóa %{name} khỏi Archive Installer và dọn dẹp mọi trình khởi chạy cũng như liên kết tượng trưng được quản lý. Các tệp bên trong %{path} sẽ không bị xóa."
+
+#: src/window.cr:1221
+msgid "Remove"
+msgstr "Xóa"
+
+#: src/window.cr:1232
+msgid "Removed %{name} from Installed Programs."
+msgstr "Đã xóa %{name} khỏi Chương trình đã cài đặt."
+
+#: src/window.cr:1234 src/window.cr:1236
+msgid "Could not remove program."
+msgstr "Không thể xóa chương trình."
+
+#: src/window.cr:1248
+msgid "Add Existing Program"
+msgstr "Thêm chương trình có sẵn"
+
+#: src/window.cr:1262
+msgid "Browse Folder…"
+msgstr "Duyệt thư mục…"
+
+#: src/window.cr:1284
+msgid "Found in %{root}"
+msgstr "Tìm thấy trong %{root}"
+
+#: src/window.cr:1285
+msgid ""
+"Select a previously installed program to add it to Archive Installer, link "
+"executables, or create a desktop launcher."
+msgstr "Chọn một chương trình đã cài đặt trước đó để thêm vào Archive Installer, liên kết tệp thực thi hoặc tạo trình khởi chạy trên màn hình nền."
+
+#: src/window.cr:1289
+msgid "No unmanaged folders found in %{root}"
+msgstr "Không tìm thấy thư mục chưa được quản lý nào trong %{root}"
+
+#: src/window.cr:1290
+msgid "Use Browse Folder to add a program from another directory."
+msgstr "Dùng Duyệt thư mục để thêm chương trình từ một thư mục khác."
+
+#: src/window.cr:1305
+msgid "%{count} executable(s)"
+msgstr "%{count} tệp thực thi"
+
+#: src/window.cr:1308
+msgid "Launcher found"
+msgstr "Đã tìm thấy trình khởi chạy"
+
+#: src/window.cr:1320
+msgid "Add"
+msgstr "Thêm"
+
+#: src/window.cr:1334
+msgid "Other Location"
+msgstr "Vị trí khác"
+
+#: src/window.cr:1338
+msgid "Choose Another Folder…"
+msgstr "Chọn thư mục khác…"
+
+#: src/window.cr:1339
+msgid ""
+"Pick any existing program directory to track, link CLI binaries, or create a "
+"desktop launcher."
+msgstr "Chọn bất kỳ thư mục chương trình hiện có nào để theo dõi, liên kết tệp nhị phân CLI hoặc tạo trình khởi chạy trên màn hình nền."
+
+#: src/window.cr:1356
+msgid "Choose Installed Program Folder"
+msgstr "Chọn thư mục chương trình đã cài đặt"
+
+#: src/window.cr:1378
+msgid "Added %{name} to Installed Programs."
+msgstr "Đã thêm %{name} vào Chương trình đã cài đặt."
+
+#: src/window.cr:1381 src/window.cr:1383
+msgid "Could not add folder."
+msgstr "Không thể thêm thư mục."
+
+#: src/window.cr:1388
 msgid "Choose Archive to Install"
 msgstr "Chọn tệp lưu trữ để cài đặt"
 
-#: src/window.cr:1161
+#: src/window.cr:1390
 msgid "Tar archives"
 msgstr "Tệp lưu trữ Tar"
 
-#: src/window.cr:1189
+#: src/window.cr:1418
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
-msgstr "Cài đặt, cập nhật và quản lý tệp lưu trữ tar Linux gọn gàng trong /opt."
+msgstr ""
+"Cài đặt, cập nhật và quản lý tệp lưu trữ tar Linux gọn gàng trong /opt."
 
-#: src/window.cr:1212
+#: src/window.cr:1441
 msgid "Backup: %{name}"
 msgstr "Bản sao lưu: %{name}"
 
-#: src/window.cr:1228
+#: src/window.cr:1454
+msgid "Added Existing"
+msgstr "Đã thêm mục có sẵn"
+
+#: src/window.cr:1458
 msgid "Backup Deleted"
 msgstr "Đã xóa bản sao lưu"
 
-#: src/window.cr:1229
+#: src/window.cr:1459
 msgid "Expired Backups Cleaned"
 msgstr "Đã dọn dẹp bản sao lưu hết hạn"
 
-#: src/window.cr:1230
+#: src/window.cr:1460
 msgid "Launcher Updated"
 msgstr "Đã cập nhật trình khởi chạy"
 
-#: src/window.cr:1231
+#: src/window.cr:1461
 msgid "Symlinks Updated"
 msgstr "Đã cập nhật liên kết tượng trưng"
 
-#: src/window.cr:1288
+#: src/window.cr:1519
 msgid "Could not open folder %{path}."
 msgstr "Không thể mở thư mục %{path}."
 
@@ -717,7 +830,8 @@ msgstr "Không phát hiện tệp thực thi nào"
 #: src/post_install_dialog.cr:466
 msgid ""
 "No executable files were found directly in the install directory or bin/."
-msgstr "Không tìm thấy tệp thực thi nào trực tiếp trong thư mục cài đặt hoặc bin/."
+msgstr ""
+"Không tìm thấy tệp thực thi nào trực tiếp trong thư mục cài đặt hoặc bin/."
 
 #: src/post_install_dialog.cr:476
 msgid "Select all executables"

@@ -20,7 +20,11 @@ module ArchiveInstaller
 
     # Scans executable files directly in install_dir and install_dir/bin.
     def discover_executables(install_dir : String) : Array(ExecutableCandidate)
-      return [] of ExecutableCandidate unless Dir.exists?(install_dir)
+      begin
+        return [] of ExecutableCandidate unless Dir.exists?(install_dir)
+      rescue File::Error
+        return [] of ExecutableCandidate
+      end
       candidates = [] of ExecutableCandidate
       seen_names = Set(String).new
 
@@ -30,12 +34,22 @@ module ArchiveInstaller
       ]
 
       scan_dirs.each do |dir, rel_prefix|
-        next unless Dir.exists?(dir)
-        Dir.children(dir).sort.each do |entry|
+        entries = begin
+          next unless Dir.exists?(dir)
+          Dir.children(dir).sort
+        rescue File::Error
+          next
+        end
+
+        entries.each do |entry|
           next if entry.starts_with?(".")
           full = File.join(dir, entry)
-          next unless File.file?(full) && !File.directory?(full)
-          next unless File::Info.executable?(full)
+          is_exec = begin
+            File.file?(full) && !File.directory?(full) && File::Info.executable?(full)
+          rescue File::Error
+            false
+          end
+          next unless is_exec
           next if skip_file?(entry)
           next if seen_names.includes?(entry)
 

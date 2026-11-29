@@ -73,6 +73,42 @@ module ArchiveInstaller
       File.file?(default) ? default : nil
     end
 
+    def managed_desktop_file?(path : String) : Bool
+      File.dirname(path) == @applications_dir && File.basename(path).starts_with?("archive-installer-")
+    end
+
+    # Finds an existing .desktop launcher referencing `install_dir` in the
+    # user's applications directory, preferring Archive Installer's managed
+    # filename first and falling back to manually created launchers.
+    def find_existing_launcher_for(install_dir : String, folder_name : String) : String?
+      if managed = existing_desktop_file(folder_name)
+        return managed
+      end
+      return nil unless Dir.exists?(@applications_dir)
+
+      roots = [install_dir.rstrip('/')]
+      begin
+        real = File.realpath(install_dir).rstrip('/')
+        roots << real unless roots.includes?(real)
+      rescue
+      end
+
+      Dir.children(@applications_dir).sort.each do |entry|
+        next unless entry.downcase.ends_with?(".desktop")
+        full = File.join(@applications_dir, entry)
+        next unless File.file?(full)
+        parsed = parse_desktop_file(full)
+        next unless parsed
+        next if parsed.exec_line.empty?
+        if exec_references_dir?(parsed.exec_line, roots)
+          return full
+        end
+      end
+      nil
+    rescue
+      nil
+    end
+
     def find_included_desktop_files(install_dir : String) : Array(ParsedDesktopFile)
       return [] of ParsedDesktopFile unless Dir.exists?(install_dir)
       results = [] of ParsedDesktopFile
@@ -83,6 +119,8 @@ module ArchiveInstaller
         end
       end
       results.sort_by(&.source_path)
+    rescue File::Error
+      [] of ParsedDesktopFile
     end
 
     def find_icons(install_dir : String, folder_name : String) : Array(String)
@@ -93,6 +131,12 @@ module ArchiveInstaller
       walk_files(install_dir, max_depth: 5) do |path|
         ext = File.extname(path).downcase
         next unless ICON_EXTENSIONS.includes?(ext)
+        readable = begin
+          File::Info.readable?(path)
+        rescue File::Error
+          false
+        end
+        next unless readable
         # Skip tiny/irrelevant test or doc images when better candidates exist
         rel = path.starts_with?(prefix) ? path[prefix.size..] : path
         next if rel.downcase.includes?("node_modules/") || rel.downcase.includes?("/tests/")
@@ -102,6 +146,8 @@ module ArchiveInstaller
       ArchiveInspector.rank_icons(relative_icons, folder_name).first(18).map do |rel|
         File.join(install_dir, rel)
       end
+    rescue File::Error
+      [] of String
     end
 
     def parse_desktop_file(path : String) : ParsedDesktopFile?
@@ -340,7 +386,7 @@ module ArchiveInstaller
       cmd = parts[0].strip('"').strip('\'')
       rest = parts[1]?
 
-      resolved_cmd = if cmd.starts_with?("/") && File.exists?(cmd)
+      resolved_cmd = if cmd.starts_with?("/") && safe_file?(cmd)
                        cmd
                      else
                        base = File.basename(cmd)
@@ -349,7 +395,7 @@ module ArchiveInstaller
                          File.join(install_dir, base),
                          File.join(install_dir, "bin", base),
                        ]
-                       found = candidates.find { |c| File.file?(c) }
+                       found = candidates.find { |c| safe_file?(c) }
                        found || fallback_exec || cmd
                      end
 
@@ -360,14 +406,14 @@ module ArchiveInstaller
     private def rewrite_icon_value(icon : String, install_dir : String, fallback_icon : String?) : String?
       trimmed = icon.strip
       return fallback_icon if trimmed.empty?
-      return trimmed if trimmed.starts_with?("/") && File.file?(trimmed)
+      return trimmed if trimmed.starts_with?("/") && safe_file?(trimmed)
 
       candidates = [
         File.join(install_dir, trimmed.lstrip("./")),
         File.join(install_dir, "#{trimmed}.svg"),
         File.join(install_dir, "#{trimmed}.png"),
       ]
-      if found = candidates.find { |c| File.file?(c) }
+      if found = candidates.find { |c| safe_file?(c) }
         return found
       end
 
@@ -387,26 +433,66 @@ module ArchiveInstaller
       fallback_icon || trimmed
     end
 
+    private def exec_references_dir?(exec_line : String, roots : Array(String)) : Bool
+      roots.any? do |root|
+        next false if root.empty?
+        idx = exec_line.index(root)
+        while idx
+          before_ok = idx == 0 || {' ', '\t', '"', '\'', '='}.includes?(exec_line[idx - 1])
+          after_idx = idx + root.size
+          after_ok = after_idx >= exec_line.size || {'/', ' ', '\t', '"', '\''}.includes?(exec_line[after_idx])
+          return true if before_ok && after_ok
+          idx = exec_line.index(root, idx + 1)
+        end
+        false
+      end
+    end
+
     private def quote_exec_path(path : String) : String
       path.includes?(' ') ? "\"#{path.gsub("\"", "\\\"")}\"" : path
+    end
+
+    private def safe_file?(path : String) : Bool
+      File.file?(path)
+    rescue File::Error
+      false
     end
 
     private def sanitize_desktop_value(value : String) : String
       value.gsub(/[\r\n]+/, " ").strip
     end
 
-    private def walk_files(dir : String, max_depth : Int32, depth : Int32 = 0, &block : String ->) : Nil
-      return if depth > max_depth
+    private class WalkBudget
+      property remaining : Int32
+
+      def initialize(@remaining : Int32)
+      end
+    end
+
+    private def walk_files(
+      dir : String,
+      max_depth : Int32,
+      depth : Int32 = 0,
+      budget : WalkBudget = WalkBudget.new(4000),
+      &block : String ->
+    ) : Nil
+      return if depth > max_depth || budget.remaining <= 0
       Dir.each_child(dir) do |entry|
+        break if budget.remaining <= 0
+        budget.remaining -= 1
         full = File.join(dir, entry)
-        next if File.symlink?(full)
-        if File.directory?(full)
-          walk_files(full, max_depth, depth + 1, &block)
-        elsif File.file?(full)
-          yield full
+        begin
+          next if File.symlink?(full)
+          if File.directory?(full)
+            walk_files(full, max_depth, depth + 1, budget, &block)
+          elsif File.file?(full)
+            yield full
+          end
+        rescue File::Error
+          next
         end
       end
-    rescue
+    rescue File::Error
       nil
     end
   end

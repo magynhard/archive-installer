@@ -5,8 +5,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/issues\n"
-"POT-Creation-Date: 2026-11-27 16:21+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
+"issues\n"
+"POT-Creation-Date: 2026-11-28 22:52+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Localization Team\n"
 "Language-Team: Hebrew\n"
@@ -44,25 +45,25 @@ msgstr "אודות Archive Installer"
 msgid "Close"
 msgstr "סגירה"
 
-#: src/window.cr:232 src/window.cr:347 src/window.cr:478 src/window.cr:494
-#: src/window.cr:509
+#: src/window.cr:236 src/window.cr:377 src/window.cr:508 src/window.cr:524
+#: src/window.cr:539
 msgid "Install"
 msgstr "התקנה"
 
-#: src/window.cr:239 src/window.cr:707 src/window.cr:804 src/window.cr:1003
-#: src/window.cr:1224
+#: src/window.cr:243 src/window.cr:743 src/window.cr:851 src/window.cr:1060
+#: src/window.cr:1453
 msgid "Installed"
 msgstr "מותקן"
 
-#: src/window.cr:242
+#: src/window.cr:246
 msgid "Log"
 msgstr "יומן"
 
-#: src/window.cr:281
+#: src/window.cr:304
 msgid "Drop a Linux archive here"
 msgstr "יש לגרור לכאן ארכיון לינוקס"
 
-#: src/window.cr:287
+#: src/window.cr:310
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
@@ -70,203 +71,209 @@ msgstr ""
 "לחצו בכל מקום באזור זה לבחירת קובץ, או לחצו לחיצה ימנית על ארכיון ובחרו "
 "«פתיחה באמצעות Archive Installer»."
 
-#: src/window.cr:298
+#: src/window.cr:321
 msgid "Choose Archive…"
 msgstr "בחירת ארכיון…"
 
-#: src/window.cr:337
+#: src/window.cr:364
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
 msgstr ""
 "הארכיונים מחולצים בבטחה אל %{root} עם גיבויים אוטומטיים מתוארכים בעת דריסה."
 
-#: src/window.cr:376
+#: src/window.cr:406
 msgid "Archive Information"
 msgstr "פרטי הארכיון"
 
-#: src/window.cr:379
+#: src/window.cr:409
 msgid "Archive"
 msgstr "ארכיון"
 
-#: src/window.cr:385
+#: src/window.cr:415
 msgid "Format & Size"
 msgstr "תבנית וגודל"
 
-#: src/window.cr:388
+#: src/window.cr:418
 msgid "%{free} free"
 msgstr "%{free} פנויים"
 
-#: src/window.cr:395
+#: src/window.cr:425
 msgid "Detected Version"
 msgstr "גרסה שזוהתה"
 
-#: src/window.cr:401
+#: src/window.cr:431
 msgid "Archive Structure"
 msgstr "מבנה הארכיון"
 
-#: src/window.cr:403
+#: src/window.cr:433
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
-msgstr ""
-"תיקייה ראשית יחידה (%{dir}) — התוכן יחולץ בצורה נקייה ישירות אל היעד"
+msgstr "תיקייה ראשית יחידה (%{dir}) — התוכן יחולץ בצורה נקייה ישירות אל היעד"
 
-#: src/window.cr:405
+#: src/window.cr:435
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "ארכיון שטוח (%{count} קבצים) — תיקיית היעד תיווצר"
 
-#: src/window.cr:413
+#: src/window.cr:443
 msgid "Installation Target"
 msgstr "יעד ההתקנה"
 
-#: src/window.cr:415
+#: src/window.cr:445
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "שוחזר שם התיקייה המותאם אישית הקודם עבור %{norm}."
 
-#: src/window.cr:420
+#: src/window.cr:450
 msgid "Folder Name"
 msgstr "שם התיקייה"
 
-#: src/window.cr:426
+#: src/window.cr:456
 msgid "Target Directory"
 msgstr "תיקיית היעד"
 
-#: src/window.cr:432
+#: src/window.cr:462
 msgid "Action"
 msgstr "פעולה"
 
-#: src/window.cr:440
+#: src/window.cr:470
 msgid "Archive Contents"
 msgstr "תוכן הארכיון"
 
-#: src/window.cr:441
+#: src/window.cr:471
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{files} קבצים ב־%{dirs} תיקיות"
 
-#: src/window.cr:445
+#: src/window.cr:475
 msgid "Included .desktop files"
 msgstr "קובצי .desktop כלולים"
 
-#: src/window.cr:452
+#: src/window.cr:482
 msgid "Detected executables"
 msgstr "קבצים להרצה שזוהו"
 
-#: src/window.cr:464
+#: src/window.cr:494
 msgid "… and %{more} more entries"
 msgstr "… ועוד %{more} פריטים"
 
-#: src/window.cr:474
+#: src/window.cr:504
 msgid "Back"
 msgstr "חזרה"
 
-#: src/window.cr:490
+#: src/window.cr:520
 msgid "Invalid folder name"
 msgstr "שם תיקייה לא חוקי"
 
-#: src/window.cr:491
+#: src/window.cr:521
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
 msgstr ""
 "יש להשתמש באותיות, ספרות, מקפים, קווים תחתונים או נקודות (לא להתחיל בנקודה)."
 
-#: src/window.cr:502
+#: src/window.cr:532
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr "דריסת ההתקנה הקיימת (הגרסה הקודמת תגובה אל %{bak})"
 
-#: src/window.cr:503
+#: src/window.cr:533
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} כבר קיים — יועבר אל %{bak}"
 
-#: src/window.cr:505
+#: src/window.cr:535
 msgid "Overwrite"
 msgstr "דריסה"
 
-#: src/window.cr:507
+#: src/window.cr:537
 msgid "Fresh installation into %{path}"
 msgstr "התקנה חדשה אל %{path}"
 
-#: src/window.cr:542
+#: src/window.cr:572
 msgid "Installing %{name}…"
 msgstr "מתקין את %{name}…"
 
-#: src/window.cr:543
+#: src/window.cr:573
 msgid "Extracting archive safely and preparing target directory."
 msgstr "מחלץ את הארכיון בבטחה ומכין את תיקיית היעד."
 
-#: src/window.cr:557
+#: src/window.cr:587
 msgid "Installing"
 msgstr "מתקין"
 
-#: src/window.cr:589
+#: src/window.cr:619
 msgid "Installation failed."
 msgstr "ההתקנה נכשלה."
 
-#: src/window.cr:591
+#: src/window.cr:621
 msgid "Installation Cancelled"
 msgstr "ההתקנה בוטלה"
 
-#: src/window.cr:591
+#: src/window.cr:621
 msgid "Installation Failed"
 msgstr "ההתקנה נכשלה"
 
-#: src/window.cr:593
+#: src/window.cr:623
 msgid "Back to Archive Details"
 msgstr "חזרה לפרטי הארכיון"
 
-#: src/window.cr:609
+#: src/window.cr:639
 msgid "Updated %{name}"
 msgstr "%{name} עודכן"
 
-#: src/window.cr:609
+#: src/window.cr:639
 msgid "Installed %{name}"
 msgstr "%{name} הותקן"
 
-#: src/window.cr:611
+#: src/window.cr:641
 msgid "Installed to %{path}"
 msgstr "הותקן אל %{path}"
 
-#: src/window.cr:613
+#: src/window.cr:643
 msgid "Previous version backed up to %{bak}"
 msgstr "הגרסה הקודמת גובתה אל %{bak}"
 
-#: src/window.cr:616
+#: src/window.cr:646
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "נוקו %{count} גיבויים שפג תוקפם (בני יותר מ־7 ימים)."
 
-#: src/window.cr:623
+#: src/window.cr:653
 msgid "Open Folder"
 msgstr "פתיחת תיקייה"
 
-#: src/window.cr:628
+#: src/window.cr:658
 msgid "Launcher & Symlinks"
 msgstr "משגר וקישורים סמליים"
 
-#: src/window.cr:637
+#: src/window.cr:667
 msgid "Install Another"
 msgstr "התקנת ארכיון נוסף"
 
-#: src/window.cr:670
+#: src/window.cr:700
 msgid "Clean Up"
 msgstr "ניקוי"
 
-#: src/window.cr:683
+#: src/window.cr:713
 msgid "Search installed programs by name, folder, or version…"
 msgstr "חיפוש תוכניות מותקנות לפי שם, תיקייה או גרסה…"
 
-#: src/window.cr:718
+#: src/window.cr:717 src/window.cr:776
+msgid "Add Existing…"
+msgstr "הוספת תוכנית קיימת…"
+
+#: src/window.cr:719
+msgid "Add an already installed program from disk"
+msgstr "הוספת תוכנית שכבר מותקנת מהדיסק"
+
+#: src/window.cr:754
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
-msgstr ""
-"%{count} גיבויים ישנים מ־7 ימים וניתן להסיר אותם כדי לפנות מקום בכונן."
+msgstr "%{count} גיבויים ישנים מ־7 ימים וניתן להסיר אותם כדי לפנות מקום בכונן."
 
-#: src/window.cr:728
+#: src/window.cr:764
 msgid "No Installed Programs Yet"
 msgstr "אין עדיין תוכניות מותקנות"
 
-#: src/window.cr:729
+#: src/window.cr:765
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -274,27 +281,27 @@ msgstr ""
 "תוכניות שתתקינו באמצעות Archive Installer יופיעו כאן יחד עם ההיסטוריה "
 "והגיבויים שלהן."
 
-#: src/window.cr:730
+#: src/window.cr:770
 msgid "Install an Archive"
 msgstr "התקנת ארכיון"
 
-#: src/window.cr:761
+#: src/window.cr:808
 msgid "No Matching Programs"
 msgstr "לא נמצאו תוכניות תואמות"
 
-#: src/window.cr:762
+#: src/window.cr:809
 msgid "No installed programs match “%{query}”."
 msgstr "אין תוכניות מותקנות התואמות לחיפוש «%{query}»."
 
-#: src/window.cr:763
+#: src/window.cr:810
 msgid "Clear Search"
 msgstr "ניקוי החיפוש"
 
-#: src/window.cr:773
+#: src/window.cr:820
 msgid "Installed Programs"
 msgstr "תוכניות מותקנות"
 
-#: src/window.cr:774
+#: src/window.cr:821
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -302,274 +309,374 @@ msgstr ""
 "לחצו על תוכנית כדי לצפות בהיסטוריה שלה, לנהל גיבויים או להגדיר משגרים "
 "וקישורים סמליים."
 
-#: src/window.cr:798
+#: src/window.cr:845
 msgid "Missing"
 msgstr "חסר"
 
-#: src/window.cr:801
+#: src/window.cr:848
 msgid "%{count} backup(s)"
 msgstr "%{count} גיבויים"
 
-#: src/window.cr:843
+#: src/window.cr:890
 msgid "Overview"
 msgstr "סקירה כללית"
 
-#: src/window.cr:846
+#: src/window.cr:893
 msgid "Installation Folder"
 msgstr "תיקיית ההתקנה"
 
-#: src/window.cr:847
+#: src/window.cr:894
 msgid "%{path} (removed externally)"
 msgstr "%{path} (הוסרה חיצונית)"
 
-#: src/window.cr:851
+#: src/window.cr:898
 msgid "Open folder"
 msgstr "פתיחת תיקייה"
 
-#: src/window.cr:861
+#: src/window.cr:908
 msgid "Current Version"
 msgstr "גרסה נוכחית"
 
-#: src/window.cr:867
+#: src/window.cr:914
 msgid "Last Installed Archive"
 msgstr "הארכיון האחרון שהותקן"
 
-#: src/window.cr:872
+#: src/window.cr:915
+msgid "Added manually"
+msgstr "נוסף ידנית"
+
+#: src/window.cr:919
 msgid "Installed / Updated"
 msgstr "הותקן / עודכן"
 
-#: src/window.cr:877 src/post_install_dialog.cr:120
+#: src/window.cr:924 src/post_install_dialog.cr:120
 msgid "Application Launcher"
 msgstr "משגר יישום"
 
-#: src/window.cr:879
+#: src/window.cr:926
 msgid "Not configured"
 msgstr "לא מוגדר"
 
-#: src/window.cr:883
+#: src/window.cr:930
 msgid "CLI Symlinks"
 msgstr "קישורי CLI סמליים"
 
-#: src/window.cr:884
+#: src/window.cr:931
 msgid "None"
 msgstr "ללא"
 
-#: src/window.cr:891
+#: src/window.cr:938
 msgid "Actions"
 msgstr "פעולות"
 
-#: src/window.cr:896
+#: src/window.cr:943
 msgid "Configure Launcher & Symlinks"
 msgstr "הגדרת משגר וקישורים סמליים"
 
-#: src/window.cr:897
+#: src/window.cr:944
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr "עריכת קיצור הדרך בשולחן העבודה או הפעלה/ביטול של קישורי שורת הפקודה."
 
-#: src/window.cr:907
+#: src/window.cr:957
 msgid "Uninstall %{name}"
 msgstr "הסרת %{name}"
 
-#: src/window.cr:908
+#: src/window.cr:958
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr "הסרת תיקיית ההתקנה, הגיבויים, משגר שולחן העבודה והקישורים הסמליים."
 
-#: src/window.cr:919 src/window.cr:1007
+#: src/window.cr:961
+msgid "Remove %{name} from List"
+msgstr "הסרת %{name} מהרשימה"
+
+#: src/window.cr:962
+msgid ""
+"Remove from Archive Installer and clean up managed launcher and symlinks "
+"without deleting %{path}."
+msgstr "הסרה מ־Archive Installer וניקוי המשגר והקישורים הסמליים המנוהלים מבלי למחוק את %{path}."
+
+#: src/window.cr:975 src/window.cr:1064
 msgid "Backups"
 msgstr "גיבויים"
 
-#: src/window.cr:920
+#: src/window.cr:976
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
-msgstr ""
-"גיבויים ישנים מ־7 ימים מנוקים אוטומטית במהלך התקנות."
+msgstr "גיבויים ישנים מ־7 ימים מנוקים אוטומטית במהלך התקנות."
 
-#: src/window.cr:924
+#: src/window.cr:980
 msgid "No backups stored"
 msgstr "אין גיבויים שמורים"
 
-#: src/window.cr:925
+#: src/window.cr:981
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
-msgstr ""
-"גיבוי מתוארך ייווצר אוטומטית בפעם הבאה שתוכנית זו תידרס."
+msgstr "גיבוי מתוארך ייווצר אוטומטית בפעם הבאה שתוכנית זו תידרס."
 
-#: src/window.cr:931
+#: src/window.cr:987
 msgid "Older than 7 days"
 msgstr "ישן מ־7 ימים"
 
-#: src/window.cr:931
+#: src/window.cr:987
 msgid "Created %{date}"
 msgstr "נוצר ב־%{date}"
 
-#: src/window.cr:936
+#: src/window.cr:992
 msgid "Restore this backup (Rollback)"
 msgstr "שחזור גיבוי זה (חזרה לאחור)"
 
-#: src/window.cr:943
+#: src/window.cr:999
 msgid "Delete backup"
 msgstr "מחיקת גיבוי"
 
-#: src/window.cr:956
+#: src/window.cr:1013
 msgid "Program History"
 msgstr "היסטוריית התוכנית"
 
-#: src/window.cr:959
+#: src/window.cr:1016
 msgid "No history entries"
 msgstr "אין רשומות היסטוריה"
 
-#: src/window.cr:997
+#: src/window.cr:1054
 msgid "Filter log by program, archive, or path…"
 msgstr "סינון היומן לפי תוכנית, ארכיון או נתיב…"
 
-#: src/window.cr:1002
+#: src/window.cr:1059
 msgid "All Events"
 msgstr "כל האירועים"
 
-#: src/window.cr:1004 src/window.cr:1225
+#: src/window.cr:1061 src/window.cr:1455
 msgid "Overwritten"
 msgstr "נדרס"
 
-#: src/window.cr:1005 src/window.cr:1226
+#: src/window.cr:1062 src/window.cr:1456
 msgid "Rolled Back"
 msgstr "שוחזר לאחור"
 
-#: src/window.cr:1006 src/window.cr:1227
+#: src/window.cr:1063 src/window.cr:1457
 msgid "Uninstalled"
 msgstr "הוסר"
 
-#: src/window.cr:1008
+#: src/window.cr:1065
 msgid "Integration"
 msgstr "שילוב"
 
-#: src/window.cr:1058
+#: src/window.cr:1116
 msgid "No Log Entries"
 msgstr "אין רשומות ביומן"
 
-#: src/window.cr:1059
+#: src/window.cr:1117
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
-msgstr ""
-"כל ההתקנות, העדכונים, השחזורים וההסרות יתועדו כאן."
+msgstr "כל ההתקנות, העדכונים, השחזורים וההסרות יתועדו כאן."
 
-#: src/window.cr:1059
+#: src/window.cr:1117
 msgid "No log entries match your filter."
 msgstr "אין רשומות ביומן התואמות למסנן שלך."
 
-#: src/window.cr:1065
+#: src/window.cr:1123
 msgid "Activity Log"
 msgstr "יומן פעילות"
 
-#: src/window.cr:1076
+#: src/window.cr:1134
 msgid "Restore Backup?"
 msgstr "לשחזר את הגיבוי?"
 
-#: src/window.cr:1077
+#: src/window.cr:1135
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
-msgstr ""
-"לשחזר את %{bak} אל %{target}? הגרסה הנוכחית תישמר כגיבוי חדש."
+msgstr "לשחזר את %{bak} אל %{target}? הגרסה הנוכחית תישמר כגיבוי חדש."
 
-#: src/window.cr:1079 src/window.cr:1135
+#: src/window.cr:1137 src/window.cr:1193 src/window.cr:1220 src/window.cr:1258
 msgid "Cancel"
 msgstr "ביטול"
 
-#: src/window.cr:1080
+#: src/window.cr:1138
 msgid "Restore Backup"
 msgstr "שחזור גיבוי"
 
-#: src/window.cr:1089
+#: src/window.cr:1147
 msgid "Restored backup %{bak} for %{name}."
 msgstr "שוחזר הגיבוי %{bak} עבור %{name}."
 
-#: src/window.cr:1091 src/window.cr:1105 src/window.cr:1124 src/window.cr:1149
-#: src/post_install_dialog.cr:689
+#: src/window.cr:1149 src/window.cr:1163 src/window.cr:1182 src/window.cr:1207
+#: src/window.cr:1234 src/post_install_dialog.cr:689
 msgid "Authorization was cancelled."
 msgstr "האימות בוטל."
 
-#: src/window.cr:1091 src/window.cr:1093
+#: src/window.cr:1149 src/window.cr:1151
 msgid "Rollback failed."
 msgstr "השחזור לאחור נכשל."
 
-#: src/window.cr:1103
+#: src/window.cr:1161
 msgid "Deleted backup %{bak}."
 msgstr "הגיבוי %{bak} נמחק."
 
-#: src/window.cr:1105 src/window.cr:1107
+#: src/window.cr:1163 src/window.cr:1165
 msgid "Could not delete backup."
 msgstr "לא ניתן למחוק את הגיבוי."
 
-#: src/window.cr:1115
+#: src/window.cr:1173
 msgid "No backups older than 7 days found."
 msgstr "לא נמצאו גיבויים ישנים מ־7 ימים."
 
-#: src/window.cr:1122
+#: src/window.cr:1180
 msgid "Removed %{count} expired backup(s)."
 msgstr "הוסרו %{count} גיבויים שפג תוקפם."
 
-#: src/window.cr:1124 src/window.cr:1126
+#: src/window.cr:1182 src/window.cr:1184
 msgid "Cleanup failed."
 msgstr "הניקוי נכשל."
 
-#: src/window.cr:1132
+#: src/window.cr:1190
 msgid "Uninstall %{name}?"
 msgstr "להסיר את %{name}?"
 
-#: src/window.cr:1133
+#: src/window.cr:1191
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
 msgstr ""
-"פעולה זו מסירה את %{path}, את כל הגיבויים הקשורים, את משגר שולחן העבודה "
-"ואת הקישורים הסמליים המנוהלים."
+"פעולה זו מסירה את %{path}, את כל הגיבויים הקשורים, את משגר שולחן העבודה ואת "
+"הקישורים הסמליים המנוהלים."
 
-#: src/window.cr:1136
+#: src/window.cr:1194
 msgid "Uninstall"
 msgstr "הסרה"
 
-#: src/window.cr:1147
+#: src/window.cr:1205
 msgid "Uninstalled %{name}."
 msgstr "%{name} הוסר."
 
-#: src/window.cr:1149 src/window.cr:1151
+#: src/window.cr:1207 src/window.cr:1209
 msgid "Uninstall failed."
 msgstr "ההסרה נכשלה."
 
-#: src/window.cr:1159
+#: src/window.cr:1217
+msgid "Remove %{name} from List?"
+msgstr "להסיר את %{name} מהרשימה?"
+
+#: src/window.cr:1218
+msgid ""
+"This removes %{name} from Archive Installer and cleans up any managed "
+"launcher and symlinks. Files inside %{path} will not be deleted."
+msgstr "פעולה זו מסירה את %{name} מ־Archive Installer ומנקה כל משגר וקישור סמלי מנוהל. הקבצים בתוך %{path} לא יימחקו."
+
+#: src/window.cr:1221
+msgid "Remove"
+msgstr "הסרה"
+
+#: src/window.cr:1232
+msgid "Removed %{name} from Installed Programs."
+msgstr "%{name} הוסר מרשימת תוכניות מותקנות."
+
+#: src/window.cr:1234 src/window.cr:1236
+msgid "Could not remove program."
+msgstr "לא ניתן להסיר את התוכנית."
+
+#: src/window.cr:1248
+msgid "Add Existing Program"
+msgstr "הוספת תוכנית קיימת"
+
+#: src/window.cr:1262
+msgid "Browse Folder…"
+msgstr "עיון בתיקייה…"
+
+#: src/window.cr:1284
+msgid "Found in %{root}"
+msgstr "נמצאו ב־%{root}"
+
+#: src/window.cr:1285
+msgid ""
+"Select a previously installed program to add it to Archive Installer, link "
+"executables, or create a desktop launcher."
+msgstr "בחירת תוכנית שהותקנה בעבר כדי להוסיף אותה אל Archive Installer, לקשר קבצים להרצה או ליצור משגר שולחן עבודה."
+
+#: src/window.cr:1289
+msgid "No unmanaged folders found in %{root}"
+msgstr "לא נמצאו תיקיות לא מנוהלות ב־%{root}"
+
+#: src/window.cr:1290
+msgid "Use Browse Folder to add a program from another directory."
+msgstr "השתמשו ב«עיון בתיקייה» כדי להוסיף תוכנית מספרייה אחרת."
+
+#: src/window.cr:1305
+msgid "%{count} executable(s)"
+msgstr "%{count} קבצים להרצה"
+
+#: src/window.cr:1308
+msgid "Launcher found"
+msgstr "נמצא משגר"
+
+#: src/window.cr:1320
+msgid "Add"
+msgstr "הוספה"
+
+#: src/window.cr:1334
+msgid "Other Location"
+msgstr "מיקום אחר"
+
+#: src/window.cr:1338
+msgid "Choose Another Folder…"
+msgstr "בחירת תיקייה אחרת…"
+
+#: src/window.cr:1339
+msgid ""
+"Pick any existing program directory to track, link CLI binaries, or create a "
+"desktop launcher."
+msgstr "בחירת כל ספריית תוכנית קיימת למעקב, קישור קובצי CLI או יצירת משגר שולחן עבודה."
+
+#: src/window.cr:1356
+msgid "Choose Installed Program Folder"
+msgstr "בחירת תיקיית תוכנית מותקנת"
+
+#: src/window.cr:1378
+msgid "Added %{name} to Installed Programs."
+msgstr "%{name} נוסף אל תוכניות מותקנות."
+
+#: src/window.cr:1381 src/window.cr:1383
+msgid "Could not add folder."
+msgstr "לא ניתן להוסיף את התיקייה."
+
+#: src/window.cr:1388
 msgid "Choose Archive to Install"
 msgstr "בחירת ארכיון להתקנה"
 
-#: src/window.cr:1161
+#: src/window.cr:1390
 msgid "Tar archives"
 msgstr "ארכיוני Tar"
 
-#: src/window.cr:1189
+#: src/window.cr:1418
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr "התקנה, עדכון וניהול נקיים של ארכיוני tar ללינוקס תחת /opt."
 
-#: src/window.cr:1212
+#: src/window.cr:1441
 msgid "Backup: %{name}"
 msgstr "גיבוי: %{name}"
 
-#: src/window.cr:1228
+#: src/window.cr:1454
+msgid "Added Existing"
+msgstr "נוסף קיים"
+
+#: src/window.cr:1458
 msgid "Backup Deleted"
 msgstr "גיבוי נמחק"
 
-#: src/window.cr:1229
+#: src/window.cr:1459
 msgid "Expired Backups Cleaned"
 msgstr "גיבויים ישנים נוקו"
 
-#: src/window.cr:1230
+#: src/window.cr:1460
 msgid "Launcher Updated"
 msgstr "משגר עודכן"
 
-#: src/window.cr:1231
+#: src/window.cr:1461
 msgid "Symlinks Updated"
 msgstr "קישורים סמליים עודכנו"
 
-#: src/window.cr:1288
+#: src/window.cr:1519
 msgid "Could not open folder %{path}."
 msgstr "לא ניתן לפתוח את התיקייה %{path}."
 
@@ -596,8 +703,7 @@ msgstr "החלפת משגר היישום הקיים"
 #: src/post_install_dialog.cr:127
 msgid ""
 "An existing launcher was found and will be kept unchanged unless enabled."
-msgstr ""
-"נמצא משגר קיים והוא יישאר ללא שינוי אלא אם אפשרות זו תופעל."
+msgstr "נמצא משגר קיים והוא יישאר ללא שינוי אלא אם אפשרות זו תופעל."
 
 #: src/post_install_dialog.cr:130
 msgid "Install application launcher"
@@ -692,7 +798,8 @@ msgstr "קישורים סמליים לשורת הפקודה"
 
 #: src/post_install_dialog.cr:461
 msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
-msgstr "יצירת קישורים סמליים ב־%{dir} עבור קבצים להרצה בתיקייה הראשית או ב־bin/."
+msgstr ""
+"יצירת קישורים סמליים ב־%{dir} עבור קבצים להרצה בתיקייה הראשית או ב־bin/."
 
 #: src/post_install_dialog.cr:465
 msgid "No executables detected"
@@ -701,8 +808,7 @@ msgstr "לא זוהו קבצים להרצה"
 #: src/post_install_dialog.cr:466
 msgid ""
 "No executable files were found directly in the install directory or bin/."
-msgstr ""
-"לא נמצאו קבצים להרצה ישירות בתיקיית ההתקנה או ב־bin/."
+msgstr "לא נמצאו קבצים להרצה ישירות בתיקיית ההתקנה או ב־bin/."
 
 #: src/post_install_dialog.cr:476
 msgid "Select all executables"

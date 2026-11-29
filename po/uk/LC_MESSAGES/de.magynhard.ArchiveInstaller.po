@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
-"POT-Creation-Date: 2026-11-27 16:21+0100\n"
+"POT-Creation-Date: 2026-11-28 22:52+0100\n"
 "PO-Revision-Date: 2026-11-27 16:47+0100\n"
 "Last-Translator: Archive Installer Translators\n"
 "Language-Team: Ukrainian\n"
@@ -42,25 +42,25 @@ msgstr "Про Archive Installer"
 msgid "Close"
 msgstr "Закрити"
 
-#: src/window.cr:232 src/window.cr:347 src/window.cr:478 src/window.cr:494
-#: src/window.cr:509
+#: src/window.cr:236 src/window.cr:377 src/window.cr:508 src/window.cr:524
+#: src/window.cr:539
 msgid "Install"
 msgstr "Встановити"
 
-#: src/window.cr:239 src/window.cr:707 src/window.cr:804 src/window.cr:1003
-#: src/window.cr:1224
+#: src/window.cr:243 src/window.cr:743 src/window.cr:851 src/window.cr:1060
+#: src/window.cr:1453
 msgid "Installed"
 msgstr "Встановлено"
 
-#: src/window.cr:242
+#: src/window.cr:246
 msgid "Log"
 msgstr "Журнал"
 
-#: src/window.cr:281
+#: src/window.cr:304
 msgid "Drop a Linux archive here"
 msgstr "Перетягніть сюди архів Linux"
 
-#: src/window.cr:287
+#: src/window.cr:310
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
@@ -68,11 +68,11 @@ msgstr ""
 "Натисніть будь-де в цій області, щоб вибрати файл, або клацніть правою "
 "кнопкою миші на архіві та виберіть Відкрити в Archive Installer."
 
-#: src/window.cr:298
+#: src/window.cr:321
 msgid "Choose Archive…"
 msgstr "Вибрати архів…"
 
-#: src/window.cr:337
+#: src/window.cr:364
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
@@ -80,31 +80,31 @@ msgstr ""
 "Архіви безпечно розпаковуються до %{root} з автоматичним створенням "
 "резервних копій із позначкою часу під час перезапису."
 
-#: src/window.cr:376
+#: src/window.cr:406
 msgid "Archive Information"
 msgstr "Відомості про архів"
 
-#: src/window.cr:379
+#: src/window.cr:409
 msgid "Archive"
 msgstr "Архів"
 
-#: src/window.cr:385
+#: src/window.cr:415
 msgid "Format & Size"
 msgstr "Формат і розмір"
 
-#: src/window.cr:388
+#: src/window.cr:418
 msgid "%{free} free"
 msgstr "вільно %{free}"
 
-#: src/window.cr:395
+#: src/window.cr:425
 msgid "Detected Version"
 msgstr "Виявлена версія"
 
-#: src/window.cr:401
+#: src/window.cr:431
 msgid "Archive Structure"
 msgstr "Структура архіву"
 
-#: src/window.cr:403
+#: src/window.cr:433
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
@@ -112,59 +112,59 @@ msgstr ""
 "Єдина коренева тека (%{dir}) — вміст буде охайно розпаковано в цільовий "
 "каталог"
 
-#: src/window.cr:405
+#: src/window.cr:435
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "Плоский архів (%{count} файлів) — буде створено цільовий каталог"
 
-#: src/window.cr:413
+#: src/window.cr:443
 msgid "Installation Target"
 msgstr "Місце встановлення"
 
-#: src/window.cr:415
+#: src/window.cr:445
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "Відновлено вашу раніше задану назву теки для %{norm}."
 
-#: src/window.cr:420
+#: src/window.cr:450
 msgid "Folder Name"
 msgstr "Назва теки"
 
-#: src/window.cr:426
+#: src/window.cr:456
 msgid "Target Directory"
 msgstr "Цільовий каталог"
 
-#: src/window.cr:432
+#: src/window.cr:462
 msgid "Action"
 msgstr "Дія"
 
-#: src/window.cr:440
+#: src/window.cr:470
 msgid "Archive Contents"
 msgstr "Вміст архіву"
 
-#: src/window.cr:441
+#: src/window.cr:471
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{files} файлів у %{dirs} теках"
 
-#: src/window.cr:445
+#: src/window.cr:475
 msgid "Included .desktop files"
 msgstr "Включені файли .desktop"
 
-#: src/window.cr:452
+#: src/window.cr:482
 msgid "Detected executables"
 msgstr "Виявлені виконувані файли"
 
-#: src/window.cr:464
+#: src/window.cr:494
 msgid "… and %{more} more entries"
 msgstr "… та ще %{more} елементів"
 
-#: src/window.cr:474
+#: src/window.cr:504
 msgid "Back"
 msgstr "Назад"
 
-#: src/window.cr:490
+#: src/window.cr:520
 msgid "Invalid folder name"
 msgstr "Некоректна назва теки"
 
-#: src/window.cr:491
+#: src/window.cr:521
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
@@ -172,92 +172,100 @@ msgstr ""
 "Використовуйте літери, цифри, дефіси, підкреслення або крапки (не починаючи "
 "з крапки)."
 
-#: src/window.cr:502
+#: src/window.cr:532
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr ""
 "Перезаписати наявну інсталяцію (попередню версію буде збережено до %{bak})"
 
-#: src/window.cr:503
+#: src/window.cr:533
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} уже існує — буде переміщено до %{bak}"
 
-#: src/window.cr:505
+#: src/window.cr:535
 msgid "Overwrite"
 msgstr "Перезаписати"
 
-#: src/window.cr:507
+#: src/window.cr:537
 msgid "Fresh installation into %{path}"
 msgstr "Нове встановлення до %{path}"
 
-#: src/window.cr:542
+#: src/window.cr:572
 msgid "Installing %{name}…"
 msgstr "Встановлення %{name}…"
 
-#: src/window.cr:543
+#: src/window.cr:573
 msgid "Extracting archive safely and preparing target directory."
 msgstr "Безпечне розпаковування архіву та підготовка цільового каталогу."
 
-#: src/window.cr:557
+#: src/window.cr:587
 msgid "Installing"
 msgstr "Встановлення"
 
-#: src/window.cr:589
+#: src/window.cr:619
 msgid "Installation failed."
 msgstr "Помилка встановлення."
 
-#: src/window.cr:591
+#: src/window.cr:621
 msgid "Installation Cancelled"
 msgstr "Встановлення скасовано"
 
-#: src/window.cr:591
+#: src/window.cr:621
 msgid "Installation Failed"
 msgstr "Помилка встановлення"
 
-#: src/window.cr:593
+#: src/window.cr:623
 msgid "Back to Archive Details"
 msgstr "Назад до відомостей про архів"
 
-#: src/window.cr:609
+#: src/window.cr:639
 msgid "Updated %{name}"
 msgstr "Оновлено %{name}"
 
-#: src/window.cr:609
+#: src/window.cr:639
 msgid "Installed %{name}"
 msgstr "Встановлено %{name}"
 
-#: src/window.cr:611
+#: src/window.cr:641
 msgid "Installed to %{path}"
 msgstr "Встановлено до %{path}"
 
-#: src/window.cr:613
+#: src/window.cr:643
 msgid "Previous version backed up to %{bak}"
 msgstr "Попередню версію збережено в резервну копію %{bak}"
 
-#: src/window.cr:616
+#: src/window.cr:646
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "Очищено %{count} застарілих резервних копій, старіших за 7 днів."
 
-#: src/window.cr:623
+#: src/window.cr:653
 msgid "Open Folder"
 msgstr "Відкрити теку"
 
-#: src/window.cr:628
+#: src/window.cr:658
 msgid "Launcher & Symlinks"
 msgstr "Ярлик і посилання"
 
-#: src/window.cr:637
+#: src/window.cr:667
 msgid "Install Another"
 msgstr "Встановити ще"
 
-#: src/window.cr:670
+#: src/window.cr:700
 msgid "Clean Up"
 msgstr "Очистити"
 
-#: src/window.cr:683
+#: src/window.cr:713
 msgid "Search installed programs by name, folder, or version…"
 msgstr "Пошук встановлених програм за назвою, текою або версією…"
 
-#: src/window.cr:718
+#: src/window.cr:717 src/window.cr:776
+msgid "Add Existing…"
+msgstr "Додати наявну…"
+
+#: src/window.cr:719
+msgid "Add an already installed program from disk"
+msgstr "Додати вже встановлену програму з диска"
+
+#: src/window.cr:754
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
@@ -265,11 +273,11 @@ msgstr ""
 "Резервні копії, старіші за 7 днів (%{count}), можна видалити, щоб звільнити "
 "місце на диску."
 
-#: src/window.cr:728
+#: src/window.cr:764
 msgid "No Installed Programs Yet"
 msgstr "Ще немає встановлених програм"
 
-#: src/window.cr:729
+#: src/window.cr:765
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -277,27 +285,27 @@ msgstr ""
 "Програми, встановлені за допомогою Archive Installer, відображатимуться тут "
 "разом з історією та резервними копіями."
 
-#: src/window.cr:730
+#: src/window.cr:770
 msgid "Install an Archive"
 msgstr "Встановити архів"
 
-#: src/window.cr:761
+#: src/window.cr:808
 msgid "No Matching Programs"
 msgstr "Відповідних програм не знайдено"
 
-#: src/window.cr:762
+#: src/window.cr:809
 msgid "No installed programs match “%{query}”."
 msgstr "Жодна встановлена програма не відповідає запиту «%{query}»."
 
-#: src/window.cr:763
+#: src/window.cr:810
 msgid "Clear Search"
 msgstr "Очистити пошук"
 
-#: src/window.cr:773
+#: src/window.cr:820
 msgid "Installed Programs"
 msgstr "Встановлені програми"
 
-#: src/window.cr:774
+#: src/window.cr:821
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -305,98 +313,112 @@ msgstr ""
 "Натисніть на програму, щоб переглянути історію, керувати резервними копіями "
 "або налаштувати ярлики запуску та символічні посилання."
 
-#: src/window.cr:798
+#: src/window.cr:845
 msgid "Missing"
 msgstr "Відсутня"
 
-#: src/window.cr:801
+#: src/window.cr:848
 msgid "%{count} backup(s)"
 msgstr "Резервних копій: %{count}"
 
-#: src/window.cr:843
+#: src/window.cr:890
 msgid "Overview"
 msgstr "Огляд"
 
-#: src/window.cr:846
+#: src/window.cr:893
 msgid "Installation Folder"
 msgstr "Тека встановлення"
 
-#: src/window.cr:847
+#: src/window.cr:894
 msgid "%{path} (removed externally)"
 msgstr "%{path} (видалено ззовні)"
 
-#: src/window.cr:851
+#: src/window.cr:898
 msgid "Open folder"
 msgstr "Відкрити теку"
 
-#: src/window.cr:861
+#: src/window.cr:908
 msgid "Current Version"
 msgstr "Поточна версія"
 
-#: src/window.cr:867
+#: src/window.cr:914
 msgid "Last Installed Archive"
 msgstr "Останній встановлений архів"
 
-#: src/window.cr:872
+#: src/window.cr:915
+msgid "Added manually"
+msgstr "Додано вручну"
+
+#: src/window.cr:919
 msgid "Installed / Updated"
 msgstr "Встановлено / Оновлено"
 
-#: src/window.cr:877 src/post_install_dialog.cr:120
+#: src/window.cr:924 src/post_install_dialog.cr:120
 msgid "Application Launcher"
 msgstr "Ярлик програми"
 
-#: src/window.cr:879
+#: src/window.cr:926
 msgid "Not configured"
 msgstr "Не налаштовано"
 
-#: src/window.cr:883
+#: src/window.cr:930
 msgid "CLI Symlinks"
 msgstr "Символічні посилання CLI"
 
-#: src/window.cr:884
+#: src/window.cr:931
 msgid "None"
 msgstr "Немає"
 
-#: src/window.cr:891
+#: src/window.cr:938
 msgid "Actions"
 msgstr "Дії"
 
-#: src/window.cr:896
+#: src/window.cr:943
 msgid "Configure Launcher & Symlinks"
 msgstr "Налаштувати ярлик і символічні посилання"
 
-#: src/window.cr:897
+#: src/window.cr:944
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr ""
 "Редагуйте ярлик робочого столу або перемикайте символічні посилання "
 "командного рядка."
 
-#: src/window.cr:907
+#: src/window.cr:957
 msgid "Uninstall %{name}"
 msgstr "Видалити %{name}"
 
-#: src/window.cr:908
+#: src/window.cr:958
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr ""
 "Видалити теку встановлення, резервні копії, ярлик програми та символічні "
 "посилання."
 
-#: src/window.cr:919 src/window.cr:1007
+#: src/window.cr:961
+msgid "Remove %{name} from List"
+msgstr "Вилучити %{name} зі списку"
+
+#: src/window.cr:962
+msgid ""
+"Remove from Archive Installer and clean up managed launcher and symlinks "
+"without deleting %{path}."
+msgstr "Вилучити з Archive Installer та прибрати керований ярлик і символічні посилання без видалення %{path}."
+
+#: src/window.cr:975 src/window.cr:1064
 msgid "Backups"
 msgstr "Резервні копії"
 
-#: src/window.cr:920
+#: src/window.cr:976
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr ""
 "Резервні копії, старіші за 7 днів, автоматично очищаються під час "
 "встановлень."
 
-#: src/window.cr:924
+#: src/window.cr:980
 msgid "No backups stored"
 msgstr "Збережених резервних копій немає"
 
-#: src/window.cr:925
+#: src/window.cr:981
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -404,77 +426,77 @@ msgstr ""
 "Резервна копія з позначкою часу буде створена автоматично під час наступного "
 "перезапису цієї програми."
 
-#: src/window.cr:931
+#: src/window.cr:987
 msgid "Older than 7 days"
 msgstr "Старіша за 7 днів"
 
-#: src/window.cr:931
+#: src/window.cr:987
 msgid "Created %{date}"
 msgstr "Створено %{date}"
 
-#: src/window.cr:936
+#: src/window.cr:992
 msgid "Restore this backup (Rollback)"
 msgstr "Відновити цю резервну копію (відкат)"
 
-#: src/window.cr:943
+#: src/window.cr:999
 msgid "Delete backup"
 msgstr "Видалити резервну копію"
 
-#: src/window.cr:956
+#: src/window.cr:1013
 msgid "Program History"
 msgstr "Історія програми"
 
-#: src/window.cr:959
+#: src/window.cr:1016
 msgid "No history entries"
 msgstr "Записів історії немає"
 
-#: src/window.cr:997
+#: src/window.cr:1054
 msgid "Filter log by program, archive, or path…"
 msgstr "Фільтрувати журнал за програмою, архівом або шляхом…"
 
-#: src/window.cr:1002
+#: src/window.cr:1059
 msgid "All Events"
 msgstr "Усі події"
 
-#: src/window.cr:1004 src/window.cr:1225
+#: src/window.cr:1061 src/window.cr:1455
 msgid "Overwritten"
 msgstr "Перезаписано"
 
-#: src/window.cr:1005 src/window.cr:1226
+#: src/window.cr:1062 src/window.cr:1456
 msgid "Rolled Back"
 msgstr "Відкочено"
 
-#: src/window.cr:1006 src/window.cr:1227
+#: src/window.cr:1063 src/window.cr:1457
 msgid "Uninstalled"
 msgstr "Видалено"
 
-#: src/window.cr:1008
+#: src/window.cr:1065
 msgid "Integration"
 msgstr "Інтеграція"
 
-#: src/window.cr:1058
+#: src/window.cr:1116
 msgid "No Log Entries"
 msgstr "Записів у журналі немає"
 
-#: src/window.cr:1059
+#: src/window.cr:1117
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "Усі встановлення, оновлення, відкати та видалення реєструватимуться тут."
 
-#: src/window.cr:1059
+#: src/window.cr:1117
 msgid "No log entries match your filter."
 msgstr "Жоден запис у журналі не відповідає фільтру."
 
-#: src/window.cr:1065
+#: src/window.cr:1123
 msgid "Activity Log"
 msgstr "Журнал активності"
 
-#: src/window.cr:1076
+#: src/window.cr:1134
 msgid "Restore Backup?"
 msgstr "Відновити резервну копію?"
 
-#: src/window.cr:1077
+#: src/window.cr:1135
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -482,52 +504,52 @@ msgstr ""
 "Відновити %{bak} у %{target}? Поточну версію буде збережено як нову резервну "
 "копію."
 
-#: src/window.cr:1079 src/window.cr:1135
+#: src/window.cr:1137 src/window.cr:1193 src/window.cr:1220 src/window.cr:1258
 msgid "Cancel"
 msgstr "Скасувати"
 
-#: src/window.cr:1080
+#: src/window.cr:1138
 msgid "Restore Backup"
 msgstr "Відновити резервну копію"
 
-#: src/window.cr:1089
+#: src/window.cr:1147
 msgid "Restored backup %{bak} for %{name}."
 msgstr "Відновлено резервну копію %{bak} для %{name}."
 
-#: src/window.cr:1091 src/window.cr:1105 src/window.cr:1124 src/window.cr:1149
-#: src/post_install_dialog.cr:689
+#: src/window.cr:1149 src/window.cr:1163 src/window.cr:1182 src/window.cr:1207
+#: src/window.cr:1234 src/post_install_dialog.cr:689
 msgid "Authorization was cancelled."
 msgstr "Авторизацію скасовано."
 
-#: src/window.cr:1091 src/window.cr:1093
+#: src/window.cr:1149 src/window.cr:1151
 msgid "Rollback failed."
 msgstr "Не вдалося виконати відкат."
 
-#: src/window.cr:1103
+#: src/window.cr:1161
 msgid "Deleted backup %{bak}."
 msgstr "Видалено резервну копію %{bak}."
 
-#: src/window.cr:1105 src/window.cr:1107
+#: src/window.cr:1163 src/window.cr:1165
 msgid "Could not delete backup."
 msgstr "Не вдалося видалити резервну копію."
 
-#: src/window.cr:1115
+#: src/window.cr:1173
 msgid "No backups older than 7 days found."
 msgstr "Резервних копій, старіших за 7 днів, не знайдено."
 
-#: src/window.cr:1122
+#: src/window.cr:1180
 msgid "Removed %{count} expired backup(s)."
 msgstr "Видалено %{count} застарілих резервних копій."
 
-#: src/window.cr:1124 src/window.cr:1126
+#: src/window.cr:1182 src/window.cr:1184
 msgid "Cleanup failed."
 msgstr "Помилка очищення."
 
-#: src/window.cr:1132
+#: src/window.cr:1190
 msgid "Uninstall %{name}?"
 msgstr "Видалити %{name}?"
 
-#: src/window.cr:1133
+#: src/window.cr:1191
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -535,52 +557,141 @@ msgstr ""
 "Це видалить %{path}, усі пов’язані резервні копії, ярлик програми та "
 "керовані символічні посилання."
 
-#: src/window.cr:1136
+#: src/window.cr:1194
 msgid "Uninstall"
 msgstr "Видалити"
 
-#: src/window.cr:1147
+#: src/window.cr:1205
 msgid "Uninstalled %{name}."
 msgstr "Програму %{name} видалено."
 
-#: src/window.cr:1149 src/window.cr:1151
+#: src/window.cr:1207 src/window.cr:1209
 msgid "Uninstall failed."
 msgstr "Помилка видалення."
 
-#: src/window.cr:1159
+#: src/window.cr:1217
+msgid "Remove %{name} from List?"
+msgstr "Вилучити %{name} зі списку?"
+
+#: src/window.cr:1218
+msgid ""
+"This removes %{name} from Archive Installer and cleans up any managed "
+"launcher and symlinks. Files inside %{path} will not be deleted."
+msgstr "Це вилучить %{name} з Archive Installer та прибере керований ярлик і символічні посилання. Файли всередині %{path} не буде видалено."
+
+#: src/window.cr:1221
+msgid "Remove"
+msgstr "Вилучити"
+
+#: src/window.cr:1232
+msgid "Removed %{name} from Installed Programs."
+msgstr "Програму %{name} вилучено зі Встановлених програм."
+
+#: src/window.cr:1234 src/window.cr:1236
+msgid "Could not remove program."
+msgstr "Не вдалося вилучити програму."
+
+#: src/window.cr:1248
+msgid "Add Existing Program"
+msgstr "Додати наявну програму"
+
+#: src/window.cr:1262
+msgid "Browse Folder…"
+msgstr "Вибрати теку…"
+
+#: src/window.cr:1284
+msgid "Found in %{root}"
+msgstr "Знайдено в %{root}"
+
+#: src/window.cr:1285
+msgid ""
+"Select a previously installed program to add it to Archive Installer, link "
+"executables, or create a desktop launcher."
+msgstr "Виберіть раніше встановлену програму, щоб додати її до Archive Installer, створити посилання на виконувані файли або ярлик стільниці."
+
+#: src/window.cr:1289
+msgid "No unmanaged folders found in %{root}"
+msgstr "У %{root} не знайдено некерованих тек"
+
+#: src/window.cr:1290
+msgid "Use Browse Folder to add a program from another directory."
+msgstr "Скористайтеся «Вибрати теку», щоб додати програму з іншого каталогу."
+
+#: src/window.cr:1305
+msgid "%{count} executable(s)"
+msgstr "Виконуваних файлів: %{count}"
+
+#: src/window.cr:1308
+msgid "Launcher found"
+msgstr "Ярлик знайдено"
+
+#: src/window.cr:1320
+msgid "Add"
+msgstr "Додати"
+
+#: src/window.cr:1334
+msgid "Other Location"
+msgstr "Інше розташування"
+
+#: src/window.cr:1338
+msgid "Choose Another Folder…"
+msgstr "Вибрати іншу теку…"
+
+#: src/window.cr:1339
+msgid ""
+"Pick any existing program directory to track, link CLI binaries, or create a "
+"desktop launcher."
+msgstr "Виберіть будь-який наявний каталог програми для відстеження, створення символічних посилань CLI або ярлика."
+
+#: src/window.cr:1356
+msgid "Choose Installed Program Folder"
+msgstr "Вибір теки встановленої програми"
+
+#: src/window.cr:1378
+msgid "Added %{name} to Installed Programs."
+msgstr "Програму %{name} додано до Встановлених програм."
+
+#: src/window.cr:1381 src/window.cr:1383
+msgid "Could not add folder."
+msgstr "Не вдалося додати теку."
+
+#: src/window.cr:1388
 msgid "Choose Archive to Install"
 msgstr "Виберіть архів для встановлення"
 
-#: src/window.cr:1161
+#: src/window.cr:1390
 msgid "Tar archives"
 msgstr "Архіви tar"
 
-#: src/window.cr:1189
+#: src/window.cr:1418
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
-msgstr ""
-"Встановлюйте, оновлюйте та охайно керуйте tar-архівами Linux у /opt."
+msgstr "Встановлюйте, оновлюйте та охайно керуйте tar-архівами Linux у /opt."
 
-#: src/window.cr:1212
+#: src/window.cr:1441
 msgid "Backup: %{name}"
 msgstr "Резервна копія: %{name}"
 
-#: src/window.cr:1228
+#: src/window.cr:1454
+msgid "Added Existing"
+msgstr "Додано наявну"
+
+#: src/window.cr:1458
 msgid "Backup Deleted"
 msgstr "Резервну копію видалено"
 
-#: src/window.cr:1229
+#: src/window.cr:1459
 msgid "Expired Backups Cleaned"
 msgstr "Застарілі резервні копії очищено"
 
-#: src/window.cr:1230
+#: src/window.cr:1460
 msgid "Launcher Updated"
 msgstr "Ярлик оновлено"
 
-#: src/window.cr:1231
+#: src/window.cr:1461
 msgid "Symlinks Updated"
 msgstr "Символічні посилання оновлено"
 
-#: src/window.cr:1288
+#: src/window.cr:1519
 msgid "Could not open folder %{path}."
 msgstr "Не вдалося відкрити теку %{path}."
 
@@ -641,7 +752,8 @@ msgstr "Створити натомість власний ярлик"
 
 #: src/post_install_dialog.cr:169
 msgid "Customize display name, executable, categories, and icon."
-msgstr "Налаштуйте відображувану назву, виконуваний файл, категорії та піктограму."
+msgstr ""
+"Налаштуйте відображувану назву, виконуваний файл, категорії та піктограму."
 
 #: src/post_install_dialog.cr:208
 msgid "Launcher Details"

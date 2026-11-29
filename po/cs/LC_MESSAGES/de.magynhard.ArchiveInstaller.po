@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
-"POT-Creation-Date: 2026-11-27 16:21+0100\n"
+"POT-Creation-Date: 2026-11-28 22:52+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Translators\n"
 "Language-Team: Czech\n"
@@ -41,25 +41,25 @@ msgstr "O aplikaci Archive Installer"
 msgid "Close"
 msgstr "Zavřít"
 
-#: src/window.cr:232 src/window.cr:347 src/window.cr:478 src/window.cr:494
-#: src/window.cr:509
+#: src/window.cr:236 src/window.cr:377 src/window.cr:508 src/window.cr:524
+#: src/window.cr:539
 msgid "Install"
 msgstr "Instalovat"
 
-#: src/window.cr:239 src/window.cr:707 src/window.cr:804 src/window.cr:1003
-#: src/window.cr:1224
+#: src/window.cr:243 src/window.cr:743 src/window.cr:851 src/window.cr:1060
+#: src/window.cr:1453
 msgid "Installed"
 msgstr "Nainstalované"
 
-#: src/window.cr:242
+#: src/window.cr:246
 msgid "Log"
 msgstr "Protokol"
 
-#: src/window.cr:281
+#: src/window.cr:304
 msgid "Drop a Linux archive here"
 msgstr "Přetáhněte sem archiv pro Linux"
 
-#: src/window.cr:287
+#: src/window.cr:310
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
@@ -67,11 +67,11 @@ msgstr ""
 "Kliknutím kamkoli do této oblasti vyberte soubor, nebo klikněte na archiv "
 "pravým tlačítkem a zvolte Otevřít v aplikaci Archive Installer."
 
-#: src/window.cr:298
+#: src/window.cr:321
 msgid "Choose Archive…"
 msgstr "Vybrat archiv…"
 
-#: src/window.cr:337
+#: src/window.cr:364
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
@@ -79,31 +79,31 @@ msgstr ""
 "Archivy jsou bezpečně rozbalovány do %{root} s automatickými zálohami s "
 "časovým razítkem při přepsání."
 
-#: src/window.cr:376
+#: src/window.cr:406
 msgid "Archive Information"
 msgstr "Informace o archivu"
 
-#: src/window.cr:379
+#: src/window.cr:409
 msgid "Archive"
 msgstr "Archiv"
 
-#: src/window.cr:385
+#: src/window.cr:415
 msgid "Format & Size"
 msgstr "Formát a velikost"
 
-#: src/window.cr:388
+#: src/window.cr:418
 msgid "%{free} free"
 msgstr "%{free} volného místa"
 
-#: src/window.cr:395
+#: src/window.cr:425
 msgid "Detected Version"
 msgstr "Zjištěná verze"
 
-#: src/window.cr:401
+#: src/window.cr:431
 msgid "Archive Structure"
 msgstr "Struktura archivu"
 
-#: src/window.cr:403
+#: src/window.cr:433
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
@@ -111,59 +111,59 @@ msgstr ""
 "Jediná kořenová složka (%{dir}) — obsah bude čistě rozbalen do cílového "
 "adresáře"
 
-#: src/window.cr:405
+#: src/window.cr:435
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "Plochý archiv (%{count} souborů) — bude vytvořen cílový adresář"
 
-#: src/window.cr:413
+#: src/window.cr:443
 msgid "Installation Target"
 msgstr "Cíl instalace"
 
-#: src/window.cr:415
+#: src/window.cr:445
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "Obnoven váš dříve upravený název složky pro %{norm}."
 
-#: src/window.cr:420
+#: src/window.cr:450
 msgid "Folder Name"
 msgstr "Název složky"
 
-#: src/window.cr:426
+#: src/window.cr:456
 msgid "Target Directory"
 msgstr "Cílový adresář"
 
-#: src/window.cr:432
+#: src/window.cr:462
 msgid "Action"
 msgstr "Akce"
 
-#: src/window.cr:440
+#: src/window.cr:470
 msgid "Archive Contents"
 msgstr "Obsah archivu"
 
-#: src/window.cr:441
+#: src/window.cr:471
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{files} souborů v %{dirs} složkách"
 
-#: src/window.cr:445
+#: src/window.cr:475
 msgid "Included .desktop files"
 msgstr "Zahrnuté soubory .desktop"
 
-#: src/window.cr:452
+#: src/window.cr:482
 msgid "Detected executables"
 msgstr "Zjištěné spustitelné soubory"
 
-#: src/window.cr:464
+#: src/window.cr:494
 msgid "… and %{more} more entries"
 msgstr "… a dalších %{more} položek"
 
-#: src/window.cr:474
+#: src/window.cr:504
 msgid "Back"
 msgstr "Zpět"
 
-#: src/window.cr:490
+#: src/window.cr:520
 msgid "Invalid folder name"
 msgstr "Neplatný název složky"
 
-#: src/window.cr:491
+#: src/window.cr:521
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
@@ -171,103 +171,111 @@ msgstr ""
 "Použijte písmena, číslice, pomlčky, podtržítka nebo tečky (nesmí začínat "
 "tečkou)."
 
-#: src/window.cr:502
+#: src/window.cr:532
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr ""
 "Přepsat stávající instalaci (předchozí verze bude zálohována do %{bak})"
 
-#: src/window.cr:503
+#: src/window.cr:533
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} již existuje — bude přesunuto do %{bak}"
 
-#: src/window.cr:505
+#: src/window.cr:535
 msgid "Overwrite"
 msgstr "Přepsat"
 
-#: src/window.cr:507
+#: src/window.cr:537
 msgid "Fresh installation into %{path}"
 msgstr "Nová instalace do %{path}"
 
-#: src/window.cr:542
+#: src/window.cr:572
 msgid "Installing %{name}…"
 msgstr "Instaluje se %{name}…"
 
-#: src/window.cr:543
+#: src/window.cr:573
 msgid "Extracting archive safely and preparing target directory."
 msgstr "Bezpečně se rozbaluje archiv a připravuje se cílový adresář."
 
-#: src/window.cr:557
+#: src/window.cr:587
 msgid "Installing"
 msgstr "Instalace"
 
-#: src/window.cr:589
+#: src/window.cr:619
 msgid "Installation failed."
 msgstr "Instalace selhala."
 
-#: src/window.cr:591
+#: src/window.cr:621
 msgid "Installation Cancelled"
 msgstr "Instalace zrušena"
 
-#: src/window.cr:591
+#: src/window.cr:621
 msgid "Installation Failed"
 msgstr "Instalace selhala"
 
-#: src/window.cr:593
+#: src/window.cr:623
 msgid "Back to Archive Details"
 msgstr "Zpět na podrobnosti archivu"
 
-#: src/window.cr:609
+#: src/window.cr:639
 msgid "Updated %{name}"
 msgstr "Aktualizováno: %{name}"
 
-#: src/window.cr:609
+#: src/window.cr:639
 msgid "Installed %{name}"
 msgstr "Nainstalováno: %{name}"
 
-#: src/window.cr:611
+#: src/window.cr:641
 msgid "Installed to %{path}"
 msgstr "Nainstalováno do %{path}"
 
-#: src/window.cr:613
+#: src/window.cr:643
 msgid "Previous version backed up to %{bak}"
 msgstr "Předchozí verze zálohována do %{bak}"
 
-#: src/window.cr:616
+#: src/window.cr:646
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "Vyčištěno %{count} zastaralých záloh starších než 7 dní."
 
-#: src/window.cr:623
+#: src/window.cr:653
 msgid "Open Folder"
 msgstr "Otevřít složku"
 
-#: src/window.cr:628
+#: src/window.cr:658
 msgid "Launcher & Symlinks"
 msgstr "Spouštěč a odkazy"
 
-#: src/window.cr:637
+#: src/window.cr:667
 msgid "Install Another"
 msgstr "Instalovat další"
 
-#: src/window.cr:670
+#: src/window.cr:700
 msgid "Clean Up"
 msgstr "Vyčistit"
 
-#: src/window.cr:683
+#: src/window.cr:713
 msgid "Search installed programs by name, folder, or version…"
 msgstr "Hledat nainstalované programy podle názvu, složky nebo verze…"
 
-#: src/window.cr:718
+#: src/window.cr:717 src/window.cr:776
+msgid "Add Existing…"
+msgstr "Přidat existující…"
+
+#: src/window.cr:719
+msgid "Add an already installed program from disk"
+msgstr "Přidat již nainstalovaný program z disku"
+
+#: src/window.cr:754
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
 msgstr ""
 "Zálohy starší než 7 dní (%{count}) lze odstranit pro uvolnění místa na disku."
 
-#: src/window.cr:728
+#: src/window.cr:764
 msgid "No Installed Programs Yet"
 msgstr "Zatím žádné nainstalované programy"
 
-#: src/window.cr:729
+#: src/window.cr:765
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -275,27 +283,27 @@ msgstr ""
 "Programy nainstalované pomocí Archive Installer se zobrazí zde včetně své "
 "historie a záloh."
 
-#: src/window.cr:730
+#: src/window.cr:770
 msgid "Install an Archive"
 msgstr "Instalovat archiv"
 
-#: src/window.cr:761
+#: src/window.cr:808
 msgid "No Matching Programs"
 msgstr "Žádné odpovídající programy"
 
-#: src/window.cr:762
+#: src/window.cr:809
 msgid "No installed programs match “%{query}”."
 msgstr "Dotazu „%{query}“ neodpovídají žádné nainstalované programy."
 
-#: src/window.cr:763
+#: src/window.cr:810
 msgid "Clear Search"
 msgstr "Vymazat hledání"
 
-#: src/window.cr:773
+#: src/window.cr:820
 msgid "Installed Programs"
 msgstr "Nainstalované programy"
 
-#: src/window.cr:774
+#: src/window.cr:821
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -303,96 +311,109 @@ msgstr ""
 "Kliknutím na program zobrazíte jeho historii, můžete spravovat zálohy nebo "
 "nastavit spouštěče a symbolické odkazy."
 
-#: src/window.cr:798
+#: src/window.cr:845
 msgid "Missing"
 msgstr "Chybí"
 
-#: src/window.cr:801
+#: src/window.cr:848
 msgid "%{count} backup(s)"
 msgstr "Záloh: %{count}"
 
-#: src/window.cr:843
+#: src/window.cr:890
 msgid "Overview"
 msgstr "Přehled"
 
-#: src/window.cr:846
+#: src/window.cr:893
 msgid "Installation Folder"
 msgstr "Instalační složka"
 
-#: src/window.cr:847
+#: src/window.cr:894
 msgid "%{path} (removed externally)"
 msgstr "%{path} (odstraněno externě)"
 
-#: src/window.cr:851
+#: src/window.cr:898
 msgid "Open folder"
 msgstr "Otevřít složku"
 
-#: src/window.cr:861
+#: src/window.cr:908
 msgid "Current Version"
 msgstr "Aktuální verze"
 
-#: src/window.cr:867
+#: src/window.cr:914
 msgid "Last Installed Archive"
 msgstr "Naposledy nainstalovaný archiv"
 
-#: src/window.cr:872
+#: src/window.cr:915
+msgid "Added manually"
+msgstr "Přidáno ručně"
+
+#: src/window.cr:919
 msgid "Installed / Updated"
 msgstr "Nainstalováno / Aktualizováno"
 
-#: src/window.cr:877 src/post_install_dialog.cr:120
+#: src/window.cr:924 src/post_install_dialog.cr:120
 msgid "Application Launcher"
 msgstr "Spouštěč aplikace"
 
-#: src/window.cr:879
+#: src/window.cr:926
 msgid "Not configured"
 msgstr "Nenastaveno"
 
-#: src/window.cr:883
+#: src/window.cr:930
 msgid "CLI Symlinks"
 msgstr "Symbolické odkazy CLI"
 
-#: src/window.cr:884
+#: src/window.cr:931
 msgid "None"
 msgstr "Žádné"
 
-#: src/window.cr:891
+#: src/window.cr:938
 msgid "Actions"
 msgstr "Akce"
 
-#: src/window.cr:896
+#: src/window.cr:943
 msgid "Configure Launcher & Symlinks"
 msgstr "Nastavit spouštěč a symbolické odkazy"
 
-#: src/window.cr:897
+#: src/window.cr:944
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr ""
 "Upravte zástupce pro plochu nebo přepněte symbolické odkazy pro příkazový "
 "řádek."
 
-#: src/window.cr:907
+#: src/window.cr:957
 msgid "Uninstall %{name}"
 msgstr "Odinstalovat %{name}"
 
-#: src/window.cr:908
+#: src/window.cr:958
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr ""
 "Odstraní instalační složku, zálohy, spouštěč aplikace i symbolické odkazy."
 
-#: src/window.cr:919 src/window.cr:1007
+#: src/window.cr:961
+msgid "Remove %{name} from List"
+msgstr "Odebrat %{name} ze seznamu"
+
+#: src/window.cr:962
+msgid ""
+"Remove from Archive Installer and clean up managed launcher and symlinks "
+"without deleting %{path}."
+msgstr "Odebrat z Archive Installer a vyčistit spravovaný spouštěč a symbolické odkazy bez smazání %{path}."
+
+#: src/window.cr:975 src/window.cr:1064
 msgid "Backups"
 msgstr "Zálohy"
 
-#: src/window.cr:920
+#: src/window.cr:976
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
-msgstr ""
-"Zálohy starší než 7 dní jsou při instalacích automaticky odstraňovány."
+msgstr "Zálohy starší než 7 dní jsou při instalacích automaticky odstraňovány."
 
-#: src/window.cr:924
+#: src/window.cr:980
 msgid "No backups stored"
 msgstr "Žádné uložené zálohy"
 
-#: src/window.cr:925
+#: src/window.cr:981
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -400,130 +421,130 @@ msgstr ""
 "Záloha s časovým razítkem bude vytvořena automaticky při příštím přepsání "
 "tohoto programu."
 
-#: src/window.cr:931
+#: src/window.cr:987
 msgid "Older than 7 days"
 msgstr "Starší než 7 dní"
 
-#: src/window.cr:931
+#: src/window.cr:987
 msgid "Created %{date}"
 msgstr "Vytvořeno %{date}"
 
-#: src/window.cr:936
+#: src/window.cr:992
 msgid "Restore this backup (Rollback)"
 msgstr "Obnovit tuto zálohu (vrátit verzi)"
 
-#: src/window.cr:943
+#: src/window.cr:999
 msgid "Delete backup"
 msgstr "Smazat zálohu"
 
-#: src/window.cr:956
+#: src/window.cr:1013
 msgid "Program History"
 msgstr "Historie programu"
 
-#: src/window.cr:959
+#: src/window.cr:1016
 msgid "No history entries"
 msgstr "Žádné záznamy historie"
 
-#: src/window.cr:997
+#: src/window.cr:1054
 msgid "Filter log by program, archive, or path…"
 msgstr "Filtrovat protokol podle programu, archivu nebo cesty…"
 
-#: src/window.cr:1002
+#: src/window.cr:1059
 msgid "All Events"
 msgstr "Všechny události"
 
-#: src/window.cr:1004 src/window.cr:1225
+#: src/window.cr:1061 src/window.cr:1455
 msgid "Overwritten"
 msgstr "Přepsáno"
 
-#: src/window.cr:1005 src/window.cr:1226
+#: src/window.cr:1062 src/window.cr:1456
 msgid "Rolled Back"
 msgstr "Vráceno zpět"
 
-#: src/window.cr:1006 src/window.cr:1227
+#: src/window.cr:1063 src/window.cr:1457
 msgid "Uninstalled"
 msgstr "Odinstalováno"
 
-#: src/window.cr:1008
+#: src/window.cr:1065
 msgid "Integration"
 msgstr "Integrace"
 
-#: src/window.cr:1058
+#: src/window.cr:1116
 msgid "No Log Entries"
 msgstr "Žádné záznamy v protokolu"
 
-#: src/window.cr:1059
+#: src/window.cr:1117
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "Všechny instalace, aktualizace, návraty zpět a odstranění budou zaznamenány "
 "zde."
 
-#: src/window.cr:1059
+#: src/window.cr:1117
 msgid "No log entries match your filter."
 msgstr "Vašemu filtru neodpovídají žádné záznamy v protokolu."
 
-#: src/window.cr:1065
+#: src/window.cr:1123
 msgid "Activity Log"
 msgstr "Protokol aktivit"
 
-#: src/window.cr:1076
+#: src/window.cr:1134
 msgid "Restore Backup?"
 msgstr "Obnovit zálohu?"
 
-#: src/window.cr:1077
+#: src/window.cr:1135
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
 msgstr ""
 "Obnovit %{bak} do %{target}? Současná verze bude ponechána jako nová záloha."
 
-#: src/window.cr:1079 src/window.cr:1135
+#: src/window.cr:1137 src/window.cr:1193 src/window.cr:1220 src/window.cr:1258
 msgid "Cancel"
 msgstr "Zrušit"
 
-#: src/window.cr:1080
+#: src/window.cr:1138
 msgid "Restore Backup"
 msgstr "Obnovit zálohu"
 
-#: src/window.cr:1089
+#: src/window.cr:1147
 msgid "Restored backup %{bak} for %{name}."
 msgstr "Záloha %{bak} pro %{name} byla obnovena."
 
-#: src/window.cr:1091 src/window.cr:1105 src/window.cr:1124 src/window.cr:1149
-#: src/post_install_dialog.cr:689
+#: src/window.cr:1149 src/window.cr:1163 src/window.cr:1182 src/window.cr:1207
+#: src/window.cr:1234 src/post_install_dialog.cr:689
 msgid "Authorization was cancelled."
 msgstr "Ověření oprávnění bylo zrušeno."
 
-#: src/window.cr:1091 src/window.cr:1093
+#: src/window.cr:1149 src/window.cr:1151
 msgid "Rollback failed."
 msgstr "Vrácení předchozí verze selhalo."
 
-#: src/window.cr:1103
+#: src/window.cr:1161
 msgid "Deleted backup %{bak}."
 msgstr "Záloha %{bak} byla smazána."
 
-#: src/window.cr:1105 src/window.cr:1107
+#: src/window.cr:1163 src/window.cr:1165
 msgid "Could not delete backup."
 msgstr "Zálohu se nepodařilo smazat."
 
-#: src/window.cr:1115
+#: src/window.cr:1173
 msgid "No backups older than 7 days found."
 msgstr "Nebyly nalezeny žádné zálohy starší než 7 dní."
 
-#: src/window.cr:1122
+#: src/window.cr:1180
 msgid "Removed %{count} expired backup(s)."
 msgstr "Odstraněno %{count} zastaralých záloh."
 
-#: src/window.cr:1124 src/window.cr:1126
+#: src/window.cr:1182 src/window.cr:1184
 msgid "Cleanup failed."
 msgstr "Vyčištění selhalo."
 
-#: src/window.cr:1132
+#: src/window.cr:1190
 msgid "Uninstall %{name}?"
 msgstr "Odinstalovat %{name}?"
 
-#: src/window.cr:1133
+#: src/window.cr:1191
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -531,52 +552,142 @@ msgstr ""
 "Tímto se odstraní %{path}, všechny související zálohy, spouštěč aplikace a "
 "spravované symbolické odkazy."
 
-#: src/window.cr:1136
+#: src/window.cr:1194
 msgid "Uninstall"
 msgstr "Odinstalovat"
 
-#: src/window.cr:1147
+#: src/window.cr:1205
 msgid "Uninstalled %{name}."
 msgstr "Program %{name} byl odinstalován."
 
-#: src/window.cr:1149 src/window.cr:1151
+#: src/window.cr:1207 src/window.cr:1209
 msgid "Uninstall failed."
 msgstr "Odinstalace selhala."
 
-#: src/window.cr:1159
+#: src/window.cr:1217
+msgid "Remove %{name} from List?"
+msgstr "Odebrat %{name} ze seznamu?"
+
+#: src/window.cr:1218
+msgid ""
+"This removes %{name} from Archive Installer and cleans up any managed "
+"launcher and symlinks. Files inside %{path} will not be deleted."
+msgstr "Tímto odeberete %{name} z Archive Installer a vyčistíte spravovaný spouštěč i symbolické odkazy. Soubory v %{path} nebudou smazány."
+
+#: src/window.cr:1221
+msgid "Remove"
+msgstr "Odebrat"
+
+#: src/window.cr:1232
+msgid "Removed %{name} from Installed Programs."
+msgstr "%{name} byl odebrán z Nainstalovaných programů."
+
+#: src/window.cr:1234 src/window.cr:1236
+msgid "Could not remove program."
+msgstr "Program se nepodařilo odebrat."
+
+#: src/window.cr:1248
+msgid "Add Existing Program"
+msgstr "Přidat existující program"
+
+#: src/window.cr:1262
+msgid "Browse Folder…"
+msgstr "Procházet složku…"
+
+#: src/window.cr:1284
+msgid "Found in %{root}"
+msgstr "Nalezeno v %{root}"
+
+#: src/window.cr:1285
+msgid ""
+"Select a previously installed program to add it to Archive Installer, link "
+"executables, or create a desktop launcher."
+msgstr "Vyberte dříve nainstalovaný program, který chcete přidat do Archive Installer, propojit jeho spustitelné soubory nebo vytvořit spouštěč na ploše."
+
+#: src/window.cr:1289
+msgid "No unmanaged folders found in %{root}"
+msgstr "V %{root} nebyly nalezeny žádné nespravované složky"
+
+#: src/window.cr:1290
+msgid "Use Browse Folder to add a program from another directory."
+msgstr "Použijte Procházet složku pro přidání programu z jiného adresáře."
+
+#: src/window.cr:1305
+msgid "%{count} executable(s)"
+msgstr "Spustitelných souborů: %{count}"
+
+#: src/window.cr:1308
+msgid "Launcher found"
+msgstr "Nalezen spouštěč"
+
+#: src/window.cr:1320
+msgid "Add"
+msgstr "Přidat"
+
+#: src/window.cr:1334
+msgid "Other Location"
+msgstr "Jiné umístění"
+
+#: src/window.cr:1338
+msgid "Choose Another Folder…"
+msgstr "Vybrat jinou složku…"
+
+#: src/window.cr:1339
+msgid ""
+"Pick any existing program directory to track, link CLI binaries, or create a "
+"desktop launcher."
+msgstr "Vyberte libovolný existující adresář programu pro sledování, propojení binárek CLI nebo vytvoření spouštěče."
+
+#: src/window.cr:1356
+msgid "Choose Installed Program Folder"
+msgstr "Vybrat složku nainstalovaného programu"
+
+#: src/window.cr:1378
+msgid "Added %{name} to Installed Programs."
+msgstr "%{name} byl přidán do Nainstalovaných programů."
+
+#: src/window.cr:1381 src/window.cr:1383
+msgid "Could not add folder."
+msgstr "Složku se nepodařilo přidat."
+
+#: src/window.cr:1388
 msgid "Choose Archive to Install"
 msgstr "Vyberte archiv k instalaci"
 
-#: src/window.cr:1161
+#: src/window.cr:1390
 msgid "Tar archives"
 msgstr "Archivy tar"
 
-#: src/window.cr:1189
+#: src/window.cr:1418
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr ""
 "Instalujte, aktualizujte a přehledně spravujte linuxové archivy tar v /opt."
 
-#: src/window.cr:1212
+#: src/window.cr:1441
 msgid "Backup: %{name}"
 msgstr "Záloha: %{name}"
 
-#: src/window.cr:1228
+#: src/window.cr:1454
+msgid "Added Existing"
+msgstr "Přidán existující"
+
+#: src/window.cr:1458
 msgid "Backup Deleted"
 msgstr "Záloha smazána"
 
-#: src/window.cr:1229
+#: src/window.cr:1459
 msgid "Expired Backups Cleaned"
 msgstr "Zastaralé zálohy vyčištěny"
 
-#: src/window.cr:1230
+#: src/window.cr:1460
 msgid "Launcher Updated"
 msgstr "Spouštěč aktualizován"
 
-#: src/window.cr:1231
+#: src/window.cr:1461
 msgid "Symlinks Updated"
 msgstr "Symbolické odkazy aktualizovány"
 
-#: src/window.cr:1288
+#: src/window.cr:1519
 msgid "Could not open folder %{path}."
 msgstr "Složku %{path} se nepodařilo otevřít."
 

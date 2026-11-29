@@ -64,7 +64,28 @@ Dir.mkdir_p(data_dir)
 Dir.mkdir_p(apps_dir)
 Dir.mkdir_p(icons_dir)
 
-at_exit { FileUtils.rm_rf(temp_root) }
+# Pre-create a manually installed unmanaged app in opt_root to test "Add Existing…"
+manual_dir = File.join(opt_root, "manual-tool")
+Dir.mkdir_p(File.join(manual_dir, "bin"))
+manual_exe = File.join(manual_dir, "bin", "manual-tool")
+File.write(manual_exe, "#!/bin/sh\necho manual\n")
+File.chmod(manual_exe, 0o755)
+File.write(File.join(manual_dir, "manual-tool.svg"), "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\"><rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#2ec27e\"/></svg>")
+
+# Simulate root-restricted system dirs in /opt (e.g. /opt/containerd/bin mode 0700)
+restricted_parent = File.join(opt_root, "containerd")
+restricted_bin = File.join(restricted_parent, "bin")
+locked_top = File.join(opt_root, "locked-system-dir")
+Dir.mkdir_p(restricted_bin)
+Dir.mkdir_p(locked_top)
+File.chmod(restricted_bin, 0o000)
+File.chmod(locked_top, 0o000)
+
+at_exit do
+  File.chmod(restricted_bin, 0o755) rescue nil
+  File.chmod(locked_top, 0o755) rescue nil
+  FileUtils.rm_rf(temp_root)
+end
 
 arc_v1 = create_sample_archive(File.join(temp_root, "sampleapp-1.0.0-linux-x86_64.tar.gz"), "1.0.0")
 arc_v2 = create_sample_archive(File.join(temp_root, "sampleapp-2.0.0-linux-x86_64.tar.gz"), "2.0.0")
@@ -179,16 +200,43 @@ app.window_factory = -> do
           check(!filtered_row.nil?, "installed search matches program by name")
           search.text = ""
           screenshot(window, "archive-installer-installed")
-          descendants(window).select(Adw::ActionRow).find { |r| r.name == "installed-app-sample-custom" }.not_nil!.activate
+          add_existing_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "add-existing-button" }.not_nil!
+          add_existing_btn.clicked_signal.emit
           phase = 8
         end
       when 8
+        adopt_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "adopt-folder-manual-tool" }
+        if adopt_btn
+          check(true, "Add Existing dialog discovered unmanaged /opt folder")
+          screenshot(window, "archive-installer-add-existing")
+          adopt_btn.clicked_signal.emit
+          phase = 9
+        end
+      when 9
+        apply_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "post-install-apply" }
+        if apply_btn
+          desktop_sw = descendants(window).select(Adw::SwitchRow).find { |s| s.name == "desktop-enable-switch" }.not_nil!
+          check(desktop_sw.active?, "new .desktop launcher enabled by default when adopted app has none")
+          select_all = descendants(window).select(Gtk::CheckButton).find { |c| c.name == "symlink-select-all" }.not_nil!
+          select_all.active = true
+          apply_btn.clicked_signal.emit
+          phase = 10
+        end
+      when 10
+        manual_desktop = File.join(apps_dir, "archive-installer-manual-tool.desktop")
+        check(File.file?(manual_desktop), "adopted program .desktop launcher created")
+        check(File.symlink?(File.join(bin_dir, "manual-tool")), "adopted program CLI symlink created")
+        check(descendants(window).select(Adw::ActionRow).any? { |r| r.name == "installed-app-manual-tool" }, "adopted program appears in Installed list")
+        descendants(window).select(Adw::ActionRow).find { |r| r.name == "installed-app-sample-custom" }.not_nil!.activate
+        phase = 11
+      when 11
         screenshot(window, "archive-installer-detail")
         window.switch_to_tab("log")
-        phase = 9
-      when 9
+        phase = 12
+      when 12
         screenshot(window, "archive-installer-log")
-        check(store.all_events.size >= 4, "chronological log captured all actions")
+        check(store.all_events.any? { |e| e.action == "added" }, "chronological log captured added existing program")
+        check(store.all_events.size >= 5, "chronological log captured all actions")
         window.close
         next false
       end

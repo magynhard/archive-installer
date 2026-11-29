@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
-"POT-Creation-Date: 2026-11-27 16:21+0100\n"
+"POT-Creation-Date: 2026-11-28 22:52+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Localization\n"
 "Language-Team: Romanian\n"
@@ -42,25 +42,25 @@ msgstr "Despre Archive Installer"
 msgid "Close"
 msgstr "Închide"
 
-#: src/window.cr:232 src/window.cr:347 src/window.cr:478 src/window.cr:494
-#: src/window.cr:509
+#: src/window.cr:236 src/window.cr:377 src/window.cr:508 src/window.cr:524
+#: src/window.cr:539
 msgid "Install"
 msgstr "Instalează"
 
-#: src/window.cr:239 src/window.cr:707 src/window.cr:804 src/window.cr:1003
-#: src/window.cr:1224
+#: src/window.cr:243 src/window.cr:743 src/window.cr:851 src/window.cr:1060
+#: src/window.cr:1453
 msgid "Installed"
 msgstr "Instalate"
 
-#: src/window.cr:242
+#: src/window.cr:246
 msgid "Log"
 msgstr "Jurnal"
 
-#: src/window.cr:281
+#: src/window.cr:304
 msgid "Drop a Linux archive here"
 msgstr "Plasați o arhivă Linux aici"
 
-#: src/window.cr:287
+#: src/window.cr:310
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
@@ -68,11 +68,11 @@ msgstr ""
 "Faceți clic oriunde în această zonă pentru a alege un fișier sau faceți clic "
 "dreapta pe o arhivă și selectați Deschide cu Archive Installer."
 
-#: src/window.cr:298
+#: src/window.cr:321
 msgid "Choose Archive…"
 msgstr "Alege arhiva…"
 
-#: src/window.cr:337
+#: src/window.cr:364
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
@@ -80,31 +80,31 @@ msgstr ""
 "Arhivele sunt extrase în siguranță în %{root}, cu copii de rezervă automate "
 "datate la suprascriere."
 
-#: src/window.cr:376
+#: src/window.cr:406
 msgid "Archive Information"
 msgstr "Informații despre arhivă"
 
-#: src/window.cr:379
+#: src/window.cr:409
 msgid "Archive"
 msgstr "Arhivă"
 
-#: src/window.cr:385
+#: src/window.cr:415
 msgid "Format & Size"
 msgstr "Format și dimensiune"
 
-#: src/window.cr:388
+#: src/window.cr:418
 msgid "%{free} free"
 msgstr "%{free} liber"
 
-#: src/window.cr:395
+#: src/window.cr:425
 msgid "Detected Version"
 msgstr "Versiune detectată"
 
-#: src/window.cr:401
+#: src/window.cr:431
 msgid "Archive Structure"
 msgstr "Structura arhivei"
 
-#: src/window.cr:403
+#: src/window.cr:433
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
@@ -112,61 +112,59 @@ msgstr ""
 "Un singur dosar rădăcină (%{dir}) — conținutul va fi extras curat în "
 "destinație"
 
-#: src/window.cr:405
+#: src/window.cr:435
 msgid "Flat archive (%{count} files) — target directory will be created"
-msgstr ""
-"Arhivă plată (%{count} fișiere) — directorul de destinație va fi creat"
+msgstr "Arhivă plată (%{count} fișiere) — directorul de destinație va fi creat"
 
-#: src/window.cr:413
+#: src/window.cr:443
 msgid "Installation Target"
 msgstr "Destinația instalării"
 
-#: src/window.cr:415
+#: src/window.cr:445
 msgid "Restored your previously customized folder name for %{norm}."
-msgstr ""
-"S-a restaurat numele de dosar personalizat anterior pentru %{norm}."
+msgstr "S-a restaurat numele de dosar personalizat anterior pentru %{norm}."
 
-#: src/window.cr:420
+#: src/window.cr:450
 msgid "Folder Name"
 msgstr "Numele dosarului"
 
-#: src/window.cr:426
+#: src/window.cr:456
 msgid "Target Directory"
 msgstr "Director de destinație"
 
-#: src/window.cr:432
+#: src/window.cr:462
 msgid "Action"
 msgstr "Acțiune"
 
-#: src/window.cr:440
+#: src/window.cr:470
 msgid "Archive Contents"
 msgstr "Conținutul arhivei"
 
-#: src/window.cr:441
+#: src/window.cr:471
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{files} fișiere în %{dirs} dosare"
 
-#: src/window.cr:445
+#: src/window.cr:475
 msgid "Included .desktop files"
 msgstr "Fișiere .desktop incluse"
 
-#: src/window.cr:452
+#: src/window.cr:482
 msgid "Detected executables"
 msgstr "Executabile detectate"
 
-#: src/window.cr:464
+#: src/window.cr:494
 msgid "… and %{more} more entries"
 msgstr "… și încă %{more} elemente"
 
-#: src/window.cr:474
+#: src/window.cr:504
 msgid "Back"
 msgstr "Înapoi"
 
-#: src/window.cr:490
+#: src/window.cr:520
 msgid "Invalid folder name"
 msgstr "Nume de dosar nevalid"
 
-#: src/window.cr:491
+#: src/window.cr:521
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
@@ -174,94 +172,102 @@ msgstr ""
 "Folosiți litere, cifre, cratime, linii de subliniere sau puncte (fără a "
 "începe cu un punct)."
 
-#: src/window.cr:502
+#: src/window.cr:532
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr ""
-"Suprascrie instalarea existentă (versiunea anterioară va fi salvată în "
-"%{bak})"
+"Suprascrie instalarea existentă (versiunea anterioară va fi salvată în %"
+"{bak})"
 
-#: src/window.cr:503
+#: src/window.cr:533
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} există deja — va fi mutat în %{bak}"
 
-#: src/window.cr:505
+#: src/window.cr:535
 msgid "Overwrite"
 msgstr "Suprascrie"
 
-#: src/window.cr:507
+#: src/window.cr:537
 msgid "Fresh installation into %{path}"
 msgstr "Instalare nouă în %{path}"
 
-#: src/window.cr:542
+#: src/window.cr:572
 msgid "Installing %{name}…"
 msgstr "Se instalează %{name}…"
 
-#: src/window.cr:543
+#: src/window.cr:573
 msgid "Extracting archive safely and preparing target directory."
 msgstr "Se extrage arhiva în siguranță și se pregătește directorul țintă."
 
-#: src/window.cr:557
+#: src/window.cr:587
 msgid "Installing"
 msgstr "Se instalează"
 
-#: src/window.cr:589
+#: src/window.cr:619
 msgid "Installation failed."
 msgstr "Instalarea a eșuat."
 
-#: src/window.cr:591
+#: src/window.cr:621
 msgid "Installation Cancelled"
 msgstr "Instalare anulată"
 
-#: src/window.cr:591
+#: src/window.cr:621
 msgid "Installation Failed"
 msgstr "Instalare eșuată"
 
-#: src/window.cr:593
+#: src/window.cr:623
 msgid "Back to Archive Details"
 msgstr "Înapoi la detaliile arhivei"
 
-#: src/window.cr:609
+#: src/window.cr:639
 msgid "Updated %{name}"
 msgstr "%{name} a fost actualizat"
 
-#: src/window.cr:609
+#: src/window.cr:639
 msgid "Installed %{name}"
 msgstr "%{name} a fost instalat"
 
-#: src/window.cr:611
+#: src/window.cr:641
 msgid "Installed to %{path}"
 msgstr "Instalat în %{path}"
 
-#: src/window.cr:613
+#: src/window.cr:643
 msgid "Previous version backed up to %{bak}"
 msgstr "Versiunea anterioară a fost salvată în %{bak}"
 
-#: src/window.cr:616
+#: src/window.cr:646
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr ""
 "Au fost curățate %{count} copii de rezervă expirate mai vechi de 7 zile."
 
-#: src/window.cr:623
+#: src/window.cr:653
 msgid "Open Folder"
 msgstr "Deschide dosarul"
 
-#: src/window.cr:628
+#: src/window.cr:658
 msgid "Launcher & Symlinks"
 msgstr "Lansator și legături simbolice"
 
-#: src/window.cr:637
+#: src/window.cr:667
 msgid "Install Another"
 msgstr "Instalează alta"
 
-#: src/window.cr:670
+#: src/window.cr:700
 msgid "Clean Up"
 msgstr "Curăță"
 
-#: src/window.cr:683
+#: src/window.cr:713
 msgid "Search installed programs by name, folder, or version…"
 msgstr "Caută programe instalate după nume, dosar sau versiune…"
 
-#: src/window.cr:718
+#: src/window.cr:717 src/window.cr:776
+msgid "Add Existing…"
+msgstr "Adaugă existent…"
+
+#: src/window.cr:719
+msgid "Add an already installed program from disk"
+msgstr "Adaugă un program deja instalat de pe disc"
+
+#: src/window.cr:754
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
@@ -269,11 +275,11 @@ msgstr ""
 "%{count} copii de rezervă sunt mai vechi de 7 zile și pot fi eliminate "
 "pentru a elibera spațiu pe disc."
 
-#: src/window.cr:728
+#: src/window.cr:764
 msgid "No Installed Programs Yet"
 msgstr "Niciun program instalat încă"
 
-#: src/window.cr:729
+#: src/window.cr:765
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -281,27 +287,27 @@ msgstr ""
 "Programele instalate cu Archive Installer vor apărea aici împreună cu "
 "istoricul și copiile lor de rezervă."
 
-#: src/window.cr:730
+#: src/window.cr:770
 msgid "Install an Archive"
 msgstr "Instalează o arhivă"
 
-#: src/window.cr:761
+#: src/window.cr:808
 msgid "No Matching Programs"
 msgstr "Niciun program potrivit"
 
-#: src/window.cr:762
+#: src/window.cr:809
 msgid "No installed programs match “%{query}”."
 msgstr "Niciun program instalat nu corespunde cu „%{query}”."
 
-#: src/window.cr:763
+#: src/window.cr:810
 msgid "Clear Search"
 msgstr "Șterge căutarea"
 
-#: src/window.cr:773
+#: src/window.cr:820
 msgid "Installed Programs"
 msgstr "Programe instalate"
 
-#: src/window.cr:774
+#: src/window.cr:821
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -309,98 +315,112 @@ msgstr ""
 "Faceți clic pe un program pentru a vedea istoricul, a gestiona copiile de "
 "rezervă sau a configura lansatoarele și legăturile simbolice."
 
-#: src/window.cr:798
+#: src/window.cr:845
 msgid "Missing"
 msgstr "Lipsește"
 
-#: src/window.cr:801
+#: src/window.cr:848
 msgid "%{count} backup(s)"
 msgstr "%{count} copii de rezervă"
 
-#: src/window.cr:843
+#: src/window.cr:890
 msgid "Overview"
 msgstr "Prezentare generală"
 
-#: src/window.cr:846
+#: src/window.cr:893
 msgid "Installation Folder"
 msgstr "Dosar de instalare"
 
-#: src/window.cr:847
+#: src/window.cr:894
 msgid "%{path} (removed externally)"
 msgstr "%{path} (eliminat din exterior)"
 
-#: src/window.cr:851
+#: src/window.cr:898
 msgid "Open folder"
 msgstr "Deschide dosarul"
 
-#: src/window.cr:861
+#: src/window.cr:908
 msgid "Current Version"
 msgstr "Versiune curentă"
 
-#: src/window.cr:867
+#: src/window.cr:914
 msgid "Last Installed Archive"
 msgstr "Ultima arhivă instalată"
 
-#: src/window.cr:872
+#: src/window.cr:915
+msgid "Added manually"
+msgstr "Adăugat manual"
+
+#: src/window.cr:919
 msgid "Installed / Updated"
 msgstr "Instalat / Actualizat"
 
-#: src/window.cr:877 src/post_install_dialog.cr:120
+#: src/window.cr:924 src/post_install_dialog.cr:120
 msgid "Application Launcher"
 msgstr "Lansator de aplicații"
 
-#: src/window.cr:879
+#: src/window.cr:926
 msgid "Not configured"
 msgstr "Neconfigurat"
 
-#: src/window.cr:883
+#: src/window.cr:930
 msgid "CLI Symlinks"
 msgstr "Legături simbolice CLI"
 
-#: src/window.cr:884
+#: src/window.cr:931
 msgid "None"
 msgstr "Niciuna"
 
-#: src/window.cr:891
+#: src/window.cr:938
 msgid "Actions"
 msgstr "Acțiuni"
 
-#: src/window.cr:896
+#: src/window.cr:943
 msgid "Configure Launcher & Symlinks"
 msgstr "Configurează lansatorul și legăturile simbolice"
 
-#: src/window.cr:897
+#: src/window.cr:944
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr ""
 "Editați scurtătura desktop sau comutați legăturile simbolice din linia de "
 "comandă."
 
-#: src/window.cr:907
+#: src/window.cr:957
 msgid "Uninstall %{name}"
 msgstr "Dezinstalează %{name}"
 
-#: src/window.cr:908
+#: src/window.cr:958
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr ""
 "Elimină dosarul de instalare, copiile de rezervă, lansatorul desktop și "
 "legăturile simbolice."
 
-#: src/window.cr:919 src/window.cr:1007
+#: src/window.cr:961
+msgid "Remove %{name} from List"
+msgstr "Elimină %{name} din listă"
+
+#: src/window.cr:962
+msgid ""
+"Remove from Archive Installer and clean up managed launcher and symlinks "
+"without deleting %{path}."
+msgstr "Elimină din Archive Installer și curăță lansatorul și legăturile simbolice gestionate fără a șterge %{path}."
+
+#: src/window.cr:975 src/window.cr:1064
 msgid "Backups"
 msgstr "Copii de rezervă"
 
-#: src/window.cr:920
+#: src/window.cr:976
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr ""
 "Copiile de rezervă mai vechi de 7 zile sunt curățate automat în timpul "
 "instalărilor."
 
-#: src/window.cr:924
+#: src/window.cr:980
 msgid "No backups stored"
 msgstr "Nicio copie de rezervă stocată"
 
-#: src/window.cr:925
+#: src/window.cr:981
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -408,78 +428,78 @@ msgstr ""
 "O copie de rezervă datată va fi creată automat data viitoare când acest "
 "program va fi suprascris."
 
-#: src/window.cr:931
+#: src/window.cr:987
 msgid "Older than 7 days"
 msgstr "Mai veche de 7 zile"
 
-#: src/window.cr:931
+#: src/window.cr:987
 msgid "Created %{date}"
 msgstr "Creată la %{date}"
 
-#: src/window.cr:936
+#: src/window.cr:992
 msgid "Restore this backup (Rollback)"
 msgstr "Restaurează această copie de rezervă (revenire)"
 
-#: src/window.cr:943
+#: src/window.cr:999
 msgid "Delete backup"
 msgstr "Șterge copia de rezervă"
 
-#: src/window.cr:956
+#: src/window.cr:1013
 msgid "Program History"
 msgstr "Istoricul programului"
 
-#: src/window.cr:959
+#: src/window.cr:1016
 msgid "No history entries"
 msgstr "Nicio intrare în istoric"
 
-#: src/window.cr:997
+#: src/window.cr:1054
 msgid "Filter log by program, archive, or path…"
 msgstr "Filtrează jurnalul după program, arhivă sau cale…"
 
-#: src/window.cr:1002
+#: src/window.cr:1059
 msgid "All Events"
 msgstr "Toate evenimentele"
 
-#: src/window.cr:1004 src/window.cr:1225
+#: src/window.cr:1061 src/window.cr:1455
 msgid "Overwritten"
 msgstr "Suprascris"
 
-#: src/window.cr:1005 src/window.cr:1226
+#: src/window.cr:1062 src/window.cr:1456
 msgid "Rolled Back"
 msgstr "Revenit"
 
-#: src/window.cr:1006 src/window.cr:1227
+#: src/window.cr:1063 src/window.cr:1457
 msgid "Uninstalled"
 msgstr "Dezinstalat"
 
-#: src/window.cr:1008
+#: src/window.cr:1065
 msgid "Integration"
 msgstr "Integrare"
 
-#: src/window.cr:1058
+#: src/window.cr:1116
 msgid "No Log Entries"
 msgstr "Nicio intrare în jurnal"
 
-#: src/window.cr:1059
+#: src/window.cr:1117
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "Toate instalările, actualizările, revenirile și eliminările vor fi "
 "înregistrate aici."
 
-#: src/window.cr:1059
+#: src/window.cr:1117
 msgid "No log entries match your filter."
 msgstr "Nicio intrare din jurnal nu corespunde filtrului."
 
-#: src/window.cr:1065
+#: src/window.cr:1123
 msgid "Activity Log"
 msgstr "Jurnal de activitate"
 
-#: src/window.cr:1076
+#: src/window.cr:1134
 msgid "Restore Backup?"
 msgstr "Restaurați copia de rezervă?"
 
-#: src/window.cr:1077
+#: src/window.cr:1135
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -487,52 +507,52 @@ msgstr ""
 "Restaurați %{bak} în %{target}? Versiunea curentă va fi păstrată ca o nouă "
 "copie de rezervă."
 
-#: src/window.cr:1079 src/window.cr:1135
+#: src/window.cr:1137 src/window.cr:1193 src/window.cr:1220 src/window.cr:1258
 msgid "Cancel"
 msgstr "Anulează"
 
-#: src/window.cr:1080
+#: src/window.cr:1138
 msgid "Restore Backup"
 msgstr "Restaurează copia de rezervă"
 
-#: src/window.cr:1089
+#: src/window.cr:1147
 msgid "Restored backup %{bak} for %{name}."
 msgstr "S-a restaurat copia de rezervă %{bak} pentru %{name}."
 
-#: src/window.cr:1091 src/window.cr:1105 src/window.cr:1124 src/window.cr:1149
-#: src/post_install_dialog.cr:689
+#: src/window.cr:1149 src/window.cr:1163 src/window.cr:1182 src/window.cr:1207
+#: src/window.cr:1234 src/post_install_dialog.cr:689
 msgid "Authorization was cancelled."
 msgstr "Autorizarea a fost anulată."
 
-#: src/window.cr:1091 src/window.cr:1093
+#: src/window.cr:1149 src/window.cr:1151
 msgid "Rollback failed."
 msgstr "Revenirea a eșuat."
 
-#: src/window.cr:1103
+#: src/window.cr:1161
 msgid "Deleted backup %{bak}."
 msgstr "Copia de rezervă %{bak} a fost ștearsă."
 
-#: src/window.cr:1105 src/window.cr:1107
+#: src/window.cr:1163 src/window.cr:1165
 msgid "Could not delete backup."
 msgstr "Nu s-a putut șterge copia de rezervă."
 
-#: src/window.cr:1115
+#: src/window.cr:1173
 msgid "No backups older than 7 days found."
 msgstr "Nu s-au găsit copii de rezervă mai vechi de 7 zile."
 
-#: src/window.cr:1122
+#: src/window.cr:1180
 msgid "Removed %{count} expired backup(s)."
 msgstr "Au fost eliminate %{count} copii de rezervă expirate."
 
-#: src/window.cr:1124 src/window.cr:1126
+#: src/window.cr:1182 src/window.cr:1184
 msgid "Cleanup failed."
 msgstr "Curățarea a eșuat."
 
-#: src/window.cr:1132
+#: src/window.cr:1190
 msgid "Uninstall %{name}?"
 msgstr "Dezinstalați %{name}?"
 
-#: src/window.cr:1133
+#: src/window.cr:1191
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -540,52 +560,142 @@ msgstr ""
 "Aceasta elimină %{path}, toate copiile de rezervă asociate, lansatorul "
 "desktop și legăturile simbolice gestionate."
 
-#: src/window.cr:1136
+#: src/window.cr:1194
 msgid "Uninstall"
 msgstr "Dezinstalează"
 
-#: src/window.cr:1147
+#: src/window.cr:1205
 msgid "Uninstalled %{name}."
 msgstr "%{name} a fost dezinstalat."
 
-#: src/window.cr:1149 src/window.cr:1151
+#: src/window.cr:1207 src/window.cr:1209
 msgid "Uninstall failed."
 msgstr "Dezinstalarea a eșuat."
 
-#: src/window.cr:1159
+#: src/window.cr:1217
+msgid "Remove %{name} from List?"
+msgstr "Elimini %{name} din listă?"
+
+#: src/window.cr:1218
+msgid ""
+"This removes %{name} from Archive Installer and cleans up any managed "
+"launcher and symlinks. Files inside %{path} will not be deleted."
+msgstr "Aceasta elimină %{name} din Archive Installer și curăță lansatorul și legăturile simbolice gestionate. Fișierele din %{path} nu vor fi șterse."
+
+#: src/window.cr:1221
+msgid "Remove"
+msgstr "Elimină"
+
+#: src/window.cr:1232
+msgid "Removed %{name} from Installed Programs."
+msgstr "%{name} a fost eliminat din Programe instalate."
+
+#: src/window.cr:1234 src/window.cr:1236
+msgid "Could not remove program."
+msgstr "Nu s-a putut elimina programul."
+
+#: src/window.cr:1248
+msgid "Add Existing Program"
+msgstr "Adaugă program existent"
+
+#: src/window.cr:1262
+msgid "Browse Folder…"
+msgstr "Răsfoiește dosarul…"
+
+#: src/window.cr:1284
+msgid "Found in %{root}"
+msgstr "Găsite în %{root}"
+
+#: src/window.cr:1285
+msgid ""
+"Select a previously installed program to add it to Archive Installer, link "
+"executables, or create a desktop launcher."
+msgstr "Selectează un program instalat anterior pentru a-l adăuga în Archive Installer, a crea legături către executabile sau un lansator desktop."
+
+#: src/window.cr:1289
+msgid "No unmanaged folders found in %{root}"
+msgstr "Nu s-au găsit dosare negestionate în %{root}"
+
+#: src/window.cr:1290
+msgid "Use Browse Folder to add a program from another directory."
+msgstr "Folosește Răsfoiește dosarul pentru a adăuga un program din alt director."
+
+#: src/window.cr:1305
+msgid "%{count} executable(s)"
+msgstr "%{count} executabil(e)"
+
+#: src/window.cr:1308
+msgid "Launcher found"
+msgstr "Lansator găsit"
+
+#: src/window.cr:1320
+msgid "Add"
+msgstr "Adaugă"
+
+#: src/window.cr:1334
+msgid "Other Location"
+msgstr "Altă locație"
+
+#: src/window.cr:1338
+msgid "Choose Another Folder…"
+msgstr "Alege alt dosar…"
+
+#: src/window.cr:1339
+msgid ""
+"Pick any existing program directory to track, link CLI binaries, or create a "
+"desktop launcher."
+msgstr "Alege orice director existent al unui program pentru urmărire, legături CLI sau crearea unui lansator desktop."
+
+#: src/window.cr:1356
+msgid "Choose Installed Program Folder"
+msgstr "Alege dosarul programului instalat"
+
+#: src/window.cr:1378
+msgid "Added %{name} to Installed Programs."
+msgstr "%{name} a fost adăugat în Programe instalate."
+
+#: src/window.cr:1381 src/window.cr:1383
+msgid "Could not add folder."
+msgstr "Nu s-a putut adăuga dosarul."
+
+#: src/window.cr:1388
 msgid "Choose Archive to Install"
 msgstr "Alege arhiva de instalat"
 
-#: src/window.cr:1161
+#: src/window.cr:1390
 msgid "Tar archives"
 msgstr "Arhive tar"
 
-#: src/window.cr:1189
+#: src/window.cr:1418
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr ""
 "Instalează, actualizează și gestionează curat arhivele tar Linux în /opt."
 
-#: src/window.cr:1212
+#: src/window.cr:1441
 msgid "Backup: %{name}"
 msgstr "Copie de rezervă: %{name}"
 
-#: src/window.cr:1228
+#: src/window.cr:1454
+msgid "Added Existing"
+msgstr "Adăugat existent"
+
+#: src/window.cr:1458
 msgid "Backup Deleted"
 msgstr "Copie de rezervă ștearsă"
 
-#: src/window.cr:1229
+#: src/window.cr:1459
 msgid "Expired Backups Cleaned"
 msgstr "Copii de rezervă expirate curățate"
 
-#: src/window.cr:1230
+#: src/window.cr:1460
 msgid "Launcher Updated"
 msgstr "Lansator actualizat"
 
-#: src/window.cr:1231
+#: src/window.cr:1461
 msgid "Symlinks Updated"
 msgstr "Legături simbolice actualizate"
 
-#: src/window.cr:1288
+#: src/window.cr:1519
 msgid "Could not open folder %{path}."
 msgstr "Nu s-a putut deschide dosarul %{path}."
 

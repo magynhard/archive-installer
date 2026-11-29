@@ -80,4 +80,82 @@ describe ArchiveInstaller::Installer do
       store.all_events.first.action.should eq("uninstalled")
     end
   end
+
+  it "discovers unmanaged folders in opt_root, adopts existing programs, and safely removes external programs without deleting files" do
+    SpecHelpers.with_temp_dir do |dir|
+      opt_root = File.join(dir, "opt")
+      bin_dir = File.join(dir, "bin")
+      data_dir = File.join(dir, "data")
+      apps_dir = File.join(dir, "applications")
+      icons_dir = File.join(dir, "icons")
+      external_app = File.join(dir, "external-apps", "custom-tool")
+      [opt_root, bin_dir, data_dir, apps_dir, icons_dir, File.join(external_app, "bin")].each { |d| Dir.mkdir_p(d) }
+
+      # Unmanaged manual app in opt_root
+      manual_opt = File.join(opt_root, "manual-editor")
+      Dir.mkdir_p(File.join(manual_opt, "bin"))
+      manual_exe = File.join(manual_opt, "bin", "manual-editor")
+      File.write(manual_exe, "#!/bin/sh\necho manual\n")
+      File.chmod(manual_exe, 0o755)
+      manual_icon = File.join(manual_opt, "manual-editor.svg")
+      File.write(manual_icon, "<svg xmlns=\"http://www.w3.org/2000/svg\"/>")
+      File.symlink(manual_exe, File.join(bin_dir, "manual-editor"))
+
+      # Backup, staging, and hidden directories must be ignored
+      Dir.mkdir_p(File.join(opt_root, "manual-editor.bak.2026-11-20"))
+      Dir.mkdir_p(File.join(opt_root, "manual-editor.installing.12345"))
+      Dir.mkdir_p(File.join(opt_root, ".hidden-dir"))
+
+      # Pre-existing manual .desktop launcher pointing to manual_opt
+      existing_desktop = File.join(apps_dir, "manual-editor-user.desktop")
+      File.write(existing_desktop, <<-DESKTOP)
+        [Desktop Entry]
+        Type=Application
+        Name=Manual Editor Pro
+        Exec=#{manual_exe} %F
+        Icon=#{manual_icon}
+      DESKTOP
+
+      store = ArchiveInstaller::StateStore.new(data_dir)
+      installer = ArchiveInstaller::Installer.new(store, opt_root: opt_root, bin_dir: bin_dir)
+      desktop_mgr = ArchiveInstaller::DesktopEntryManager.new(applications_dir: apps_dir, icons_dir: icons_dir)
+      symlink_mgr = ArchiveInstaller::SymlinkManager.new(installer.runner)
+
+      unmanaged = installer.discover_unmanaged_folders
+      unmanaged.map(&.folder_name).should eq(["manual-editor"])
+
+      # Adopt manual app from opt_root
+      rec = installer.adopt_existing(manual_opt, desktop_mgr, symlink_mgr)
+      rec.folder_name.should eq("manual-editor")
+      rec.display_name.should eq("Manual Editor Pro")
+      rec.target_path.should eq(manual_opt)
+      rec.desktop_file_path.should eq(existing_desktop)
+      rec.icon_path.should eq(manual_icon)
+      rec.symlinks.should eq([File.join(bin_dir, "manual-editor")])
+      rec.last_archive.should eq("")
+      store.all_events.first.action.should eq("added")
+
+      # Now no longer appears in unmanaged folders, and duplicate adopt is rejected
+      installer.discover_unmanaged_folders.should be_empty
+      expect_raises(ArchiveInstaller::ArchiveError) do
+        installer.adopt_existing(manual_opt, desktop_mgr, symlink_mgr)
+      end
+
+      # Adopt an external directory outside opt_root
+      ext_exe = File.join(external_app, "bin", "custom-tool")
+      File.write(ext_exe, "#!/bin/sh\necho ext\n")
+      File.chmod(ext_exe, 0o755)
+      ext_rec = installer.adopt_existing(external_app, desktop_mgr, symlink_mgr)
+      ext_rec.folder_name.should eq("custom-tool")
+      ext_rec.target_path.should eq(external_app)
+      ext_rec.desktop_file_path.should be_nil
+      installer.managed_in_opt_root?(ext_rec.target_path).should be_false
+
+      # Removing external app from list cleans up Archive Installer state without deleting its files
+      installer.uninstall(ext_rec.folder_name, remove_backups: false, remove_files: false)
+      Dir.exists?(external_app).should be_true
+      File.file?(ext_exe).should be_true
+      store.app(ext_rec.folder_name).should be_nil
+    end
+  end
 end

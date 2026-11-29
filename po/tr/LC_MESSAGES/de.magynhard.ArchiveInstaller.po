@@ -5,8 +5,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/issues\n"
-"POT-Creation-Date: 2026-11-27 16:21+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
+"issues\n"
+"POT-Creation-Date: 2026-11-28 22:52+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Localization Team\n"
 "Language-Team: Turkish\n"
@@ -44,25 +45,25 @@ msgstr "Archive Installer Hakkında"
 msgid "Close"
 msgstr "Kapat"
 
-#: src/window.cr:232 src/window.cr:347 src/window.cr:478 src/window.cr:494
-#: src/window.cr:509
+#: src/window.cr:236 src/window.cr:377 src/window.cr:508 src/window.cr:524
+#: src/window.cr:539
 msgid "Install"
 msgstr "Kur"
 
-#: src/window.cr:239 src/window.cr:707 src/window.cr:804 src/window.cr:1003
-#: src/window.cr:1224
+#: src/window.cr:243 src/window.cr:743 src/window.cr:851 src/window.cr:1060
+#: src/window.cr:1453
 msgid "Installed"
 msgstr "Kurulu"
 
-#: src/window.cr:242
+#: src/window.cr:246
 msgid "Log"
 msgstr "Günlük"
 
-#: src/window.cr:281
+#: src/window.cr:304
 msgid "Drop a Linux archive here"
 msgstr "Bir Linux arşivini buraya bırakın"
 
-#: src/window.cr:287
+#: src/window.cr:310
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
@@ -70,11 +71,11 @@ msgstr ""
 "Dosya seçmek için bu alanda herhangi bir yere tıklayın veya bir arşive sağ "
 "tıklayıp Archive Installer ile Aç seçeneğini seçin."
 
-#: src/window.cr:298
+#: src/window.cr:321
 msgid "Choose Archive…"
 msgstr "Arşiv Seç…"
 
-#: src/window.cr:337
+#: src/window.cr:364
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
@@ -82,31 +83,31 @@ msgstr ""
 "Arşivler %{root} konumuna güvenle çıkarılır ve üzerine yazılırken otomatik "
 "zaman damgalı yedekler oluşturulur."
 
-#: src/window.cr:376
+#: src/window.cr:406
 msgid "Archive Information"
 msgstr "Arşiv Bilgileri"
 
-#: src/window.cr:379
+#: src/window.cr:409
 msgid "Archive"
 msgstr "Arşiv"
 
-#: src/window.cr:385
+#: src/window.cr:415
 msgid "Format & Size"
 msgstr "Biçim ve Boyut"
 
-#: src/window.cr:388
+#: src/window.cr:418
 msgid "%{free} free"
 msgstr "%{free} boş"
 
-#: src/window.cr:395
+#: src/window.cr:425
 msgid "Detected Version"
 msgstr "Algılanan Sürüm"
 
-#: src/window.cr:401
+#: src/window.cr:431
 msgid "Archive Structure"
 msgstr "Arşiv Yapısı"
 
-#: src/window.cr:403
+#: src/window.cr:433
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
@@ -114,161 +115,168 @@ msgstr ""
 "Tek üst düzey klasör (%{dir}) — içerik doğrudan hedefe düzenli biçimde "
 "çıkarılacak"
 
-#: src/window.cr:405
+#: src/window.cr:435
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "Düz arşiv (%{count} dosya) — hedef dizin oluşturulacak"
 
-#: src/window.cr:413
+#: src/window.cr:443
 msgid "Installation Target"
 msgstr "Kurulum Hedefi"
 
-#: src/window.cr:415
+#: src/window.cr:445
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "%{norm} için daha önce özelleştirdiğiniz klasör adı geri yüklendi."
 
-#: src/window.cr:420
+#: src/window.cr:450
 msgid "Folder Name"
 msgstr "Klasör Adı"
 
-#: src/window.cr:426
+#: src/window.cr:456
 msgid "Target Directory"
 msgstr "Hedef Dizin"
 
-#: src/window.cr:432
+#: src/window.cr:462
 msgid "Action"
 msgstr "Eylem"
 
-#: src/window.cr:440
+#: src/window.cr:470
 msgid "Archive Contents"
 msgstr "Arşiv İçeriği"
 
-#: src/window.cr:441
+#: src/window.cr:471
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{dirs} klasörde %{files} dosya"
 
-#: src/window.cr:445
+#: src/window.cr:475
 msgid "Included .desktop files"
 msgstr "Dahil edilen .desktop dosyaları"
 
-#: src/window.cr:452
+#: src/window.cr:482
 msgid "Detected executables"
 msgstr "Algılanan çalıştırılabilir dosyalar"
 
-#: src/window.cr:464
+#: src/window.cr:494
 msgid "… and %{more} more entries"
 msgstr "… ve %{more} girdi daha"
 
-#: src/window.cr:474
+#: src/window.cr:504
 msgid "Back"
 msgstr "Geri"
 
-#: src/window.cr:490
+#: src/window.cr:520
 msgid "Invalid folder name"
 msgstr "Geçersiz klasör adı"
 
-#: src/window.cr:491
+#: src/window.cr:521
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
 msgstr ""
 "Harf, rakam, tire, alt çizgi veya nokta kullanın (nokta ile başlamamalıdır)."
 
-#: src/window.cr:502
+#: src/window.cr:532
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr "Mevcut kurulumun üzerine yaz (önceki sürüm %{bak} konumuna yedeklenir)"
 
-#: src/window.cr:503
+#: src/window.cr:533
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} zaten mevcut — %{bak} konumuna taşınacak"
 
-#: src/window.cr:505
+#: src/window.cr:535
 msgid "Overwrite"
 msgstr "Üzerine Yaz"
 
-#: src/window.cr:507
+#: src/window.cr:537
 msgid "Fresh installation into %{path}"
 msgstr "%{path} konumuna temiz kurulum"
 
-#: src/window.cr:542
+#: src/window.cr:572
 msgid "Installing %{name}…"
 msgstr "%{name} kuruluyor…"
 
-#: src/window.cr:543
+#: src/window.cr:573
 msgid "Extracting archive safely and preparing target directory."
 msgstr "Arşiv güvenle çıkarılıyor ve hedef dizin hazırlanıyor."
 
-#: src/window.cr:557
+#: src/window.cr:587
 msgid "Installing"
 msgstr "Kuruluyor"
 
-#: src/window.cr:589
+#: src/window.cr:619
 msgid "Installation failed."
 msgstr "Kurulum başarısız oldu."
 
-#: src/window.cr:591
+#: src/window.cr:621
 msgid "Installation Cancelled"
 msgstr "Kurulum İptal Edildi"
 
-#: src/window.cr:591
+#: src/window.cr:621
 msgid "Installation Failed"
 msgstr "Kurulum Başarısız"
 
-#: src/window.cr:593
+#: src/window.cr:623
 msgid "Back to Archive Details"
 msgstr "Arşiv Ayrıntılarına Dön"
 
-#: src/window.cr:609
+#: src/window.cr:639
 msgid "Updated %{name}"
 msgstr "%{name} güncellendi"
 
-#: src/window.cr:609
+#: src/window.cr:639
 msgid "Installed %{name}"
 msgstr "%{name} kuruldu"
 
-#: src/window.cr:611
+#: src/window.cr:641
 msgid "Installed to %{path}"
 msgstr "%{path} konumuna kuruldu"
 
-#: src/window.cr:613
+#: src/window.cr:643
 msgid "Previous version backed up to %{bak}"
 msgstr "Önceki sürüm %{bak} konumuna yedeklendi"
 
-#: src/window.cr:616
+#: src/window.cr:646
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "7 günden eski %{count} süresi dolmuş yedek temizlendi."
 
-#: src/window.cr:623
+#: src/window.cr:653
 msgid "Open Folder"
 msgstr "Klasörü Aç"
 
-#: src/window.cr:628
+#: src/window.cr:658
 msgid "Launcher & Symlinks"
 msgstr "Başlatıcı ve Sembolik Bağlar"
 
-#: src/window.cr:637
+#: src/window.cr:667
 msgid "Install Another"
 msgstr "Başka Kur"
 
-#: src/window.cr:670
+#: src/window.cr:700
 msgid "Clean Up"
 msgstr "Temizle"
 
-#: src/window.cr:683
+#: src/window.cr:713
 msgid "Search installed programs by name, folder, or version…"
 msgstr "Kurulu programları ad, klasör veya sürüme göre ara…"
 
-#: src/window.cr:718
+#: src/window.cr:717 src/window.cr:776
+msgid "Add Existing…"
+msgstr "Mevcut Ekle…"
+
+#: src/window.cr:719
+msgid "Add an already installed program from disk"
+msgstr "Diskte zaten kurulu olan bir programı ekle"
+
+#: src/window.cr:754
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
-msgstr ""
-"%{count} yedek 7 günden eski ve disk alanı açmak için kaldırılabilir."
+msgstr "%{count} yedek 7 günden eski ve disk alanı açmak için kaldırılabilir."
 
-#: src/window.cr:728
+#: src/window.cr:764
 msgid "No Installed Programs Yet"
 msgstr "Henüz Kurulu Program Yok"
 
-#: src/window.cr:729
+#: src/window.cr:765
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -276,27 +284,27 @@ msgstr ""
 "Archive Installer ile kurduğunuz programlar, geçmişleri ve yedekleriyle "
 "birlikte burada görünecektir."
 
-#: src/window.cr:730
+#: src/window.cr:770
 msgid "Install an Archive"
 msgstr "Arşiv Kur"
 
-#: src/window.cr:761
+#: src/window.cr:808
 msgid "No Matching Programs"
 msgstr "Eşleşen Program Yok"
 
-#: src/window.cr:762
+#: src/window.cr:809
 msgid "No installed programs match “%{query}”."
 msgstr "“%{query}” ile eşleşen kurulu program yok."
 
-#: src/window.cr:763
+#: src/window.cr:810
 msgid "Clear Search"
 msgstr "Aramayı Temizle"
 
-#: src/window.cr:773
+#: src/window.cr:820
 msgid "Installed Programs"
 msgstr "Kurulu Programlar"
 
-#: src/window.cr:774
+#: src/window.cr:821
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -304,93 +312,110 @@ msgstr ""
 "Geçmişini görüntülemek, yedeklerini yönetmek veya başlatıcı ve sembolik "
 "bağlarını yapılandırmak için bir programa tıklayın."
 
-#: src/window.cr:798
+#: src/window.cr:845
 msgid "Missing"
 msgstr "Eksik"
 
-#: src/window.cr:801
+#: src/window.cr:848
 msgid "%{count} backup(s)"
 msgstr "%{count} yedek"
 
-#: src/window.cr:843
+#: src/window.cr:890
 msgid "Overview"
 msgstr "Genel Bakış"
 
-#: src/window.cr:846
+#: src/window.cr:893
 msgid "Installation Folder"
 msgstr "Kurulum Klasörü"
 
-#: src/window.cr:847
+#: src/window.cr:894
 msgid "%{path} (removed externally)"
 msgstr "%{path} (dışarıdan kaldırılmış)"
 
-#: src/window.cr:851
+#: src/window.cr:898
 msgid "Open folder"
 msgstr "Klasörü aç"
 
-#: src/window.cr:861
+#: src/window.cr:908
 msgid "Current Version"
 msgstr "Mevcut Sürüm"
 
-#: src/window.cr:867
+#: src/window.cr:914
 msgid "Last Installed Archive"
 msgstr "Son Kurulan Arşiv"
 
-#: src/window.cr:872
+#: src/window.cr:915
+msgid "Added manually"
+msgstr "El ile eklendi"
+
+#: src/window.cr:919
 msgid "Installed / Updated"
 msgstr "Kuruldu / Güncellendi"
 
-#: src/window.cr:877 src/post_install_dialog.cr:120
+#: src/window.cr:924 src/post_install_dialog.cr:120
 msgid "Application Launcher"
 msgstr "Uygulama Başlatıcı"
 
-#: src/window.cr:879
+#: src/window.cr:926
 msgid "Not configured"
 msgstr "Yapılandırılmamış"
 
-#: src/window.cr:883
+#: src/window.cr:930
 msgid "CLI Symlinks"
 msgstr "CLI Sembolik Bağları"
 
-#: src/window.cr:884
+#: src/window.cr:931
 msgid "None"
 msgstr "Yok"
 
-#: src/window.cr:891
+#: src/window.cr:938
 msgid "Actions"
 msgstr "Eylemler"
 
-#: src/window.cr:896
+#: src/window.cr:943
 msgid "Configure Launcher & Symlinks"
 msgstr "Başlatıcı ve Sembolik Bağları Yapılandır"
 
-#: src/window.cr:897
+#: src/window.cr:944
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
-msgstr "Masaüstü kısayolunu düzenleyin veya komut satırı sembolik bağlarını açıp kapatın."
+msgstr ""
+"Masaüstü kısayolunu düzenleyin veya komut satırı sembolik bağlarını açıp "
+"kapatın."
 
-#: src/window.cr:907
+#: src/window.cr:957
 msgid "Uninstall %{name}"
 msgstr "%{name} Programını Kaldır"
 
-#: src/window.cr:908
+#: src/window.cr:958
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
-msgstr "Kurulum klasörünü, yedekleri, masaüstü başlatıcıyı ve sembolik bağları kaldır."
+msgstr ""
+"Kurulum klasörünü, yedekleri, masaüstü başlatıcıyı ve sembolik bağları "
+"kaldır."
 
-#: src/window.cr:919 src/window.cr:1007
+#: src/window.cr:961
+msgid "Remove %{name} from List"
+msgstr "%{name} Öğesini Listeden Kaldır"
+
+#: src/window.cr:962
+msgid ""
+"Remove from Archive Installer and clean up managed launcher and symlinks "
+"without deleting %{path}."
+msgstr "%{path} konumunu silmeden Archive Installer listesinden kaldırın ve yönetilen başlatıcı ile sembolik bağları temizleyin."
+
+#: src/window.cr:975 src/window.cr:1064
 msgid "Backups"
 msgstr "Yedekler"
 
-#: src/window.cr:920
+#: src/window.cr:976
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
-msgstr ""
-"7 günden eski yedekler kurulum sırasında otomatik olarak temizlenir."
+msgstr "7 günden eski yedekler kurulum sırasında otomatik olarak temizlenir."
 
-#: src/window.cr:924
+#: src/window.cr:980
 msgid "No backups stored"
 msgstr "Kayıtlı yedek yok"
 
-#: src/window.cr:925
+#: src/window.cr:981
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -398,78 +423,78 @@ msgstr ""
 "Bu programın üzerine bir sonraki yazmada otomatik olarak zaman damgalı bir "
 "yedek oluşturulacaktır."
 
-#: src/window.cr:931
+#: src/window.cr:987
 msgid "Older than 7 days"
 msgstr "7 günden eski"
 
-#: src/window.cr:931
+#: src/window.cr:987
 msgid "Created %{date}"
 msgstr "Oluşturulma: %{date}"
 
-#: src/window.cr:936
+#: src/window.cr:992
 msgid "Restore this backup (Rollback)"
 msgstr "Bu yedeği geri yükle (Geri Alma)"
 
-#: src/window.cr:943
+#: src/window.cr:999
 msgid "Delete backup"
 msgstr "Yedeği sil"
 
-#: src/window.cr:956
+#: src/window.cr:1013
 msgid "Program History"
 msgstr "Program Geçmişi"
 
-#: src/window.cr:959
+#: src/window.cr:1016
 msgid "No history entries"
 msgstr "Geçmiş kaydı yok"
 
-#: src/window.cr:997
+#: src/window.cr:1054
 msgid "Filter log by program, archive, or path…"
 msgstr "Günlüğü program, arşiv veya yola göre filtrele…"
 
-#: src/window.cr:1002
+#: src/window.cr:1059
 msgid "All Events"
 msgstr "Tüm Olaylar"
 
-#: src/window.cr:1004 src/window.cr:1225
+#: src/window.cr:1061 src/window.cr:1455
 msgid "Overwritten"
 msgstr "Üzerine Yazıldı"
 
-#: src/window.cr:1005 src/window.cr:1226
+#: src/window.cr:1062 src/window.cr:1456
 msgid "Rolled Back"
 msgstr "Geri Alındı"
 
-#: src/window.cr:1006 src/window.cr:1227
+#: src/window.cr:1063 src/window.cr:1457
 msgid "Uninstalled"
 msgstr "Kaldırıldı"
 
-#: src/window.cr:1008
+#: src/window.cr:1065
 msgid "Integration"
 msgstr "Entegrasyon"
 
-#: src/window.cr:1058
+#: src/window.cr:1116
 msgid "No Log Entries"
 msgstr "Günlük Kaydı Yok"
 
-#: src/window.cr:1059
+#: src/window.cr:1117
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "Tüm kurulumlar, güncellemeler, geri almalar ve kaldırmalar burada "
 "kaydedilecektir."
 
-#: src/window.cr:1059
+#: src/window.cr:1117
 msgid "No log entries match your filter."
 msgstr "Filtrenizle eşleşen günlük kaydı yok."
 
-#: src/window.cr:1065
+#: src/window.cr:1123
 msgid "Activity Log"
 msgstr "Etkinlik Günlüğü"
 
-#: src/window.cr:1076
+#: src/window.cr:1134
 msgid "Restore Backup?"
 msgstr "Yedek Geri Yüklensin mi?"
 
-#: src/window.cr:1077
+#: src/window.cr:1135
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -477,52 +502,52 @@ msgstr ""
 "%{bak} yedeği %{target} konumuna geri yüklensin mi? Mevcut sürüm yeni bir "
 "yedek olarak saklanacaktır."
 
-#: src/window.cr:1079 src/window.cr:1135
+#: src/window.cr:1137 src/window.cr:1193 src/window.cr:1220 src/window.cr:1258
 msgid "Cancel"
 msgstr "İptal"
 
-#: src/window.cr:1080
+#: src/window.cr:1138
 msgid "Restore Backup"
 msgstr "Yedeği Geri Yükle"
 
-#: src/window.cr:1089
+#: src/window.cr:1147
 msgid "Restored backup %{bak} for %{name}."
 msgstr "%{name} için %{bak} yedeği geri yüklendi."
 
-#: src/window.cr:1091 src/window.cr:1105 src/window.cr:1124 src/window.cr:1149
-#: src/post_install_dialog.cr:689
+#: src/window.cr:1149 src/window.cr:1163 src/window.cr:1182 src/window.cr:1207
+#: src/window.cr:1234 src/post_install_dialog.cr:689
 msgid "Authorization was cancelled."
 msgstr "Yetkilendirme iptal edildi."
 
-#: src/window.cr:1091 src/window.cr:1093
+#: src/window.cr:1149 src/window.cr:1151
 msgid "Rollback failed."
 msgstr "Geri alma başarısız oldu."
 
-#: src/window.cr:1103
+#: src/window.cr:1161
 msgid "Deleted backup %{bak}."
 msgstr "%{bak} yedeği silindi."
 
-#: src/window.cr:1105 src/window.cr:1107
+#: src/window.cr:1163 src/window.cr:1165
 msgid "Could not delete backup."
 msgstr "Yedek silinemedi."
 
-#: src/window.cr:1115
+#: src/window.cr:1173
 msgid "No backups older than 7 days found."
 msgstr "7 günden eski yedek bulunamadı."
 
-#: src/window.cr:1122
+#: src/window.cr:1180
 msgid "Removed %{count} expired backup(s)."
 msgstr "%{count} süresi dolmuş yedek kaldırıldı."
 
-#: src/window.cr:1124 src/window.cr:1126
+#: src/window.cr:1182 src/window.cr:1184
 msgid "Cleanup failed."
 msgstr "Temizleme başarısız oldu."
 
-#: src/window.cr:1132
+#: src/window.cr:1190
 msgid "Uninstall %{name}?"
 msgstr "%{name} kaldırılsın mı?"
 
-#: src/window.cr:1133
+#: src/window.cr:1191
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -530,51 +555,143 @@ msgstr ""
 "Bu işlem %{path} konumunu, ilişkili tüm yedekleri, masaüstü başlatıcıyı ve "
 "yönetilen sembolik bağları kaldırır."
 
-#: src/window.cr:1136
+#: src/window.cr:1194
 msgid "Uninstall"
 msgstr "Kaldır"
 
-#: src/window.cr:1147
+#: src/window.cr:1205
 msgid "Uninstalled %{name}."
 msgstr "%{name} kaldırıldı."
 
-#: src/window.cr:1149 src/window.cr:1151
+#: src/window.cr:1207 src/window.cr:1209
 msgid "Uninstall failed."
 msgstr "Kaldırma başarısız oldu."
 
-#: src/window.cr:1159
+#: src/window.cr:1217
+msgid "Remove %{name} from List?"
+msgstr "%{name} Listeden Kaldırılsın mı?"
+
+#: src/window.cr:1218
+msgid ""
+"This removes %{name} from Archive Installer and cleans up any managed "
+"launcher and symlinks. Files inside %{path} will not be deleted."
+msgstr "Bu işlem %{name} öğesini Archive Installer listesinden kaldırır ve yönetilen tüm başlatıcıları ile sembolik bağları temizler. %{path} içindeki dosyalar silinmez."
+
+#: src/window.cr:1221
+msgid "Remove"
+msgstr "Kaldır"
+
+#: src/window.cr:1232
+msgid "Removed %{name} from Installed Programs."
+msgstr "%{name} Kurulu Programlar listesinden kaldırıldı."
+
+#: src/window.cr:1234 src/window.cr:1236
+msgid "Could not remove program."
+msgstr "Program kaldırılamadı."
+
+#: src/window.cr:1248
+msgid "Add Existing Program"
+msgstr "Mevcut Program Ekle"
+
+#: src/window.cr:1262
+msgid "Browse Folder…"
+msgstr "Klasöre Göz At…"
+
+#: src/window.cr:1284
+msgid "Found in %{root}"
+msgstr "%{root} konumunda bulundu"
+
+#: src/window.cr:1285
+msgid ""
+"Select a previously installed program to add it to Archive Installer, link "
+"executables, or create a desktop launcher."
+msgstr "Archive Installer'a eklemek, çalıştırılabilir dosyaları bağlamak veya masaüstü başlatıcısı oluşturmak için önceden kurulmuş bir program seçin."
+
+#: src/window.cr:1289
+msgid "No unmanaged folders found in %{root}"
+msgstr "%{root} konumunda yönetilmeyen klasör bulunamadı"
+
+#: src/window.cr:1290
+msgid "Use Browse Folder to add a program from another directory."
+msgstr "Başka bir dizinden program eklemek için Klasöre Göz At'ı kullanın."
+
+#: src/window.cr:1305
+msgid "%{count} executable(s)"
+msgstr "%{count} çalıştırılabilir dosya"
+
+#: src/window.cr:1308
+msgid "Launcher found"
+msgstr "Başlatıcı bulundu"
+
+#: src/window.cr:1320
+msgid "Add"
+msgstr "Ekle"
+
+#: src/window.cr:1334
+msgid "Other Location"
+msgstr "Diğer Konum"
+
+#: src/window.cr:1338
+msgid "Choose Another Folder…"
+msgstr "Başka Bir Klasör Seç…"
+
+#: src/window.cr:1339
+msgid ""
+"Pick any existing program directory to track, link CLI binaries, or create a "
+"desktop launcher."
+msgstr "İzlemek, CLI ikili dosyalarını bağlamak veya masaüstü başlatıcısı oluşturmak için mevcut herhangi bir program dizini seçin."
+
+#: src/window.cr:1356
+msgid "Choose Installed Program Folder"
+msgstr "Kurulu Program Klasörünü Seç"
+
+#: src/window.cr:1378
+msgid "Added %{name} to Installed Programs."
+msgstr "%{name} Kurulu Programlar listesine eklendi."
+
+#: src/window.cr:1381 src/window.cr:1383
+msgid "Could not add folder."
+msgstr "Klasör eklenemedi."
+
+#: src/window.cr:1388
 msgid "Choose Archive to Install"
 msgstr "Kurulacak Arşivi Seçin"
 
-#: src/window.cr:1161
+#: src/window.cr:1390
 msgid "Tar archives"
 msgstr "Tar arşivleri"
 
-#: src/window.cr:1189
+#: src/window.cr:1418
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
-msgstr "Linux tar arşivlerini /opt içinde düzenli biçimde kurun, güncelleyin ve yönetin."
+msgstr ""
+"Linux tar arşivlerini /opt içinde düzenli biçimde kurun, güncelleyin ve "
+"yönetin."
 
-#: src/window.cr:1212
+#: src/window.cr:1441
 msgid "Backup: %{name}"
 msgstr "Yedek: %{name}"
 
-#: src/window.cr:1228
+#: src/window.cr:1454
+msgid "Added Existing"
+msgstr "Mevcut Eklendi"
+
+#: src/window.cr:1458
 msgid "Backup Deleted"
 msgstr "Yedek Silindi"
 
-#: src/window.cr:1229
+#: src/window.cr:1459
 msgid "Expired Backups Cleaned"
 msgstr "Süresi Dolmuş Yedekler Temizlendi"
 
-#: src/window.cr:1230
+#: src/window.cr:1460
 msgid "Launcher Updated"
 msgstr "Başlatıcı Güncellendi"
 
-#: src/window.cr:1231
+#: src/window.cr:1461
 msgid "Symlinks Updated"
 msgstr "Sembolik Bağlar Güncellendi"
 
-#: src/window.cr:1288
+#: src/window.cr:1519
 msgid "Could not open folder %{path}."
 msgstr "%{path} klasörü açılamadı."
 
@@ -635,7 +752,8 @@ msgstr "Bunun yerine özel başlatıcı oluştur"
 
 #: src/post_install_dialog.cr:169
 msgid "Customize display name, executable, categories, and icon."
-msgstr "Görünen adı, çalıştırılabilir dosyayı, kategorileri ve simgeyi özelleştirin."
+msgstr ""
+"Görünen adı, çalıştırılabilir dosyayı, kategorileri ve simgeyi özelleştirin."
 
 #: src/post_install_dialog.cr:208
 msgid "Launcher Details"
@@ -713,7 +831,8 @@ msgstr "Çalıştırılabilir dosya algılanmadı"
 msgid ""
 "No executable files were found directly in the install directory or bin/."
 msgstr ""
-"Kurulum dizininde veya bin/ içinde doğrudan çalıştırılabilir dosya bulunamadı."
+"Kurulum dizininde veya bin/ içinde doğrudan çalıştırılabilir dosya "
+"bulunamadı."
 
 #: src/post_install_dialog.cr:476
 msgid "Select all executables"
@@ -721,7 +840,8 @@ msgstr "Tüm çalıştırılabilir dosyaları seç"
 
 #: src/post_install_dialog.cr:477
 msgid "Toggle all available command-line binaries at once."
-msgstr "Kullanılabilir tüm komut satırı ikililerini tek seferde seçin veya kaldırın."
+msgstr ""
+"Kullanılabilir tüm komut satırı ikililerini tek seferde seçin veya kaldırın."
 
 #: src/post_install_dialog.cr:491
 msgid "%{rel} — blocked by an existing file at %{link}"

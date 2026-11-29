@@ -5,8 +5,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/issues\n"
-"POT-Creation-Date: 2026-11-27 16:21+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
+"issues\n"
+"POT-Creation-Date: 2026-11-28 22:52+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Localization Team\n"
 "Language-Team: Malay\n"
@@ -44,37 +45,37 @@ msgstr "Perihal Archive Installer"
 msgid "Close"
 msgstr "Tutup"
 
-#: src/window.cr:232 src/window.cr:347 src/window.cr:478 src/window.cr:494
-#: src/window.cr:509
+#: src/window.cr:236 src/window.cr:377 src/window.cr:508 src/window.cr:524
+#: src/window.cr:539
 msgid "Install"
 msgstr "Pasang"
 
-#: src/window.cr:239 src/window.cr:707 src/window.cr:804 src/window.cr:1003
-#: src/window.cr:1224
+#: src/window.cr:243 src/window.cr:743 src/window.cr:851 src/window.cr:1060
+#: src/window.cr:1453
 msgid "Installed"
 msgstr "Dipasang"
 
-#: src/window.cr:242
+#: src/window.cr:246
 msgid "Log"
 msgstr "Log"
 
-#: src/window.cr:281
+#: src/window.cr:304
 msgid "Drop a Linux archive here"
 msgstr "Lepaskan arkib Linux di sini"
 
-#: src/window.cr:287
+#: src/window.cr:310
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
 msgstr ""
-"Klik di mana-mana dalam kawasan ini untuk memilih fail, atau klik kanan arkib "
-"dan pilih Buka Dengan Archive Installer."
+"Klik di mana-mana dalam kawasan ini untuk memilih fail, atau klik kanan "
+"arkib dan pilih Buka Dengan Archive Installer."
 
-#: src/window.cr:298
+#: src/window.cr:321
 msgid "Choose Archive…"
 msgstr "Pilih Arkib…"
 
-#: src/window.cr:337
+#: src/window.cr:364
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
@@ -82,31 +83,31 @@ msgstr ""
 "Arkib diekstrak dengan selamat ke %{root} berserta sandaran bercap masa "
 "automatik apabila ditulis ganti."
 
-#: src/window.cr:376
+#: src/window.cr:406
 msgid "Archive Information"
 msgstr "Maklumat Arkib"
 
-#: src/window.cr:379
+#: src/window.cr:409
 msgid "Archive"
 msgstr "Arkib"
 
-#: src/window.cr:385
+#: src/window.cr:415
 msgid "Format & Size"
 msgstr "Format & Saiz"
 
-#: src/window.cr:388
+#: src/window.cr:418
 msgid "%{free} free"
 msgstr "%{free} kosong"
 
-#: src/window.cr:395
+#: src/window.cr:425
 msgid "Detected Version"
 msgstr "Versi Dikesan"
 
-#: src/window.cr:401
+#: src/window.cr:431
 msgid "Archive Structure"
 msgstr "Struktur Arkib"
 
-#: src/window.cr:403
+#: src/window.cr:433
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
@@ -114,59 +115,59 @@ msgstr ""
 "Satu folder peringkat atas (%{dir}) — kandungan akan diekstrak dengan kemas "
 "ke sasaran"
 
-#: src/window.cr:405
+#: src/window.cr:435
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "Arkib rata (%{count} fail) — direktori sasaran akan dicipta"
 
-#: src/window.cr:413
+#: src/window.cr:443
 msgid "Installation Target"
 msgstr "Sasaran Pemasangan"
 
-#: src/window.cr:415
+#: src/window.cr:445
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "Nama folder tersuai anda sebelum ini bagi %{norm} telah dipulihkan."
 
-#: src/window.cr:420
+#: src/window.cr:450
 msgid "Folder Name"
 msgstr "Nama Folder"
 
-#: src/window.cr:426
+#: src/window.cr:456
 msgid "Target Directory"
 msgstr "Direktori Sasaran"
 
-#: src/window.cr:432
+#: src/window.cr:462
 msgid "Action"
 msgstr "Tindakan"
 
-#: src/window.cr:440
+#: src/window.cr:470
 msgid "Archive Contents"
 msgstr "Kandungan Arkib"
 
-#: src/window.cr:441
+#: src/window.cr:471
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{files} fail dalam %{dirs} folder"
 
-#: src/window.cr:445
+#: src/window.cr:475
 msgid "Included .desktop files"
 msgstr "Fail .desktop disertakan"
 
-#: src/window.cr:452
+#: src/window.cr:482
 msgid "Detected executables"
 msgstr "Fail boleh laku dikesan"
 
-#: src/window.cr:464
+#: src/window.cr:494
 msgid "… and %{more} more entries"
 msgstr "… dan %{more} lagi entri"
 
-#: src/window.cr:474
+#: src/window.cr:504
 msgid "Back"
 msgstr "Kembali"
 
-#: src/window.cr:490
+#: src/window.cr:520
 msgid "Invalid folder name"
 msgstr "Nama folder tidak sah"
 
-#: src/window.cr:491
+#: src/window.cr:521
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
@@ -174,91 +175,100 @@ msgstr ""
 "Gunakan huruf, nombor, tanda sempang, garis bawah, atau titik (tidak bermula "
 "dengan titik)."
 
-#: src/window.cr:502
+#: src/window.cr:532
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
-msgstr "Tulis ganti pemasangan sedia ada (versi terdahulu disandarkan ke %{bak})"
+msgstr ""
+"Tulis ganti pemasangan sedia ada (versi terdahulu disandarkan ke %{bak})"
 
-#: src/window.cr:503
+#: src/window.cr:533
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} sudah wujud — akan dialihkan ke %{bak}"
 
-#: src/window.cr:505
+#: src/window.cr:535
 msgid "Overwrite"
 msgstr "Tulis Ganti"
 
-#: src/window.cr:507
+#: src/window.cr:537
 msgid "Fresh installation into %{path}"
 msgstr "Pemasangan baharu ke %{path}"
 
-#: src/window.cr:542
+#: src/window.cr:572
 msgid "Installing %{name}…"
 msgstr "Memasang %{name}…"
 
-#: src/window.cr:543
+#: src/window.cr:573
 msgid "Extracting archive safely and preparing target directory."
 msgstr "Mengekstrak arkib dengan selamat dan menyediakan direktori sasaran."
 
-#: src/window.cr:557
+#: src/window.cr:587
 msgid "Installing"
 msgstr "Memasang"
 
-#: src/window.cr:589
+#: src/window.cr:619
 msgid "Installation failed."
 msgstr "Pemasangan gagal."
 
-#: src/window.cr:591
+#: src/window.cr:621
 msgid "Installation Cancelled"
 msgstr "Pemasangan Dibatalkan"
 
-#: src/window.cr:591
+#: src/window.cr:621
 msgid "Installation Failed"
 msgstr "Pemasangan Gagal"
 
-#: src/window.cr:593
+#: src/window.cr:623
 msgid "Back to Archive Details"
 msgstr "Kembali ke Butiran Arkib"
 
-#: src/window.cr:609
+#: src/window.cr:639
 msgid "Updated %{name}"
 msgstr "%{name} dikemas kini"
 
-#: src/window.cr:609
+#: src/window.cr:639
 msgid "Installed %{name}"
 msgstr "%{name} dipasang"
 
-#: src/window.cr:611
+#: src/window.cr:641
 msgid "Installed to %{path}"
 msgstr "Dipasang ke %{path}"
 
-#: src/window.cr:613
+#: src/window.cr:643
 msgid "Previous version backed up to %{bak}"
 msgstr "Versi terdahulu disandarkan ke %{bak}"
 
-#: src/window.cr:616
+#: src/window.cr:646
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "Membersihkan %{count} sandaran tamat tempoh yang melebihi 7 hari."
 
-#: src/window.cr:623
+#: src/window.cr:653
 msgid "Open Folder"
 msgstr "Buka Folder"
 
-#: src/window.cr:628
+#: src/window.cr:658
 msgid "Launcher & Symlinks"
 msgstr "Pelancar & Pautan Simbolik"
 
-#: src/window.cr:637
+#: src/window.cr:667
 msgid "Install Another"
 msgstr "Pasang Lain"
 
-#: src/window.cr:670
+#: src/window.cr:700
 msgid "Clean Up"
 msgstr "Bersihkan"
 
-#: src/window.cr:683
+#: src/window.cr:713
 msgid "Search installed programs by name, folder, or version…"
 msgstr "Cari program dipasang mengikut nama, folder, atau versi…"
 
-#: src/window.cr:718
+#: src/window.cr:717 src/window.cr:776
+msgid "Add Existing…"
+msgstr "Tambah Sedia Ada…"
+
+#: src/window.cr:719
+msgid "Add an already installed program from disk"
+msgstr "Tambah program yang telah dipasang daripada cakera"
+
+#: src/window.cr:754
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
@@ -266,11 +276,11 @@ msgstr ""
 "%{count} sandaran berusia lebih daripada 7 hari dan boleh dibuang untuk "
 "mengosongkan ruang cakera."
 
-#: src/window.cr:728
+#: src/window.cr:764
 msgid "No Installed Programs Yet"
 msgstr "Belum Ada Program Dipasang"
 
-#: src/window.cr:729
+#: src/window.cr:765
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -278,122 +288,137 @@ msgstr ""
 "Program yang anda pasang dengan Archive Installer akan dipaparkan di sini "
 "bersama sejarah dan sandarannya."
 
-#: src/window.cr:730
+#: src/window.cr:770
 msgid "Install an Archive"
 msgstr "Pasang Arkib"
 
-#: src/window.cr:761
+#: src/window.cr:808
 msgid "No Matching Programs"
 msgstr "Tiada Program Sepadan"
 
-#: src/window.cr:762
+#: src/window.cr:809
 msgid "No installed programs match “%{query}”."
 msgstr "Tiada program dipasang yang sepadan dengan “%{query}”."
 
-#: src/window.cr:763
+#: src/window.cr:810
 msgid "Clear Search"
 msgstr "Kosongkan Carian"
 
-#: src/window.cr:773
+#: src/window.cr:820
 msgid "Installed Programs"
 msgstr "Program Dipasang"
 
-#: src/window.cr:774
+#: src/window.cr:821
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
 msgstr ""
-"Klik program untuk melihat sejarahnya, mengurus sandaran, atau mengkonfigurasi "
-"pelancar dan pautan simbolik."
+"Klik program untuk melihat sejarahnya, mengurus sandaran, atau "
+"mengkonfigurasi pelancar dan pautan simbolik."
 
-#: src/window.cr:798
+#: src/window.cr:845
 msgid "Missing"
 msgstr "Hilang"
 
-#: src/window.cr:801
+#: src/window.cr:848
 msgid "%{count} backup(s)"
 msgstr "%{count} sandaran"
 
-#: src/window.cr:843
+#: src/window.cr:890
 msgid "Overview"
 msgstr "Gambaran Keseluruhan"
 
-#: src/window.cr:846
+#: src/window.cr:893
 msgid "Installation Folder"
 msgstr "Folder Pemasangan"
 
-#: src/window.cr:847
+#: src/window.cr:894
 msgid "%{path} (removed externally)"
 msgstr "%{path} (dibuang secara luaran)"
 
-#: src/window.cr:851
+#: src/window.cr:898
 msgid "Open folder"
 msgstr "Buka folder"
 
-#: src/window.cr:861
+#: src/window.cr:908
 msgid "Current Version"
 msgstr "Versi Semasa"
 
-#: src/window.cr:867
+#: src/window.cr:914
 msgid "Last Installed Archive"
 msgstr "Arkib Terakhir Dipasang"
 
-#: src/window.cr:872
+#: src/window.cr:915
+msgid "Added manually"
+msgstr "Ditambah secara manual"
+
+#: src/window.cr:919
 msgid "Installed / Updated"
 msgstr "Dipasang / Dikemas Kini"
 
-#: src/window.cr:877 src/post_install_dialog.cr:120
+#: src/window.cr:924 src/post_install_dialog.cr:120
 msgid "Application Launcher"
 msgstr "Pelancar Aplikasi"
 
-#: src/window.cr:879
+#: src/window.cr:926
 msgid "Not configured"
 msgstr "Tidak dikonfigurasi"
 
-#: src/window.cr:883
+#: src/window.cr:930
 msgid "CLI Symlinks"
 msgstr "Pautan Simbolik CLI"
 
-#: src/window.cr:884
+#: src/window.cr:931
 msgid "None"
 msgstr "Tiada"
 
-#: src/window.cr:891
+#: src/window.cr:938
 msgid "Actions"
 msgstr "Tindakan"
 
-#: src/window.cr:896
+#: src/window.cr:943
 msgid "Configure Launcher & Symlinks"
 msgstr "Konfigurasi Pelancar & Pautan Simbolik"
 
-#: src/window.cr:897
+#: src/window.cr:944
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr "Sunting pintasan desktop atau togol pautan simbolik baris perintah."
 
-#: src/window.cr:907
+#: src/window.cr:957
 msgid "Uninstall %{name}"
 msgstr "Nyahpasang %{name}"
 
-#: src/window.cr:908
+#: src/window.cr:958
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
-msgstr "Buang folder pemasangan, sandaran, pelancar desktop, dan pautan simbolik."
+msgstr ""
+"Buang folder pemasangan, sandaran, pelancar desktop, dan pautan simbolik."
 
-#: src/window.cr:919 src/window.cr:1007
+#: src/window.cr:961
+msgid "Remove %{name} from List"
+msgstr "Buang %{name} daripada Senarai"
+
+#: src/window.cr:962
+msgid ""
+"Remove from Archive Installer and clean up managed launcher and symlinks "
+"without deleting %{path}."
+msgstr "Buang daripada Archive Installer dan bersihkan pelancar serta pautan simbolik terurus tanpa memadamkan %{path}."
+
+#: src/window.cr:975 src/window.cr:1064
 msgid "Backups"
 msgstr "Sandaran"
 
-#: src/window.cr:920
+#: src/window.cr:976
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr ""
 "Sandaran yang berusia lebih daripada 7 hari dibersihkan secara automatik "
 "semasa pemasangan."
 
-#: src/window.cr:924
+#: src/window.cr:980
 msgid "No backups stored"
 msgstr "Tiada sandaran disimpan"
 
-#: src/window.cr:925
+#: src/window.cr:981
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -401,78 +426,78 @@ msgstr ""
 "Sandaran bercap masa akan dicipta secara automatik apabila program ini "
 "ditulis ganti seterusnya."
 
-#: src/window.cr:931
+#: src/window.cr:987
 msgid "Older than 7 days"
 msgstr "Lebih daripada 7 hari"
 
-#: src/window.cr:931
+#: src/window.cr:987
 msgid "Created %{date}"
 msgstr "Dicipta %{date}"
 
-#: src/window.cr:936
+#: src/window.cr:992
 msgid "Restore this backup (Rollback)"
 msgstr "Pulihkan sandaran ini (Undur Balik)"
 
-#: src/window.cr:943
+#: src/window.cr:999
 msgid "Delete backup"
 msgstr "Padam sandaran"
 
-#: src/window.cr:956
+#: src/window.cr:1013
 msgid "Program History"
 msgstr "Sejarah Program"
 
-#: src/window.cr:959
+#: src/window.cr:1016
 msgid "No history entries"
 msgstr "Tiada entri sejarah"
 
-#: src/window.cr:997
+#: src/window.cr:1054
 msgid "Filter log by program, archive, or path…"
 msgstr "Tapis log mengikut program, arkib, atau laluan…"
 
-#: src/window.cr:1002
+#: src/window.cr:1059
 msgid "All Events"
 msgstr "Semua Peristiwa"
 
-#: src/window.cr:1004 src/window.cr:1225
+#: src/window.cr:1061 src/window.cr:1455
 msgid "Overwritten"
 msgstr "Ditulis Ganti"
 
-#: src/window.cr:1005 src/window.cr:1226
+#: src/window.cr:1062 src/window.cr:1456
 msgid "Rolled Back"
 msgstr "Diundur Balik"
 
-#: src/window.cr:1006 src/window.cr:1227
+#: src/window.cr:1063 src/window.cr:1457
 msgid "Uninstalled"
 msgstr "Dinyahpasang"
 
-#: src/window.cr:1008
+#: src/window.cr:1065
 msgid "Integration"
 msgstr "Integrasi"
 
-#: src/window.cr:1058
+#: src/window.cr:1116
 msgid "No Log Entries"
 msgstr "Tiada Entri Log"
 
-#: src/window.cr:1059
+#: src/window.cr:1117
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "Semua pemasangan, kemas kini, pengunduran balik, dan pembuangan akan "
 "dilogkan di sini."
 
-#: src/window.cr:1059
+#: src/window.cr:1117
 msgid "No log entries match your filter."
 msgstr "Tiada entri log yang sepadan dengan penapis anda."
 
-#: src/window.cr:1065
+#: src/window.cr:1123
 msgid "Activity Log"
 msgstr "Log Aktiviti"
 
-#: src/window.cr:1076
+#: src/window.cr:1134
 msgid "Restore Backup?"
 msgstr "Pulihkan Sandaran?"
 
-#: src/window.cr:1077
+#: src/window.cr:1135
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -480,52 +505,52 @@ msgstr ""
 "Pulihkan %{bak} ke %{target}? Versi semasa akan disimpan sebagai sandaran "
 "baharu."
 
-#: src/window.cr:1079 src/window.cr:1135
+#: src/window.cr:1137 src/window.cr:1193 src/window.cr:1220 src/window.cr:1258
 msgid "Cancel"
 msgstr "Batal"
 
-#: src/window.cr:1080
+#: src/window.cr:1138
 msgid "Restore Backup"
 msgstr "Pulihkan Sandaran"
 
-#: src/window.cr:1089
+#: src/window.cr:1147
 msgid "Restored backup %{bak} for %{name}."
 msgstr "Sandaran %{bak} untuk %{name} telah dipulihkan."
 
-#: src/window.cr:1091 src/window.cr:1105 src/window.cr:1124 src/window.cr:1149
-#: src/post_install_dialog.cr:689
+#: src/window.cr:1149 src/window.cr:1163 src/window.cr:1182 src/window.cr:1207
+#: src/window.cr:1234 src/post_install_dialog.cr:689
 msgid "Authorization was cancelled."
 msgstr "Pengesahan kebenaran telah dibatalkan."
 
-#: src/window.cr:1091 src/window.cr:1093
+#: src/window.cr:1149 src/window.cr:1151
 msgid "Rollback failed."
 msgstr "Pengunduran balik gagal."
 
-#: src/window.cr:1103
+#: src/window.cr:1161
 msgid "Deleted backup %{bak}."
 msgstr "Sandaran %{bak} telah dipadam."
 
-#: src/window.cr:1105 src/window.cr:1107
+#: src/window.cr:1163 src/window.cr:1165
 msgid "Could not delete backup."
 msgstr "Tidak dapat memadam sandaran."
 
-#: src/window.cr:1115
+#: src/window.cr:1173
 msgid "No backups older than 7 days found."
 msgstr "Tiada sandaran yang berusia lebih daripada 7 hari ditemui."
 
-#: src/window.cr:1122
+#: src/window.cr:1180
 msgid "Removed %{count} expired backup(s)."
 msgstr "%{count} sandaran tamat tempoh telah dibuang."
 
-#: src/window.cr:1124 src/window.cr:1126
+#: src/window.cr:1182 src/window.cr:1184
 msgid "Cleanup failed."
 msgstr "Pembersihan gagal."
 
-#: src/window.cr:1132
+#: src/window.cr:1190
 msgid "Uninstall %{name}?"
 msgstr "Nyahpasang %{name}?"
 
-#: src/window.cr:1133
+#: src/window.cr:1191
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -533,51 +558,141 @@ msgstr ""
 "Tindakan ini akan membuang %{path}, semua sandaran berkaitan, pelancar "
 "desktop, dan pautan simbolik yang diurus."
 
-#: src/window.cr:1136
+#: src/window.cr:1194
 msgid "Uninstall"
 msgstr "Nyahpasang"
 
-#: src/window.cr:1147
+#: src/window.cr:1205
 msgid "Uninstalled %{name}."
 msgstr "%{name} telah dinyahpasang."
 
-#: src/window.cr:1149 src/window.cr:1151
+#: src/window.cr:1207 src/window.cr:1209
 msgid "Uninstall failed."
 msgstr "Nyahpasang gagal."
 
-#: src/window.cr:1159
+#: src/window.cr:1217
+msgid "Remove %{name} from List?"
+msgstr "Buang %{name} daripada Senarai?"
+
+#: src/window.cr:1218
+msgid ""
+"This removes %{name} from Archive Installer and cleans up any managed "
+"launcher and symlinks. Files inside %{path} will not be deleted."
+msgstr "Tindakan ini membuang %{name} daripada Archive Installer dan membersihkan sebarang pelancar serta pautan simbolik terurus. Fail di dalam %{path} tidak akan dipadamkan."
+
+#: src/window.cr:1221
+msgid "Remove"
+msgstr "Buang"
+
+#: src/window.cr:1232
+msgid "Removed %{name} from Installed Programs."
+msgstr "%{name} dibuang daripada Program Dipasang."
+
+#: src/window.cr:1234 src/window.cr:1236
+msgid "Could not remove program."
+msgstr "Tidak dapat membuang program."
+
+#: src/window.cr:1248
+msgid "Add Existing Program"
+msgstr "Tambah Program Sedia Ada"
+
+#: src/window.cr:1262
+msgid "Browse Folder…"
+msgstr "Layari Folder…"
+
+#: src/window.cr:1284
+msgid "Found in %{root}"
+msgstr "Ditemui dalam %{root}"
+
+#: src/window.cr:1285
+msgid ""
+"Select a previously installed program to add it to Archive Installer, link "
+"executables, or create a desktop launcher."
+msgstr "Pilih program yang dipasang sebelum ini untuk menambahnya ke Archive Installer, memautkan fail boleh laku, atau mencipta pelancar desktop."
+
+#: src/window.cr:1289
+msgid "No unmanaged folders found in %{root}"
+msgstr "Tiada folder tidak terurus ditemui dalam %{root}"
+
+#: src/window.cr:1290
+msgid "Use Browse Folder to add a program from another directory."
+msgstr "Gunakan Layari Folder untuk menambah program daripada direktori lain."
+
+#: src/window.cr:1305
+msgid "%{count} executable(s)"
+msgstr "%{count} fail boleh laku"
+
+#: src/window.cr:1308
+msgid "Launcher found"
+msgstr "Pelancar ditemui"
+
+#: src/window.cr:1320
+msgid "Add"
+msgstr "Tambah"
+
+#: src/window.cr:1334
+msgid "Other Location"
+msgstr "Lokasi Lain"
+
+#: src/window.cr:1338
+msgid "Choose Another Folder…"
+msgstr "Pilih Folder Lain…"
+
+#: src/window.cr:1339
+msgid ""
+"Pick any existing program directory to track, link CLI binaries, or create a "
+"desktop launcher."
+msgstr "Pilih mana-mana direktori program sedia ada untuk dijejaki, memautkan binari CLI, atau mencipta pelancar desktop."
+
+#: src/window.cr:1356
+msgid "Choose Installed Program Folder"
+msgstr "Pilih Folder Program Dipasang"
+
+#: src/window.cr:1378
+msgid "Added %{name} to Installed Programs."
+msgstr "%{name} ditambah ke Program Dipasang."
+
+#: src/window.cr:1381 src/window.cr:1383
+msgid "Could not add folder."
+msgstr "Tidak dapat menambah folder."
+
+#: src/window.cr:1388
 msgid "Choose Archive to Install"
 msgstr "Pilih Arkib untuk Dipasang"
 
-#: src/window.cr:1161
+#: src/window.cr:1390
 msgid "Tar archives"
 msgstr "Arkib tar"
 
-#: src/window.cr:1189
+#: src/window.cr:1418
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr "Pasang, kemas kini, dan urus arkib tar Linux dengan kemas dalam /opt."
 
-#: src/window.cr:1212
+#: src/window.cr:1441
 msgid "Backup: %{name}"
 msgstr "Sandaran: %{name}"
 
-#: src/window.cr:1228
+#: src/window.cr:1454
+msgid "Added Existing"
+msgstr "Sedia Ada Ditambah"
+
+#: src/window.cr:1458
 msgid "Backup Deleted"
 msgstr "Sandaran Dipadam"
 
-#: src/window.cr:1229
+#: src/window.cr:1459
 msgid "Expired Backups Cleaned"
 msgstr "Sandaran Tamat Tempoh Dibersihkan"
 
-#: src/window.cr:1230
+#: src/window.cr:1460
 msgid "Launcher Updated"
 msgstr "Pelancar Dikemas Kini"
 
-#: src/window.cr:1231
+#: src/window.cr:1461
 msgid "Symlinks Updated"
 msgstr "Pautan Simbolik Dikemas Kini"
 
-#: src/window.cr:1288
+#: src/window.cr:1519
 msgid "Could not open folder %{path}."
 msgstr "Tidak dapat membuka folder %{path}."
 
@@ -663,8 +778,8 @@ msgstr "Kelas Tetingkap (StartupWMClass)"
 #: src/post_install_dialog.cr:271
 msgid "Matches running windows to this launcher icon in the taskbar and dock."
 msgstr ""
-"Memadankan tetingkap yang sedang berjalan dengan ikon pelancar ini dalam "
-"bar tugas dan dok."
+"Memadankan tetingkap yang sedang berjalan dengan ikon pelancar ini dalam bar "
+"tugas dan dok."
 
 #: src/post_install_dialog.cr:289
 msgid "Description (optional)"

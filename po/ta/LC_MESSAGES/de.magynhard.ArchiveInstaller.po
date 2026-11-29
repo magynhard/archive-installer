@@ -5,8 +5,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/issues\n"
-"POT-Creation-Date: 2026-11-27 16:21+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
+"issues\n"
+"POT-Creation-Date: 2026-11-28 22:52+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Localization Team\n"
 "Language-Team: Tamil\n"
@@ -44,234 +45,242 @@ msgstr "Archive Installer பற்றி"
 msgid "Close"
 msgstr "மூடு"
 
-#: src/window.cr:232 src/window.cr:347 src/window.cr:478 src/window.cr:494
-#: src/window.cr:509
+#: src/window.cr:236 src/window.cr:377 src/window.cr:508 src/window.cr:524
+#: src/window.cr:539
 msgid "Install"
 msgstr "நிறுவு"
 
-#: src/window.cr:239 src/window.cr:707 src/window.cr:804 src/window.cr:1003
-#: src/window.cr:1224
+#: src/window.cr:243 src/window.cr:743 src/window.cr:851 src/window.cr:1060
+#: src/window.cr:1453
 msgid "Installed"
 msgstr "நிறுவப்பட்டவை"
 
-#: src/window.cr:242
+#: src/window.cr:246
 msgid "Log"
 msgstr "பதிவு"
 
-#: src/window.cr:281
+#: src/window.cr:304
 msgid "Drop a Linux archive here"
 msgstr "ஒரு Linux காப்பகத்தை இங்கே இடவும்"
 
-#: src/window.cr:287
+#: src/window.cr:310
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
 msgstr ""
-"கோப்பைத் தேர்ந்தெடுக்க இந்தப் பகுதியில் எங்கும் கிளிக் செய்யவும், அல்லது ஒரு "
-"காப்பகத்தில் வலது கிளிக் செய்து \"Archive Installer உடன் திற\" என்பதைத் "
-"தேர்ந்தெடுக்கவும்."
+"கோப்பைத் தேர்ந்தெடுக்க இந்தப் பகுதியில் எங்கும் கிளிக் செய்யவும், அல்லது ஒரு காப்பகத்தில் "
+"வலது கிளிக் செய்து \"Archive Installer உடன் திற\" என்பதைத் தேர்ந்தெடுக்கவும்."
 
-#: src/window.cr:298
+#: src/window.cr:321
 msgid "Choose Archive…"
 msgstr "காப்பகத்தைத் தேர்ந்தெடு…"
 
-#: src/window.cr:337
+#: src/window.cr:364
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
 msgstr ""
-"காப்பகங்கள் %{root} இல் பாதுகாப்பாகப் பிரித்தெடுக்கப்படும்; மேலெழுதும்போது "
-"தேதியிடப்பட்ட காப்புப்பிரதிகள் தானாக உருவாக்கப்படும்."
+"காப்பகங்கள் %{root} இல் பாதுகாப்பாகப் பிரித்தெடுக்கப்படும்; மேலெழுதும்போது தேதியிடப்பட்ட "
+"காப்புப்பிரதிகள் தானாக உருவாக்கப்படும்."
 
-#: src/window.cr:376
+#: src/window.cr:406
 msgid "Archive Information"
 msgstr "காப்பகத் தகவல்"
 
-#: src/window.cr:379
+#: src/window.cr:409
 msgid "Archive"
 msgstr "காப்பகம்"
 
-#: src/window.cr:385
+#: src/window.cr:415
 msgid "Format & Size"
 msgstr "வடிவம் மற்றும் அளவு"
 
-#: src/window.cr:388
+#: src/window.cr:418
 msgid "%{free} free"
 msgstr "%{free} காலி"
 
-#: src/window.cr:395
+#: src/window.cr:425
 msgid "Detected Version"
 msgstr "கண்டறியப்பட்ட பதிப்பு"
 
-#: src/window.cr:401
+#: src/window.cr:431
 msgid "Archive Structure"
 msgstr "காப்பக அமைப்பு"
 
-#: src/window.cr:403
+#: src/window.cr:433
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
 msgstr ""
-"ஒற்றை மேல்-நிலை கோப்புறை (%{dir}) — உள்ளடக்கங்கள் இலக்கில் நேர்த்தியாகப் "
-"பிரித்தெடுக்கப்படும்"
+"ஒற்றை மேல்-நிலை கோப்புறை (%{dir}) — உள்ளடக்கங்கள் இலக்கில் நேர்த்தியாகப் பிரித்தெடுக்கப்படும்"
 
-#: src/window.cr:405
+#: src/window.cr:435
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "நேரடி காப்பகம் (%{count} கோப்புகள்) — இலக்குக் கோப்புறை உருவாக்கப்படும்"
 
-#: src/window.cr:413
+#: src/window.cr:443
 msgid "Installation Target"
 msgstr "நிறுவல் இலக்கு"
 
-#: src/window.cr:415
+#: src/window.cr:445
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "%{norm} க்கான உங்கள் முந்தைய தனிப்பயன் கோப்புறைப் பெயர் மீட்டெடுக்கப்பட்டது."
 
-#: src/window.cr:420
+#: src/window.cr:450
 msgid "Folder Name"
 msgstr "கோப்புறைப் பெயர்"
 
-#: src/window.cr:426
+#: src/window.cr:456
 msgid "Target Directory"
 msgstr "இலக்குக் கோப்புறை"
 
-#: src/window.cr:432
+#: src/window.cr:462
 msgid "Action"
 msgstr "செயல்"
 
-#: src/window.cr:440
+#: src/window.cr:470
 msgid "Archive Contents"
 msgstr "காப்பக உள்ளடக்கங்கள்"
 
-#: src/window.cr:441
+#: src/window.cr:471
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{dirs} கோப்புறைகளில் %{files} கோப்புகள்"
 
-#: src/window.cr:445
+#: src/window.cr:475
 msgid "Included .desktop files"
 msgstr "உள்ளடக்கப்பட்ட .desktop கோப்புகள்"
 
-#: src/window.cr:452
+#: src/window.cr:482
 msgid "Detected executables"
 msgstr "கண்டறியப்பட்ட இயங்கக்கூடிய கோப்புகள்"
 
-#: src/window.cr:464
+#: src/window.cr:494
 msgid "… and %{more} more entries"
 msgstr "… மற்றும் மேலும் %{more} பதிவுகள்"
 
-#: src/window.cr:474
+#: src/window.cr:504
 msgid "Back"
 msgstr "பின்செல்"
 
-#: src/window.cr:490
+#: src/window.cr:520
 msgid "Invalid folder name"
 msgstr "தவறான கோப்புறைப் பெயர்"
 
-#: src/window.cr:491
+#: src/window.cr:521
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
 msgstr ""
-"எழுத்துக்கள், எண்கள், இடைக்கோடுகள், அடிக்கோடுகள் அல்லது புள்ளிகளைப் "
-"பயன்படுத்தவும் (புள்ளியுடன் தொடங்கக் கூடாது)."
+"எழுத்துக்கள், எண்கள், இடைக்கோடுகள், அடிக்கோடுகள் அல்லது புள்ளிகளைப் பயன்படுத்தவும் "
+"(புள்ளியுடன் தொடங்கக் கூடாது)."
 
-#: src/window.cr:502
+#: src/window.cr:532
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
-msgstr "தற்போதைய நிறுவலை மேலெழுது (முந்தைய பதிப்பு %{bak} இல் காப்புப்பிரதி எடுக்கப்படும்)"
+msgstr ""
+"தற்போதைய நிறுவலை மேலெழுது (முந்தைய பதிப்பு %{bak} இல் காப்புப்பிரதி எடுக்கப்படும்)"
 
-#: src/window.cr:503
+#: src/window.cr:533
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} ஏற்கனவே உள்ளது — %{bak} க்கு நகர்த்தப்படும்"
 
-#: src/window.cr:505
+#: src/window.cr:535
 msgid "Overwrite"
 msgstr "மேலெழுது"
 
-#: src/window.cr:507
+#: src/window.cr:537
 msgid "Fresh installation into %{path}"
 msgstr "%{path} இல் புதிய நிறுவல்"
 
-#: src/window.cr:542
+#: src/window.cr:572
 msgid "Installing %{name}…"
 msgstr "%{name} நிறுவப்படுகிறது…"
 
-#: src/window.cr:543
+#: src/window.cr:573
 msgid "Extracting archive safely and preparing target directory."
 msgstr "காப்பகம் பாதுகாப்பாகப் பிரித்தெடுக்கப்பட்டு இலக்குக் கோப்புறை தயாராகிறது."
 
-#: src/window.cr:557
+#: src/window.cr:587
 msgid "Installing"
 msgstr "நிறுவப்படுகிறது"
 
-#: src/window.cr:589
+#: src/window.cr:619
 msgid "Installation failed."
 msgstr "நிறுவல் தோல்வியடைந்தது."
 
-#: src/window.cr:591
+#: src/window.cr:621
 msgid "Installation Cancelled"
 msgstr "நிறுவல் ரத்து செய்யப்பட்டது"
 
-#: src/window.cr:591
+#: src/window.cr:621
 msgid "Installation Failed"
 msgstr "நிறுவல் தோல்வியடைந்தது"
 
-#: src/window.cr:593
+#: src/window.cr:623
 msgid "Back to Archive Details"
 msgstr "காப்பக விவரங்களுக்குத் திரும்பு"
 
-#: src/window.cr:609
+#: src/window.cr:639
 msgid "Updated %{name}"
 msgstr "%{name} புதுப்பிக்கப்பட்டது"
 
-#: src/window.cr:609
+#: src/window.cr:639
 msgid "Installed %{name}"
 msgstr "%{name} நிறுவப்பட்டது"
 
-#: src/window.cr:611
+#: src/window.cr:641
 msgid "Installed to %{path}"
 msgstr "%{path} இல் நிறுவப்பட்டது"
 
-#: src/window.cr:613
+#: src/window.cr:643
 msgid "Previous version backed up to %{bak}"
 msgstr "முந்தைய பதிப்பு %{bak} இல் காப்புப்பிரதி எடுக்கப்பட்டது"
 
-#: src/window.cr:616
+#: src/window.cr:646
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
-msgstr "7 நாட்களுக்கு மேல் பழமையான %{count} காலாவதியான காப்புப்பிரதி(கள்) சுத்தம் செய்யப்பட்டன."
+msgstr ""
+"7 நாட்களுக்கு மேல் பழமையான %{count} காலாவதியான காப்புப்பிரதி(கள்) சுத்தம் செய்யப்பட்டன."
 
-#: src/window.cr:623
+#: src/window.cr:653
 msgid "Open Folder"
 msgstr "கோப்புறையைத் திற"
 
-#: src/window.cr:628
+#: src/window.cr:658
 msgid "Launcher & Symlinks"
 msgstr "தொடக்கி மற்றும் குறியீட்டு இணைப்புகள்"
 
-#: src/window.cr:637
+#: src/window.cr:667
 msgid "Install Another"
 msgstr "மற்றொன்றை நிறுவு"
 
-#: src/window.cr:670
+#: src/window.cr:700
 msgid "Clean Up"
 msgstr "சுத்தம் செய்"
 
-#: src/window.cr:683
+#: src/window.cr:713
 msgid "Search installed programs by name, folder, or version…"
 msgstr "நிறுவப்பட்ட நிரல்களைப் பெயர், கோப்புறை அல்லது பதிப்பு மூலம் தேடு…"
 
-#: src/window.cr:718
+#: src/window.cr:717 src/window.cr:776
+msgid "Add Existing…"
+msgstr "ஏற்கனவே உள்ளதைச் சேர்…"
+
+#: src/window.cr:719
+msgid "Add an already installed program from disk"
+msgstr "வட்டிலிருந்து ஏற்கனவே நிறுவப்பட்ட நிரலைச் சேர்"
+
+#: src/window.cr:754
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
 msgstr ""
-"%{count} காப்புப்பிரதி(கள்) 7 நாட்களுக்கு மேல் பழமையானவை; வட்டு இடத்தைக் "
-"காலி செய்ய இவற்றை நீக்கலாம்."
+"%{count} காப்புப்பிரதி(கள்) 7 நாட்களுக்கு மேல் பழமையானவை; வட்டு இடத்தைக் காலி செய்ய "
+"இவற்றை நீக்கலாம்."
 
-#: src/window.cr:728
+#: src/window.cr:764
 msgid "No Installed Programs Yet"
 msgstr "நிறுவப்பட்ட நிரல்கள் எதுவும் இல்லை"
 
-#: src/window.cr:729
+#: src/window.cr:765
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -279,122 +288,139 @@ msgstr ""
 "Archive Installer மூலம் நீங்கள் நிறுவும் நிரல்கள் அவற்றின் வரலாறு மற்றும் "
 "காப்புப்பிரதிகளுடன் இங்கே தோன்றும்."
 
-#: src/window.cr:730
+#: src/window.cr:770
 msgid "Install an Archive"
 msgstr "ஒரு காப்பகத்தை நிறுவு"
 
-#: src/window.cr:761
+#: src/window.cr:808
 msgid "No Matching Programs"
 msgstr "பொருந்தும் நிரல்கள் இல்லை"
 
-#: src/window.cr:762
+#: src/window.cr:809
 msgid "No installed programs match “%{query}”."
 msgstr "“%{query}” உடன் பொருந்தும் நிறுவப்பட்ட நிரல்கள் எதுவும் இல்லை."
 
-#: src/window.cr:763
+#: src/window.cr:810
 msgid "Clear Search"
 msgstr "தேடலை அழி"
 
-#: src/window.cr:773
+#: src/window.cr:820
 msgid "Installed Programs"
 msgstr "நிறுவப்பட்ட நிரல்கள்"
 
-#: src/window.cr:774
+#: src/window.cr:821
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
 msgstr ""
-"ஒரு நிரலின் வரலாற்றைப் பார்க்க, காப்புப்பிரதிகளை நிர்வகிக்க அல்லது தொடக்கிகள் "
-"மற்றும் குறியீட்டு இணைப்புகளை அமைக்க அதைக் கிளிக் செய்யவும்."
+"ஒரு நிரலின் வரலாற்றைப் பார்க்க, காப்புப்பிரதிகளை நிர்வகிக்க அல்லது தொடக்கிகள் மற்றும் "
+"குறியீட்டு இணைப்புகளை அமைக்க அதைக் கிளிக் செய்யவும்."
 
-#: src/window.cr:798
+#: src/window.cr:845
 msgid "Missing"
 msgstr "காணவில்லை"
 
-#: src/window.cr:801
+#: src/window.cr:848
 msgid "%{count} backup(s)"
 msgstr "%{count} காப்புப்பிரதி(கள்)"
 
-#: src/window.cr:843
+#: src/window.cr:890
 msgid "Overview"
 msgstr "மேலோட்டம்"
 
-#: src/window.cr:846
+#: src/window.cr:893
 msgid "Installation Folder"
 msgstr "நிறுவல் கோப்புறை"
 
-#: src/window.cr:847
+#: src/window.cr:894
 msgid "%{path} (removed externally)"
 msgstr "%{path} (வெளியிலிருந்து நீக்கப்பட்டது)"
 
-#: src/window.cr:851
+#: src/window.cr:898
 msgid "Open folder"
 msgstr "கோப்புறையைத் திற"
 
-#: src/window.cr:861
+#: src/window.cr:908
 msgid "Current Version"
 msgstr "தற்போதைய பதிப்பு"
 
-#: src/window.cr:867
+#: src/window.cr:914
 msgid "Last Installed Archive"
 msgstr "கடைசியாக நிறுவப்பட்ட காப்பகம்"
 
-#: src/window.cr:872
+#: src/window.cr:915
+msgid "Added manually"
+msgstr "கைமுறையாகச் சேர்க்கப்பட்டது"
+
+#: src/window.cr:919
 msgid "Installed / Updated"
 msgstr "நிறுவப்பட்டது / புதுப்பிக்கப்பட்டது"
 
-#: src/window.cr:877 src/post_install_dialog.cr:120
+#: src/window.cr:924 src/post_install_dialog.cr:120
 msgid "Application Launcher"
 msgstr "பயன்பாட்டுத் தொடக்கி"
 
-#: src/window.cr:879
+#: src/window.cr:926
 msgid "Not configured"
 msgstr "அமைக்கப்படவில்லை"
 
-#: src/window.cr:883
+#: src/window.cr:930
 msgid "CLI Symlinks"
 msgstr "CLI குறியீட்டு இணைப்புகள்"
 
-#: src/window.cr:884
+#: src/window.cr:931
 msgid "None"
 msgstr "ஏதுமில்லை"
 
-#: src/window.cr:891
+#: src/window.cr:938
 msgid "Actions"
 msgstr "செயல்கள்"
 
-#: src/window.cr:896
+#: src/window.cr:943
 msgid "Configure Launcher & Symlinks"
 msgstr "தொடக்கி மற்றும் குறியீட்டு இணைப்புகளை அமை"
 
-#: src/window.cr:897
+#: src/window.cr:944
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
-msgstr "திரைப்பலகை குறுக்குவழியைத் திருத்தவும் அல்லது கட்டளை-வரி குறியீட்டு இணைப்புகளை நிலைமாற்றவும்."
+msgstr ""
+"திரைப்பலகை குறுக்குவழியைத் திருத்தவும் அல்லது கட்டளை-வரி குறியீட்டு இணைப்புகளை "
+"நிலைமாற்றவும்."
 
-#: src/window.cr:907
+#: src/window.cr:957
 msgid "Uninstall %{name}"
 msgstr "%{name} ஐ நீக்கு"
 
-#: src/window.cr:908
+#: src/window.cr:958
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
-msgstr "நிறுவல் கோப்புறை, காப்புப்பிரதிகள், திரைப்பலகைத் தொடக்கி மற்றும் குறியீட்டு இணைப்புகளை அகற்று."
+msgstr ""
+"நிறுவல் கோப்புறை, காப்புப்பிரதிகள், திரைப்பலகைத் தொடக்கி மற்றும் குறியீட்டு இணைப்புகளை "
+"அகற்று."
 
-#: src/window.cr:919 src/window.cr:1007
+#: src/window.cr:961
+msgid "Remove %{name} from List"
+msgstr "பட்டியலிலிருந்து %{name} ஐ அகற்று"
+
+#: src/window.cr:962
+msgid ""
+"Remove from Archive Installer and clean up managed launcher and symlinks "
+"without deleting %{path}."
+msgstr "%{path} ஐ நீக்காமல் Archive Installer இலிருந்து அகற்றி, நிர்வகிக்கப்பட்ட தொடக்கி மற்றும் குறியீட்டு இணைப்புகளைச் சுத்தம் செய்."
+
+#: src/window.cr:975 src/window.cr:1064
 msgid "Backups"
 msgstr "காப்புப்பிரதிகள்"
 
-#: src/window.cr:920
+#: src/window.cr:976
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr ""
-"7 நாட்களுக்கு மேல் பழமையான காப்புப்பிரதிகள் நிறுவல்களின்போது தானாகச் சுத்தம் "
-"செய்யப்படும்."
+"7 நாட்களுக்கு மேல் பழமையான காப்புப்பிரதிகள் நிறுவல்களின்போது தானாகச் சுத்தம் செய்யப்படும்."
 
-#: src/window.cr:924
+#: src/window.cr:980
 msgid "No backups stored"
 msgstr "காப்புப்பிரதிகள் எதுவும் சேமிக்கப்படவில்லை"
 
-#: src/window.cr:925
+#: src/window.cr:981
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -402,78 +428,77 @@ msgstr ""
 "அடுத்த முறை இந்த நிரல் மேலெழுதப்படும்போது தேதியிடப்பட்ட காப்புப்பிரதி தானாக "
 "உருவாக்கப்படும்."
 
-#: src/window.cr:931
+#: src/window.cr:987
 msgid "Older than 7 days"
 msgstr "7 நாட்களுக்கு மேல் பழமையானது"
 
-#: src/window.cr:931
+#: src/window.cr:987
 msgid "Created %{date}"
 msgstr "%{date} அன்று உருவாக்கப்பட்டது"
 
-#: src/window.cr:936
+#: src/window.cr:992
 msgid "Restore this backup (Rollback)"
 msgstr "இந்தக் காப்புப்பிரதியை மீட்டெடு (பழைய நிலைக்குத் திரும்பு)"
 
-#: src/window.cr:943
+#: src/window.cr:999
 msgid "Delete backup"
 msgstr "காப்புப்பிரதியை நீக்கு"
 
-#: src/window.cr:956
+#: src/window.cr:1013
 msgid "Program History"
 msgstr "நிரல் வரலாறு"
 
-#: src/window.cr:959
+#: src/window.cr:1016
 msgid "No history entries"
 msgstr "வரலாற்றுப் பதிவுகள் இல்லை"
 
-#: src/window.cr:997
+#: src/window.cr:1054
 msgid "Filter log by program, archive, or path…"
 msgstr "நிரல், காப்பகம் அல்லது பாதை மூலம் பதிவை வடிகட்டு…"
 
-#: src/window.cr:1002
+#: src/window.cr:1059
 msgid "All Events"
 msgstr "அனைத்து நிகழ்வுகளும்"
 
-#: src/window.cr:1004 src/window.cr:1225
+#: src/window.cr:1061 src/window.cr:1455
 msgid "Overwritten"
 msgstr "மேலெழுதப்பட்டது"
 
-#: src/window.cr:1005 src/window.cr:1226
+#: src/window.cr:1062 src/window.cr:1456
 msgid "Rolled Back"
 msgstr "பழைய நிலைக்கு மீட்கப்பட்டது"
 
-#: src/window.cr:1006 src/window.cr:1227
+#: src/window.cr:1063 src/window.cr:1457
 msgid "Uninstalled"
 msgstr "நீக்கப்பட்டது"
 
-#: src/window.cr:1008
+#: src/window.cr:1065
 msgid "Integration"
 msgstr "ஒருங்கிணைப்பு"
 
-#: src/window.cr:1058
+#: src/window.cr:1116
 msgid "No Log Entries"
 msgstr "பதிவுகள் எதுவும் இல்லை"
 
-#: src/window.cr:1059
+#: src/window.cr:1117
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
-"அனைத்து நிறுவல்கள், புதுப்பிப்புகள், மீட்டெடுப்புகள் மற்றும் நீக்கங்கள் இங்கே "
-"பதிவு செய்யப்படும்."
+"அனைத்து நிறுவல்கள், புதுப்பிப்புகள், மீட்டெடுப்புகள் மற்றும் நீக்கங்கள் இங்கே பதிவு செய்யப்படும்."
 
-#: src/window.cr:1059
+#: src/window.cr:1117
 msgid "No log entries match your filter."
 msgstr "உங்கள் வடிகட்டியுடன் பொருந்தும் பதிவுகள் எதுவும் இல்லை."
 
-#: src/window.cr:1065
+#: src/window.cr:1123
 msgid "Activity Log"
 msgstr "செயல்பாட்டுப் பதிவு"
 
-#: src/window.cr:1076
+#: src/window.cr:1134
 msgid "Restore Backup?"
 msgstr "காப்புப்பிரதியை மீட்டெடுக்கவா?"
 
-#: src/window.cr:1077
+#: src/window.cr:1135
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -481,52 +506,52 @@ msgstr ""
 "%{bak} ஐ %{target} க்கு மீட்டெடுக்கவா? தற்போதைய பதிப்பு புதிய காப்புப்பிரதியாக "
 "வைத்திருக்கப்படும்."
 
-#: src/window.cr:1079 src/window.cr:1135
+#: src/window.cr:1137 src/window.cr:1193 src/window.cr:1220 src/window.cr:1258
 msgid "Cancel"
 msgstr "ரத்து செய்"
 
-#: src/window.cr:1080
+#: src/window.cr:1138
 msgid "Restore Backup"
 msgstr "காப்புப்பிரதியை மீட்டெடு"
 
-#: src/window.cr:1089
+#: src/window.cr:1147
 msgid "Restored backup %{bak} for %{name}."
 msgstr "%{name} க்கான %{bak} காப்புப்பிரதி மீட்டெடுக்கப்பட்டது."
 
-#: src/window.cr:1091 src/window.cr:1105 src/window.cr:1124 src/window.cr:1149
-#: src/post_install_dialog.cr:689
+#: src/window.cr:1149 src/window.cr:1163 src/window.cr:1182 src/window.cr:1207
+#: src/window.cr:1234 src/post_install_dialog.cr:689
 msgid "Authorization was cancelled."
 msgstr "அங்கீகாரம் ரத்து செய்யப்பட்டது."
 
-#: src/window.cr:1091 src/window.cr:1093
+#: src/window.cr:1149 src/window.cr:1151
 msgid "Rollback failed."
 msgstr "பழைய நிலைக்குத் திரும்புதல் தோல்வியடைந்தது."
 
-#: src/window.cr:1103
+#: src/window.cr:1161
 msgid "Deleted backup %{bak}."
 msgstr "%{bak} காப்புப்பிரதி நீக்கப்பட்டது."
 
-#: src/window.cr:1105 src/window.cr:1107
+#: src/window.cr:1163 src/window.cr:1165
 msgid "Could not delete backup."
 msgstr "காப்புப்பிரதியை நீக்க முடியவில்லை."
 
-#: src/window.cr:1115
+#: src/window.cr:1173
 msgid "No backups older than 7 days found."
 msgstr "7 நாட்களுக்கு மேல் பழமையான காப்புப்பிரதிகள் எதுவும் கிடைக்கவில்லை."
 
-#: src/window.cr:1122
+#: src/window.cr:1180
 msgid "Removed %{count} expired backup(s)."
 msgstr "%{count} காலாவதியான காப்புப்பிரதி(கள்) அகற்றப்பட்டன."
 
-#: src/window.cr:1124 src/window.cr:1126
+#: src/window.cr:1182 src/window.cr:1184
 msgid "Cleanup failed."
 msgstr "சுத்தம் செய்தல் தோல்வியடைந்தது."
 
-#: src/window.cr:1132
+#: src/window.cr:1190
 msgid "Uninstall %{name}?"
 msgstr "%{name} ஐ நீக்கவா?"
 
-#: src/window.cr:1133
+#: src/window.cr:1191
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -534,51 +559,141 @@ msgstr ""
 "இது %{path}, தொடர்புடைய அனைத்து காப்புப்பிரதிகள், திரைப்பலகைத் தொடக்கி மற்றும் "
 "நிர்வகிக்கப்பட்ட குறியீட்டு இணைப்புகளை அகற்றும்."
 
-#: src/window.cr:1136
+#: src/window.cr:1194
 msgid "Uninstall"
 msgstr "நீக்கு"
 
-#: src/window.cr:1147
+#: src/window.cr:1205
 msgid "Uninstalled %{name}."
 msgstr "%{name} நீக்கப்பட்டது."
 
-#: src/window.cr:1149 src/window.cr:1151
+#: src/window.cr:1207 src/window.cr:1209
 msgid "Uninstall failed."
 msgstr "நீக்குதல் தோல்வியடைந்தது."
 
-#: src/window.cr:1159
+#: src/window.cr:1217
+msgid "Remove %{name} from List?"
+msgstr "பட்டியலிலிருந்து %{name} ஐ அகற்றவா?"
+
+#: src/window.cr:1218
+msgid ""
+"This removes %{name} from Archive Installer and cleans up any managed "
+"launcher and symlinks. Files inside %{path} will not be deleted."
+msgstr "இது Archive Installer இலிருந்து %{name} ஐ அகற்றி, நிர்வகிக்கப்பட்ட தொடக்கி மற்றும் குறியீட்டு இணைப்புகளைச் சுத்தம் செய்யும். %{path} இல் உள்ள கோப்புகள் நீக்கப்படாது."
+
+#: src/window.cr:1221
+msgid "Remove"
+msgstr "அகற்று"
+
+#: src/window.cr:1232
+msgid "Removed %{name} from Installed Programs."
+msgstr "நிறுவப்பட்ட நிரல்களிலிருந்து %{name} அகற்றப்பட்டது."
+
+#: src/window.cr:1234 src/window.cr:1236
+msgid "Could not remove program."
+msgstr "நிரலை அகற்ற முடியவில்லை."
+
+#: src/window.cr:1248
+msgid "Add Existing Program"
+msgstr "ஏற்கனவே உள்ள நிரலைச் சேர்"
+
+#: src/window.cr:1262
+msgid "Browse Folder…"
+msgstr "கோப்புறையை உலாவு…"
+
+#: src/window.cr:1284
+msgid "Found in %{root}"
+msgstr "%{root} இல் கண்டறியப்பட்டது"
+
+#: src/window.cr:1285
+msgid ""
+"Select a previously installed program to add it to Archive Installer, link "
+"executables, or create a desktop launcher."
+msgstr "Archive Installer இல் சேர்க்க, இயங்கக்கூடிய கோப்புகளை இணைக்க அல்லது திரைப்பலகைத் தொடக்கியை உருவாக்க முன்பு நிறுவப்பட்ட நிரலைத் தேர்ந்தெடுக்கவும்."
+
+#: src/window.cr:1289
+msgid "No unmanaged folders found in %{root}"
+msgstr "%{root} இல் நிர்வகிக்கப்படாத கோப்புறைகள் எதுவும் இல்லை"
+
+#: src/window.cr:1290
+msgid "Use Browse Folder to add a program from another directory."
+msgstr "மற்றொரு அடைவிலிருந்து நிரலைச் சேர்க்க «கோப்புறையை உலாவு» என்பதைப் பயன்படுத்தவும்."
+
+#: src/window.cr:1305
+msgid "%{count} executable(s)"
+msgstr "%{count} இயங்கக்கூடிய கோப்பு(கள்)"
+
+#: src/window.cr:1308
+msgid "Launcher found"
+msgstr "தொடக்கி கண்டறியப்பட்டது"
+
+#: src/window.cr:1320
+msgid "Add"
+msgstr "சேர்"
+
+#: src/window.cr:1334
+msgid "Other Location"
+msgstr "பிற இடம்"
+
+#: src/window.cr:1338
+msgid "Choose Another Folder…"
+msgstr "வேறொரு கோப்புறையைத் தேர்ந்தெடு…"
+
+#: src/window.cr:1339
+msgid ""
+"Pick any existing program directory to track, link CLI binaries, or create a "
+"desktop launcher."
+msgstr "கண்காணிக்க, CLI இருமக் கோப்புகளை இணைக்க அல்லது திரைப்பலகைத் தொடக்கியை உருவாக்க ஏற்கனவே உள்ள எந்தவொரு நிரல் அடைவையும் தேர்ந்தெடுக்கவும்."
+
+#: src/window.cr:1356
+msgid "Choose Installed Program Folder"
+msgstr "நிறுவப்பட்ட நிரல் கோப்புறையைத் தேர்ந்தெடு"
+
+#: src/window.cr:1378
+msgid "Added %{name} to Installed Programs."
+msgstr "நிறுவப்பட்ட நிரல்களில் %{name} சேர்க்கப்பட்டது."
+
+#: src/window.cr:1381 src/window.cr:1383
+msgid "Could not add folder."
+msgstr "கோப்புறையைச் சேர்க்க முடியவில்லை."
+
+#: src/window.cr:1388
 msgid "Choose Archive to Install"
 msgstr "நிறுவ வேண்டிய காப்பகத்தைத் தேர்ந்தெடு"
 
-#: src/window.cr:1161
+#: src/window.cr:1390
 msgid "Tar archives"
 msgstr "Tar காப்பகங்கள்"
 
-#: src/window.cr:1189
+#: src/window.cr:1418
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr "/opt இல் Linux tar காப்பகங்களை நேர்த்தியாக நிறுவி, புதுப்பித்து, நிர்வகிக்கவும்."
 
-#: src/window.cr:1212
+#: src/window.cr:1441
 msgid "Backup: %{name}"
 msgstr "காப்புப்பிரதி: %{name}"
 
-#: src/window.cr:1228
+#: src/window.cr:1454
+msgid "Added Existing"
+msgstr "ஏற்கனவே உள்ளது சேர்க்கப்பட்டது"
+
+#: src/window.cr:1458
 msgid "Backup Deleted"
 msgstr "காப்புப்பிரதி நீக்கப்பட்டது"
 
-#: src/window.cr:1229
+#: src/window.cr:1459
 msgid "Expired Backups Cleaned"
 msgstr "காலாவதியான காப்புப்பிரதிகள் சுத்தம் செய்யப்பட்டன"
 
-#: src/window.cr:1230
+#: src/window.cr:1460
 msgid "Launcher Updated"
 msgstr "தொடக்கி புதுப்பிக்கப்பட்டது"
 
-#: src/window.cr:1231
+#: src/window.cr:1461
 msgid "Symlinks Updated"
 msgstr "குறியீட்டு இணைப்புகள் புதுப்பிக்கப்பட்டன"
 
-#: src/window.cr:1288
+#: src/window.cr:1519
 msgid "Could not open folder %{path}."
 msgstr "%{path} கோப்புறையைத் திறக்க முடியவில்லை."
 
@@ -605,9 +720,7 @@ msgstr "தற்போதைய பயன்பாட்டுத் தொட�
 #: src/post_install_dialog.cr:127
 msgid ""
 "An existing launcher was found and will be kept unchanged unless enabled."
-msgstr ""
-"ஏற்கனவே உள்ள தொடக்கி கண்டறியப்பட்டது; இதை இயக்காத வரை அது மாற்றப்படாமல் "
-"இருக்கும்."
+msgstr "ஏற்கனவே உள்ள தொடக்கி கண்டறியப்பட்டது; இதை இயக்காத வரை அது மாற்றப்படாமல் இருக்கும்."
 
 #: src/post_install_dialog.cr:130
 msgid "Install application launcher"
@@ -686,8 +799,8 @@ msgid ""
 "Choose a detected icon below, browse, or drag & drop an image onto the "
 "preview."
 msgstr ""
-"கீழே கண்டறியப்பட்ட சின்னத்தைத் தேர்ந்தெடுக்கவும், உலாவவும், அல்லது "
-"முன்னோட்டத்தில் ஒரு படத்தை இழுத்துப் போடவும்."
+"கீழே கண்டறியப்பட்ட சின்னத்தைத் தேர்ந்தெடுக்கவும், உலாவவும், அல்லது முன்னோட்டத்தில் ஒரு படத்தை "
+"இழுத்துப் போடவும்."
 
 #: src/post_install_dialog.cr:409
 msgid "Browse…"
@@ -703,7 +816,9 @@ msgstr "கட்டளை-வரி குறியீட்டு இணைப
 
 #: src/post_install_dialog.cr:461
 msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
-msgstr "முதன்மைக் கோப்புறை அல்லது bin/ இல் உள்ள இயங்கக்கூடிய கோப்புகளுக்கு %{dir} இல் குறியீட்டு இணைப்புகளை உருவாக்கு."
+msgstr ""
+"முதன்மைக் கோப்புறை அல்லது bin/ இல் உள்ள இயங்கக்கூடிய கோப்புகளுக்கு %{dir} இல் குறியீட்டு "
+"இணைப்புகளை உருவாக்கு."
 
 #: src/post_install_dialog.cr:465
 msgid "No executables detected"
@@ -713,8 +828,7 @@ msgstr "இயங்கக்கூடிய கோப்புகள் எத�
 msgid ""
 "No executable files were found directly in the install directory or bin/."
 msgstr ""
-"நிறுவல் கோப்புறை அல்லது bin/ இல் நேரடியாக இயங்கக்கூடிய கோப்புகள் எதுவும் "
-"காணப்படவில்லை."
+"நிறுவல் கோப்புறை அல்லது bin/ இல் நேரடியாக இயங்கக்கூடிய கோப்புகள் எதுவும் காணப்படவில்லை."
 
 #: src/post_install_dialog.cr:476
 msgid "Select all executables"

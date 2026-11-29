@@ -5,8 +5,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/issues\n"
-"POT-Creation-Date: 2026-11-27 16:21+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
+"issues\n"
+"POT-Creation-Date: 2026-11-28 22:52+0100\n"
 "PO-Revision-Date: 2026-11-27 17:00+0100\n"
 "Last-Translator: Archive Installer Localization Team\n"
 "Language-Team: Icelandic <is@li.org>\n"
@@ -44,25 +45,25 @@ msgstr "Um Archive Installer"
 msgid "Close"
 msgstr "Loka"
 
-#: src/window.cr:232 src/window.cr:347 src/window.cr:478 src/window.cr:494
-#: src/window.cr:509
+#: src/window.cr:236 src/window.cr:377 src/window.cr:508 src/window.cr:524
+#: src/window.cr:539
 msgid "Install"
 msgstr "Setja upp"
 
-#: src/window.cr:239 src/window.cr:707 src/window.cr:804 src/window.cr:1003
-#: src/window.cr:1224
+#: src/window.cr:243 src/window.cr:743 src/window.cr:851 src/window.cr:1060
+#: src/window.cr:1453
 msgid "Installed"
 msgstr "Uppsett"
 
-#: src/window.cr:242
+#: src/window.cr:246
 msgid "Log"
 msgstr "Atvikaskrá"
 
-#: src/window.cr:281
+#: src/window.cr:304
 msgid "Drop a Linux archive here"
 msgstr "Slepptu Linux-safnskrá hér"
 
-#: src/window.cr:287
+#: src/window.cr:310
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
@@ -70,11 +71,11 @@ msgstr ""
 "Smelltu hvar sem er á þetta svæði til að velja skrá, eða hægrismelltu á "
 "safnskrá og veldu Opna með Archive Installer."
 
-#: src/window.cr:298
+#: src/window.cr:321
 msgid "Choose Archive…"
 msgstr "Velja safnskrá…"
 
-#: src/window.cr:337
+#: src/window.cr:364
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
@@ -82,90 +83,90 @@ msgstr ""
 "Safnskrár eru afþjappaðar á öruggan hátt í %{root} með sjálfvirkum "
 "tímastimpluðum öryggisafritum við yfirskrifun."
 
-#: src/window.cr:376
+#: src/window.cr:406
 msgid "Archive Information"
 msgstr "Upplýsingar um safnskrá"
 
-#: src/window.cr:379
+#: src/window.cr:409
 msgid "Archive"
 msgstr "Safnskrá"
 
-#: src/window.cr:385
+#: src/window.cr:415
 msgid "Format & Size"
 msgstr "Snið og stærð"
 
-#: src/window.cr:388
+#: src/window.cr:418
 msgid "%{free} free"
 msgstr "%{free} laust"
 
-#: src/window.cr:395
+#: src/window.cr:425
 msgid "Detected Version"
 msgstr "Greind útgáfa"
 
-#: src/window.cr:401
+#: src/window.cr:431
 msgid "Archive Structure"
 msgstr "Uppbygging safnskrár"
 
-#: src/window.cr:403
+#: src/window.cr:433
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
 msgstr ""
 "Ein efsta mappa (%{dir}) — innihald verður afþjappað hreint í markmöppu"
 
-#: src/window.cr:405
+#: src/window.cr:435
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "Flöt safnskrá (%{count} skrár) — markmappa verður búin til"
 
-#: src/window.cr:413
+#: src/window.cr:443
 msgid "Installation Target"
 msgstr "Uppsetningarstaður"
 
-#: src/window.cr:415
+#: src/window.cr:445
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "Endurheimti áður sérsniðið möppuheiti fyrir %{norm}."
 
-#: src/window.cr:420
+#: src/window.cr:450
 msgid "Folder Name"
 msgstr "Möppuheiti"
 
-#: src/window.cr:426
+#: src/window.cr:456
 msgid "Target Directory"
 msgstr "Markmappa"
 
-#: src/window.cr:432
+#: src/window.cr:462
 msgid "Action"
 msgstr "Aðgerð"
 
-#: src/window.cr:440
+#: src/window.cr:470
 msgid "Archive Contents"
 msgstr "Innihald safnskrár"
 
-#: src/window.cr:441
+#: src/window.cr:471
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{files} skrár í %{dirs} möppum"
 
-#: src/window.cr:445
+#: src/window.cr:475
 msgid "Included .desktop files"
 msgstr "Meðfylgjandi .desktop-skrár"
 
-#: src/window.cr:452
+#: src/window.cr:482
 msgid "Detected executables"
 msgstr "Greindar keyrsluskrár"
 
-#: src/window.cr:464
+#: src/window.cr:494
 msgid "… and %{more} more entries"
 msgstr "… og %{more} færslur til viðbótar"
 
-#: src/window.cr:474
+#: src/window.cr:504
 msgid "Back"
 msgstr "Til baka"
 
-#: src/window.cr:490
+#: src/window.cr:520
 msgid "Invalid folder name"
 msgstr "Ógilt möppuheiti"
 
-#: src/window.cr:491
+#: src/window.cr:521
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
@@ -173,92 +174,99 @@ msgstr ""
 "Notaðu bókstafi, tölustafi, bandstrik, undirstrik eða punkta (má ekki byrja "
 "á punkti)."
 
-#: src/window.cr:502
+#: src/window.cr:532
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
-msgstr ""
-"Skrifa yfir núverandi uppsetningu (fyrri útgáfa afrituð í %{bak})"
+msgstr "Skrifa yfir núverandi uppsetningu (fyrri útgáfa afrituð í %{bak})"
 
-#: src/window.cr:503
+#: src/window.cr:533
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} er þegar til — verður fært í %{bak}"
 
-#: src/window.cr:505
+#: src/window.cr:535
 msgid "Overwrite"
 msgstr "Skrifa yfir"
 
-#: src/window.cr:507
+#: src/window.cr:537
 msgid "Fresh installation into %{path}"
 msgstr "Ný uppsetning í %{path}"
 
-#: src/window.cr:542
+#: src/window.cr:572
 msgid "Installing %{name}…"
 msgstr "Set upp %{name}…"
 
-#: src/window.cr:543
+#: src/window.cr:573
 msgid "Extracting archive safely and preparing target directory."
 msgstr "Afþjappa safnskrá á öruggan hátt og undirbý markmöppu."
 
-#: src/window.cr:557
+#: src/window.cr:587
 msgid "Installing"
 msgstr "Set upp"
 
-#: src/window.cr:589
+#: src/window.cr:619
 msgid "Installation failed."
 msgstr "Uppsetning mistókst."
 
-#: src/window.cr:591
+#: src/window.cr:621
 msgid "Installation Cancelled"
 msgstr "Hætt við uppsetningu"
 
-#: src/window.cr:591
+#: src/window.cr:621
 msgid "Installation Failed"
 msgstr "Uppsetning mistókst"
 
-#: src/window.cr:593
+#: src/window.cr:623
 msgid "Back to Archive Details"
 msgstr "Til baka í upplýsingar um safnskrá"
 
-#: src/window.cr:609
+#: src/window.cr:639
 msgid "Updated %{name}"
 msgstr "Uppfærði %{name}"
 
-#: src/window.cr:609
+#: src/window.cr:639
 msgid "Installed %{name}"
 msgstr "Setti upp %{name}"
 
-#: src/window.cr:611
+#: src/window.cr:641
 msgid "Installed to %{path}"
 msgstr "Sett upp í %{path}"
 
-#: src/window.cr:613
+#: src/window.cr:643
 msgid "Previous version backed up to %{bak}"
 msgstr "Fyrri útgáfa öryggisafrituð í %{bak}"
 
-#: src/window.cr:616
+#: src/window.cr:646
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "Hreinsaði %{count} útrunnin öryggisafrit eldri en 7 daga."
 
-#: src/window.cr:623
+#: src/window.cr:653
 msgid "Open Folder"
 msgstr "Opna möppu"
 
-#: src/window.cr:628
+#: src/window.cr:658
 msgid "Launcher & Symlinks"
 msgstr "Ræsir og táknrænir tenglar"
 
-#: src/window.cr:637
+#: src/window.cr:667
 msgid "Install Another"
 msgstr "Setja upp annað"
 
-#: src/window.cr:670
+#: src/window.cr:700
 msgid "Clean Up"
 msgstr "Hreinsa"
 
-#: src/window.cr:683
+#: src/window.cr:713
 msgid "Search installed programs by name, folder, or version…"
 msgstr "Leita í uppsettum forritum eftir heiti, möppu eða útgáfu…"
 
-#: src/window.cr:718
+#: src/window.cr:717 src/window.cr:776
+msgid "Add Existing…"
+msgstr "Bæta við fyrirliggjandi…"
+
+#: src/window.cr:719
+msgid "Add an already installed program from disk"
+msgstr "Bæta við forriti sem þegar er uppsett á diski"
+
+#: src/window.cr:754
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
@@ -266,11 +274,11 @@ msgstr ""
 "%{count} öryggisafrit eru eldri en 7 daga og má fjarlægja til að losa um "
 "diskpláss."
 
-#: src/window.cr:728
+#: src/window.cr:764
 msgid "No Installed Programs Yet"
 msgstr "Engin uppsett forrit ennþá"
 
-#: src/window.cr:729
+#: src/window.cr:765
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -278,27 +286,27 @@ msgstr ""
 "Forrit sem þú setur upp með Archive Installer birtast hér ásamt ferli og "
 "öryggisafritum."
 
-#: src/window.cr:730
+#: src/window.cr:770
 msgid "Install an Archive"
 msgstr "Setja upp safnskrá"
 
-#: src/window.cr:761
+#: src/window.cr:808
 msgid "No Matching Programs"
 msgstr "Engin samsvarandi forrit"
 
-#: src/window.cr:762
+#: src/window.cr:809
 msgid "No installed programs match “%{query}”."
 msgstr "Engin uppsett forrit samsvara „%{query}“."
 
-#: src/window.cr:763
+#: src/window.cr:810
 msgid "Clear Search"
 msgstr "Hreinsa leit"
 
-#: src/window.cr:773
+#: src/window.cr:820
 msgid "Installed Programs"
 msgstr "Uppsett forrit"
 
-#: src/window.cr:774
+#: src/window.cr:821
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -306,94 +314,107 @@ msgstr ""
 "Smelltu á forrit til að skoða feril þess, stjórna öryggisafritum eða stilla "
 "ræsa og táknræna tengla."
 
-#: src/window.cr:798
+#: src/window.cr:845
 msgid "Missing"
 msgstr "Vantar"
 
-#: src/window.cr:801
+#: src/window.cr:848
 msgid "%{count} backup(s)"
 msgstr "%{count} öryggisafrit"
 
-#: src/window.cr:843
+#: src/window.cr:890
 msgid "Overview"
 msgstr "Yfirlit"
 
-#: src/window.cr:846
+#: src/window.cr:893
 msgid "Installation Folder"
 msgstr "Uppsetningarmappa"
 
-#: src/window.cr:847
+#: src/window.cr:894
 msgid "%{path} (removed externally)"
 msgstr "%{path} (fjarlægt utan forrits)"
 
-#: src/window.cr:851
+#: src/window.cr:898
 msgid "Open folder"
 msgstr "Opna möppu"
 
-#: src/window.cr:861
+#: src/window.cr:908
 msgid "Current Version"
 msgstr "Núverandi útgáfa"
 
-#: src/window.cr:867
+#: src/window.cr:914
 msgid "Last Installed Archive"
 msgstr "Síðast uppsetta safnskrá"
 
-#: src/window.cr:872
+#: src/window.cr:915
+msgid "Added manually"
+msgstr "Bætt við handvirkt"
+
+#: src/window.cr:919
 msgid "Installed / Updated"
 msgstr "Uppsett / uppfært"
 
-#: src/window.cr:877 src/post_install_dialog.cr:120
+#: src/window.cr:924 src/post_install_dialog.cr:120
 msgid "Application Launcher"
 msgstr "Forritsræsir"
 
-#: src/window.cr:879
+#: src/window.cr:926
 msgid "Not configured"
 msgstr "Ekki stillt"
 
-#: src/window.cr:883
+#: src/window.cr:930
 msgid "CLI Symlinks"
 msgstr "CLI-táknrænir tenglar"
 
-#: src/window.cr:884
+#: src/window.cr:931
 msgid "None"
 msgstr "Engir"
 
-#: src/window.cr:891
+#: src/window.cr:938
 msgid "Actions"
 msgstr "Aðgerðir"
 
-#: src/window.cr:896
+#: src/window.cr:943
 msgid "Configure Launcher & Symlinks"
 msgstr "Stilla ræsi og táknræna tengla"
 
-#: src/window.cr:897
+#: src/window.cr:944
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr "Breyttu skjáborðsflýtileið eða kveiktu/slökktu á skipanalínutenglum."
 
-#: src/window.cr:907
+#: src/window.cr:957
 msgid "Uninstall %{name}"
 msgstr "Fjarlægja %{name}"
 
-#: src/window.cr:908
+#: src/window.cr:958
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr ""
 "Fjarlægja uppsetningarmöppu, öryggisafrit, forritsræsi og táknræna tengla."
 
-#: src/window.cr:919 src/window.cr:1007
+#: src/window.cr:961
+msgid "Remove %{name} from List"
+msgstr "Fjarlægja %{name} af lista"
+
+#: src/window.cr:962
+msgid ""
+"Remove from Archive Installer and clean up managed launcher and symlinks "
+"without deleting %{path}."
+msgstr "Fjarlægja úr Archive Installer og hreinsa stýrðan ræsi og táknræna tengla án þess að eyða %{path}."
+
+#: src/window.cr:975 src/window.cr:1064
 msgid "Backups"
 msgstr "Öryggisafrit"
 
-#: src/window.cr:920
+#: src/window.cr:976
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
-msgstr ""
-"Öryggisafrit eldri en 7 daga eru hreinsuð sjálfkrafa við uppsetningar."
+msgstr "Öryggisafrit eldri en 7 daga eru hreinsuð sjálfkrafa við uppsetningar."
 
-#: src/window.cr:924
+#: src/window.cr:980
 msgid "No backups stored"
 msgstr "Engin vistuð öryggisafrit"
 
-#: src/window.cr:925
+#: src/window.cr:981
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -401,78 +422,78 @@ msgstr ""
 "Tímastimplað öryggisafrit verður búið til sjálfkrafa næst þegar skrifað "
 "verður yfir þetta forrit."
 
-#: src/window.cr:931
+#: src/window.cr:987
 msgid "Older than 7 days"
 msgstr "Eldra en 7 daga"
 
-#: src/window.cr:931
+#: src/window.cr:987
 msgid "Created %{date}"
 msgstr "Búið til %{date}"
 
-#: src/window.cr:936
+#: src/window.cr:992
 msgid "Restore this backup (Rollback)"
 msgstr "Endurheimta þetta öryggisafrit (afturköllun)"
 
-#: src/window.cr:943
+#: src/window.cr:999
 msgid "Delete backup"
 msgstr "Eyða öryggisafriti"
 
-#: src/window.cr:956
+#: src/window.cr:1013
 msgid "Program History"
 msgstr "Ferill forrits"
 
-#: src/window.cr:959
+#: src/window.cr:1016
 msgid "No history entries"
 msgstr "Engar ferilfærslur"
 
-#: src/window.cr:997
+#: src/window.cr:1054
 msgid "Filter log by program, archive, or path…"
 msgstr "Sía atvikaskrá eftir forriti, safnskrá eða slóð…"
 
-#: src/window.cr:1002
+#: src/window.cr:1059
 msgid "All Events"
 msgstr "Öll atvik"
 
-#: src/window.cr:1004 src/window.cr:1225
+#: src/window.cr:1061 src/window.cr:1455
 msgid "Overwritten"
 msgstr "Yfirskrifað"
 
-#: src/window.cr:1005 src/window.cr:1226
+#: src/window.cr:1062 src/window.cr:1456
 msgid "Rolled Back"
 msgstr "Afturkallað"
 
-#: src/window.cr:1006 src/window.cr:1227
+#: src/window.cr:1063 src/window.cr:1457
 msgid "Uninstalled"
 msgstr "Fjarlægt"
 
-#: src/window.cr:1008
+#: src/window.cr:1065
 msgid "Integration"
 msgstr "Samþætting"
 
-#: src/window.cr:1058
+#: src/window.cr:1116
 msgid "No Log Entries"
 msgstr "Engar færslur í atvikaskrá"
 
-#: src/window.cr:1059
+#: src/window.cr:1117
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "Allar uppsetningar, uppfærslur, afturkallanir og fjarlægingar verða skráðar "
 "hér."
 
-#: src/window.cr:1059
+#: src/window.cr:1117
 msgid "No log entries match your filter."
 msgstr "Engar færslur í atvikaskrá samsvara síunni þinni."
 
-#: src/window.cr:1065
+#: src/window.cr:1123
 msgid "Activity Log"
 msgstr "Atvikaskrá"
 
-#: src/window.cr:1076
+#: src/window.cr:1134
 msgid "Restore Backup?"
 msgstr "Endurheimta öryggisafrit?"
 
-#: src/window.cr:1077
+#: src/window.cr:1135
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -480,52 +501,52 @@ msgstr ""
 "Endurheimta %{bak} í %{target}? Núverandi útgáfa verður geymd sem nýtt "
 "öryggisafrit."
 
-#: src/window.cr:1079 src/window.cr:1135
+#: src/window.cr:1137 src/window.cr:1193 src/window.cr:1220 src/window.cr:1258
 msgid "Cancel"
 msgstr "Hætta við"
 
-#: src/window.cr:1080
+#: src/window.cr:1138
 msgid "Restore Backup"
 msgstr "Endurheimta öryggisafrit"
 
-#: src/window.cr:1089
+#: src/window.cr:1147
 msgid "Restored backup %{bak} for %{name}."
 msgstr "Endurheimti öryggisafrit %{bak} fyrir %{name}."
 
-#: src/window.cr:1091 src/window.cr:1105 src/window.cr:1124 src/window.cr:1149
-#: src/post_install_dialog.cr:689
+#: src/window.cr:1149 src/window.cr:1163 src/window.cr:1182 src/window.cr:1207
+#: src/window.cr:1234 src/post_install_dialog.cr:689
 msgid "Authorization was cancelled."
 msgstr "Hætt var við auðkenningu."
 
-#: src/window.cr:1091 src/window.cr:1093
+#: src/window.cr:1149 src/window.cr:1151
 msgid "Rollback failed."
 msgstr "Afturköllun mistókst."
 
-#: src/window.cr:1103
+#: src/window.cr:1161
 msgid "Deleted backup %{bak}."
 msgstr "Eyddi öryggisafritinu %{bak}."
 
-#: src/window.cr:1105 src/window.cr:1107
+#: src/window.cr:1163 src/window.cr:1165
 msgid "Could not delete backup."
 msgstr "Ekki tókst að eyða öryggisafriti."
 
-#: src/window.cr:1115
+#: src/window.cr:1173
 msgid "No backups older than 7 days found."
 msgstr "Engin öryggisafrit eldri en 7 daga fundust."
 
-#: src/window.cr:1122
+#: src/window.cr:1180
 msgid "Removed %{count} expired backup(s)."
 msgstr "Fjarlægði %{count} útrunnin öryggisafrit."
 
-#: src/window.cr:1124 src/window.cr:1126
+#: src/window.cr:1182 src/window.cr:1184
 msgid "Cleanup failed."
 msgstr "Hreinsun mistókst."
 
-#: src/window.cr:1132
+#: src/window.cr:1190
 msgid "Uninstall %{name}?"
 msgstr "Fjarlægja %{name}?"
 
-#: src/window.cr:1133
+#: src/window.cr:1191
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -533,51 +554,142 @@ msgstr ""
 "Þetta fjarlægir %{path}, öll tengd öryggisafrit, forritsræsi og stýrða "
 "táknræna tengla."
 
-#: src/window.cr:1136
+#: src/window.cr:1194
 msgid "Uninstall"
 msgstr "Fjarlægja"
 
-#: src/window.cr:1147
+#: src/window.cr:1205
 msgid "Uninstalled %{name}."
 msgstr "Fjarlægði %{name}."
 
-#: src/window.cr:1149 src/window.cr:1151
+#: src/window.cr:1207 src/window.cr:1209
 msgid "Uninstall failed."
 msgstr "Ekki tókst að fjarlægja forritið."
 
-#: src/window.cr:1159
+#: src/window.cr:1217
+msgid "Remove %{name} from List?"
+msgstr "Fjarlægja %{name} af lista?"
+
+#: src/window.cr:1218
+msgid ""
+"This removes %{name} from Archive Installer and cleans up any managed "
+"launcher and symlinks. Files inside %{path} will not be deleted."
+msgstr "Þetta fjarlægir %{name} úr Archive Installer og hreinsar alla stýrða ræsa og táknræna tengla. Skrám í %{path} verður ekki eytt."
+
+#: src/window.cr:1221
+msgid "Remove"
+msgstr "Fjarlægja"
+
+#: src/window.cr:1232
+msgid "Removed %{name} from Installed Programs."
+msgstr "%{name} fjarlægt úr uppsettum forritum."
+
+#: src/window.cr:1234 src/window.cr:1236
+msgid "Could not remove program."
+msgstr "Ekki tókst að fjarlægja forrit."
+
+#: src/window.cr:1248
+msgid "Add Existing Program"
+msgstr "Bæta við fyrirliggjandi forriti"
+
+#: src/window.cr:1262
+msgid "Browse Folder…"
+msgstr "Vafra í möppu…"
+
+#: src/window.cr:1284
+msgid "Found in %{root}"
+msgstr "Fannst í %{root}"
+
+#: src/window.cr:1285
+msgid ""
+"Select a previously installed program to add it to Archive Installer, link "
+"executables, or create a desktop launcher."
+msgstr "Veldu áður uppsett forrit til að bæta því við Archive Installer, tengja keyrsluskrár eða búa til skjáborðsræsi."
+
+#: src/window.cr:1289
+msgid "No unmanaged folders found in %{root}"
+msgstr "Engar óstýrðar möppur fundust í %{root}"
+
+#: src/window.cr:1290
+msgid "Use Browse Folder to add a program from another directory."
+msgstr "Notaðu Vafra í möppu til að bæta við forriti úr annarri möppu."
+
+#: src/window.cr:1305
+msgid "%{count} executable(s)"
+msgstr "%{count} keyrsluskrá(r)"
+
+#: src/window.cr:1308
+msgid "Launcher found"
+msgstr "Ræsir fannst"
+
+#: src/window.cr:1320
+msgid "Add"
+msgstr "Bæta við"
+
+#: src/window.cr:1334
+msgid "Other Location"
+msgstr "Önnur staðsetning"
+
+#: src/window.cr:1338
+msgid "Choose Another Folder…"
+msgstr "Velja aðra möppu…"
+
+#: src/window.cr:1339
+msgid ""
+"Pick any existing program directory to track, link CLI binaries, or create a "
+"desktop launcher."
+msgstr "Veldu hvaða fyrirliggjandi forritamöppu sem er til að fylgjast með, tengja skipanalínuskrár eða búa til skjáborðsræsi."
+
+#: src/window.cr:1356
+msgid "Choose Installed Program Folder"
+msgstr "Veldu möppu uppsetts forrits"
+
+#: src/window.cr:1378
+msgid "Added %{name} to Installed Programs."
+msgstr "%{name} bætt við uppsett forrit."
+
+#: src/window.cr:1381 src/window.cr:1383
+msgid "Could not add folder."
+msgstr "Ekki tókst að bæta við möppu."
+
+#: src/window.cr:1388
 msgid "Choose Archive to Install"
 msgstr "Veldu safnskrá til uppsetningar"
 
-#: src/window.cr:1161
+#: src/window.cr:1390
 msgid "Tar archives"
 msgstr "Tar-safnskrár"
 
-#: src/window.cr:1189
+#: src/window.cr:1418
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
-msgstr "Settu upp, uppfærðu og stjórnaðu Linux tar-safnskrám snyrtilega í /opt."
+msgstr ""
+"Settu upp, uppfærðu og stjórnaðu Linux tar-safnskrám snyrtilega í /opt."
 
-#: src/window.cr:1212
+#: src/window.cr:1441
 msgid "Backup: %{name}"
 msgstr "Öryggisafrit: %{name}"
 
-#: src/window.cr:1228
+#: src/window.cr:1454
+msgid "Added Existing"
+msgstr "Fyrirliggjandi bætt við"
+
+#: src/window.cr:1458
 msgid "Backup Deleted"
 msgstr "Öryggisafriti eytt"
 
-#: src/window.cr:1229
+#: src/window.cr:1459
 msgid "Expired Backups Cleaned"
 msgstr "Útrunnin öryggisafrit hreinsuð"
 
-#: src/window.cr:1230
+#: src/window.cr:1460
 msgid "Launcher Updated"
 msgstr "Ræsir uppfærður"
 
-#: src/window.cr:1231
+#: src/window.cr:1461
 msgid "Symlinks Updated"
 msgstr "Táknrænir tenglar uppfærðir"
 
-#: src/window.cr:1288
+#: src/window.cr:1519
 msgid "Could not open folder %{path}."
 msgstr "Ekki tókst að opna möppuna %{path}."
 
@@ -701,7 +813,8 @@ msgstr "Skipanalínutenglar (symlinks)"
 
 #: src/post_install_dialog.cr:461
 msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
-msgstr "Búa til táknræna tengla í %{dir} fyrir keyrsluskrár í aðalmöppu eða bin/."
+msgstr ""
+"Búa til táknræna tengla í %{dir} fyrir keyrsluskrár í aðalmöppu eða bin/."
 
 #: src/post_install_dialog.cr:465
 msgid "No executables detected"
@@ -710,8 +823,7 @@ msgstr "Engar keyrsluskrár fundust"
 #: src/post_install_dialog.cr:466
 msgid ""
 "No executable files were found directly in the install directory or bin/."
-msgstr ""
-"Engar keyrsluskrár fundust beint í uppsetningarmöppunni eða bin/."
+msgstr "Engar keyrsluskrár fundust beint í uppsetningarmöppunni eða bin/."
 
 #: src/post_install_dialog.cr:476
 msgid "Select all executables"

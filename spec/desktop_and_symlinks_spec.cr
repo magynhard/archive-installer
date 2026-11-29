@@ -120,4 +120,62 @@ describe "DesktopEntryManager and SymlinkManager" do
       symlink_mgr.discover_executables(app_dir).map(&.name).should eq(["antigravity"])
     end
   end
+
+  it "detects manually created .desktop launchers by Exec path without prefix collisions" do
+    SpecHelpers.with_temp_dir do |dir|
+      opt_root = File.join(dir, "opt")
+      app1 = File.join(opt_root, "mytool")
+      app2 = File.join(opt_root, "mytool-pro")
+      apps_dir = File.join(dir, "applications")
+      icons_dir = File.join(dir, "icons")
+      [app1, app2, apps_dir, icons_dir].each { |d| Dir.mkdir_p(d) }
+
+      other_desktop = File.join(apps_dir, "mytool-pro.desktop")
+      File.write(other_desktop, <<-DESKTOP)
+        [Desktop Entry]
+        Type=Application
+        Name=MyTool Pro
+        Exec=#{app2}/mytool-pro %U
+      DESKTOP
+
+      desktop_mgr = ArchiveInstaller::DesktopEntryManager.new(applications_dir: apps_dir, icons_dir: icons_dir)
+      desktop_mgr.find_existing_launcher_for(app1, "mytool").should be_nil
+      desktop_mgr.find_existing_launcher_for(app2, "mytool-pro").should eq(other_desktop)
+    end
+  end
+
+  it "skips unreadable directories without crashing during discovery" do
+    SpecHelpers.with_temp_dir do |dir|
+      opt_root = File.join(dir, "opt")
+      bin_dir = File.join(dir, "bin")
+      data_dir = File.join(dir, "data")
+      containerd_dir = File.join(opt_root, "containerd")
+      containerd_bin = File.join(containerd_dir, "bin")
+      locked_dir = File.join(opt_root, "locked-root-app")
+      [containerd_bin, locked_dir, bin_dir, data_dir].each { |d| Dir.mkdir_p(d) }
+
+      top_exe = File.join(containerd_dir, "top-tool")
+      File.write(top_exe, "#!/bin/sh\n")
+      File.chmod(top_exe, 0o755)
+
+      File.chmod(containerd_bin, 0o000)
+      File.chmod(locked_dir, 0o000)
+      begin
+        runner = ArchiveInstaller::PrivilegedRunner.new(opt_root: opt_root, bin_dir: bin_dir)
+        symlink_mgr = ArchiveInstaller::SymlinkManager.new(runner)
+        # Should skip unreadable bin/ without raising and still find readable top-level executable
+        symlink_mgr.discover_executables(containerd_dir).map(&.name).should eq(["top-tool"])
+        symlink_mgr.discover_executables(locked_dir).should be_empty
+
+        store = ArchiveInstaller::StateStore.new(data_dir)
+        installer = ArchiveInstaller::Installer.new(store, opt_root: opt_root, bin_dir: bin_dir)
+        names = installer.discover_unmanaged_folders.map(&.folder_name)
+        names.should contain("containerd")
+        names.should_not contain("locked-root-app")
+      ensure
+        File.chmod(containerd_bin, 0o755)
+        File.chmod(locked_dir, 0o755)
+      end
+    end
+  end
 end

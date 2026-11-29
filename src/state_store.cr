@@ -111,6 +111,21 @@ module ArchiveInstaller
       @state.apps[folder_name]?
     end
 
+    def app_by_target_path(target_path : String) : InstalledAppRecord?
+      needle = canonical_path(target_path)
+      @state.apps.values.find { |rec| canonical_path(rec.target_path) == needle }
+    end
+
+    def unique_folder_name(base_name : String) : String
+      candidate = base_name
+      suffix = 2
+      while @state.apps.has_key?(candidate)
+        candidate = "#{base_name}-#{suffix}"
+        suffix += 1
+      end
+      candidate
+    end
+
     def apps : Array(InstalledAppRecord)
       @state.apps.values.sort_by { |a| a.display_name.downcase }
     end
@@ -172,6 +187,53 @@ module ArchiveInstaller
         archive_name: archive_name,
         version: version,
         backup_path: backup_path,
+        timestamp: ts
+      )
+
+      save!
+      record
+    end
+
+    def record_existing(
+      folder_name : String,
+      normalized_name : String,
+      display_name : String,
+      target_path : String,
+      version : String? = nil,
+      desktop_file_path : String? = nil,
+      icon_path : String? = nil,
+      symlinks : Array(String) = [] of String,
+      remember_mapping : Bool = false,
+      installed_at : Time = Time.utc,
+      now : Time = Time.utc,
+    ) : InstalledAppRecord
+      ts = now.to_rfc3339
+      record = InstalledAppRecord.new(
+        folder_name: folder_name,
+        normalized_name: normalized_name,
+        display_name: display_name,
+        target_path: target_path,
+        current_version: version,
+        last_archive: "",
+        desktop_file_path: desktop_file_path,
+        icon_path: icon_path,
+        symlinks: symlinks.uniq.sort,
+        installed_at: installed_at.to_rfc3339,
+        updated_at: ts
+      )
+      @state.apps[folder_name] = record
+
+      if remember_mapping && folder_name != normalized_name
+        @state.mappings[normalized_name] = folder_name
+      end
+
+      @state.events << HistoryEvent.new(
+        action: "added",
+        folder_name: folder_name,
+        display_name: record.display_name,
+        target_path: target_path,
+        version: version,
+        details: target_path,
         timestamp: ts
       )
 
@@ -290,6 +352,12 @@ module ArchiveInstaller
       tmp = "#{@state_path}.tmp.#{Process.pid}"
       File.write(tmp, @state.to_pretty_json)
       File.rename(tmp, @state_path)
+    end
+
+    private def canonical_path(path : String) : String
+      File.realpath(path).rstrip('/')
+    rescue
+      File.expand_path(path).rstrip('/')
     end
 
     private def load_state : StateData
