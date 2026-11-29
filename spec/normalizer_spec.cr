@@ -1,16 +1,16 @@
 require "./spec_helper"
 
 describe ArchiveInstaller::Normalizer do
-  it "recognizes all supported tar archive formats" do
+  it "recognizes all supported archive formats" do
     %w(
       app.tar.gz app.tgz app.tar.xz app.txz
-      app.tar.zst app.tzst app.tar.bz2 app.tbz2 app.tbz app.tar
-      APP-1.0.TAR.GZ
+      app.tar.zst app.tzst app.tar.bz2 app.tbz2 app.tbz app.tar app.zip
+      APP-1.0.TAR.GZ APP-1.0.ZIP
     ).each do |name|
       ArchiveInstaller::Normalizer.supported_archive?(name).should be_true
     end
 
-    ArchiveInstaller::Normalizer.supported_archive?("app.zip").should be_false
+    ArchiveInstaller::Normalizer.supported_archive?("app.rar").should be_false
     ArchiveInstaller::Normalizer.supported_archive?("README.md").should be_false
   end
 

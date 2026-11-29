@@ -232,8 +232,10 @@ app.window_factory = -> do
       when 11
         check(descendants(window).select(Gtk::Button).any? { |b| b.name == "detail-remove-from-list-button" }, "detail header offers Remove button")
         check(descendants(window).select(Gtk::Button).any? { |b| b.name == "detail-uninstall-button" }, "detail header offers Uninstall button for /opt app")
+        check(descendants(window).select(Adw::ActionRow).any? { |r| r.name == "detail-disk-usage-row" }, "detail view displays Disk Usage row")
         screenshot(window, "archive-installer-detail")
-        # Return to list, open manual-tool detail, and remove it from list without deleting files
+        # Return to list, simulate a missing .desktop launcher on manual-tool, test Health Check & Repair, then remove from list
+        File.delete(File.join(apps_dir, "archive-installer-manual-tool.desktop"))
         descendants(window).select(Adw::NavigationView).find { |nv| !nv.find_page("installed-list").nil? }.not_nil!.pop_to_tag("installed-list")
         phase = 12
       when 12
@@ -243,27 +245,33 @@ app.window_factory = -> do
           phase = 13
         end
       when 13
-        remove_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "detail-remove-from-list-button" }
-        if remove_btn
-          remove_btn.clicked_signal.emit
+        repair_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "detail-repair-health-button" }
+        if repair_btn
+          check(true, "detail view displays Health Check and Repair button for missing launcher")
+          repair_btn.clicked_signal.emit
           phase = 14
         end
       when 14
-        confirm_btn = descendants(window).select(Gtk::Button).find { |b| b.label == "Remove" }
-        if confirm_btn
-          confirm_btn.clicked_signal.emit
+        check(descendants(window).select(Gtk::Button).none? { |b| b.name == "detail-repair-health-button" }, "Health Check cleared after clicking Repair")
+        remove_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "detail-remove-from-list-button" }
+        if remove_btn
+          remove_btn.clicked_signal.emit
           phase = 15
         end
       when 15
-        manual_desktop = File.join(apps_dir, "archive-installer-manual-tool.desktop")
+        confirm_btn = descendants(window).select(Gtk::Button).find { |b| b.label == "Remove" }
+        if confirm_btn
+          confirm_btn.clicked_signal.emit
+          phase = 16
+        end
+      when 16
         check(store.app("manual-tool").nil?, "removed program untracked from state store")
         check(descendants(window).select(Adw::ActionRow).none? { |r| r.name == "installed-app-manual-tool" }, "removed program no longer appears in Installed list")
         check(Dir.exists?(manual_dir), "removed program files kept on disk")
-        check(File.file?(manual_desktop), "removed program .desktop launcher kept intact")
         check(File.symlink?(File.join(bin_dir, "manual-tool")), "removed program CLI symlink kept intact")
         window.switch_to_tab("log")
-        phase = 16
-      when 16
+        phase = 17
+      when 17
         screenshot(window, "archive-installer-log")
         check(store.all_events.any? { |e| e.action == "added" }, "chronological log captured added existing program")
         check(store.all_events.any? { |e| e.action == "removed" }, "chronological log captured removed-from-list event")

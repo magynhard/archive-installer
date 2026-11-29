@@ -1,6 +1,7 @@
 require "json"
 require "./archive_inspector"
 require "./desktop_entry"
+require "./health_and_usage"
 require "./installer"
 require "./normalizer"
 require "./state_store"
@@ -18,6 +19,7 @@ module ArchiveInstaller
       "add",
       "remove",
       "uninstall",
+      "repair",
       "backups",
       "rollback",
       "cleanup-backups",
@@ -118,6 +120,8 @@ module ArchiveInstaller
         cmd_remove(rest)
       when "uninstall"
         cmd_uninstall(rest)
+      when "repair"
+        cmd_repair(rest)
       when "backups"
         cmd_backups(rest)
       when "rollback"
@@ -199,12 +203,12 @@ module ArchiveInstaller
         @stdout.puts <<-HELP
         Usage: archive-installer install <archive> [options]
 
-        Inspect, validate, and install or update a supported Linux tar archive
-        into /opt. Existing installations are automatically backed up.
+        Inspect, validate, and install or update a supported Linux tar or zip
+        archive into /opt. Existing installations are automatically backed up.
 
         Arguments:
-          <archive>       Path to a supported tar archive (.tar.gz, .tgz, .tar.xz,
-                          .txz, .tar.zst, .tzst, .tar.bz2, .tbz2, .tbz, .tar)
+          <archive>       Path to a supported archive (.tar.gz, .tgz, .tar.xz,
+                          .txz, .tar.zst, .tzst, .tar.bz2, .tbz2, .tbz, .tar, .zip)
 
         Options:
           -n, --name <folder>   Override the normalized target folder name in /opt
@@ -214,6 +218,16 @@ module ArchiveInstaller
           --link <exe>          Create a CLI symlink for a specific executable (repeatable)
           --dry-run             Inspect and validate the archive without installing
           -h, --help            Show this help message
+        HELP
+      when "repair"
+        @stdout.puts <<-HELP
+        Usage: archive-installer repair <name>
+
+        Check an installed program for health issues and automatically repair
+        dangling CLI symlinks and stale missing desktop launcher references.
+
+        Arguments:
+          <name>          Folder name, display name, or install path
         HELP
       when "add"
         @stdout.puts <<-HELP
@@ -294,21 +308,22 @@ module ArchiveInstaller
       when nil
         @stdout.puts <<-HELP
         #{APP_NAME} #{VERSION}
-        Install, update, and manage standalone Linux tar releases in /opt.
+        Install, update, and manage standalone Linux tar and zip releases in /opt.
 
         Usage:
           archive-installer                         Launch the graphical interface
-          archive-installer <archive.tar.*>         Open an archive in the GUI
+          archive-installer <archive>               Open an archive in the GUI
           archive-installer <command> [options]     Run in headless CLI mode
 
         Commands:
-          list, --list, -l            List installed programs
-          info <name>                 Show details for an installed program
-          install <archive> [opts]    Install or update a tar archive into /opt
+          list, --list, -l            List installed programs (with size and health)
+          info <name>                 Show details, disk usage, and health for a program
+          install <archive> [opts]    Install or update a tar or zip archive into /opt
           add <directory> [opts]      Add an existing program folder to the list
           remove <name>               Remove from list without deleting program files
           uninstall <name> [opts]     Uninstall a program and remove its files
-          backups [name]              List stored backups in /opt
+          repair <name>               Repair broken symlinks and stale launcher entries
+          backups [name]              List stored backups and their disk usage in /opt
           rollback <name> [backup]    Restore a backup for a program
           cleanup-backups             Delete backups older than 7 days
           log [opts]                  Show the chronological activity log
@@ -345,8 +360,44 @@ module ArchiveInstaller
       end
 
       apps = store.apps
+      all_backups = installer.list_backups
+      storage = DiskUsage.measure_all(apps, all_backups)
+
       if json_mode
-        @stdout.puts apps.to_pretty_json
+        payload = JSON.build(indent: 2) do |json|
+          json.array do
+            apps.each do |app|
+              health = HealthChecker.check(app, desktop_manager)
+              app_baks = all_backups.select { |b| b.folder_name == app.folder_name }
+              json.object do
+                json.field "folder_name", app.folder_name
+                json.field "display_name", app.display_name
+                json.field "target_path", app.target_path
+                json.field "current_version", app.current_version
+                json.field "last_archive", app.last_archive
+                json.field "desktop_file_path", desktop_manager.existing_desktop_file(app.folder_name, app.desktop_file_path)
+                json.field "symlinks", app.symlinks
+                json.field "size_bytes", storage.app_size(app.folder_name) || 0_u64
+                json.field "backup_bytes", storage.backups_size_for(app_baks)
+                json.field "healthy", health.healthy?
+                json.field "health_issues" do
+                  json.array do
+                    health.issues.each do |issue|
+                      json.object do
+                        json.field "code", issue.kind.code
+                        json.field "target", issue.target
+                        json.field "detail", issue.detail
+                      end
+                    end
+                  end
+                end
+                json.field "installed_at", app.installed_at
+                json.field "updated_at", app.updated_at
+              end
+            end
+          end
+        end
+        @stdout.puts payload
         return 0
       end
 
@@ -356,14 +407,28 @@ module ArchiveInstaller
       end
 
       rows = apps.map do |app|
+        health = HealthChecker.check(app, desktop_manager)
         version = app.current_version ? "v#{app.current_version}" : "-"
+        size_str = ArchiveInspector.format_bytes(storage.app_size(app.folder_name) || 0_u64)
         launcher = desktop_manager.existing_desktop_file(app.folder_name, app.desktop_file_path) ? "yes" : "no"
         links = app.symlinks.size.to_s
-        status = safe_dir_exists?(app.target_path) ? app.target_path : "#{app.target_path} (missing)"
-        [app.folder_name, app.display_name, version, launcher, links, status]
+        health_str = if health.missing_directory?
+                       "missing"
+                     elsif !health.healthy?
+                       "#{health.issues.size} issue(s)"
+                     else
+                       "ok"
+                     end
+        [app.folder_name, app.display_name, version, size_str, health_str, launcher, links, app.target_path]
       end
 
-      print_table(["FOLDER", "NAME", "VERSION", "LAUNCHER", "LINKS", "PATH"], rows)
+      print_table(["FOLDER", "NAME", "VERSION", "SIZE", "HEALTH", "LAUNCHER", "LINKS", "PATH"], rows)
+      summary_line = "Total: #{apps.size} program(s), #{ArchiveInspector.format_bytes(storage.total_apps_bytes)} installed"
+      if storage.total_backups_bytes > 0
+        summary_line += ", #{ArchiveInspector.format_bytes(storage.total_backups_bytes)} in backups"
+      end
+      @stdout.puts ""
+      @stdout.puts summary_line
       0
     end
 
@@ -393,7 +458,12 @@ module ArchiveInstaller
       backups = installer.list_backups(rec.folder_name)
       events = store.events_for(rec.folder_name)
       existing_desktop = desktop_manager.existing_desktop_file(rec.folder_name, rec.desktop_file_path)
-      exists = safe_dir_exists?(rec.target_path)
+      health = HealthChecker.check(rec, desktop_manager)
+      exists = !health.missing_directory?
+      app_size = DiskUsage.directory_size_bytes(rec.target_path)
+      backup_sizes = {} of String => UInt64
+      backups.each { |b| backup_sizes[b.path] = DiskUsage.directory_size_bytes(b.path) }
+      total_backup_size = backup_sizes.values.sum(0_u64)
 
       if json_mode
         payload = JSON.build(indent: 2) do |json|
@@ -402,6 +472,20 @@ module ArchiveInstaller
             json.field "display_name", rec.display_name
             json.field "target_path", rec.target_path
             json.field "exists_on_disk", exists
+            json.field "size_bytes", app_size
+            json.field "backup_bytes", total_backup_size
+            json.field "healthy", health.healthy?
+            json.field "health_issues" do
+              json.array do
+                health.issues.each do |issue|
+                  json.object do
+                    json.field "code", issue.kind.code
+                    json.field "target", issue.target
+                    json.field "detail", issue.detail
+                  end
+                end
+              end
+            end
             json.field "current_version", rec.current_version
             json.field "last_archive", rec.last_archive
             json.field "desktop_file_path", existing_desktop
@@ -415,6 +499,7 @@ module ArchiveInstaller
                   json.object do
                     json.field "name", b.name
                     json.field "path", b.path
+                    json.field "size_bytes", backup_sizes[b.path]? || 0_u64
                     json.field "created_at", b.created_at.to_rfc3339
                     json.field "expired", b.expired
                   end
@@ -430,12 +515,17 @@ module ArchiveInstaller
       @stdout.puts "#{rec.display_name} (#{rec.folder_name})"
       @stdout.puts "  Path:         #{rec.target_path}#{exists ? "" : " (missing on disk)"}"
       @stdout.puts "  Version:      #{rec.current_version ? "v#{rec.current_version}" : "Unknown"}"
+      @stdout.puts "  Disk Usage:   #{ArchiveInspector.format_bytes(app_size)}#{total_backup_size > 0 ? " (+ #{ArchiveInspector.format_bytes(total_backup_size)} in backups)" : ""}"
+      @stdout.puts "  Health:       #{health.healthy? ? "OK" : "#{health.issues.size} issue(s)"}"
+      health.issues.each do |issue|
+        @stdout.puts "    ! [#{issue.kind.code}] #{issue.detail} (#{issue.target})"
+      end
       @stdout.puts "  Last Archive: #{rec.last_archive.empty? ? "Added manually" : rec.last_archive}"
       @stdout.puts "  Installed:    #{rec.installed_at}"
       @stdout.puts "  Updated:      #{rec.updated_at}"
       @stdout.puts "  Launcher:     #{existing_desktop || "Not configured"}"
       @stdout.puts "  CLI Symlinks: #{rec.symlinks.empty? ? "None" : rec.symlinks.join(", ")}"
-      @stdout.puts "  Backups:      #{backups.empty? ? "None" : backups.map(&.name).join(", ")}"
+      @stdout.puts "  Backups:      #{backups.empty? ? "None" : backups.map { |b| "#{b.name} (#{ArchiveInspector.format_bytes(backup_sizes[b.path]? || 0_u64)})" }.join(", ")}"
       unless events.empty?
         @stdout.puts "  Recent Log:"
         events.first(5).each do |ev|
@@ -675,6 +765,47 @@ module ArchiveInstaller
       0
     end
 
+    private def cmd_repair(args : Array(String)) : Int32
+      target : String? = nil
+      args.each do |arg|
+        case arg
+        when "-h", "--help"
+          return print_help("repair")
+        else
+          if arg.starts_with?("-")
+            return usage_error("Unknown option for repair: #{arg}")
+          elsif target.nil?
+            target = arg
+          else
+            return usage_error("Unexpected argument for repair: #{arg}")
+          end
+        end
+      end
+
+      return usage_error("Missing program name for repair.") unless target
+      rec = resolve_app!(target)
+      result = HealthChecker.repair(rec, store, installer, desktop_manager)
+
+      if result.removed_symlinks.empty? && !result.cleared_missing_desktop && result.remaining_issues.empty?
+        @stdout.puts "#{rec.display_name} is healthy; no repairs needed."
+        return 0
+      end
+
+      unless result.removed_symlinks.empty?
+        @stdout.puts "Removed #{result.removed_symlinks.size} broken symlink reference(s): #{result.removed_symlinks.join(", ")}"
+      end
+      if result.cleared_missing_desktop
+        @stdout.puts "Cleared missing desktop launcher reference."
+      end
+      unless result.remaining_issues.empty?
+        @stdout.puts "Remaining manual issue(s):"
+        result.remaining_issues.each do |issue|
+          @stdout.puts "  ! [#{issue.kind.code}] #{issue.detail} (#{issue.target})"
+        end
+      end
+      0
+    end
+
     private def cmd_backups(args : Array(String)) : Int32
       json_mode = false
       target : String? = nil
@@ -698,6 +829,9 @@ module ArchiveInstaller
 
       folder_filter = target ? (store.app(target).try(&.folder_name) || find_app(target).try(&.folder_name) || target) : nil
       backups = installer.list_backups(folder_filter)
+      sizes = {} of String => UInt64
+      backups.each { |b| sizes[b.path] = DiskUsage.directory_size_bytes(b.path) }
+      total_bytes = sizes.values.sum(0_u64)
 
       if json_mode
         payload = JSON.build(indent: 2) do |json|
@@ -707,6 +841,7 @@ module ArchiveInstaller
                 json.field "folder_name", b.folder_name
                 json.field "name", b.name
                 json.field "path", b.path
+                json.field "size_bytes", sizes[b.path]? || 0_u64
                 json.field "created_at", b.created_at.to_rfc3339
                 json.field "expired", b.expired
               end
@@ -723,9 +858,18 @@ module ArchiveInstaller
       end
 
       rows = backups.map do |b|
-        [b.folder_name, b.name, b.created_at.to_local.to_s("%Y-%m-%d %H:%M"), b.expired ? "expired (>7d)" : "active", b.path]
+        [
+          b.folder_name,
+          b.name,
+          ArchiveInspector.format_bytes(sizes[b.path]? || 0_u64),
+          b.created_at.to_local.to_s("%Y-%m-%d %H:%M"),
+          b.expired ? "expired (>7d)" : "active",
+          b.path,
+        ]
       end
-      print_table(["PROGRAM", "BACKUP", "CREATED", "STATUS", "PATH"], rows)
+      print_table(["PROGRAM", "BACKUP", "SIZE", "CREATED", "STATUS", "PATH"], rows)
+      @stdout.puts ""
+      @stdout.puts "Total backup size: #{ArchiveInspector.format_bytes(total_bytes)}"
       0
     end
 

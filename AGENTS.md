@@ -8,16 +8,20 @@ Application ID: `de.magynhard.ArchiveInstaller`.
 
 ## Development
 
-- `src/normalizer.cr`: supported tar archive detection (`.tar.gz`, `.tgz`,
-  `.tar.xz`, `.txz`, `.tar.zst`, `.tzst`, `.tar.bz2`, `.tbz2`, `.tbz`, `.tar`),
-  folder name normalization (always stripping versions and OS/arch/build tokens
-  for both single-root and flat archives) and target folder validation. Keep
-  version-first regexes ordered before name+dot splits so tokens like `v1.0.4`
-  and `go1.23.1.linux` are never mis-split.
+- `src/normalizer.cr`: supported archive detection (`.tar.gz`, `.tgz`,
+  `.tar.xz`, `.txz`, `.tar.zst`, `.tzst`, `.tar.bz2`, `.tbz2`, `.tbz`, `.tar`,
+  `.zip`), folder name normalization (always stripping versions and
+  OS/arch/build tokens for both single-root and flat archives) and target folder
+  validation. Keep version-first regexes ordered before name+dot splits so
+  tokens like `v1.0.4` and `go1.23.1.linux` are never mis-split.
 - `src/archive_inspector.cr`: read-only archive inspection via `SubprocessOutput`
-  (`tar --auto-compress -tvf`), path-traversal and escaping-symlink validation,
-  single-root detection and discovery of `.desktop`, executable and icon
-  candidates.
+  (`tar --auto-compress -tvf` for tarballs, `python3` `zipfile` with
+  `Compress::Zip::File` fallback for `.zip`), path-traversal and
+  escaping-symlink validation, single-root detection and discovery of `.desktop`,
+  executable and icon candidates.
+- `src/health_and_usage.cr`: installation health checks (missing folder, broken
+  CLI symlinks, missing or broken `.desktop` launcher), one-click repair, and
+  permission-safe recursive disk/backup usage measurement.
 - `src/state_store.cr`: atomic JSON persistence (`state.json` under
   `XDG_DATA_HOME/de.magynhard.ArchiveInstaller`) storing `normalized -> custom`
   folder name mappings, installed program records and chronological events.

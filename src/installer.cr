@@ -141,11 +141,12 @@ module ArchiveInstaller
                        norm.display_name
                      end
 
-      icon_path = if parsed_existing && !parsed_existing.icon.empty? && File.file?(parsed_existing.icon)
-                    parsed_existing.icon
-                  else
-                    desktop_manager.find_icons(expanded, folder_name).first?
+      icon_path = if parsed_existing && !parsed_existing.icon.empty?
+                    desktop_manager.resolve_desktop_icon(parsed_existing.icon, expanded)
+                  elsif included_desktop && !included_desktop.icon.empty?
+                    desktop_manager.resolve_desktop_icon(included_desktop.icon, expanded)
                   end
+      icon_path ||= desktop_manager.find_icons(expanded, folder_name).first?
 
       existing_symlinks = symlink_manager.discover_executables(expanded)
         .select(&.already_linked)

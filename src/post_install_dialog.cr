@@ -63,9 +63,11 @@ module ArchiveInstaller
       @discovered_icons = @desktop_manager.find_icons(@record.target_path, @record.folder_name)
       @executables = @symlink_manager.discover_executables(@record.target_path)
 
-      # Pre-select best icon candidate (existing record icon or first discovered icon)
-      @selected_icon_path = if (rec_icon = @record.icon_path) && File.file?(rec_icon)
+      # Pre-select best icon candidate (existing record/launcher icon or first discovered icon)
+      @selected_icon_path = if (rec_icon = @record.icon_path) && !rec_icon.empty?
                               rec_icon
+                            elsif (desk = @existing_desktop) && (parsed = @desktop_manager.parse_desktop_file(desk)) && !parsed.icon.empty?
+                              @desktop_manager.resolve_desktop_icon(parsed.icon, @record.target_path) || @discovered_icons.first?
                             else
                               @discovered_icons.first?
                             end
@@ -546,8 +548,14 @@ module ArchiveInstaller
 
     private def update_icon_preview : Nil
       if img = @icon_preview_image
-        if (path = @selected_icon_path) && File.file?(path)
-          img.from_file = path
+        if (path = @selected_icon_path) && !path.empty?
+          if File.file?(path)
+            img.from_file = path
+          elsif !path.includes?("/")
+            img.icon_name = path
+          else
+            img.icon_name = "archive-installer-launcher-symbolic"
+          end
         else
           img.icon_name = "archive-installer-launcher-symbolic"
         end
@@ -615,9 +623,11 @@ module ArchiveInstaller
           parsed_new = @desktop_manager.parse_desktop_file(desktop_path)
           if parsed_new
             final_display_name = parsed_new.name unless parsed_new.name.empty?
-            if !parsed_new.icon.empty? && File.file?(parsed_new.icon)
-              final_icon = parsed_new.icon
-              icon_changed = true
+            if !parsed_new.icon.empty?
+              if resolved = @desktop_manager.resolve_desktop_icon(parsed_new.icon, @record.target_path)
+                final_icon = resolved
+                icon_changed = true
+              end
             end
           end
           desktop_changed = true
@@ -647,9 +657,11 @@ module ArchiveInstaller
           )
           desktop_path = @desktop_manager.create_desktop_entry(@record.folder_name, @record.target_path, config)
           parsed_new = @desktop_manager.parse_desktop_file(desktop_path)
-          if parsed_new && !parsed_new.icon.empty? && File.file?(parsed_new.icon)
-            final_icon = parsed_new.icon
-            icon_changed = true
+          if parsed_new && !parsed_new.icon.empty?
+            if resolved = @desktop_manager.resolve_desktop_icon(parsed_new.icon, @record.target_path)
+              final_icon = resolved
+              icon_changed = true
+            end
           elsif @selected_icon_path.nil?
             final_icon = nil
             icon_changed = true

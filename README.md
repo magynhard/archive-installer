@@ -10,7 +10,7 @@
 [![libadwaita](https://img.shields.io/badge/_-libadwaita-Sub?style=plastic&color=gray&logo=gnome&logoColor=white)](https://gnome.pages.gitlab.gnome.org/libadwaita/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-gold.svg?style=plastic&logo=mit)](LICENSE)
 
-A native GTK4 and libadwaita application — with a built-in headless CLI — for cleanly installing, updating, and managing standalone Linux tar releases in `/opt`.
+A native GTK4 and libadwaita application — with a built-in headless CLI — for cleanly installing, updating, and managing standalone Linux tar and zip releases in `/opt`.
 
 ![Archive Installer showing the archive drag-and-drop install view](doc/screenshot.png)
 
@@ -63,13 +63,14 @@ Depending on how you installed Archive Installer, invoke it as:
 | --- | --- |
 | `--version`, `-v`, `version` | Print the installed version |
 | `--help`, `-h`, `help [command]` | Show general help or detailed options for a single command |
-| `--list`, `-l`, `list [--json]` | List all tracked programs with version, launcher, symlinks, and path |
-| `info <name> [--json]` | Show detailed metadata, launcher, symlinks, backups, and recent history |
-| `install <archive> [options]` | Inspect and install/update a tar archive in `/opt` (`--name`, `--desktop`, `--replace-desktop`, `--link-all`, `--link <exe>`, `--dry-run`) |
+| `--list`, `-l`, `list [--json]` | List all tracked programs with version, disk usage, health status, launcher, symlinks, and path |
+| `info <name> [--json]` | Show detailed metadata, disk usage, health check, launcher, symlinks, backups, and recent history |
+| `install <archive> [options]` | Inspect and install/update a tar or zip archive in `/opt` (`--name`, `--desktop`, `--replace-desktop`, `--link-all`, `--link <exe>`, `--dry-run`) |
 | `add <directory> [options]` | Add a previously manually installed folder to Archive Installer (`--desktop`, `--replace-desktop`, `--link-all`, `--link <exe>`) |
 | `remove <name>` | Remove a program from the Installed list without deleting its files, launcher, or symlinks |
 | `uninstall <name> [options]` | Uninstall an `/opt` program and remove its files, launcher, symlinks, and backups (`--keep-backups`, `-y`/`--yes`) |
-| `backups [name] [--json]` | List stored timestamped backups in `/opt` |
+| `repair <name>` | Detect and repair broken CLI symlinks and stale missing desktop launcher entries |
+| `backups [name] [--json]` | List stored timestamped backups and their disk usage in `/opt` |
 | `rollback <name> [backup]` | Restore the latest or a specific backup for a program |
 | `cleanup-backups` | Delete all backups older than 7 days |
 | `log [options]` | Show the chronological activity log (`--limit <n>`, `--action <type>`, `--json`) |
@@ -102,14 +103,14 @@ archive-installer uninstall tool --yes
 ## Features
 
 - **GUI & headless CLI:** Use the native GTK4/libadwaita desktop app or automate every operation (`--list`, `install`, `add`, `remove`, `uninstall`, `rollback`, `log`, `--json`) from the terminal.
-- **Supported archive formats:** `.tar.gz`, `.tgz`, `.tar.xz`, `.txz`, `.tar.zst`, `.tzst`, `.tar.bz2`, `.tbz2`, `.tbz`, and `.tar`.
+- **Supported archive formats:** `.tar.gz`, `.tgz`, `.tar.xz`, `.txz`, `.tar.zst`, `.tzst`, `.tar.bz2`, `.tbz2`, `.tbz`, `.tar`, and `.zip`.
 - **Three effortless entry points:** Drag and drop an archive into the window, click the drop zone to browse, or right-click an archive in your file manager and select **Open With Archive Installer**.
 - **Smart normalization & remembered custom paths:** Automatically strips version numbers, architecture tags, and OS suffixes (for both single-root and flat archives) to derive a clean `/opt/<name>` folder name. If you customize the target folder name, the mapping is saved and pre-filled automatically on future updates.
-- **Safe atomic installation & backups:** Validates archives against path traversal, extracts into a staging directory (`<name>.installing.<pid>`) first, and moves existing installations to a timestamped backup (`<name>.bak.YYYY-MM-DD`) before swapping in the new version. Backups older than 7 days are automatically cleaned up.
+- **Safe atomic installation & backups:** Validates archives against path traversal and escaping symlinks, extracts into a staging directory (`<name>.installing.<pid>`) first, and moves existing installations to a timestamped backup (`<name>.bak.YYYY-MM-DD`) before swapping in the new version. Backups older than 7 days are automatically cleaned up.
 - **Post-install Desktop & CLI integration:**
   - Install an included `.desktop` launcher (with rewritten `/opt/<name>` paths) or create a custom one with pre-filled name, executable, categories, and automatic icon discovery (plus custom icon browsing or drag & drop). Existing launchers are preserved on updates by default.
   - Link executables found in the main folder or `bin/` into `/usr/local/bin` with a select-all checkbox.
-- **Installed list, manual adoption & Activity Log:** Inspect every installed program, add already manually installed folders, untrack entries without deleting files, view per-app history, restore backups (rollback), clean up backups, uninstall cleanly, and browse a searchable chronological log.
+- **Installed list, Health Check, Disk Usage & Activity Log:** Inspect every installed program with per-app and total backup disk usage, automatically detect missing directories, broken CLI symlinks, or broken desktop launchers with one-click repair, add already manually installed folders, untrack entries without deleting files, restore backups (rollback), clean up backups, uninstall cleanly, and browse a searchable chronological log.
 - **Localized:** Ships with 44 languages via `gettext` (see `po/LINGUAS`).
 
 ## Build & Run

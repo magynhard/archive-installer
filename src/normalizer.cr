@@ -12,6 +12,7 @@ module ArchiveInstaller::Normalizer
     .tbz2
     .tbz
     .tar
+    .zip
   )
 
   NOISE_TOKENS = Set{
@@ -38,6 +39,10 @@ module ArchiveInstaller::Normalizer
     SUPPORTED_EXTENSIONS.any? { |ext| lower.ends_with?(ext) }
   end
 
+  def zip_archive?(path : String) : Bool
+    File.basename(path).downcase.ends_with?(".zip")
+  end
+
   def strip_archive_extension(filename : String) : String
     base = File.basename(filename)
     lower = base.downcase
@@ -55,6 +60,7 @@ module ArchiveInstaller::Normalizer
     when lower.ends_with?(".tar.zst"), lower.ends_with?(".tzst") then "TAR.ZST"
     when lower.ends_with?(".tar.bz2"), lower.ends_with?(".tbz2"), lower.ends_with?(".tbz")
       "TAR.BZ2"
+    when lower.ends_with?(".zip") then "ZIP"
     when lower.ends_with?(".tar") then "TAR"
     else                               "TAR"
     end

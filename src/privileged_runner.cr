@@ -1,3 +1,4 @@
+require "compress/zip"
 require "file_utils"
 require "./subprocess_output"
 
@@ -62,7 +63,42 @@ module ArchiveInstaller
           }
           trap cleanup_staging EXIT
 
-          tar --auto-compress --no-same-owner -xf "$archive" -C "$staging"
+          case "$archive" in
+            *.zip|*.ZIP)
+              if command -v unzip >/dev/null 2>&1; then
+                unzip -q -o "$archive" -d "$staging"
+              elif command -v bsdtar >/dev/null 2>&1; then
+                bsdtar --no-same-owner -xf "$archive" -C "$staging"
+              elif command -v python3 >/dev/null 2>&1; then
+                python3 -c '
+      import os, stat, sys, zipfile
+      src, dst = sys.argv[1], sys.argv[2]
+      with zipfile.ZipFile(src, "r") as zf:
+        for info in zf.infolist():
+          out = os.path.join(dst, info.filename)
+          full_mode = (info.external_attr >> 16) & 0xFFFF
+          mode = full_mode & 0o7777
+          if stat.S_ISLNK(full_mode):
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            if os.path.lexists(out): os.unlink(out)
+            os.symlink(zf.read(info).decode("utf-8", "replace"), out)
+          elif info.is_dir():
+            os.makedirs(out, exist_ok=True)
+          else:
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            with zf.open(info, "r") as r, open(out, "wb") as w:
+              w.write(r.read())
+            if mode: os.chmod(out, mode)
+      ' "$archive" "$staging"
+              else
+                echo "Extracting .zip archives requires unzip, bsdtar, or python3." >&2
+                exit 6
+              fi
+              ;;
+            *)
+              tar --auto-compress --no-same-owner -xf "$archive" -C "$staging"
+              ;;
+          esac
 
           extracted="$staging"
           if [ -n "$single_root" ] && [ -d "$staging/$single_root" ]; then
@@ -302,13 +338,7 @@ module ArchiveInstaller
       FileUtils.rm_rf(staging_path) if File.exists?(staging_path)
       Dir.mkdir_p(staging_path)
       begin
-        tar = Process.find_executable("tar") || "/usr/bin/tar"
-        cmd = [tar, "--auto-compress", "--no-same-owner", "-xf", archive_path, "-C", staging_path]
-        result = SubprocessOutput.run(cmd, {"LC_ALL" => "C", "LANG" => "C"})
-        unless result.success?
-          detail = result.stderr.strip
-          raise PrivilegedError.new(detail.empty? ? "Archive extraction failed." : detail)
-        end
+        extract_archive_directly(archive_path, staging_path)
 
         extracted = staging_path
         if single_root_dir && !single_root_dir.empty? && !single_root_dir.includes?("/") && single_root_dir != ".."
@@ -331,6 +361,49 @@ module ArchiveInstaller
 
       expired_backups.each do |expired|
         FileUtils.rm_rf(expired) if File.basename(expired).includes?(".bak.") && Dir.exists?(expired)
+      end
+    end
+
+    private def extract_archive_directly(archive_path : String, staging_path : String) : Nil
+      if archive_path.downcase.ends_with?(".zip")
+        if unzip = Process.find_executable("unzip")
+          result = SubprocessOutput.run([unzip, "-q", "-o", archive_path, "-d", staging_path], {"LC_ALL" => "C", "LANG" => "C"})
+          unless result.success?
+            detail = result.stderr.strip
+            raise PrivilegedError.new(detail.empty? ? "Zip extraction failed." : detail)
+          end
+          return
+        elsif bsdtar = Process.find_executable("bsdtar")
+          result = SubprocessOutput.run([bsdtar, "--no-same-owner", "-xf", archive_path, "-C", staging_path], {"LC_ALL" => "C", "LANG" => "C"})
+          unless result.success?
+            detail = result.stderr.strip
+            raise PrivilegedError.new(detail.empty? ? "Zip extraction failed." : detail)
+          end
+          return
+        else
+          Compress::Zip::File.open(archive_path) do |zip|
+            zip.entries.each do |entry|
+              dest = File.join(staging_path, entry.filename)
+              if entry.dir?
+                Dir.mkdir_p(dest)
+              else
+                Dir.mkdir_p(File.dirname(dest))
+                entry.open do |io|
+                  File.open(dest, "wb") { |out_io| IO.copy(io, out_io) }
+                end
+              end
+            end
+          end
+          return
+        end
+      end
+
+      tar = Process.find_executable("tar") || "/usr/bin/tar"
+      cmd = [tar, "--auto-compress", "--no-same-owner", "-xf", archive_path, "-C", staging_path]
+      result = SubprocessOutput.run(cmd, {"LC_ALL" => "C", "LANG" => "C"})
+      unless result.success?
+        detail = result.stderr.strip
+        raise PrivilegedError.new(detail.empty? ? "Archive extraction failed." : detail)
       end
     end
 

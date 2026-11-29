@@ -1,3 +1,5 @@
+require "compress/zip"
+require "json"
 require "./normalizer"
 require "./subprocess_output"
 
@@ -111,7 +113,32 @@ module ArchiveInstaller
       )
     end
 
+    ZIP_INSPECT_SCRIPT = <<-PY
+      import json, stat, sys, zipfile
+      entries = []
+      with zipfile.ZipFile(sys.argv[1], "r") as zf:
+        for info in zf.infolist():
+          mode = (info.external_attr >> 16) & 0xFFFF
+          is_symlink = stat.S_ISLNK(mode)
+          is_dir = info.is_dir() or stat.S_ISDIR(mode)
+          is_special = stat.S_ISCHR(mode) or stat.S_ISBLK(mode) or stat.S_ISFIFO(mode) or stat.S_ISSOCK(mode)
+          is_exec = (not is_dir) and (not is_symlink) and ((mode & 0o111) != 0)
+          target = zf.read(info).decode("utf-8", "replace") if is_symlink else None
+          entries.append({
+            "path": info.filename,
+            "size": info.file_size,
+            "is_dir": is_dir,
+            "is_executable": is_exec,
+            "is_symlink": is_symlink,
+            "is_special": is_special,
+            "link_target": target,
+          })
+      print(json.dumps(entries))
+    PY
+
     def list_entries(archive_path : String) : Array(ArchiveEntry)
+      return list_zip_entries(archive_path) if Normalizer.zip_archive?(archive_path)
+
       tar = Process.find_executable("tar") || "/usr/bin/tar"
       result = SubprocessOutput.run(
         [tar, "--auto-compress", "-tvf", archive_path],
@@ -122,6 +149,63 @@ module ArchiveInstaller
         raise ArchiveError.new(detail.empty? ? "Failed to read archive contents." : detail)
       end
       parse_tar_listing(result.stdout)
+    end
+
+    def list_zip_entries(archive_path : String) : Array(ArchiveEntry)
+      if python3 = Process.find_executable("python3")
+        result = SubprocessOutput.run(
+          [python3, "-c", ZIP_INSPECT_SCRIPT, archive_path],
+          {"LC_ALL" => "C", "LANG" => "C"}
+        )
+        unless result.success?
+          detail = result.stderr.strip
+          raise ArchiveError.new(detail.empty? ? "Failed to read zip archive contents." : detail)
+        end
+        return parse_zip_json(result.stdout)
+      end
+
+      entries = [] of ArchiveEntry
+      Compress::Zip::File.open(archive_path) do |zip|
+        zip.entries.each do |entry|
+          cleaned = normalize_entry_path(entry.filename)
+          next if cleaned.empty? || cleaned == "."
+          entries << ArchiveEntry.new(
+            path: cleaned,
+            size: entry.uncompressed_size.to_u64,
+            is_dir: entry.dir?,
+            is_executable: !entry.dir?,
+            is_symlink: false,
+            link_target: nil
+          )
+        end
+      end
+      entries
+    rescue ex : ArchiveError
+      raise ex
+    rescue ex
+      raise ArchiveError.new(ex.message || "Failed to read zip archive contents.")
+    end
+
+    private def parse_zip_json(output : String) : Array(ArchiveEntry)
+      entries = [] of ArchiveEntry
+      parsed = JSON.parse(output).as_a
+      parsed.each do |item|
+        raw_path = item["path"].as_s
+        if item["is_special"]?.try(&.as_bool?) == true
+          raise UnsafeArchiveError.new("Archive contains unsupported special file: #{raw_path}")
+        end
+        cleaned = normalize_entry_path(raw_path)
+        next if cleaned.empty? || cleaned == "."
+        entries << ArchiveEntry.new(
+          path: cleaned,
+          size: item["size"].as_i64.to_u64,
+          is_dir: item["is_dir"].as_bool,
+          is_executable: item["is_executable"].as_bool,
+          is_symlink: item["is_symlink"].as_bool,
+          link_target: item["link_target"]?.try(&.as_s?)
+        )
+      end
+      entries
     end
 
     def parse_tar_listing(output : String) : Array(ArchiveEntry)
@@ -175,10 +259,10 @@ module ArchiveInstaller
 
     def validate_safety!(entries : Array(ArchiveEntry)) : Nil
       entries.each do |entry|
-        if entry.path.starts_with?("/")
+        if entry.path.starts_with?("/") || entry.path.starts_with?("\\")
           raise UnsafeArchiveError.new("Archive contains an absolute path: #{entry.path}")
         end
-        segments = entry.path.split('/')
+        segments = entry.path.split(/[\/\\]/)
         if segments.any? { |seg| seg == ".." }
           raise UnsafeArchiveError.new("Archive contains a path traversal entry: #{entry.path}")
         end

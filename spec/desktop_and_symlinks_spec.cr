@@ -144,6 +144,48 @@ describe "DesktopEntryManager and SymlinkManager" do
     end
   end
 
+  it "prefers existing desktop launcher icon (including Path= match, relative path, and theme icon names)" do
+    SpecHelpers.with_temp_dir do |dir|
+      opt_root = File.join(dir, "opt")
+      bin_dir = File.join(dir, "bin")
+      data_dir = File.join(dir, "data")
+      apps_dir = File.join(dir, "applications")
+      icons_dir = File.join(dir, "icons")
+      app_dir = File.join(opt_root, "clonk_rage")
+      [app_dir, bin_dir, data_dir, apps_dir, icons_dir].each { |d| Dir.mkdir_p(d) }
+
+      # Put a decoy icon in app_dir that find_icons would normally pick first
+      File.write(File.join(app_dir, "clonk_rage.svg"), "<svg/>")
+      real_icon = File.join(app_dir, "custom-badge.png")
+      File.write(real_icon, "pngdata")
+
+      # Launcher matched via Path= + relative Exec= with relative Icon=
+      desktop_path = File.join(apps_dir, "clonk-rage.desktop")
+      File.write(desktop_path, <<-DESKTOP)
+        [Desktop Entry]
+        Type=Application
+        Name=Clonk Rage
+        Path=#{app_dir}
+        Exec=./clonk
+        Icon=custom-badge.png
+      DESKTOP
+
+      store = ArchiveInstaller::StateStore.new(data_dir)
+      installer = ArchiveInstaller::Installer.new(store, opt_root: opt_root, bin_dir: bin_dir)
+      desktop_mgr = ArchiveInstaller::DesktopEntryManager.new(applications_dir: apps_dir, icons_dir: icons_dir)
+      symlink_mgr = ArchiveInstaller::SymlinkManager.new(installer.runner)
+
+      desktop_mgr.find_existing_launcher_for(app_dir, "clonk_rage").should eq(desktop_path)
+      rec = installer.adopt_existing(app_dir, desktop_mgr, symlink_mgr)
+      rec.desktop_file_path.should eq(desktop_path)
+      rec.display_name.should eq("Clonk Rage")
+      rec.icon_path.should eq(real_icon)
+
+      # Theme icon name without path separators is preserved when no matching file exists
+      desktop_mgr.resolve_desktop_icon("clonk-theme-icon", app_dir).should eq("clonk-theme-icon")
+    end
+  end
+
   it "skips unreadable directories without crashing during discovery" do
     SpecHelpers.with_temp_dir do |dir|
       opt_root = File.join(dir, "opt")

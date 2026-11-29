@@ -7,6 +7,7 @@ require "./state_store"
 require "./installer"
 require "./desktop_entry"
 require "./symlink_manager"
+require "./health_and_usage"
 require "./post_install_dialog"
 
 module ArchiveInstaller
@@ -89,9 +90,18 @@ module ArchiveInstaller
     @symlink_manager : SymlinkManager
     @folder_opener : Proc(String, Nil)
 
+    private record UnmanagedFolderPreview,
+      folder : UnmanagedFolderInfo,
+      exec_count : Int32,
+      has_launcher : Bool,
+      icon_path : String?
+
     @current_archive : ArchiveInfo? = nil
     @current_install_busy = false
     @selected_detail_folder : String? = nil
+    @detail_size_row : Adw::ActionRow? = nil
+    @storage_summary : StorageSummary? = nil
+    @storage_scan_gen = 0_i64
     @closed = false
 
     def initialize(
@@ -118,6 +128,7 @@ module ArchiveInstaller
       end
       refresh_installed_view
       refresh_log_view
+      schedule_storage_scan
     end
 
     def open_archive(path : String) : Nil
@@ -143,6 +154,7 @@ module ArchiveInstaller
       @store.reload
       refresh_installed_view
       refresh_log_view
+      schedule_storage_scan
       if folder = @selected_detail_folder
         if app_rec = @store.app(folder)
           show_app_detail_page(app_rec, replace: true)
@@ -150,6 +162,57 @@ module ArchiveInstaller
           @selected_detail_folder = nil
           @installed_nav.pop_to_tag("installed-list")
         end
+      end
+    end
+
+    private def schedule_storage_scan : Nil
+      @storage_scan_gen += 1
+      gen = @storage_scan_gen
+      apps = @store.apps
+      backups = @installer.list_backups
+
+      if apps.empty? && backups.empty?
+        @storage_summary = StorageSummary.new({} of String => UInt64, {} of String => UInt64, 0_u64, 0_u64)
+        return
+      end
+
+      ch = Channel(StorageSummary).new(1)
+      Fiber::ExecutionContext::Isolated.new("storage-scan-#{gen}") do
+        summary = begin
+          DiskUsage.measure_all(apps, backups)
+        rescue
+          StorageSummary.new({} of String => UInt64, {} of String => UInt64, 0_u64, 0_u64)
+        end
+        ch.send(summary)
+      end
+
+      GLib.timeout(40.milliseconds) do
+        next false if @closed || gen != @storage_scan_gen
+        select
+        when summary = ch.receive
+          @storage_summary = summary
+          refresh_installed_view
+          if (folder = @selected_detail_folder) && (row = @detail_size_row)
+            app_sz = summary.app_size(folder) || 0_u64
+            bak_sz = summary.backups_size_for(@installer.list_backups(folder))
+            row.subtitle = format_disk_usage_subtitle(app_sz, bak_sz)
+          end
+          false
+        else
+          true
+        end
+      end
+    end
+
+    private def format_disk_usage_subtitle(app_bytes : UInt64, backup_bytes : UInt64) : String
+      if backup_bytes > 0
+        translate(
+          "%{app_size} (plus %{backup_size} in backups)",
+          app_size: ArchiveInspector.format_bytes(app_bytes),
+          backup_size: ArchiveInspector.format_bytes(backup_bytes)
+        )
+      else
+        ArchiveInspector.format_bytes(app_bytes)
       end
     end
 
@@ -238,7 +301,10 @@ module ArchiveInstaller
       # Tab 2: Installed
       @installed_nav.add(build_installed_list_page)
       @installed_nav.popped_signal.connect do |_page|
-        @selected_detail_folder = nil if @installed_nav.visible_page.try(&.tag) == "installed-list"
+        if @installed_nav.visible_page.try(&.tag) == "installed-list"
+          @selected_detail_folder = nil
+          @detail_size_row = nil
+        end
       end
       @view_stack.add_titled_with_icon(@installed_nav, "installed", translate("Installed"), "archive-installer-installed-symbolic")
 
@@ -313,7 +379,7 @@ module ArchiveInstaller
       desc_lbl.justify = :center
       drop_box.append(desc_lbl)
 
-      formats_lbl = Gtk::Label.new(".tar.gz · .tgz · .tar.xz · .tar.zst · .tar.bz2 · .tar")
+      formats_lbl = Gtk::Label.new(".tar.gz · .tgz · .tar.xz · .tar.zst · .tar.bz2 · .tar · .zip")
       formats_lbl.add_css_class("caption")
       formats_lbl.add_css_class("dim-label")
       drop_box.append(formats_lbl)
@@ -818,10 +884,27 @@ module ArchiveInstaller
 
       group = Adw::PreferencesGroup.new
       group.title = translate("Installed Programs")
-      group.description = translate("Click a program to view its history, manage backups, or configure launchers and symlinks.")
+      if summary = @storage_summary
+        if summary.total_backups_bytes > 0
+          group.description = translate(
+            "%{count} program(s) · %{apps_size} installed · %{backups_size} in backups",
+            count: apps.size,
+            apps_size: ArchiveInspector.format_bytes(summary.total_apps_bytes),
+            backups_size: ArchiveInspector.format_bytes(summary.total_backups_bytes)
+          )
+        else
+          group.description = translate(
+            "%{count} program(s) · %{apps_size} installed",
+            count: apps.size,
+            apps_size: ArchiveInspector.format_bytes(summary.total_apps_bytes)
+          )
+        end
+      else
+        group.description = translate("Click a program to view its history, manage backups, or configure launchers and symlinks.")
+      end
 
       filtered.each do |rec|
-        exists = Dir.exists?(rec.target_path)
+        health = HealthChecker.check(rec, @desktop_manager)
         backups = installer.list_backups(rec.folder_name)
 
         row = Adw::ActionRow.new(use_markup: false)
@@ -833,6 +916,9 @@ module ArchiveInstaller
         if ver = rec.current_version
           subtitle_parts << "v#{ver}"
         end
+        if (sz = @storage_summary.try(&.app_size(rec.folder_name))) && sz > 0
+          subtitle_parts << ArchiveInspector.format_bytes(sz)
+        end
         subtitle_parts << format_timestamp(rec.updated_at)
         row.subtitle = subtitle_parts.join(" · ")
 
@@ -841,9 +927,12 @@ module ArchiveInstaller
         badge = Gtk::Label.new
         badge.valign = :center
         badge.add_css_class("status-pill")
-        if !exists
+        if health.missing_directory?
           badge.text = translate("Missing")
           badge.add_css_class("missing")
+        elsif !health.healthy?
+          badge.text = translate("%{count} issue(s)", count: health.issues.size)
+          badge.add_css_class("warn")
         elsif !backups.empty?
           badge.text = translate("%{count} backup(s)", count: backups.size)
           badge.add_css_class("warn")
@@ -869,9 +958,18 @@ module ArchiveInstaller
     private def show_app_detail_page(rec : InstalledAppRecord, replace : Bool = false) : Nil
       @selected_detail_folder = rec.folder_name
       installer = @installer.not_nil!
-      exists = Dir.exists?(rec.target_path)
+      health = HealthChecker.check(rec, @desktop_manager)
+      exists = !health.missing_directory?
       backups = installer.list_backups(rec.folder_name)
       events = @store.events_for(rec.folder_name)
+      cached_app_bytes = @storage_summary.try(&.app_size(rec.folder_name))
+      backup_sizes = {} of String => UInt64
+      backups.each do |bak|
+        if sz = @storage_summary.try(&.backup_size(bak.path))
+          backup_sizes[bak.path] = sz
+        end
+      end
+      total_bak_bytes = backup_sizes.values.sum(0_u64)
 
       scroll = Gtk::ScrolledWindow.new
       scroll.hscrollbar_policy = :never
@@ -884,6 +982,44 @@ module ArchiveInstaller
       clamp.margin_end = 20
 
       body = Gtk::Box.new(:vertical, 20)
+
+      # Health Check section when issues are detected
+      unless health.healthy?
+        health_group = Adw::PreferencesGroup.new
+        health_group.name = "detail-health-group"
+        health_group.title = translate("Health Check")
+        health_group.description = translate("Issues were detected with this installation.")
+
+        if health.auto_repairable?
+          repair_btn = Gtk::Button.new(label: translate("Repair Issues"))
+          repair_btn.name = "detail-repair-health-button"
+          repair_btn.valign = :center
+          repair_btn.add_css_class("suggested-action")
+          repair_btn.add_css_class("pill")
+          repair_btn.clicked_signal.connect { repair_app_health(rec) }
+          health_group.header_suffix = repair_btn
+        elsif health.broken_desktop_exec? && exists
+          fix_btn = Gtk::Button.new(label: translate("Fix Launcher"))
+          fix_btn.name = "detail-fix-launcher-button"
+          fix_btn.valign = :center
+          fix_btn.add_css_class("suggested-action")
+          fix_btn.add_css_class("pill")
+          fix_btn.clicked_signal.connect { open_post_install_dialog(rec, is_update: true) }
+          health_group.header_suffix = fix_btn
+        end
+
+        health.issues.each do |issue|
+          issue_row = Adw::ActionRow.new(use_markup: false)
+          issue_row.title = localized_health_issue(issue.kind)
+          issue_row.subtitle = issue.target
+          warn_icon = Gtk::Image.new_from_icon_name("archive-installer-warning-symbolic")
+          warn_icon.add_css_class(issue.kind.missing_directory? ? "error" : "warning")
+          issue_row.add_prefix(warn_icon)
+          health_group.add(issue_row)
+        end
+
+        body.append(health_group)
+      end
 
       # Header summary card
       summary_group = Adw::PreferencesGroup.new
@@ -919,6 +1055,17 @@ module ArchiveInstaller
       dates_row.title = translate("Installed / Updated")
       dates_row.subtitle = "#{format_timestamp(rec.installed_at)} · #{format_timestamp(rec.updated_at)}"
       summary_group.add(dates_row)
+
+      size_row = Adw::ActionRow.new(use_markup: false)
+      size_row.name = "detail-disk-usage-row"
+      size_row.title = translate("Disk Usage")
+      size_row.subtitle = if app_sz = cached_app_bytes
+                            format_disk_usage_subtitle(app_sz, total_bak_bytes)
+                          else
+                            translate("Calculating…")
+                          end
+      @detail_size_row = size_row
+      summary_group.add(size_row)
 
       desktop_row = Adw::ActionRow.new(use_markup: false)
       desktop_row.title = translate("Application Launcher")
@@ -957,7 +1104,14 @@ module ArchiveInstaller
       if in_opt || !backups.empty?
         backups_group = Adw::PreferencesGroup.new
         backups_group.title = translate("Backups")
-        backups_group.description = translate("Backups older than 7 days are cleaned up automatically during installations.")
+        backups_group.description = if total_bak_bytes > 0
+                                      translate(
+                                        "Total backup size: %{size}. Backups older than 7 days are cleaned up automatically during installations.",
+                                        size: ArchiveInspector.format_bytes(total_bak_bytes)
+                                      )
+                                    else
+                                      translate("Backups older than 7 days are cleaned up automatically during installations.")
+                                    end
 
         if backups.empty?
           no_bak = Adw::ActionRow.new(use_markup: false)
@@ -969,7 +1123,11 @@ module ArchiveInstaller
             b_row = Adw::ActionRow.new(use_markup: false)
             b_row.title = bak.name
             status_txt = bak.expired ? translate("Older than 7 days") : translate("Created %{date}", date: bak.created_at.to_local.to_s("%Y-%m-%d %H:%M"))
-            b_row.subtitle = "#{bak.path} · #{status_txt}"
+            if b_size = backup_sizes[bak.path]?
+              b_row.subtitle = "#{bak.path} · #{ArchiveInspector.format_bytes(b_size)} · #{status_txt}"
+            else
+              b_row.subtitle = "#{bak.path} · #{status_txt}"
+            end
 
             rollback_btn = Gtk::Button.new(icon_name: "archive-installer-rollback-symbolic")
             rollback_btn.name = "rollback-backup-#{bak.name}"
@@ -1251,15 +1409,17 @@ module ArchiveInstaller
     end
 
     private def open_add_existing_dialog : Nil
-      installer = @installer.not_nil!
-      symlink_mgr = @symlink_manager.not_nil!
-      unmanaged = installer.discover_unmanaged_folders
+      installer = @installer
+      symlink_mgr = @symlink_manager
+      desktop_mgr = @desktop_manager
 
       dialog = Adw::Dialog.new(
         title: translate("Add Existing Program"),
         content_width: 560,
         content_height: 520
       )
+      dialog_closed = false
+      dialog.closed_signal.connect { dialog_closed = true }
 
       toolbar = Adw::ToolbarView.new
       header = Adw::HeaderBar.new
@@ -1295,59 +1455,13 @@ module ArchiveInstaller
       found_group.title = translate("Found in %{root}", root: installer.opt_root)
       found_group.description = translate("Select a previously installed program to add it to Archive Installer, link executables, or create a desktop launcher.")
 
-      if unmanaged.empty?
-        empty_row = Adw::ActionRow.new(use_markup: false)
-        empty_row.title = translate("No unmanaged folders found in %{root}", root: installer.opt_root)
-        empty_row.subtitle = translate("Use Browse Folder to add a program from another directory.")
-        found_group.add(empty_row)
-      else
-        unmanaged.each do |folder|
-          row = Adw::ActionRow.new(use_markup: false)
-          row.name = "unmanaged-folder-#{folder.folder_name}"
-          row.title = folder.display_name
-          row.activatable = true
-
-          execs = symlink_mgr.discover_executables(folder.target_path)
-          existing_launcher = @desktop_manager.find_existing_launcher_for(folder.target_path, folder.folder_name)
-          icon_path = @desktop_manager.find_icons(folder.target_path, folder.folder_name).first?
-
-          parts = [folder.target_path]
-          if !execs.empty?
-            parts << translate("%{count} executable(s)", count: execs.size)
-          end
-          if existing_launcher
-            parts << translate("Launcher found")
-          end
-          row.subtitle = parts.join(" · ")
-
-          readable_icon = if icon_path
-                            begin
-                              File.file?(icon_path) && File::Info.readable?(icon_path)
-                            rescue File::Error
-                              false
-                            end
-                          else
-                            false
-                          end
-          icon_img = if readable_icon && icon_path
-                       Gtk::Image.new_from_file(icon_path)
-                     else
-                       Gtk::Image.new_from_icon_name("archive-installer-folder-symbolic")
-                     end
-          icon_img.pixel_size = 32
-          row.add_prefix(icon_img)
-
-          add_btn = Gtk::Button.new(label: translate("Add"))
-          add_btn.name = "adopt-folder-#{folder.folder_name}"
-          add_btn.valign = :center
-          add_btn.add_css_class("pill")
-          add_btn.clicked_signal.connect { adopt_existing_folder(folder.target_path, dialog) }
-          row.add_suffix(add_btn)
-
-          row.activated_signal.connect { adopt_existing_folder(folder.target_path, dialog) }
-          found_group.add(row)
-        end
-      end
+      loading_row = Adw::ActionRow.new(use_markup: false)
+      loading_row.title = translate("Scanning %{root}…", root: installer.opt_root)
+      loading_spinner = Gtk::Spinner.new
+      loading_spinner.spinning = true
+      loading_spinner.valign = :center
+      loading_row.add_prefix(loading_spinner)
+      found_group.add(loading_row)
       body.append(found_group)
 
       other_group = Adw::PreferencesGroup.new
@@ -1369,6 +1483,88 @@ module ArchiveInstaller
       toolbar.content = scroll
       dialog.child = toolbar
       dialog.present(self)
+
+      # Scan /opt off the GTK main thread so large /opt trees never block the UI.
+      results = Channel(Array(UnmanagedFolderPreview)).new(1)
+      Fiber::ExecutionContext::Isolated.new("scan-unmanaged-opt") do
+        previews = [] of UnmanagedFolderPreview
+        begin
+          unmanaged = installer.discover_unmanaged_folders
+          launcher_map = desktop_mgr.find_existing_launchers(
+            unmanaged.map { |f| {f.target_path, f.folder_name} }
+          )
+          unmanaged.each do |folder|
+            execs = symlink_mgr.discover_executables(folder.target_path)
+            launcher_path = launcher_map[folder.target_path]?
+            icon_path = if launcher_path && (parsed = desktop_mgr.parse_desktop_file(launcher_path)) && !parsed.icon.empty?
+                          desktop_mgr.resolve_desktop_icon(parsed.icon, folder.target_path)
+                        end
+            icon_path ||= desktop_mgr.find_icons(
+              folder.target_path,
+              folder.folder_name,
+              max_depth: 3,
+              max_entries: 400
+            ).first?
+            previews << UnmanagedFolderPreview.new(
+              folder: folder,
+              exec_count: execs.size,
+              has_launcher: !launcher_path.nil?,
+              icon_path: icon_path
+            )
+          end
+        rescue
+        end
+        results.send(previews)
+      end
+
+      GLib.timeout(40.milliseconds) do
+        next false if @closed || dialog_closed
+        select
+        when previews = results.receive
+          loading_spinner.spinning = false
+          found_group.remove(loading_row)
+
+          if previews.empty?
+            empty_row = Adw::ActionRow.new(use_markup: false)
+            empty_row.title = translate("No unmanaged folders found in %{root}", root: installer.opt_root)
+            empty_row.subtitle = translate("Use Browse Folder to add a program from another directory.")
+            found_group.add(empty_row)
+          else
+            previews.each do |item|
+              folder = item.folder
+              row = Adw::ActionRow.new(use_markup: false)
+              row.name = "unmanaged-folder-#{folder.folder_name}"
+              row.title = folder.display_name
+              row.activatable = true
+
+              parts = [folder.target_path]
+              if item.exec_count > 0
+                parts << translate("%{count} executable(s)", count: item.exec_count)
+              end
+              if item.has_launcher
+                parts << translate("Launcher found")
+              end
+              row.subtitle = parts.join(" · ")
+
+              icon_img = create_icon_widget(item.icon_path, "archive-installer-folder-symbolic", 32)
+              row.add_prefix(icon_img)
+
+              add_btn = Gtk::Button.new(label: translate("Add"))
+              add_btn.name = "adopt-folder-#{folder.folder_name}"
+              add_btn.valign = :center
+              add_btn.add_css_class("pill")
+              add_btn.clicked_signal.connect { adopt_existing_folder(folder.target_path, dialog) }
+              row.add_suffix(add_btn)
+
+              row.activated_signal.connect { adopt_existing_folder(folder.target_path, dialog) }
+              found_group.add(row)
+            end
+          end
+          false
+        else
+          true
+        end
+      end
     end
 
     private def open_existing_folder_dialog(parent_dialog : Adw::Dialog) : Nil
@@ -1403,11 +1599,35 @@ module ArchiveInstaller
       show_toast(ex.message || translate("Could not add folder."))
     end
 
+    private def repair_app_health(rec : InstalledAppRecord) : Nil
+      result = HealthChecker.repair(rec, @store, @installer, @desktop_manager)
+      refresh_all
+      if !result.removed_symlinks.empty? || result.cleared_missing_desktop
+        show_toast(translate("Repaired issues for %{name}.", name: rec.display_name))
+      else
+        show_toast(translate("No automatically repairable issues found."))
+      end
+    rescue ex : PrivilegedError
+      show_toast(ex.cancelled? ? translate("Authorization was cancelled.") : (ex.message || translate("Could not repair issues.")))
+    rescue ex
+      show_toast(ex.message || translate("Could not repair issues."))
+    end
+
+    private def localized_health_issue(kind : HealthIssueKind) : String
+      case kind
+      when .missing_directory?    then translate("Installation folder is missing")
+      when .broken_symlink?       then translate("Broken CLI symlink")
+      when .missing_desktop_file? then translate("Desktop launcher file is missing")
+      when .broken_desktop_exec?  then translate("Desktop launcher target is missing")
+      else                             translate("Installation issue")
+      end
+    end
+
     private def open_archive_file_dialog : Nil
       dialog = Gtk::FileDialog.new
       dialog.title = translate("Choose Archive to Install")
       filter = Gtk::FileFilter.new
-      filter.name = translate("Tar archives")
+      filter.name = translate("Supported archives")
       Normalizer::SUPPORTED_EXTENSIONS.each do |ext|
         filter.add_pattern("*#{ext}")
       end
@@ -1499,19 +1719,28 @@ module ArchiveInstaller
     end
 
     private def build_app_icon_widget(rec : InstalledAppRecord, size : Int32) : Gtk::Image
-      readable_icon = if icon_path = rec.icon_path
-                        begin
-                          File.file?(icon_path) && File::Info.readable?(icon_path)
-                        rescue File::Error
-                          false
-                        end
-                      else
-                        false
-                      end
-      img = if readable_icon && (icon_path = rec.icon_path)
-              Gtk::Image.new_from_file(icon_path)
+      create_icon_widget(rec.icon_path, "archive-installer-archive-symbolic", size)
+    end
+
+    private def create_icon_widget(icon_path : String?, fallback_icon : String, size : Int32) : Gtk::Image
+      img = if icon_path && !icon_path.empty?
+              readable_file = begin
+                File.file?(icon_path) && File::Info.readable?(icon_path)
+              rescue File::Error
+                false
+              end
+
+              if readable_file
+                Gtk::Image.new_from_file(icon_path)
+              elsif !icon_path.includes?("/") &&
+                    (display = Gdk::Display.default) &&
+                    Gtk::IconTheme.for_display(display).has_icon(icon_path)
+                Gtk::Image.new_from_icon_name(icon_path)
+              else
+                Gtk::Image.new_from_icon_name(fallback_icon)
+              end
             else
-              Gtk::Image.new_from_icon_name("archive-installer-archive-symbolic")
+              Gtk::Image.new_from_icon_name(fallback_icon)
             end
       img.pixel_size = size
       img

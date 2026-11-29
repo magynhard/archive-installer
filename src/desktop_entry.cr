@@ -12,7 +12,8 @@ module ArchiveInstaller
     icon : String,
     categories : Array(String),
     terminal : Bool,
-    startup_wm_class : String = ""
+    startup_wm_class : String = "",
+    work_dir : String = ""
 
   record DesktopEntryConfig,
     display_name : String,
@@ -78,41 +79,122 @@ module ArchiveInstaller
     end
 
     # Finds an existing .desktop launcher referencing `install_dir` in the
-    # user's applications directory, preferring Archive Installer's managed
-    # filename first and falling back to manually created launchers.
+    # user's (and, when using defaults, system) applications directories,
+    # preferring Archive Installer's managed filename first.
     def find_existing_launcher_for(install_dir : String, folder_name : String) : String?
-      if managed = existing_desktop_file(folder_name)
-        return managed
-      end
-      return nil unless Dir.exists?(@applications_dir)
+      find_existing_launchers([{install_dir, folder_name}])[install_dir]?
+    end
 
-      roots = [install_dir.rstrip('/')]
-      begin
-        real = File.realpath(install_dir).rstrip('/')
-        roots << real unless roots.includes?(real)
-      rescue
-      end
+    # Batch version of `find_existing_launcher_for` that parses application
+    # directories only once for many target folders.
+    def find_existing_launchers(folders : Array({String, String})) : Hash(String, String)
+      results = {} of String => String
+      remaining = [] of {String, String, Array(String)}
 
-      Dir.children(@applications_dir).sort.each do |entry|
-        next unless entry.downcase.ends_with?(".desktop")
-        full = File.join(@applications_dir, entry)
-        next unless File.file?(full)
-        parsed = parse_desktop_file(full)
-        next unless parsed
-        next if parsed.exec_line.empty?
-        if exec_references_dir?(parsed.exec_line, roots)
-          return full
+      folders.each do |install_dir, folder_name|
+        if managed = existing_desktop_file(folder_name)
+          results[install_dir] = managed
+        else
+          roots = [install_dir.rstrip('/')]
+          begin
+            real = File.realpath(install_dir).rstrip('/')
+            roots << real unless roots.includes?(real)
+          rescue File::Error
+          end
+          remaining << {install_dir, folder_name, roots}
         end
       end
-      nil
-    rescue
+
+      return results if remaining.empty?
+
+      search_application_dirs.each do |apps_dir|
+        break if remaining.empty?
+        begin
+          next unless Dir.exists?(apps_dir)
+
+          Dir.children(apps_dir).sort.each do |entry|
+            break if remaining.empty?
+            next unless entry.downcase.ends_with?(".desktop")
+            full = File.join(apps_dir, entry)
+            next unless safe_file?(full)
+            parsed = parse_desktop_file(full)
+            next unless parsed
+            next if parsed.exec_line.empty? && parsed.work_dir.empty?
+
+            remaining.reject! do |install_dir, _folder_name, roots|
+              if exec_references_dir?(parsed.exec_line, roots) || path_matches_dir?(parsed.work_dir, roots)
+                results[install_dir] = full
+                true
+              else
+                false
+              end
+            end
+          end
+        rescue File::Error
+        end
+      end
+
+      results
+    end
+
+    # Resolves an `Icon=` value from a `.desktop` file into a concrete image
+    # file path when possible, or preserves a theme icon name so GTK can look
+    # it up in the active icon theme.
+    def resolve_desktop_icon(icon_value : String, install_dir : String) : String?
+      cleaned = icon_value.strip.strip('"').strip('\'')
+      return nil if cleaned.empty?
+
+      if cleaned.starts_with?("~/")
+        cleaned = File.join(Path.home.to_s, cleaned[2..])
+      end
+
+      return cleaned if cleaned.starts_with?("/") && safe_file?(cleaned)
+
+      # Check relative to the program's installation directory
+      rel_base = cleaned.lstrip("./")
+      rel_candidates = [File.join(install_dir, rel_base)]
+      if File.extname(rel_base).empty?
+        {".svg", ".png", ".xpm", ".ico"}.each do |ext|
+          rel_candidates << File.join(install_dir, "#{rel_base}#{ext}")
+        end
+      end
+      if found = rel_candidates.find { |c| safe_file?(c) }
+        return found
+      end
+
+      # Check standard icon directories for icon names (without path separators)
+      unless cleaned.includes?("/")
+        icon_search_roots = [@icons_dir]
+        if @applications_dir == DesktopEntryManager.default_applications_dir
+          home_icons = File.join(Path.home.to_s, ".local", "share", "icons")
+          icon_search_roots << home_icons
+          icon_search_roots << "/usr/share/pixmaps"
+          icon_search_roots << "/usr/local/share/pixmaps"
+          {"scalable", "512x512", "256x256", "128x128", "64x64", "48x48"}.each do |sz|
+            icon_search_roots << File.join(home_icons, "hicolor", sz, "apps")
+            icon_search_roots << File.join("/usr/share/icons/hicolor", sz, "apps")
+          end
+        end
+
+        exts = File.extname(cleaned).empty? ? {".svg", ".png", ".xpm", ".ico"} : {""}
+        icon_search_roots.each do |root|
+          exts.each do |ext|
+            candidate = File.join(root, "#{cleaned}#{ext}")
+            return candidate if safe_file?(candidate)
+          end
+        end
+
+        # Fall back to returning the theme icon name itself for Gtk::IconTheme
+        return cleaned
+      end
+
       nil
     end
 
     def find_included_desktop_files(install_dir : String) : Array(ParsedDesktopFile)
       return [] of ParsedDesktopFile unless Dir.exists?(install_dir)
       results = [] of ParsedDesktopFile
-      walk_files(install_dir, max_depth: 4) do |path|
+      walk_files(install_dir, max_depth: 4, max_entries: 2000) do |path, _size|
         next unless path.downcase.ends_with?(".desktop")
         if parsed = parse_desktop_file(path)
           results << parsed
@@ -123,12 +205,18 @@ module ArchiveInstaller
       [] of ParsedDesktopFile
     end
 
-    def find_icons(install_dir : String, folder_name : String) : Array(String)
+    def find_icons(
+      install_dir : String,
+      folder_name : String,
+      max_depth : Int32 = 5,
+      max_entries : Int32 = 2500,
+    ) : Array(String)
       return [] of String unless Dir.exists?(install_dir)
       relative_icons = [] of String
       prefix = install_dir.ends_with?("/") ? install_dir : "#{install_dir}/"
 
-      walk_files(install_dir, max_depth: 5) do |path|
+      walk_files(install_dir, max_depth: max_depth, max_entries: max_entries) do |path, size|
+        next if size == 0_u64 || size > 1_048_576_u64
         ext = File.extname(path).downcase
         next unless ICON_EXTENSIONS.includes?(ext)
         readable = begin
@@ -151,7 +239,8 @@ module ArchiveInstaller
     end
 
     def parse_desktop_file(path : String) : ParsedDesktopFile?
-      return nil unless File.file?(path)
+      return nil unless safe_file?(path)
+      return nil if File.size(path) > 262_144
       in_entry = false
       fields = {} of String => String
 
@@ -180,7 +269,8 @@ module ArchiveInstaller
         icon: fields["Icon"]? || "",
         categories: cats,
         terminal: fields["Terminal"]?.try(&.downcase) == "true",
-        startup_wm_class: fields["StartupWMClass"]? || ""
+        startup_wm_class: fields["StartupWMClass"]? || "",
+        work_dir: fields["Path"]? || ""
       )
     rescue
       nil
@@ -420,7 +510,7 @@ module ArchiveInstaller
       # Search matching basename inside install_dir
       base_needle = File.basename(trimmed, File.extname(trimmed)).downcase
       matched_icon : String? = nil
-      walk_files(install_dir, max_depth: 5) do |path|
+      walk_files(install_dir, max_depth: 5, max_entries: 2500) do |path, _size|
         next if matched_icon
         ext = File.extname(path).downcase
         next unless ICON_EXTENSIONS.includes?(ext)
@@ -431,6 +521,24 @@ module ArchiveInstaller
       return matched_icon if matched_icon
 
       fallback_icon || trimmed
+    end
+
+    private def search_application_dirs : Array(String)
+      dirs = [@applications_dir]
+      if @applications_dir == DesktopEntryManager.default_applications_dir
+        dirs << "/usr/local/share/applications"
+        dirs << "/usr/share/applications"
+      end
+      dirs.uniq
+    end
+
+    private def path_matches_dir?(work_dir : String, roots : Array(String)) : Bool
+      cleaned = work_dir.strip.rstrip('/')
+      return false if cleaned.empty?
+      roots.any? do |root|
+        next false if root.empty?
+        cleaned == root || cleaned.starts_with?("#{root}/")
+      end
     end
 
     private def exec_references_dir?(exec_line : String, roots : Array(String)) : Bool
@@ -473,20 +581,23 @@ module ArchiveInstaller
       dir : String,
       max_depth : Int32,
       depth : Int32 = 0,
-      budget : WalkBudget = WalkBudget.new(4000),
-      &block : String ->
+      max_entries : Int32 = 2500,
+      budget : WalkBudget? = nil,
+      &block : String, UInt64 ->
     ) : Nil
-      return if depth > max_depth || budget.remaining <= 0
+      active_budget = budget || WalkBudget.new(max_entries)
+      return if depth > max_depth || active_budget.remaining <= 0
       Dir.each_child(dir) do |entry|
-        break if budget.remaining <= 0
-        budget.remaining -= 1
+        break if active_budget.remaining <= 0
+        active_budget.remaining -= 1
         full = File.join(dir, entry)
         begin
-          next if File.symlink?(full)
-          if File.directory?(full)
-            walk_files(full, max_depth, depth + 1, budget, &block)
-          elsif File.file?(full)
-            yield full
+          info = File.info(full, follow_symlinks: false)
+          next if info.symlink?
+          if info.directory?
+            walk_files(full, max_depth, depth + 1, max_entries, active_budget, &block)
+          elsif info.file?
+            yield full, info.size.to_u64
           end
         rescue File::Error
           next
