@@ -41,14 +41,14 @@ module ArchiveInstaller
     ICON_EXTENSIONS = Set{".svg", ".png", ".xpm", ".ico"}
     SKIP_EXEC_EXTS  = Set{".so", ".a", ".la", ".dll", ".dylib", ".txt", ".md", ".json", ".xml", ".yml", ".yaml", ".toml", ".ini", ".cfg", ".conf", ".png", ".svg", ".jpg", ".jpeg", ".gif", ".ico", ".xpm", ".desktop", ".css", ".html", ".js", ".py", ".rb", ".h", ".c", ".cpp", ".o", ".jar", ".zip", ".gz", ".xz", ".bz2", ".zst", ".pak", ".dat", ".bin"}
 
-    def inspect(archive_path : String) : ArchiveInfo
+    def inspect(archive_path : String, cancellable : Gio::Cancellable? = nil) : ArchiveInfo
       raise ArchiveError.new("Archive does not exist: #{archive_path}") unless File.file?(archive_path)
       unless Normalizer.supported_archive?(archive_path)
         raise ArchiveError.new("Unsupported archive format: #{File.basename(archive_path)}")
       end
 
       compressed_size = File.size(archive_path).to_u64
-      entries = list_entries(archive_path)
+      entries = list_entries(archive_path, cancellable: cancellable)
       raise ArchiveError.new("The archive is empty.") if entries.empty?
 
       validate_safety!(entries)
@@ -136,13 +136,14 @@ module ArchiveInstaller
       print(json.dumps(entries))
     PY
 
-    def list_entries(archive_path : String) : Array(ArchiveEntry)
-      return list_zip_entries(archive_path) if Normalizer.zip_archive?(archive_path)
+    def list_entries(archive_path : String, cancellable : Gio::Cancellable? = nil) : Array(ArchiveEntry)
+      return list_zip_entries(archive_path, cancellable: cancellable) if Normalizer.zip_archive?(archive_path)
 
       tar = Process.find_executable("tar") || "/usr/bin/tar"
       result = SubprocessOutput.run(
         [tar, "--auto-compress", "-tvf", archive_path],
-        {"LC_ALL" => "C", "LANG" => "C", "TZ" => "UTC"}
+        {"LC_ALL" => "C", "LANG" => "C", "TZ" => "UTC"},
+        cancellable: cancellable
       )
       unless result.success?
         detail = result.stderr.strip
@@ -151,11 +152,12 @@ module ArchiveInstaller
       parse_tar_listing(result.stdout)
     end
 
-    def list_zip_entries(archive_path : String) : Array(ArchiveEntry)
+    def list_zip_entries(archive_path : String, cancellable : Gio::Cancellable? = nil) : Array(ArchiveEntry)
       if python3 = Process.find_executable("python3")
         result = SubprocessOutput.run(
           [python3, "-c", ZIP_INSPECT_SCRIPT, archive_path],
-          {"LC_ALL" => "C", "LANG" => "C"}
+          {"LC_ALL" => "C", "LANG" => "C"},
+          cancellable: cancellable
         )
         unless result.success?
           detail = result.stderr.strip

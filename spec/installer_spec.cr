@@ -231,6 +231,46 @@ describe ArchiveInstaller::Installer do
       remaining_paths.should contain(pycharm_dir)
       remaining_paths.should_not contain(idea_dir)
       remaining_paths.should_not contain(File.join(opt_root, "jetbrains"))
+
+      # Path safety for manual deletion
+      fake_home = File.join(dir, "home")
+      home_app = File.join(fake_home, "apps", "my-home-app")
+      home_downloads = File.join(fake_home, "Downloads")
+      [home_app, home_downloads].each { |d| Dir.mkdir_p(d) }
+
+      installer.can_delete_manually?(idea_dir, fake_home).should be_true
+      installer.can_delete_manually?(home_app, fake_home).should be_true
+      installer.can_delete_manually?(opt_root, fake_home).should be_false
+      installer.can_delete_manually?(fake_home, fake_home).should be_false
+      installer.can_delete_manually?(home_downloads, fake_home).should be_false
+      installer.can_delete_manually?("/usr", fake_home).should be_false
+
+      # Manual delete on nested /opt/jetbrains/idea deletes only idea/ and keeps /opt/jetbrains/pycharm
+      installer.uninstall(rec.folder_name, remove_backups: true, remove_files: true, allow_manual_delete: true, home_dir: fake_home)
+      Dir.exists?(idea_dir).should be_false
+      Dir.exists?(pycharm_dir).should be_true
+      store.app(rec.folder_name).should be_nil
+
+      # Manual delete on a user-home app deletes its folder and user desktop launcher
+      home_exe = File.join(home_app, "run-home")
+      File.write(home_exe, "#!/bin/sh\n")
+      File.chmod(home_exe, 0o755)
+      home_rec = installer.adopt_existing(home_app, desktop_mgr, symlink_mgr)
+      home_desk = desktop_mgr.create_desktop_entry(
+        home_rec.folder_name,
+        home_rec.target_path,
+        ArchiveInstaller::DesktopEntryConfig.new(
+          display_name: "My Home App",
+          exec_path: home_exe,
+          icon_path: nil,
+          categories: ["Utility"]
+        )
+      )
+      store.update_integration(home_rec.folder_name, desktop_file_path: home_desk, update_desktop: true)
+      installer.uninstall(home_rec.folder_name, remove_backups: true, remove_files: true, allow_manual_delete: true, home_dir: fake_home)
+      Dir.exists?(home_app).should be_false
+      File.file?(home_desk).should be_false
+      store.app(home_rec.folder_name).should be_nil
     end
   end
 end

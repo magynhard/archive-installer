@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
-"POT-Creation-Date: 2026-11-29 17:03+0100\n"
+"POT-Creation-Date: 2026-11-29 18:55+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Localization Team\n"
 "Language-Team: Greek\n"
@@ -17,57 +17,56 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/window.cr:147
+#: src/window.cr:195
 msgid "Unsafe archive rejected: %{reason}"
 msgstr "Απορρίφθηκε μη ασφαλές αρχείο συμπίεσης: %{reason}"
 
-#: src/window.cr:149 src/window.cr:151
+#: src/window.cr:197 src/window.cr:199
 msgid "Could not open archive: %{reason}"
 msgstr "Δεν ήταν δυνατό το άνοιγμα του αρχείου συμπίεσης: %{reason}"
 
-#: src/window.cr:216
+#: src/window.cr:279
 msgid "%{app_size} (plus %{backup_size} in backups)"
 msgstr "%{app_size} (συν %{backup_size} σε αντίγραφα ασφαλείας)"
 
-#: src/window.cr:277
+#: src/window.cr:340
 msgid "Main menu"
 msgstr "Κύριο μενού"
 
-#: src/window.cr:280
+#: src/window.cr:343
 msgid "Refresh"
 msgstr "Ανανέωση"
 
-#: src/window.cr:281
+#: src/window.cr:344
 msgid "Clean Up Expired Backups"
 msgstr "Εκκαθάριση ληγμένων αντιγράφων ασφαλείας"
 
-#: src/window.cr:282
+#: src/window.cr:345
 msgid "About Archive Installer"
 msgstr "Περί Archive Installer"
 
-#: src/window.cr:283
+#: src/window.cr:346
 msgid "Close"
 msgstr "Κλείσιμο"
 
-#: src/window.cr:305 src/window.cr:449 src/window.cr:580 src/window.cr:596
-#: src/window.cr:611
+#: src/window.cr:368 src/window.cr:558 src/window.cr:689 src/window.cr:705
+#: src/window.cr:720
 msgid "Install"
 msgstr "Εγκατάσταση"
 
-#: src/window.cr:315 src/window.cr:815 src/window.cr:946 src/window.cr:1250
-#: src/window.cr:1732
+#: src/window.cr:378 src/window.cr:971 src/window.cr:1430 src/window.cr:2074
 msgid "Installed"
 msgstr "Εγκατεστημένα"
 
-#: src/window.cr:318
+#: src/window.cr:381
 msgid "Log"
 msgstr "Καταγραφή"
 
-#: src/window.cr:376
+#: src/window.cr:446
 msgid "Drop a Linux archive here"
 msgstr "Αποθέστε ένα συμπιεσμένο αρχείο Linux εδώ"
 
-#: src/window.cr:382
+#: src/window.cr:452
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
@@ -76,11 +75,24 @@ msgstr ""
 "κάντε δεξί κλικ σε ένα συμπιεσμένο αρχείο και επιλέξτε Άνοιγμα με Archive "
 "Installer."
 
-#: src/window.cr:393
+#: src/window.cr:463
 msgid "Choose Archive…"
 msgstr "Επιλογή αρχείου…"
 
-#: src/window.cr:436
+#: src/window.cr:480
+msgid "Analyzing Archive…"
+msgstr "Ανάλυση αρχείου…"
+
+#: src/window.cr:491
+msgid "Reading archive contents and checking safety…"
+msgstr "Ανάγνωση περιεχομένων αρχείου και έλεγχος ασφάλειας…"
+
+#: src/window.cr:497 src/window.cr:1548 src/window.cr:1610 src/window.cr:1680
+#: src/window.cr:1709 src/window.cr:1746
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+#: src/window.cr:545
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
@@ -88,31 +100,31 @@ msgstr ""
 "Τα αρχεία αποσυμπιέζονται με ασφάλεια στο %{root} με αυτόματα αντίγραφα "
 "ασφαλείας με χρονοσήμανση κατά την αντικατάσταση."
 
-#: src/window.cr:478
+#: src/window.cr:587
 msgid "Archive Information"
 msgstr "Πληροφορίες αρχείου"
 
-#: src/window.cr:481
+#: src/window.cr:590
 msgid "Archive"
 msgstr "Συμπιεσμένο αρχείο"
 
-#: src/window.cr:487
+#: src/window.cr:596
 msgid "Format & Size"
 msgstr "Μορφή & Μέγεθος"
 
-#: src/window.cr:490
+#: src/window.cr:599
 msgid "%{free} free"
 msgstr "%{free} ελεύθερα"
 
-#: src/window.cr:497
+#: src/window.cr:606
 msgid "Detected Version"
 msgstr "Ανιχνευμένη έκδοση"
 
-#: src/window.cr:503
+#: src/window.cr:612
 msgid "Archive Structure"
 msgstr "Δομή αρχείου"
 
-#: src/window.cr:505
+#: src/window.cr:614
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
@@ -120,61 +132,61 @@ msgstr ""
 "Ένας φάκελος ανώτατου επιπέδου (%{dir}) — τα περιεχόμενα θα εξαχθούν καθαρά "
 "στον προορισμό"
 
-#: src/window.cr:507
+#: src/window.cr:616
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr ""
 "Επίπεδο αρχείο (%{count} αρχεία) — θα δημιουργηθεί ο κατάλογος προορισμού"
 
-#: src/window.cr:515
+#: src/window.cr:624
 msgid "Installation Target"
 msgstr "Προορισμός εγκατάστασης"
 
-#: src/window.cr:517
+#: src/window.cr:626
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr ""
 "Επαναφέρθηκε το προηγούμενο προσαρμοσμένο όνομα φακέλου για το %{norm}."
 
-#: src/window.cr:522
+#: src/window.cr:631
 msgid "Folder Name"
 msgstr "Όνομα φακέλου"
 
-#: src/window.cr:528
+#: src/window.cr:637
 msgid "Target Directory"
 msgstr "Κατάλογος προορισμού"
 
-#: src/window.cr:534
+#: src/window.cr:643
 msgid "Action"
 msgstr "Ενέργεια"
 
-#: src/window.cr:542
+#: src/window.cr:651
 msgid "Archive Contents"
 msgstr "Περιεχόμενα αρχείου"
 
-#: src/window.cr:543
+#: src/window.cr:652
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{files} αρχεία σε %{dirs} φακέλους"
 
-#: src/window.cr:547
+#: src/window.cr:656
 msgid "Included .desktop files"
 msgstr "Περιλαμβανόμενα αρχεία .desktop"
 
-#: src/window.cr:554
+#: src/window.cr:663
 msgid "Detected executables"
 msgstr "Ανιχνευμένα εκτελέσιμα"
 
-#: src/window.cr:566
+#: src/window.cr:675
 msgid "… and %{more} more entries"
 msgstr "… και %{more} ακόμη καταχωρίσεις"
 
-#: src/window.cr:576
+#: src/window.cr:685
 msgid "Back"
 msgstr "Πίσω"
 
-#: src/window.cr:592
+#: src/window.cr:701
 msgid "Invalid folder name"
 msgstr "Μη έγκυρο όνομα φακέλου"
 
-#: src/window.cr:593
+#: src/window.cr:702
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
@@ -182,102 +194,106 @@ msgstr ""
 "Χρησιμοποιήστε γράμματα, αριθμούς, παύλες, κάτω παύλες ή τελείες (χωρίς να "
 "ξεκινά με τελεία)."
 
-#: src/window.cr:604
+#: src/window.cr:713
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr ""
 "Αντικατάσταση υπάρχουσας εγκατάστασης (η προηγούμενη έκδοση αποθηκεύεται στο "
 "%{bak})"
 
-#: src/window.cr:605
+#: src/window.cr:714
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "Το %{path} υπάρχει ήδη — θα μετακινηθεί στο %{bak}"
 
-#: src/window.cr:607
+#: src/window.cr:716
 msgid "Overwrite"
 msgstr "Αντικατάσταση"
 
-#: src/window.cr:609
+#: src/window.cr:718
 msgid "Fresh installation into %{path}"
 msgstr "Νέα εγκατάσταση στο %{path}"
 
-#: src/window.cr:644
+#: src/window.cr:753
 msgid "Installing %{name}…"
 msgstr "Εγκατάσταση του %{name}…"
 
-#: src/window.cr:645
+#: src/window.cr:754
 msgid "Extracting archive safely and preparing target directory."
 msgstr "Ασφαλής εξαγωγή αρχείου και προετοιμασία του καταλόγου προορισμού."
 
-#: src/window.cr:659
+#: src/window.cr:768
 msgid "Installing"
 msgstr "Γίνεται εγκατάσταση"
 
-#: src/window.cr:691
+#: src/window.cr:800
 msgid "Installation failed."
 msgstr "Η εγκατάσταση απέτυχε."
 
-#: src/window.cr:693
+#: src/window.cr:802
 msgid "Installation Cancelled"
 msgstr "Η εγκατάσταση ακυρώθηκε"
 
-#: src/window.cr:693
+#: src/window.cr:802
 msgid "Installation Failed"
 msgstr "Η εγκατάσταση απέτυχε"
 
-#: src/window.cr:695
+#: src/window.cr:804
 msgid "Back to Archive Details"
 msgstr "Επιστροφή στις λεπτομέρειες αρχείου"
 
-#: src/window.cr:711
+#: src/window.cr:820
 msgid "Updated %{name}"
 msgstr "Ενημερώθηκε το %{name}"
 
-#: src/window.cr:711
+#: src/window.cr:820
 msgid "Installed %{name}"
 msgstr "Εγκαταστάθηκε το %{name}"
 
-#: src/window.cr:713
+#: src/window.cr:822
 msgid "Installed to %{path}"
 msgstr "Εγκαταστάθηκε στο %{path}"
 
-#: src/window.cr:715
+#: src/window.cr:824
 msgid "Previous version backed up to %{bak}"
 msgstr "Η προηγούμενη έκδοση αποθηκεύτηκε στο %{bak}"
 
-#: src/window.cr:718
+#: src/window.cr:827
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr ""
 "Εκκαθαρίστηκαν %{count} ληγμένα αντίγραφα ασφαλείας παλαιότερα των 7 ημερών."
 
-#: src/window.cr:725
+#: src/window.cr:834
 msgid "Open Folder"
 msgstr "Άνοιγμα φακέλου"
 
-#: src/window.cr:730
+#: src/window.cr:839
 msgid "Launcher & Symlinks"
 msgstr "Εκκινητής & Συμβολικοί σύνδεσμοι"
 
-#: src/window.cr:739
+#: src/window.cr:848
 msgid "Install Another"
 msgstr "Εγκατάσταση άλλου"
 
-#: src/window.cr:772
+#: src/window.cr:891 src/post_install_dialog.cr:695
+msgid "Could not apply integration settings."
+msgstr "Δεν ήταν δυνατή η εφαρμογή των ρυθμίσεων ενσωμάτωσης."
+
+#: src/window.cr:928
 msgid "Clean Up"
 msgstr "Εκκαθάριση"
 
-#: src/window.cr:785
+#: src/window.cr:941
 msgid "Search installed programs by name, folder, or version…"
 msgstr "Αναζήτηση εγκατεστημένων προγραμμάτων κατά όνομα, φάκελο ή έκδοση…"
 
-#: src/window.cr:789 src/window.cr:848
+#: src/window.cr:945 src/window.cr:1004
 msgid "Add Existing…"
 msgstr "Προσθήκη υπάρχοντος…"
 
-#: src/window.cr:791
+#: src/window.cr:947
 msgid "Add an already installed program from disk"
 msgstr "Προσθήκη ενός ήδη εγκατεστημένου προγράμματος από τον δίσκο"
 
-#: src/window.cr:826
+#: src/window.cr:982
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
@@ -285,11 +301,11 @@ msgstr ""
 "%{count} αντίγραφα ασφαλείας είναι παλαιότερα των 7 ημερών και μπορούν να "
 "αφαιρεθούν για να ελευθερωθεί χώρος στον δίσκο."
 
-#: src/window.cr:836
+#: src/window.cr:992
 msgid "No Installed Programs Yet"
 msgstr "Δεν υπάρχουν ακόμη εγκατεστημένα προγράμματα"
 
-#: src/window.cr:837
+#: src/window.cr:993
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -297,38 +313,38 @@ msgstr ""
 "Τα προγράμματα που εγκαθιστάτε με το Archive Installer θα εμφανίζονται εδώ "
 "με το ιστορικό και τα αντίγραφα ασφαλείας τους."
 
-#: src/window.cr:842
+#: src/window.cr:998
 msgid "Install an Archive"
 msgstr "Εγκατάσταση αρχείου"
 
-#: src/window.cr:880
+#: src/window.cr:1036
 msgid "No Matching Programs"
 msgstr "Δεν βρέθηκαν προγράμματα που να ταιριάζουν"
 
-#: src/window.cr:881
+#: src/window.cr:1037
 msgid "No installed programs match “%{query}”."
 msgstr "Κανένα εγκατεστημένο πρόγραμμα δεν ταιριάζει με «%{query}»."
 
-#: src/window.cr:882
+#: src/window.cr:1038
 msgid "Clear Search"
 msgstr "Εκκαθάριση αναζήτησης"
 
-#: src/window.cr:892
+#: src/window.cr:1048
 msgid "Installed Programs"
 msgstr "Εγκατεστημένα προγράμματα"
 
-#: src/window.cr:896
+#: src/window.cr:1052
 msgid ""
 "%{count} program(s) · %{apps_size} installed · %{backups_size} in backups"
 msgstr ""
 "Προγράμματα: %{count} · %{apps_size} εγκατεστημένα · %{backups_size} σε "
 "αντίγραφα ασφαλείας"
 
-#: src/window.cr:903
+#: src/window.cr:1059
 msgid "%{count} program(s) · %{apps_size} installed"
 msgstr "Προγράμματα: %{count} · %{apps_size} εγκατεστημένα"
 
-#: src/window.cr:909
+#: src/window.cr:1065
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -336,109 +352,113 @@ msgstr ""
 "Κάντε κλικ σε ένα πρόγραμμα για να δείτε το ιστορικό του, να διαχειριστείτε "
 "τα αντίγραφα ασφαλείας ή να ρυθμίσετε εκκινητές και συμβολικούς συνδέσμους."
 
-#: src/window.cr:937
+#: src/window.cr:1090
+msgid "Manual"
+msgstr "Χειροκίνητα"
+
+#: src/window.cr:1099
 msgid "Missing"
 msgstr "Λείπει"
 
-#: src/window.cr:940
+#: src/window.cr:1105
 msgid "%{count} issue(s)"
 msgstr "Προβλήματα: %{count}"
 
-#: src/window.cr:943
+#: src/window.cr:1111
 msgid "%{count} backup(s)"
 msgstr "%{count} αντίγραφα ασφαλείας"
 
-#: src/window.cr:996
+#: src/window.cr:1163
 msgid "Health Check"
 msgstr "Έλεγχος κατάστασης"
 
-#: src/window.cr:997
+#: src/window.cr:1164
 msgid "Issues were detected with this installation."
 msgstr "Εντοπίστηκαν προβλήματα σε αυτή την εγκατάσταση."
 
-#: src/window.cr:1000
+#: src/window.cr:1167
 msgid "Repair Issues"
 msgstr "Επιδιόρθωση προβλημάτων"
 
-#: src/window.cr:1008
+#: src/window.cr:1175
 msgid "Fix Launcher"
 msgstr "Επιδιόρθωση εκκινητή"
 
-#: src/window.cr:1032
+#: src/window.cr:1199
 msgid "Overview"
 msgstr "Επισκόπηση"
 
-#: src/window.cr:1035
+#: src/window.cr:1202
 msgid "Installation Folder"
 msgstr "Φάκελος εγκατάστασης"
 
-#: src/window.cr:1036
+#: src/window.cr:1203
 msgid "%{path} (removed externally)"
 msgstr "%{path} (αφαιρέθηκε εξωτερικά)"
 
-#: src/window.cr:1040
+#: src/window.cr:1207
 msgid "Open folder"
 msgstr "Άνοιγμα φακέλου"
 
-#: src/window.cr:1050
+#: src/window.cr:1217
 msgid "Current Version"
 msgstr "Τρέχουσα έκδοση"
 
-#: src/window.cr:1056
+#: src/window.cr:1223
 msgid "Last Installed Archive"
 msgstr "Τελευταίο εγκατεστημένο αρχείο"
 
-#: src/window.cr:1057
+#: src/window.cr:1224
 msgid "Added manually"
 msgstr "Προστέθηκε χειροκίνητα"
 
-#: src/window.cr:1061
+#: src/window.cr:1228
 msgid "Installed / Updated"
 msgstr "Εγκαταστάθηκε / Ενημερώθηκε"
 
-#: src/window.cr:1067
+#: src/window.cr:1234
 msgid "Disk Usage"
 msgstr "Χρήση δίσκου"
 
-#: src/window.cr:1071
+#: src/window.cr:1238
 msgid "Calculating…"
 msgstr "Υπολογισμός…"
 
-#: src/window.cr:1077 src/post_install_dialog.cr:122
+#: src/window.cr:1244 src/post_install_dialog.cr:152
 msgid "Application Launcher"
 msgstr "Εκκινητής εφαρμογής"
 
-#: src/window.cr:1079
+#: src/window.cr:1246
 msgid "Not configured"
 msgstr "Δεν έχει ρυθμιστεί"
 
-#: src/window.cr:1083
+#: src/window.cr:1250
 msgid "CLI Symlinks"
 msgstr "Συμβολικοί σύνδεσμοι CLI"
 
-#: src/window.cr:1084
+#: src/window.cr:1251
 msgid "None"
 msgstr "Κανένας"
 
-#: src/window.cr:1094
+#: src/window.cr:1261
 msgid "Actions"
 msgstr "Ενέργειες"
 
-#: src/window.cr:1098
+#: src/window.cr:1265
 msgid "Configure Launcher & Symlinks"
 msgstr "Ρύθμιση εκκινητή & συμβολικών συνδέσμων"
 
-#: src/window.cr:1099
+#: src/window.cr:1266
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr ""
 "Επεξεργαστείτε τη συντόμευση επιφάνειας εργασίας ή ενεργοποιήστε/"
 "απενεργοποιήστε συμβολικούς συνδέσμους γραμμής εντολών."
 
-#: src/window.cr:1112 src/window.cr:1254
+#: src/window.cr:1279 src/window.cr:1434
 msgid "Backups"
 msgstr "Αντίγραφα ασφαλείας"
 
-#: src/window.cr:1115
+#: src/window.cr:1282
 msgid ""
 "Total backup size: %{size}. Backups older than 7 days are cleaned up "
 "automatically during installations."
@@ -446,18 +466,18 @@ msgstr ""
 "Συνολικό μέγεθος αντιγράφων ασφαλείας: %{size}. Τα αντίγραφα ασφαλείας "
 "παλαιότερα των 7 ημερών εκκαθαρίζονται αυτόματα κατά τις εγκαταστάσεις."
 
-#: src/window.cr:1119
+#: src/window.cr:1286
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr ""
 "Τα αντίγραφα ασφαλείας παλαιότερα των 7 ημερών εκκαθαρίζονται αυτόματα κατά "
 "τις εγκαταστάσεις."
 
-#: src/window.cr:1124
+#: src/window.cr:1291
 msgid "No backups stored"
 msgstr "Δεν υπάρχουν αποθηκευμένα αντίγραφα ασφαλείας"
 
-#: src/window.cr:1125
+#: src/window.cr:1292
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -465,35 +485,35 @@ msgstr ""
 "Ένα αντίγραφο ασφαλείας με χρονοσήμανση θα δημιουργηθεί αυτόματα την επόμενη "
 "φορά που θα αντικατασταθεί αυτό το πρόγραμμα."
 
-#: src/window.cr:1131
+#: src/window.cr:1298
 msgid "Older than 7 days"
 msgstr "Παλαιότερο από 7 ημέρες"
 
-#: src/window.cr:1131
+#: src/window.cr:1298
 msgid "Created %{date}"
 msgstr "Δημιουργήθηκε %{date}"
 
-#: src/window.cr:1140
+#: src/window.cr:1307
 msgid "Restore this backup (Rollback)"
 msgstr "Επαναφορά αυτού του αντιγράφου ασφαλείας (Επαναφορά έκδοσης)"
 
-#: src/window.cr:1147
+#: src/window.cr:1314
 msgid "Delete backup"
 msgstr "Διαγραφή αντιγράφου ασφαλείας"
 
-#: src/window.cr:1161
+#: src/window.cr:1328
 msgid "Program History"
 msgstr "Ιστορικό προγράμματος"
 
-#: src/window.cr:1164
+#: src/window.cr:1331
 msgid "No history entries"
 msgstr "Δεν υπάρχουν καταχωρίσεις ιστορικού"
 
-#: src/window.cr:1188 src/window.cr:1412
+#: src/window.cr:1355 src/window.cr:1710
 msgid "Remove"
 msgstr "Αφαίρεση"
 
-#: src/window.cr:1190
+#: src/window.cr:1357
 msgid ""
 "Stop tracking in Archive Installer without deleting program files, launcher, "
 "or symlinks."
@@ -501,72 +521,88 @@ msgstr ""
 "Διακοπή παρακολούθησης στο Archive Installer χωρίς διαγραφή αρχείων "
 "προγράμματος, εκκινητή ή συμβολικών συνδέσμων."
 
-#: src/window.cr:1200 src/window.cr:1385
+#: src/window.cr:1369 src/window.cr:1611
 msgid "Uninstall"
 msgstr "Απεγκατάσταση"
 
-#: src/window.cr:1202
+#: src/window.cr:1371
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr ""
 "Αφαίρεση φακέλου εγκατάστασης, αντιγράφων ασφαλείας, εκκινητή επιφάνειας "
 "εργασίας και συμβολικών συνδέσμων."
 
-#: src/window.cr:1213
+#: src/window.cr:1380 src/window.cr:1681
+msgid "Delete App"
+msgstr "Διαγραφή εφαρμογής"
+
+#: src/window.cr:1382
+msgid ""
+"Delete this manually added program folder, detected launcher, and tracked "
+"symlinks."
+msgstr ""
+"Διαγραφή αυτού του χειροκίνητα προστιθέμενου φακέλου προγράμματος, του "
+"εντοπισμένου εκκινητή και των παρακολουθούμενων συμβολικών συνδέσμων."
+
+#: src/window.cr:1393
 msgid "Open"
 msgstr "Άνοιγμα"
 
-#: src/window.cr:1215
+#: src/window.cr:1395
 msgid "Launch %{name}"
 msgstr "Εκκίνηση %{name}"
 
-#: src/window.cr:1244
+#: src/window.cr:1424
 msgid "Filter log by program, archive, or path…"
 msgstr "Φιλτράρισμα καταγραφής κατά πρόγραμμα, αρχείο ή διαδρομή…"
 
-#: src/window.cr:1249
+#: src/window.cr:1429
 msgid "All Events"
 msgstr "Όλα τα συμβάντα"
 
-#: src/window.cr:1251 src/window.cr:1734
+#: src/window.cr:1431 src/window.cr:2076
 msgid "Overwritten"
 msgstr "Αντικαταστάθηκε"
 
-#: src/window.cr:1252 src/window.cr:1735
+#: src/window.cr:1432 src/window.cr:2077
 msgid "Rolled Back"
 msgstr "Επαναφέρθηκε"
 
-#: src/window.cr:1253 src/window.cr:1736
+#: src/window.cr:1433 src/window.cr:2078
 msgid "Uninstalled"
 msgstr "Απεγκαταστάθηκε"
 
-#: src/window.cr:1255
+#: src/window.cr:1435
 msgid "Integration"
 msgstr "Ενσωμάτωση"
 
-#: src/window.cr:1307
+#: src/window.cr:1487
 msgid "No Log Entries"
 msgstr "Δεν υπάρχουν καταχωρίσεις"
 
-#: src/window.cr:1308
+#: src/window.cr:1488
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "Όλες οι εγκαταστάσεις, ενημερώσεις, επαναφορές και απεγκαταστάσεις θα "
 "καταγράφονται εδώ."
 
-#: src/window.cr:1308
+#: src/window.cr:1488
 msgid "No log entries match your filter."
 msgstr "Καμία καταχώριση δεν ταιριάζει με το φίλτρο σας."
 
-#: src/window.cr:1314
+#: src/window.cr:1494
 msgid "Activity Log"
 msgstr "Αρχείο καταγραφής δραστηριότητας"
 
-#: src/window.cr:1325
+#: src/window.cr:1512 src/post_install_dialog.cr:694
+msgid "Authorization was cancelled."
+msgstr "Η εξουσιοδότηση ακυρώθηκε."
+
+#: src/window.cr:1545
 msgid "Restore Backup?"
 msgstr "Επαναφορά αντιγράφου ασφαλείας;"
 
-#: src/window.cr:1326
+#: src/window.cr:1546
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -574,52 +610,43 @@ msgstr ""
 "Επαναφορά του %{bak} στο %{target}; Η τρέχουσα έκδοση θα διατηρηθεί ως νέο "
 "αντίγραφο ασφαλείας."
 
-#: src/window.cr:1328 src/window.cr:1384 src/window.cr:1411 src/window.cr:1448
-msgid "Cancel"
-msgstr "Ακύρωση"
-
-#: src/window.cr:1329
+#: src/window.cr:1549
 msgid "Restore Backup"
 msgstr "Επαναφορά αντιγράφου"
 
-#: src/window.cr:1338
-msgid "Restored backup %{bak} for %{name}."
-msgstr "Επαναφέρθηκε το αντίγραφο ασφαλείας %{bak} για το %{name}."
-
-#: src/window.cr:1340 src/window.cr:1354 src/window.cr:1373 src/window.cr:1398
-#: src/window.cr:1650 src/post_install_dialog.cr:701
-msgid "Authorization was cancelled."
-msgstr "Η εξουσιοδότηση ακυρώθηκε."
-
-#: src/window.cr:1340 src/window.cr:1342
+#: src/window.cr:1558
 msgid "Rollback failed."
 msgstr "Η επαναφορά απέτυχε."
 
-#: src/window.cr:1352
-msgid "Deleted backup %{bak}."
-msgstr "Διαγράφηκε το αντίγραφο ασφαλείας %{bak}."
+#: src/window.cr:1561
+msgid "Restored backup %{bak} for %{name}."
+msgstr "Επαναφέρθηκε το αντίγραφο ασφαλείας %{bak} για το %{name}."
 
-#: src/window.cr:1354 src/window.cr:1356
+#: src/window.cr:1574
 msgid "Could not delete backup."
 msgstr "Δεν ήταν δυνατή η διαγραφή του αντιγράφου ασφαλείας."
 
-#: src/window.cr:1364
+#: src/window.cr:1577
+msgid "Deleted backup %{bak}."
+msgstr "Διαγράφηκε το αντίγραφο ασφαλείας %{bak}."
+
+#: src/window.cr:1588
 msgid "No backups older than 7 days found."
 msgstr "Δεν βρέθηκαν αντίγραφα ασφαλείας παλαιότερα των 7 ημερών."
 
-#: src/window.cr:1371
-msgid "Removed %{count} expired backup(s)."
-msgstr "Αφαιρέθηκαν %{count} ληγμένα αντίγραφα ασφαλείας."
-
-#: src/window.cr:1373 src/window.cr:1375
+#: src/window.cr:1595
 msgid "Cleanup failed."
 msgstr "Η εκκαθάριση απέτυχε."
 
-#: src/window.cr:1381
+#: src/window.cr:1598
+msgid "Removed %{count} expired backup(s)."
+msgstr "Αφαιρέθηκαν %{count} ληγμένα αντίγραφα ασφαλείας."
+
+#: src/window.cr:1607
 msgid "Uninstall %{name}?"
 msgstr "Απεγκατάσταση του %{name};"
 
-#: src/window.cr:1382
+#: src/window.cr:1608
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -627,19 +654,48 @@ msgstr ""
 "Αυτό αφαιρεί το %{path}, όλα τα σχετικά αντίγραφα ασφαλείας, τον εκκινητή "
 "επιφάνειας εργασίας και τους διαχειριζόμενους συμβολικούς συνδέσμους."
 
-#: src/window.cr:1396
-msgid "Uninstalled %{name}."
-msgstr "Απεγκαταστάθηκε το %{name}."
-
-#: src/window.cr:1398 src/window.cr:1400
+#: src/window.cr:1620 src/window.cr:1690
 msgid "Uninstall failed."
 msgstr "Η απεγκατάσταση απέτυχε."
 
-#: src/window.cr:1408
+#: src/window.cr:1625
+msgid "Uninstalled %{name}."
+msgstr "Απεγκαταστάθηκε το %{name}."
+
+#: src/window.cr:1664
+msgid ""
+"This program was added manually. Deleting it removes %{path}, tracked CLI "
+"symlinks, and user-writable desktop launchers. Files stored elsewhere (such "
+"as configuration, cache, or system files) may remain on disk."
+msgstr ""
+"Αυτό το πρόγραμμα προστέθηκε χειροκίνητα. Η διαγραφή του αφαιρεί το %{path}, "
+"τους παρακολουθούμενους συμβολικούς συνδέσμους CLI και τους εκκινητές "
+"επιφάνειας εργασίας με δικαίωμα εγγραφής από τον χρήστη. Αρχεία που είναι "
+"αποθηκευμένα αλλού (όπως ρυθμίσεις, προσωρινή μνήμη ή αρχεία συστήματος) "
+"ενδέχεται να παραμείνουν στον δίσκο."
+
+#: src/window.cr:1669
+msgid ""
+"Warning: This folder appears to be managed by your system package manager (%"
+"{pkg}). Removing it via your package manager is recommended instead."
+msgstr ""
+"Προειδοποίηση: Αυτός ο φάκελος φαίνεται να διαχειρίζεται από τον διαχειριστή "
+"πακέτων του συστήματός σας (%{pkg}). Συνιστάται η αφαίρεσή του μέσω του "
+"διαχειριστή πακέτων σας."
+
+#: src/window.cr:1677
+msgid "Delete %{name} Manually?"
+msgstr "Διαγραφή του %{name} χειροκίνητα;"
+
+#: src/window.cr:1695
+msgid "Deleted %{name}."
+msgstr "Διαγράφηκε το %{name}."
+
+#: src/window.cr:1706
 msgid "Remove %{name} from List?"
 msgstr "Αφαίρεση του %{name} από τη λίστα;"
 
-#: src/window.cr:1409
+#: src/window.cr:1707
 msgid ""
 "This removes %{name} from Archive Installer only. Program files in %{path}, "
 "desktop launchers, and CLI symlinks will not be deleted."
@@ -648,27 +704,27 @@ msgstr ""
 "προγράμματος στο %{path}, οι εκκινητές επιφάνειας εργασίας και οι συμβολικοί "
 "σύνδεσμοι CLI δεν θα διαγραφούν."
 
-#: src/window.cr:1422
+#: src/window.cr:1720
 msgid "Removed %{name} from Installed Programs."
 msgstr "Το %{name} αφαιρέθηκε από τα Εγκατεστημένα προγράμματα."
 
-#: src/window.cr:1424
+#: src/window.cr:1722
 msgid "Could not remove program."
 msgstr "Δεν ήταν δυνατή η αφαίρεση του προγράμματος."
 
-#: src/window.cr:1436
+#: src/window.cr:1734
 msgid "Add Existing Program"
 msgstr "Προσθήκη υπάρχοντος προγράμματος"
 
-#: src/window.cr:1452
+#: src/window.cr:1750
 msgid "Browse Folder…"
 msgstr "Αναζήτηση φακέλου…"
 
-#: src/window.cr:1474
+#: src/window.cr:1772
 msgid "Found in %{root}"
 msgstr "Βρέθηκαν στο %{root}"
 
-#: src/window.cr:1475
+#: src/window.cr:1773
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
@@ -676,19 +732,19 @@ msgstr ""
 "Επιλέξτε ένα ήδη εγκατεστημένο πρόγραμμα για προσθήκη στο Archive Installer, "
 "σύνδεση εκτελέσιμων ή δημιουργία εκκινητή επιφάνειας εργασίας."
 
-#: src/window.cr:1478
+#: src/window.cr:1776
 msgid "Scanning %{root}…"
 msgstr "Σάρωση του %{root}…"
 
-#: src/window.cr:1487
+#: src/window.cr:1785
 msgid "Other Location"
 msgstr "Άλλη τοποθεσία"
 
-#: src/window.cr:1491
+#: src/window.cr:1789
 msgid "Choose Another Folder…"
 msgstr "Επιλογή άλλου φακέλου…"
 
-#: src/window.cr:1492
+#: src/window.cr:1790
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
@@ -696,234 +752,234 @@ msgstr ""
 "Επιλέξτε οποιονδήποτε υπάρχοντα κατάλογο προγράμματος για παρακολούθηση, "
 "σύνδεση CLI εκτελέσιμων ή δημιουργία εκκινητή."
 
-#: src/window.cr:1559
+#: src/window.cr:1857
 msgid "No unmanaged folders found in %{root}"
 msgstr "Δεν βρέθηκαν μη διαχειριζόμενοι φάκελοι στο %{root}"
 
-#: src/window.cr:1560
+#: src/window.cr:1858
 msgid "Use Browse Folder to add a program from another directory."
 msgstr ""
 "Χρησιμοποιήστε το «Αναζήτηση φακέλου» για να προσθέσετε πρόγραμμα από άλλο "
 "κατάλογο."
 
-#: src/window.cr:1572
+#: src/window.cr:1870
 msgid "%{count} executable(s)"
 msgstr "%{count} εκτελέσιμα"
 
-#: src/window.cr:1575
+#: src/window.cr:1873
 msgid "Launcher found"
 msgstr "Βρέθηκε εκκινητής"
 
-#: src/window.cr:1582
+#: src/window.cr:1880
 msgid "Add"
 msgstr "Προσθήκη"
 
-#: src/window.cr:1602
+#: src/window.cr:1900
 msgid "Choose Installed Program Folder"
 msgstr "Επιλογή φακέλου εγκατεστημένου προγράμματος"
 
-#: src/window.cr:1624
-msgid "Added %{name} to Installed Programs."
-msgstr "Το %{name} προστέθηκε στα Εγκατεστημένα προγράμματα."
-
-#: src/window.cr:1627 src/window.cr:1629
+#: src/window.cr:1931
 msgid "Could not add folder."
 msgstr "Δεν ήταν δυνατή η προσθήκη του φακέλου."
 
-#: src/window.cr:1634
+#: src/window.cr:1956
+msgid "Added %{name} to Installed Programs."
+msgstr "Το %{name} προστέθηκε στα Εγκατεστημένα προγράμματα."
+
+#: src/window.cr:1968
 msgid "Launched %{name}."
 msgstr "Το %{name} εκκινήθηκε."
 
-#: src/window.cr:1636
+#: src/window.cr:1970
 msgid "No executable or launcher found for %{name}."
 msgstr "Δεν βρέθηκε εκτελέσιμο ή εκκινητής για το %{name}."
 
-#: src/window.cr:1638
+#: src/window.cr:1972
 msgid "Could not launch %{name}: %{reason}"
 msgstr "Αδυναμία εκκίνησης του %{name}: %{reason}"
 
-#: src/window.cr:1645
-msgid "Repaired issues for %{name}."
-msgstr "Επιδιορθώθηκαν τα προβλήματα για το %{name}."
-
-#: src/window.cr:1647
-msgid "No automatically repairable issues found."
-msgstr "Δεν βρέθηκαν προβλήματα που να επιδιορθώνονται αυτόματα."
-
-#: src/window.cr:1650 src/window.cr:1652
+#: src/window.cr:1983
 msgid "Could not repair issues."
 msgstr "Δεν ήταν δυνατή η επιδιόρθωση των προβλημάτων."
 
-#: src/window.cr:1657
+#: src/window.cr:1987
+msgid "Repaired issues for %{name}."
+msgstr "Επιδιορθώθηκαν τα προβλήματα για το %{name}."
+
+#: src/window.cr:1989
+msgid "No automatically repairable issues found."
+msgstr "Δεν βρέθηκαν προβλήματα που να επιδιορθώνονται αυτόματα."
+
+#: src/window.cr:1999
 msgid "Installation folder is missing"
 msgstr "Ο φάκελος εγκατάστασης λείπει"
 
-#: src/window.cr:1658
+#: src/window.cr:2000
 msgid "Broken CLI symlink"
 msgstr "Κατεστραμμένος συμβολικός σύνδεσμος CLI"
 
-#: src/window.cr:1659
+#: src/window.cr:2001
 msgid "Desktop launcher file is missing"
 msgstr "Το αρχείο εκκινητή επιφάνειας εργασίας λείπει"
 
-#: src/window.cr:1660
+#: src/window.cr:2002
 msgid "Desktop launcher target is missing"
 msgstr "Ο προορισμός του εκκινητή επιφάνειας εργασίας λείπει"
 
-#: src/window.cr:1661
+#: src/window.cr:2003
 msgid "Installation issue"
 msgstr "Πρόβλημα εγκατάστασης"
 
-#: src/window.cr:1667
+#: src/window.cr:2009
 msgid "Choose Archive to Install"
 msgstr "Επιλογή αρχείου για εγκατάσταση"
 
-#: src/window.cr:1669
+#: src/window.cr:2011
 msgid "Supported archives"
 msgstr "Υποστηριζόμενα συμπιεσμένα αρχεία"
 
-#: src/window.cr:1697
+#: src/window.cr:2039
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr ""
 "Εγκαταστήστε, ενημερώστε και διαχειριστείτε καθαρά αρχεία tar του Linux στο /"
 "opt."
 
-#: src/window.cr:1720
+#: src/window.cr:2062
 msgid "Backup: %{name}"
 msgstr "Αντίγραφο ασφαλείας: %{name}"
 
-#: src/window.cr:1733
+#: src/window.cr:2075
 msgid "Added Existing"
 msgstr "Προστέθηκε υπάρχον"
 
-#: src/window.cr:1737
+#: src/window.cr:2079
 msgid "Removed from List"
 msgstr "Αφαιρέθηκε από τη λίστα"
 
-#: src/window.cr:1738
+#: src/window.cr:2080
 msgid "Backup Deleted"
 msgstr "Διαγράφηκε αντίγραφο"
 
-#: src/window.cr:1739
+#: src/window.cr:2081
 msgid "Expired Backups Cleaned"
 msgstr "Εκκαθαρίστηκαν ληγμένα αντίγραφα"
 
-#: src/window.cr:1740
+#: src/window.cr:2082
 msgid "Launcher Updated"
 msgstr "Ενημερώθηκε ο εκκινητής"
 
-#: src/window.cr:1741
+#: src/window.cr:2083
 msgid "Symlinks Updated"
 msgstr "Ενημερώθηκαν οι συμβολικοί σύνδεσμοι"
 
-#: src/window.cr:1825
+#: src/window.cr:2167
 msgid "Could not open folder %{path}."
 msgstr "Δεν ήταν δυνατό το άνοιγμα του φακέλου %{path}."
 
-#: src/post_install_dialog.cr:56
+#: src/post_install_dialog.cr:82
 msgid "Desktop & CLI Integration"
 msgstr "Ενσωμάτωση επιφάνειας εργασίας & CLI"
 
-#: src/post_install_dialog.cr:84
+#: src/post_install_dialog.cr:112
 msgid "Skip"
 msgstr "Παράλειψη"
 
-#: src/post_install_dialog.cr:89
+#: src/post_install_dialog.cr:118
 msgid "Apply"
 msgstr "Εφαρμογή"
 
-#: src/post_install_dialog.cr:123
+#: src/post_install_dialog.cr:153
 msgid "Make %{name} available in your application menu."
 msgstr "Κάντε το %{name} διαθέσιμο στο μενού εφαρμογών σας."
 
-#: src/post_install_dialog.cr:128
+#: src/post_install_dialog.cr:158
 msgid "Replace existing application launcher"
 msgstr "Αντικατάσταση υπάρχοντος εκκινητή εφαρμογής"
 
-#: src/post_install_dialog.cr:129
+#: src/post_install_dialog.cr:159
 msgid ""
 "An existing launcher was found and will be kept unchanged unless enabled."
 msgstr ""
 "Βρέθηκε υπάρχων εκκινητής και θα παραμείνει αμετάβλητος εκτός εάν "
 "ενεργοποιηθεί."
 
-#: src/post_install_dialog.cr:132
+#: src/post_install_dialog.cr:162
 msgid "Install application launcher"
 msgstr "Εγκατάσταση εκκινητή εφαρμογής"
 
-#: src/post_install_dialog.cr:133
+#: src/post_install_dialog.cr:163
 msgid "This archive includes a .desktop launcher file."
 msgstr "Αυτό το αρχείο περιλαμβάνει ένα αρχείο εκκινητή .desktop."
 
-#: src/post_install_dialog.cr:136
+#: src/post_install_dialog.cr:166
 msgid "Create application launcher"
 msgstr "Δημιουργία εκκινητή εφαρμογής"
 
-#: src/post_install_dialog.cr:137
+#: src/post_install_dialog.cr:167
 msgid "Generate a .desktop entry in your user applications folder."
 msgstr "Δημιουργία καταχώρισης .desktop στον φάκελο εφαρμογών χρήστη."
 
-#: src/post_install_dialog.cr:154
+#: src/post_install_dialog.cr:184
 msgid "Use included .desktop file"
 msgstr "Χρήση του περιλαμβανόμενου αρχείου .desktop"
 
-#: src/post_install_dialog.cr:162
+#: src/post_install_dialog.cr:192
 msgid "Included launcher file"
 msgstr "Περιλαμβανόμενο αρχείο εκκινητή"
 
-#: src/post_install_dialog.cr:170
+#: src/post_install_dialog.cr:200
 msgid "Create custom launcher instead"
 msgstr "Δημιουργία προσαρμοσμένου εκκινητή αντ' αυτού"
 
-#: src/post_install_dialog.cr:171
+#: src/post_install_dialog.cr:201
 msgid "Customize display name, executable, categories, and icon."
 msgstr ""
 "Προσαρμόστε το εμφανιζόμενο όνομα, το εκτελέσιμο, τις κατηγορίες και το "
 "εικονίδιο."
 
-#: src/post_install_dialog.cr:210
+#: src/post_install_dialog.cr:240
 msgid "Launcher Details"
 msgstr "Λεπτομέρειες εκκινητή"
 
-#: src/post_install_dialog.cr:216
+#: src/post_install_dialog.cr:246
 msgid "Display Name"
 msgstr "Εμφανιζόμενο όνομα"
 
-#: src/post_install_dialog.cr:230
+#: src/post_install_dialog.cr:261
 msgid "Executable"
 msgstr "Εκτελέσιμο"
 
-#: src/post_install_dialog.cr:252
+#: src/post_install_dialog.cr:283
 msgid "Executable Path"
 msgstr "Διαδρομή εκτελέσιμου"
 
-#: src/post_install_dialog.cr:272
+#: src/post_install_dialog.cr:304
 msgid "Window Class (StartupWMClass)"
 msgstr "Κλάση παραθύρου (StartupWMClass)"
 
-#: src/post_install_dialog.cr:273
+#: src/post_install_dialog.cr:305
 msgid "Matches running windows to this launcher icon in the taskbar and dock."
 msgstr ""
 "Αντιστοιχίζει τα ενεργά παράθυρα με αυτό το εικονίδιο εκκινητή στη γραμμή "
 "εργασιών και στο dock."
 
-#: src/post_install_dialog.cr:291
+#: src/post_install_dialog.cr:323
 msgid "Description (optional)"
 msgstr "Περιγραφή (προαιρετικό)"
 
-#: src/post_install_dialog.cr:297
+#: src/post_install_dialog.cr:329
 msgid "Run in Terminal"
 msgstr "Εκτέλεση σε τερματικό"
 
-#: src/post_install_dialog.cr:309
+#: src/post_install_dialog.cr:341
 msgid "Categories"
 msgstr "Κατηγορίες"
 
-#: src/post_install_dialog.cr:388
+#: src/post_install_dialog.cr:420
 msgid "Icon"
 msgstr "Εικονίδιο"
 
-#: src/post_install_dialog.cr:401
+#: src/post_install_dialog.cr:433
 msgid ""
 "Choose a detected icon below, browse, or drag & drop an image onto the "
 "preview."
@@ -931,106 +987,102 @@ msgstr ""
 "Επιλέξτε ένα ανιχνευμένο εικονίδιο παρακάτω, περιηγηθείτε ή σύρετε & "
 "αποθέστε μια εικόνα στην προεπισκόπηση."
 
-#: src/post_install_dialog.cr:411
+#: src/post_install_dialog.cr:443
 msgid "Browse…"
 msgstr "Περιήγηση…"
 
-#: src/post_install_dialog.cr:416
+#: src/post_install_dialog.cr:448
 msgid "Clear icon"
 msgstr "Εκκαθάριση εικονιδίου"
 
-#: src/post_install_dialog.cr:462
+#: src/post_install_dialog.cr:494
 msgid "Command-Line Symlinks"
 msgstr "Συμβολικοί σύνδεσμοι γραμμής εντολών"
 
-#: src/post_install_dialog.cr:463
+#: src/post_install_dialog.cr:495
 msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
 msgstr ""
 "Δημιουργία συμβολικών συνδέσμων στο %{dir} για εκτελέσιμα στον κύριο φάκελο "
 "ή στο bin/."
 
-#: src/post_install_dialog.cr:467
+#: src/post_install_dialog.cr:499
 msgid "No executables detected"
 msgstr "Δεν ανιχνεύθηκαν εκτελέσιμα"
 
-#: src/post_install_dialog.cr:468
+#: src/post_install_dialog.cr:500
 msgid ""
 "No executable files were found directly in the install directory or bin/."
 msgstr ""
 "Δεν βρέθηκαν εκτελέσιμα αρχεία απευθείας στον κατάλογο εγκατάστασης ή στο "
 "bin/."
 
-#: src/post_install_dialog.cr:478
+#: src/post_install_dialog.cr:510
 msgid "Select all executables"
 msgstr "Επιλογή όλων των εκτελέσιμων"
 
-#: src/post_install_dialog.cr:479
+#: src/post_install_dialog.cr:511
 msgid "Toggle all available command-line binaries at once."
 msgstr ""
 "Ενεργοποίηση ή απενεργοποίηση όλων των διαθέσιμων δυαδικών γραμμής εντολών "
 "ταυτόχρονα."
 
-#: src/post_install_dialog.cr:493
+#: src/post_install_dialog.cr:525
 msgid "%{rel} — blocked by an existing file at %{link}"
 msgstr "%{rel} — αποκλείστηκε από υπάρχον αρχείο στο %{link}"
 
-#: src/post_install_dialog.cr:568
+#: src/post_install_dialog.cr:600
 msgid "No icon selected"
 msgstr "Δεν επιλέχθηκε εικονίδιο"
 
-#: src/post_install_dialog.cr:580
+#: src/post_install_dialog.cr:612
 msgid "Choose Icon Image"
 msgstr "Επιλογή εικόνας εικονιδίου"
 
-#: src/post_install_dialog.cr:582
+#: src/post_install_dialog.cr:614
 msgid "Image files"
 msgstr "Αρχεία εικόνας"
 
-#: src/post_install_dialog.cr:698
+#: src/post_install_dialog.cr:780
 msgid "Integration settings applied for %{name}."
 msgstr "Οι ρυθμίσεις ενσωμάτωσης εφαρμόστηκαν για το %{name}."
 
-#: src/post_install_dialog.cr:703 src/post_install_dialog.cr:706
-msgid "Could not apply integration settings."
-msgstr "Δεν ήταν δυνατή η εφαρμογή των ρυθμίσεων ενσωμάτωσης."
-
-#: src/post_install_dialog.cr:729
+#: src/post_install_dialog.cr:809
 msgid "Utility"
 msgstr "Βοηθήματα"
 
-#: src/post_install_dialog.cr:730
+#: src/post_install_dialog.cr:810
 msgid "Development"
 msgstr "Ανάπτυξη"
 
-#: src/post_install_dialog.cr:731
+#: src/post_install_dialog.cr:811
 msgid "Graphics"
 msgstr "Γραφικά"
 
-#: src/post_install_dialog.cr:732
+#: src/post_install_dialog.cr:812
 msgid "Network"
 msgstr "Δίκτυο"
 
-#: src/post_install_dialog.cr:733
+#: src/post_install_dialog.cr:813
 msgid "Audio & Video"
 msgstr "Ήχος & Βίντεο"
 
-#: src/post_install_dialog.cr:734
+#: src/post_install_dialog.cr:814
 msgid "Office"
 msgstr "Γραφείο"
 
-#: src/post_install_dialog.cr:735
+#: src/post_install_dialog.cr:815
 msgid "System"
 msgstr "Σύστημα"
 
-#: src/post_install_dialog.cr:736
+#: src/post_install_dialog.cr:816
 msgid "Games"
 msgstr "Παιχνίδια"
 
-#: src/post_install_dialog.cr:737
+#: src/post_install_dialog.cr:817
 msgid "Education"
 msgstr "Εκπαίδευση"
 
-#: src/post_install_dialog.cr:738
+#: src/post_install_dialog.cr:818
 msgid "Science"
 msgstr "Επιστήμη"
 

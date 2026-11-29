@@ -78,6 +78,7 @@ module ArchiveInstaller
     getter data_dir : String
     getter state_path : String
     getter state : StateData
+    @mutex = Mutex.new(:reentrant)
 
     def self.default_data_dir : String
       base = ENV["XDG_DATA_HOME"]?
@@ -91,51 +92,69 @@ module ArchiveInstaller
     end
 
     def reload : Nil
-      @state = load_state
+      @mutex.synchronize do
+        @state = load_state
+      end
     end
 
     def suggested_folder_name(normalized_name : String) : String
-      @state.mappings[normalized_name]? || normalized_name
+      @mutex.synchronize do
+        @state.mappings[normalized_name]? || normalized_name
+      end
     end
 
     def remember_mapping(normalized_name : String, chosen_folder_name : String) : Nil
-      if chosen_folder_name == normalized_name
-        @state.mappings.delete(normalized_name)
-      else
-        @state.mappings[normalized_name] = chosen_folder_name
+      @mutex.synchronize do
+        if chosen_folder_name == normalized_name
+          @state.mappings.delete(normalized_name)
+        else
+          @state.mappings[normalized_name] = chosen_folder_name
+        end
+        save!
       end
-      save!
     end
 
     def app(folder_name : String) : InstalledAppRecord?
-      @state.apps[folder_name]?
+      @mutex.synchronize do
+        @state.apps[folder_name]?
+      end
     end
 
     def app_by_target_path(target_path : String) : InstalledAppRecord?
       needle = canonical_path(target_path)
-      @state.apps.values.find { |rec| canonical_path(rec.target_path) == needle }
+      @mutex.synchronize do
+        @state.apps.values.find { |rec| canonical_path(rec.target_path) == needle }
+      end
     end
 
     def unique_folder_name(base_name : String) : String
-      candidate = base_name
-      suffix = 2
-      while @state.apps.has_key?(candidate)
-        candidate = "#{base_name}-#{suffix}"
-        suffix += 1
+      @mutex.synchronize do
+        candidate = base_name
+        suffix = 2
+        while @state.apps.has_key?(candidate)
+          candidate = "#{base_name}-#{suffix}"
+          suffix += 1
+        end
+        candidate
       end
-      candidate
     end
 
     def apps : Array(InstalledAppRecord)
-      @state.apps.values.sort_by { |a| a.display_name.downcase }
+      @mutex.synchronize do
+        @state.apps.values.sort_by { |a| a.display_name.downcase }
+      end
     end
 
     def all_events : Array(HistoryEvent)
-      @state.events.sort_by(&.timestamp).reverse!
+      @mutex.synchronize do
+        @state.events.sort_by(&.timestamp).reverse!
+      end
     end
 
     def events_for(folder_name : String) : Array(HistoryEvent)
-      @state.events.select { |e| e.folder_name == folder_name }.sort_by(&.timestamp).reverse!
+      @mutex.synchronize do
+        @state.events.select { |e| e.folder_name == folder_name }.sort_by(&.timestamp).reverse!
+      end
     end
 
     def record_install(
@@ -149,49 +168,51 @@ module ArchiveInstaller
       backup_path : String? = nil,
       now : Time = Time.utc,
     ) : InstalledAppRecord
-      ts = now.to_rfc3339
-      existing = @state.apps[folder_name]?
+      @mutex.synchronize do
+        ts = now.to_rfc3339
+        existing = @state.apps[folder_name]?
 
-      record = if existing
-                 existing.normalized_name = normalized_name
-                 existing.display_name = display_name if existing.display_name.empty?
-                 existing.target_path = target_path
-                 existing.current_version = version
-                 existing.last_archive = archive_name
-                 existing.updated_at = ts
-                 existing
-               else
-                 InstalledAppRecord.new(
-                   folder_name: folder_name,
-                   normalized_name: normalized_name,
-                   display_name: display_name,
-                   target_path: target_path,
-                   current_version: version,
-                   last_archive: archive_name,
-                   installed_at: ts,
-                   updated_at: ts
-                 )
-               end
+        record = if existing
+                   existing.normalized_name = normalized_name
+                   existing.display_name = display_name if existing.display_name.empty?
+                   existing.target_path = target_path
+                   existing.current_version = version
+                   existing.last_archive = archive_name
+                   existing.updated_at = ts
+                   existing
+                 else
+                   InstalledAppRecord.new(
+                     folder_name: folder_name,
+                     normalized_name: normalized_name,
+                     display_name: display_name,
+                     target_path: target_path,
+                     current_version: version,
+                     last_archive: archive_name,
+                     installed_at: ts,
+                     updated_at: ts
+                   )
+                 end
 
-      @state.apps[folder_name] = record
+        @state.apps[folder_name] = record
 
-      if folder_name != normalized_name
-        @state.mappings[normalized_name] = folder_name
+        if folder_name != normalized_name
+          @state.mappings[normalized_name] = folder_name
+        end
+
+        @state.events << HistoryEvent.new(
+          action: overwritten ? "overwritten" : "installed",
+          folder_name: folder_name,
+          display_name: record.display_name,
+          target_path: target_path,
+          archive_name: archive_name,
+          version: version,
+          backup_path: backup_path,
+          timestamp: ts
+        )
+
+        save!
+        record
       end
-
-      @state.events << HistoryEvent.new(
-        action: overwritten ? "overwritten" : "installed",
-        folder_name: folder_name,
-        display_name: record.display_name,
-        target_path: target_path,
-        archive_name: archive_name,
-        version: version,
-        backup_path: backup_path,
-        timestamp: ts
-      )
-
-      save!
-      record
     end
 
     def record_existing(
@@ -207,38 +228,40 @@ module ArchiveInstaller
       installed_at : Time = Time.utc,
       now : Time = Time.utc,
     ) : InstalledAppRecord
-      ts = now.to_rfc3339
-      record = InstalledAppRecord.new(
-        folder_name: folder_name,
-        normalized_name: normalized_name,
-        display_name: display_name,
-        target_path: target_path,
-        current_version: version,
-        last_archive: "",
-        desktop_file_path: desktop_file_path,
-        icon_path: icon_path,
-        symlinks: symlinks.uniq.sort,
-        installed_at: installed_at.to_rfc3339,
-        updated_at: ts
-      )
-      @state.apps[folder_name] = record
+      @mutex.synchronize do
+        ts = now.to_rfc3339
+        record = InstalledAppRecord.new(
+          folder_name: folder_name,
+          normalized_name: normalized_name,
+          display_name: display_name,
+          target_path: target_path,
+          current_version: version,
+          last_archive: "",
+          desktop_file_path: desktop_file_path,
+          icon_path: icon_path,
+          symlinks: symlinks.uniq.sort,
+          installed_at: installed_at.to_rfc3339,
+          updated_at: ts
+        )
+        @state.apps[folder_name] = record
 
-      if remember_mapping && folder_name != normalized_name
-        @state.mappings[normalized_name] = folder_name
+        if remember_mapping && folder_name != normalized_name
+          @state.mappings[normalized_name] = folder_name
+        end
+
+        @state.events << HistoryEvent.new(
+          action: "added",
+          folder_name: folder_name,
+          display_name: record.display_name,
+          target_path: target_path,
+          version: version,
+          details: target_path,
+          timestamp: ts
+        )
+
+        save!
+        record
       end
-
-      @state.events << HistoryEvent.new(
-        action: "added",
-        folder_name: folder_name,
-        display_name: record.display_name,
-        target_path: target_path,
-        version: version,
-        details: target_path,
-        timestamp: ts
-      )
-
-      save!
-      record
     end
 
     def update_integration(
@@ -251,123 +274,135 @@ module ArchiveInstaller
       symlinks : Array(String)? = nil,
       now : Time = Time.utc,
     ) : InstalledAppRecord?
-      record = @state.apps[folder_name]?
-      return nil unless record
-      ts = now.to_rfc3339
+      @mutex.synchronize do
+        record = @state.apps[folder_name]?
+        return nil unless record
+        ts = now.to_rfc3339
 
-      if update_desktop
-        record.desktop_file_path = desktop_file_path
-        @state.events << HistoryEvent.new(
-          action: "desktop_updated",
-          folder_name: folder_name,
-          display_name: display_name || record.display_name,
-          target_path: record.target_path,
-          details: desktop_file_path,
-          timestamp: ts
-        )
+        if update_desktop
+          record.desktop_file_path = desktop_file_path
+          @state.events << HistoryEvent.new(
+            action: "desktop_updated",
+            folder_name: folder_name,
+            display_name: display_name || record.display_name,
+            target_path: record.target_path,
+            details: desktop_file_path,
+            timestamp: ts
+          )
+        end
+
+        if update_icon
+          record.icon_path = icon_path
+        end
+
+        if display_name && !display_name.empty?
+          record.display_name = display_name
+        end
+
+        if symlinks
+          record.symlinks = symlinks.uniq.sort
+          @state.events << HistoryEvent.new(
+            action: "symlinks_updated",
+            folder_name: folder_name,
+            display_name: record.display_name,
+            target_path: record.target_path,
+            details: symlinks.empty? ? nil : symlinks.join(", "),
+            timestamp: ts
+          )
+        end
+
+        record.updated_at = ts
+        save!
+        record
       end
-
-      if update_icon
-        record.icon_path = icon_path
-      end
-
-      if display_name && !display_name.empty?
-        record.display_name = display_name
-      end
-
-      if symlinks
-        record.symlinks = symlinks.uniq.sort
-        @state.events << HistoryEvent.new(
-          action: "symlinks_updated",
-          folder_name: folder_name,
-          display_name: record.display_name,
-          target_path: record.target_path,
-          details: symlinks.empty? ? nil : symlinks.join(", "),
-          timestamp: ts
-        )
-      end
-
-      record.updated_at = ts
-      save!
-      record
     end
 
     def record_rollback(folder_name : String, backup_path : String, new_backup_path : String? = nil, now : Time = Time.utc) : Nil
-      record = @state.apps[folder_name]?
-      display = record ? record.display_name : folder_name
-      target = record ? record.target_path : File.join("/opt", folder_name)
-      ts = now.to_rfc3339
+      @mutex.synchronize do
+        record = @state.apps[folder_name]?
+        display = record ? record.display_name : folder_name
+        target = record ? record.target_path : File.join("/opt", folder_name)
+        ts = now.to_rfc3339
 
-      if record
-        record.updated_at = ts
+        if record
+          record.updated_at = ts
+        end
+
+        @state.events << HistoryEvent.new(
+          action: "rolled_back",
+          folder_name: folder_name,
+          display_name: display,
+          target_path: target,
+          backup_path: backup_path,
+          details: new_backup_path,
+          timestamp: ts
+        )
+        save!
       end
-
-      @state.events << HistoryEvent.new(
-        action: "rolled_back",
-        folder_name: folder_name,
-        display_name: display,
-        target_path: target,
-        backup_path: backup_path,
-        details: new_backup_path,
-        timestamp: ts
-      )
-      save!
     end
 
     def record_uninstall(folder_name : String, details : String? = nil, now : Time = Time.utc) : Nil
-      record = @state.apps.delete(folder_name)
-      display = record ? record.display_name : folder_name
-      target = record ? record.target_path : File.join("/opt", folder_name)
+      @mutex.synchronize do
+        record = @state.apps.delete(folder_name)
+        display = record ? record.display_name : folder_name
+        target = record ? record.target_path : File.join("/opt", folder_name)
 
-      @state.events << HistoryEvent.new(
-        action: "uninstalled",
-        folder_name: folder_name,
-        display_name: display,
-        target_path: target,
-        details: details,
-        timestamp: now.to_rfc3339
-      )
-      save!
+        @state.events << HistoryEvent.new(
+          action: "uninstalled",
+          folder_name: folder_name,
+          display_name: display,
+          target_path: target,
+          details: details,
+          timestamp: now.to_rfc3339
+        )
+        save!
+      end
     end
 
     def record_removed_from_list(folder_name : String, details : String? = nil, now : Time = Time.utc) : Nil
-      record = @state.apps.delete(folder_name)
-      display = record ? record.display_name : folder_name
-      target = record ? record.target_path : File.join("/opt", folder_name)
+      @mutex.synchronize do
+        record = @state.apps.delete(folder_name)
+        display = record ? record.display_name : folder_name
+        target = record ? record.target_path : File.join("/opt", folder_name)
 
-      @state.events << HistoryEvent.new(
-        action: "removed",
-        folder_name: folder_name,
-        display_name: display,
-        target_path: target,
-        details: details || target,
-        timestamp: now.to_rfc3339
-      )
-      save!
+        @state.events << HistoryEvent.new(
+          action: "removed",
+          folder_name: folder_name,
+          display_name: display,
+          target_path: target,
+          details: details || target,
+          timestamp: now.to_rfc3339
+        )
+        save!
+      end
     end
 
     def record_backup_cleanup(removed_backups : Array(String), folder_name : String = "*", now : Time = Time.utc) : Nil
       return if removed_backups.empty?
-      record = @state.apps[folder_name]?
-      display = record ? record.display_name : "System"
-      target = record ? record.target_path : "/opt"
+      @mutex.synchronize do
+        record = @state.apps[folder_name]?
+        display = record ? record.display_name : "System"
+        target = record ? record.target_path : "/opt"
 
-      @state.events << HistoryEvent.new(
-        action: removed_backups.size == 1 && folder_name != "*" ? "backup_deleted" : "backups_cleaned",
-        folder_name: folder_name,
-        display_name: display,
-        target_path: target,
-        details: removed_backups.map { |p| File.basename(p) }.join(", "),
-        timestamp: now.to_rfc3339
-      )
-      save!
+        @state.events << HistoryEvent.new(
+          action: removed_backups.size == 1 && folder_name != "*" ? "backup_deleted" : "backups_cleaned",
+          folder_name: folder_name,
+          display_name: display,
+          target_path: target,
+          details: removed_backups.map { |p| File.basename(p) }.join(", "),
+          timestamp: now.to_rfc3339
+        )
+        save!
+      end
     end
 
     def save! : Nil
-      Dir.mkdir_p(@data_dir)
-      tmp = "#{@state_path}.tmp.#{Process.pid}"
-      File.write(tmp, @state.to_pretty_json)
-      File.rename(tmp, @state_path)
+      @mutex.synchronize do
+        Dir.mkdir_p(@data_dir)
+        tmp = "#{@state_path}.tmp.#{Process.pid}"
+        File.write(tmp, @state.to_pretty_json)
+        File.rename(tmp, @state_path)
+      end
     end
 
     private def canonical_path(path : String) : String

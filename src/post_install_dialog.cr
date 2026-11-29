@@ -3,8 +3,28 @@ require "./i18n"
 require "./desktop_entry"
 require "./symlink_manager"
 require "./state_store"
+require "./gtk_async"
 
 module ArchiveInstaller
+  record PostInstallScanData,
+    existing_desktop : String?,
+    included_desktops : Array(ParsedDesktopFile),
+    discovered_icons : Array(String),
+    executables : Array(ExecutableCandidate) do
+    def self.scan(
+      record : InstalledAppRecord,
+      desktop_manager : DesktopEntryManager,
+      symlink_manager : SymlinkManager,
+    ) : PostInstallScanData
+      PostInstallScanData.new(
+        existing_desktop: desktop_manager.existing_desktop_file(record.folder_name, record.desktop_file_path),
+        included_desktops: desktop_manager.find_included_desktop_files(record.target_path),
+        discovered_icons: desktop_manager.find_icons(record.target_path, record.folder_name),
+        executables: symlink_manager.discover_executables(record.target_path)
+      )
+    end
+  end
+
   class PostInstallDialog < Adw::Dialog
     include I18n
 
@@ -20,6 +40,11 @@ module ArchiveInstaller
     @included_desktops : Array(ParsedDesktopFile)
     @discovered_icons : Array(String)
     @executables : Array(ExecutableCandidate)
+
+    @skip_btn : Gtk::Button? = nil
+    @apply_btn : Gtk::Button? = nil
+    @applying = false
+    @dialog_closed = false
 
     @desktop_enabled_switch : Adw::SwitchRow? = nil
     @mode_included_check : Gtk::CheckButton? = nil
@@ -51,6 +76,7 @@ module ArchiveInstaller
       @is_update : Bool,
       @on_saved : Proc(String, Nil),
       @on_error : Proc(String, Nil),
+      preloaded : PostInstallScanData? = nil,
     )
       super(
         title: translate("Desktop & CLI Integration"),
@@ -58,10 +84,11 @@ module ArchiveInstaller
         content_height: 680
       )
 
-      @existing_desktop = @desktop_manager.existing_desktop_file(@record.folder_name, @record.desktop_file_path)
-      @included_desktops = @desktop_manager.find_included_desktop_files(@record.target_path)
-      @discovered_icons = @desktop_manager.find_icons(@record.target_path, @record.folder_name)
-      @executables = @symlink_manager.discover_executables(@record.target_path)
+      scan = preloaded || PostInstallScanData.scan(@record, @desktop_manager, @symlink_manager)
+      @existing_desktop = scan.existing_desktop
+      @included_desktops = scan.included_desktops
+      @discovered_icons = scan.discovered_icons
+      @executables = scan.executables
 
       # Pre-select best icon candidate (existing record/launcher icon or first discovered icon)
       @selected_icon_path = if (rec_icon = @record.icon_path) && !rec_icon.empty?
@@ -72,6 +99,7 @@ module ArchiveInstaller
                               @discovered_icons.first?
                             end
 
+      closed_signal.connect { @dialog_closed = true }
       build_ui
     end
 
@@ -84,12 +112,14 @@ module ArchiveInstaller
       skip_btn = Gtk::Button.new(label: translate("Skip"))
       skip_btn.name = "post-install-skip"
       skip_btn.clicked_signal.connect { close }
+      @skip_btn = skip_btn
       header.pack_start(skip_btn)
 
       apply_btn = Gtk::Button.new(label: translate("Apply"))
       apply_btn.name = "post-install-apply"
       apply_btn.add_css_class("suggested-action")
       apply_btn.clicked_signal.connect { apply_changes }
+      @apply_btn = apply_btn
       header.pack_end(apply_btn)
 
       toolbar.add_top_bar(header)
@@ -222,7 +252,8 @@ module ArchiveInstaller
         @record.target_path,
         nil,
         @record.folder_name,
-        existing_parsed
+        existing_parsed,
+        @included_desktops
       )
 
       if !@executables.empty?
@@ -264,7 +295,8 @@ module ArchiveInstaller
         @record.target_path,
         initial_exec,
         @record.folder_name,
-        existing_parsed
+        existing_parsed,
+        @included_desktops
       ) || ""
 
       wm_class_entry = Adw::EntryRow.new(use_markup: false)
@@ -280,7 +312,7 @@ module ArchiveInstaller
         combo.notify_signal["selected"].connect do
           next if @wm_class_edited
           selected_exec = (@executables[combo.selected.to_i]? || @executables.first).full_path
-          updated_wm = @desktop_manager.detect_startup_wm_class(@record.target_path, selected_exec, @record.folder_name, existing_parsed) || ""
+          updated_wm = @desktop_manager.detect_startup_wm_class(@record.target_path, selected_exec, @record.folder_name, existing_parsed, @included_desktops) || ""
           wm_class_entry.text = updated_wm
           @wm_class_edited = false
         end
@@ -587,7 +619,7 @@ module ArchiveInstaller
       dialog.default_filter = filter
 
       parent_win = root.as?(Gtk::Window)
-      dialog.open(parent_win, nil) do |_source, result|
+      GtkAsync.open_file(dialog, parent_win) do |_source, result|
         begin
           file = dialog.open_finish(result)
           if path = file.try(&.path).try(&.to_s)
@@ -600,110 +632,158 @@ module ArchiveInstaller
     end
 
     private def apply_changes : Nil
-      desktop_path : String? = @record.desktop_file_path
-      desktop_changed = false
-      final_icon = @record.icon_path
-      icon_changed = false
-      final_display_name : String? = nil
+      return if @applying
+      @applying = true
+      @apply_btn.try(&.sensitive = false)
+      @skip_btn.try(&.sensitive = false)
+      self.can_close = false
 
-      if (sw = @desktop_enabled_switch) && sw.active?
-        use_included = !@included_desktops.empty? && (@mode_included_check.try(&.active?) == true)
-        if use_included
-          idx = @included_combo ? @included_combo.not_nil!.selected.to_i : 0
-          chosen = @included_desktops[idx]? || @included_desktops.first
-          fallback_exec = @executables.first?.try(&.full_path)
-          fallback_icon = @discovered_icons.first?
-          desktop_path = @desktop_manager.install_included_desktop(
-            folder_name: @record.folder_name,
-            install_dir: @record.target_path,
-            source_desktop_path: chosen.source_path,
-            fallback_exec: fallback_exec,
-            fallback_icon: fallback_icon
-          )
-          parsed_new = @desktop_manager.parse_desktop_file(desktop_path)
-          if parsed_new
-            final_display_name = parsed_new.name unless parsed_new.name.empty?
-            if !parsed_new.icon.empty?
-              if resolved = @desktop_manager.resolve_desktop_icon(parsed_new.icon, @record.target_path)
-                final_icon = resolved
-                icon_changed = true
-              end
-            end
-          end
-          desktop_changed = true
-        else
-          display = @name_entry.try(&.text.strip) || @record.display_name
-          display = @record.display_name if display.empty?
-          exec_path = if combo = @exec_combo
-                        (@executables[combo.selected.to_i]? || @executables.first).full_path
-                      else
-                        @exec_manual_entry.try(&.text.strip) || File.join(@record.target_path, @record.folder_name)
-                      end
-          comment = @comment_entry.try(&.text.strip) || ""
-          wm_class = @wm_class_entry.try(&.text.strip)
-          wm_class = nil if wm_class && wm_class.empty?
-          terminal = @terminal_switch.try(&.active?) || false
-          cats = @category_buttons.compact_map { |cat, btn| btn.active? ? cat : nil }
-          cats = ["Utility"] if cats.empty?
+      # Capture all widget state on the GTK main thread before running I/O and
+      # pkexec off-thread so the UI never freezes during authorization.
+      record = @record
+      desktop_mgr = @desktop_manager
+      symlink_mgr = @symlink_manager
+      store = @store
 
-          config = DesktopEntryConfig.new(
-            display_name: display,
-            exec_path: exec_path,
-            icon_path: @selected_icon_path,
-            categories: cats,
-            comment: comment,
-            terminal: terminal,
-            startup_wm_class: wm_class
-          )
-          desktop_path = @desktop_manager.create_desktop_entry(@record.folder_name, @record.target_path, config)
-          parsed_new = @desktop_manager.parse_desktop_file(desktop_path)
-          if parsed_new && !parsed_new.icon.empty?
-            if resolved = @desktop_manager.resolve_desktop_icon(parsed_new.icon, @record.target_path)
-              final_icon = resolved
-              icon_changed = true
-            end
-          elsif @selected_icon_path.nil?
-            final_icon = nil
-            icon_changed = true
-          end
-          final_display_name = display
-          desktop_changed = true
-        end
+      desktop_enabled = @desktop_enabled_switch.try(&.active?) == true
+      use_included = !@included_desktops.empty? && (@mode_included_check.try(&.active?) == true)
+      chosen_included = if use_included
+                          idx = @included_combo ? @included_combo.not_nil!.selected.to_i : 0
+                          @included_desktops[idx]? || @included_desktops.first
+                        end
+      fallback_exec = @executables.first?.try(&.full_path)
+      fallback_icon = @discovered_icons.first?
+
+      custom_config : DesktopEntryConfig? = nil
+      custom_display : String? = nil
+      selected_icon_path = @selected_icon_path
+      if desktop_enabled && !use_included
+        display = @name_entry.try(&.text.strip) || record.display_name
+        display = record.display_name if display.empty?
+        exec_path = if combo = @exec_combo
+                      (@executables[combo.selected.to_i]? || @executables.first).full_path
+                    else
+                      @exec_manual_entry.try(&.text.strip) || File.join(record.target_path, record.folder_name)
+                    end
+        comment = @comment_entry.try(&.text.strip) || ""
+        wm_class = @wm_class_entry.try(&.text.strip)
+        wm_class = nil if wm_class && wm_class.empty?
+        terminal = @terminal_switch.try(&.active?) || false
+        cats = @category_buttons.compact_map { |cat, btn| btn.active? ? cat : nil }
+        cats = ["Utility"] if cats.empty?
+
+        custom_display = display
+        custom_config = DesktopEntryConfig.new(
+          display_name: display,
+          exec_path: exec_path,
+          icon_path: selected_icon_path,
+          categories: cats,
+          comment: comment,
+          terminal: terminal,
+          startup_wm_class: wm_class
+        )
       end
 
       selected_candidates = @symlink_checks.compact_map do |cand, check|
         (!cand.blocked_by_other && check.active?) ? cand : nil
       end
       desired_paths = selected_candidates.map(&.symlink_path).sort
-      symlinks_changed = desired_paths != @record.symlinks.sort
+      symlinks_changed = desired_paths != record.symlinks.sort
+      needs_symlink_sync = symlinks_changed || (!selected_candidates.empty? && selected_candidates.any? { |c| !c.already_linked })
 
-      new_symlinks : Array(String)? = nil
-      if symlinks_changed || (!selected_candidates.empty? && selected_candidates.any? { |c| !c.already_linked })
-        new_symlinks = @symlink_manager.sync(selected_candidates, @record.symlinks)
+      cancelled_msg = translate("Authorization was cancelled.")
+      fallback_err = translate("Could not apply integration settings.")
+      result_ch = Channel({String?, String?}).new(1)
+      Fiber::ExecutionContext::Isolated.new("apply-integration") do
+        begin
+          desktop_path : String? = record.desktop_file_path
+          desktop_changed = false
+          final_icon = record.icon_path
+          icon_changed = false
+          final_display_name : String? = nil
+
+          if desktop_enabled
+            if chosen = chosen_included
+              desktop_path = desktop_mgr.install_included_desktop(
+                folder_name: record.folder_name,
+                install_dir: record.target_path,
+                source_desktop_path: chosen.source_path,
+                fallback_exec: fallback_exec,
+                fallback_icon: fallback_icon
+              )
+              parsed_new = desktop_mgr.parse_desktop_file(desktop_path)
+              if parsed_new
+                final_display_name = parsed_new.name unless parsed_new.name.empty?
+                if !parsed_new.icon.empty?
+                  if resolved = desktop_mgr.resolve_desktop_icon(parsed_new.icon, record.target_path)
+                    final_icon = resolved
+                    icon_changed = true
+                  end
+                end
+              end
+              desktop_changed = true
+            elsif config = custom_config
+              desktop_path = desktop_mgr.create_desktop_entry(record.folder_name, record.target_path, config)
+              parsed_new = desktop_mgr.parse_desktop_file(desktop_path)
+              if parsed_new && !parsed_new.icon.empty?
+                if resolved = desktop_mgr.resolve_desktop_icon(parsed_new.icon, record.target_path)
+                  final_icon = resolved
+                  icon_changed = true
+                end
+              elsif selected_icon_path.nil?
+                final_icon = nil
+                icon_changed = true
+              end
+              final_display_name = custom_display
+              desktop_changed = true
+            end
+          end
+
+          new_symlinks : Array(String)? = nil
+          if needs_symlink_sync
+            new_symlinks = symlink_mgr.sync(selected_candidates, record.symlinks)
+          end
+
+          if desktop_changed || icon_changed || new_symlinks
+            store.update_integration(
+              folder_name: record.folder_name,
+              desktop_file_path: desktop_path,
+              update_desktop: desktop_changed,
+              icon_path: final_icon,
+              update_icon: icon_changed,
+              display_name: final_display_name,
+              symlinks: new_symlinks
+            )
+          end
+
+          result_ch.send({final_display_name || record.display_name, nil})
+        rescue ex : PrivilegedError
+          msg = ex.cancelled? ? cancelled_msg : (ex.message || fallback_err)
+          result_ch.send({nil, msg})
+        rescue ex
+          result_ch.send({nil, ex.message || fallback_err})
+        end
       end
 
-      if desktop_changed || icon_changed || new_symlinks
-        @store.update_integration(
-          folder_name: @record.folder_name,
-          desktop_file_path: desktop_path,
-          update_desktop: desktop_changed,
-          icon_path: final_icon,
-          update_icon: icon_changed,
-          display_name: final_display_name,
-          symlinks: new_symlinks
-        )
+      GLib.timeout(40.milliseconds) do
+        select
+        when outcome = result_ch.receive
+          @applying = false
+          self.can_close = true
+          saved_name, err_msg = outcome
+          if err = err_msg
+            @apply_btn.try(&.sensitive = true)
+            @skip_btn.try(&.sensitive = true)
+            @on_error.call(err)
+          else
+            close unless @dialog_closed
+            @on_saved.call(translate("Integration settings applied for %{name}.", name: saved_name || record.display_name))
+          end
+          false
+        else
+          true
+        end
       end
-
-      close
-      @on_saved.call(translate("Integration settings applied for %{name}.", name: final_display_name || @record.display_name))
-    rescue ex : PrivilegedError
-      if ex.cancelled?
-        @on_error.call(translate("Authorization was cancelled."))
-      else
-        @on_error.call(ex.message || translate("Could not apply integration settings."))
-      end
-    rescue ex
-      @on_error.call(ex.message || translate("Could not apply integration settings."))
     end
 
     private def extract_dropped_file_path(value : GObject::Value) : String?

@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
-"POT-Creation-Date: 2026-11-29 17:03+0100\n"
+"POT-Creation-Date: 2026-11-29 18:55+0100\n"
 "PO-Revision-Date: 2026-11-27 17:00+0100\n"
 "Last-Translator: Archive Installer Translators\n"
 "Language-Team: Lithuanian\n"
@@ -18,57 +18,56 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && (n%100<11 || n%100>19) ? 0 : "
 "n%10>=2 && n%10<=9 && (n%100<11 || n%100>19) ? 1 : 2);\n"
 
-#: src/window.cr:147
+#: src/window.cr:195
 msgid "Unsafe archive rejected: %{reason}"
 msgstr "Nesaugus archyvas atmestas: %{reason}"
 
-#: src/window.cr:149 src/window.cr:151
+#: src/window.cr:197 src/window.cr:199
 msgid "Could not open archive: %{reason}"
 msgstr "Nepavyko atverti archyvo: %{reason}"
 
-#: src/window.cr:216
+#: src/window.cr:279
 msgid "%{app_size} (plus %{backup_size} in backups)"
 msgstr "%{app_size} (dar %{backup_size} atsarginėse kopijose)"
 
-#: src/window.cr:277
+#: src/window.cr:340
 msgid "Main menu"
 msgstr "Pagrindinis meniu"
 
-#: src/window.cr:280
+#: src/window.cr:343
 msgid "Refresh"
 msgstr "Atnaujinti"
 
-#: src/window.cr:281
+#: src/window.cr:344
 msgid "Clean Up Expired Backups"
 msgstr "Išvalyti pasenusias atsargines kopijas"
 
-#: src/window.cr:282
+#: src/window.cr:345
 msgid "About Archive Installer"
 msgstr "Apie Archive Installer"
 
-#: src/window.cr:283
+#: src/window.cr:346
 msgid "Close"
 msgstr "Užverti"
 
-#: src/window.cr:305 src/window.cr:449 src/window.cr:580 src/window.cr:596
-#: src/window.cr:611
+#: src/window.cr:368 src/window.cr:558 src/window.cr:689 src/window.cr:705
+#: src/window.cr:720
 msgid "Install"
 msgstr "Įdiegti"
 
-#: src/window.cr:315 src/window.cr:815 src/window.cr:946 src/window.cr:1250
-#: src/window.cr:1732
+#: src/window.cr:378 src/window.cr:971 src/window.cr:1430 src/window.cr:2074
 msgid "Installed"
 msgstr "Įdiegtos"
 
-#: src/window.cr:318
+#: src/window.cr:381
 msgid "Log"
 msgstr "Žurnalas"
 
-#: src/window.cr:376
+#: src/window.cr:446
 msgid "Drop a Linux archive here"
 msgstr "Vilkite Linux archyvą čia"
 
-#: src/window.cr:382
+#: src/window.cr:452
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
@@ -77,11 +76,24 @@ msgstr ""
 "spustelėkite archyvą dešiniuoju pelės mygtuku ir pasirinkite „Atverti su "
 "Archive Installer“."
 
-#: src/window.cr:393
+#: src/window.cr:463
 msgid "Choose Archive…"
 msgstr "Pasirinkti archyvą…"
 
-#: src/window.cr:436
+#: src/window.cr:480
+msgid "Analyzing Archive…"
+msgstr "Analizuojamas archyvas…"
+
+#: src/window.cr:491
+msgid "Reading archive contents and checking safety…"
+msgstr "Skaitomas archyvo turinys ir tikrinamas saugumas…"
+
+#: src/window.cr:497 src/window.cr:1548 src/window.cr:1610 src/window.cr:1680
+#: src/window.cr:1709 src/window.cr:1746
+msgid "Cancel"
+msgstr "Atšaukti"
+
+#: src/window.cr:545
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
@@ -89,31 +101,31 @@ msgstr ""
 "Archyvai saugiai išskleidžiami į %{root}, o perrašant automatiškai sukuriama "
 "atsarginė kopija su laiko žyma."
 
-#: src/window.cr:478
+#: src/window.cr:587
 msgid "Archive Information"
 msgstr "Archyvo informacija"
 
-#: src/window.cr:481
+#: src/window.cr:590
 msgid "Archive"
 msgstr "Archyvas"
 
-#: src/window.cr:487
+#: src/window.cr:596
 msgid "Format & Size"
 msgstr "Formatas ir dydis"
 
-#: src/window.cr:490
+#: src/window.cr:599
 msgid "%{free} free"
 msgstr "laisva %{free}"
 
-#: src/window.cr:497
+#: src/window.cr:606
 msgid "Detected Version"
 msgstr "Aptikta versija"
 
-#: src/window.cr:503
+#: src/window.cr:612
 msgid "Archive Structure"
 msgstr "Archyvo struktūra"
 
-#: src/window.cr:505
+#: src/window.cr:614
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
@@ -121,60 +133,60 @@ msgstr ""
 "Vienas aukščiausio lygio aplankas (%{dir}) — turinys bus švariai išskleistas "
 "į paskirties katalogą"
 
-#: src/window.cr:507
+#: src/window.cr:616
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr ""
 "Plokščias archyvas (failų: %{count}) — paskirties katalogas bus sukurtas"
 
-#: src/window.cr:515
+#: src/window.cr:624
 msgid "Installation Target"
 msgstr "Diegimo paskirtis"
 
-#: src/window.cr:517
+#: src/window.cr:626
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "Atkurtas anksčiau pritaikytas aplanko pavadinimas programai %{norm}."
 
-#: src/window.cr:522
+#: src/window.cr:631
 msgid "Folder Name"
 msgstr "Aplanko pavadinimas"
 
-#: src/window.cr:528
+#: src/window.cr:637
 msgid "Target Directory"
 msgstr "Paskirties katalogas"
 
-#: src/window.cr:534
+#: src/window.cr:643
 msgid "Action"
 msgstr "Veiksmas"
 
-#: src/window.cr:542
+#: src/window.cr:651
 msgid "Archive Contents"
 msgstr "Archyvo turinys"
 
-#: src/window.cr:543
+#: src/window.cr:652
 msgid "%{files} files in %{dirs} folders"
 msgstr "Failų: %{files}, aplankų: %{dirs}"
 
-#: src/window.cr:547
+#: src/window.cr:656
 msgid "Included .desktop files"
 msgstr "Įtraukti .desktop failai"
 
-#: src/window.cr:554
+#: src/window.cr:663
 msgid "Detected executables"
 msgstr "Aptikti vykdomieji failai"
 
-#: src/window.cr:566
+#: src/window.cr:675
 msgid "… and %{more} more entries"
 msgstr "… ir dar įrašų: %{more}"
 
-#: src/window.cr:576
+#: src/window.cr:685
 msgid "Back"
 msgstr "Atgal"
 
-#: src/window.cr:592
+#: src/window.cr:701
 msgid "Invalid folder name"
 msgstr "Netinkamas aplanko pavadinimas"
 
-#: src/window.cr:593
+#: src/window.cr:702
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
@@ -182,101 +194,105 @@ msgstr ""
 "Naudokite raides, skaičius, brūkšnelius, pabraukimus arba taškus (negali "
 "prasidėti tašku)."
 
-#: src/window.cr:604
+#: src/window.cr:713
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr ""
 "Perrašyti esamą diegimą (ankstesnė versija bus išsaugota kaip atsarginė "
 "kopija %{bak})"
 
-#: src/window.cr:605
+#: src/window.cr:714
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} jau egzistuoja — bus perkelta į %{bak}"
 
-#: src/window.cr:607
+#: src/window.cr:716
 msgid "Overwrite"
 msgstr "Perrašyti"
 
-#: src/window.cr:609
+#: src/window.cr:718
 msgid "Fresh installation into %{path}"
 msgstr "Naujas diegimas į %{path}"
 
-#: src/window.cr:644
+#: src/window.cr:753
 msgid "Installing %{name}…"
 msgstr "Diegiama %{name}…"
 
-#: src/window.cr:645
+#: src/window.cr:754
 msgid "Extracting archive safely and preparing target directory."
 msgstr "Saugiai išskleidžiamas archyvas ir ruošiamas paskirties katalogas."
 
-#: src/window.cr:659
+#: src/window.cr:768
 msgid "Installing"
 msgstr "Diegiama"
 
-#: src/window.cr:691
+#: src/window.cr:800
 msgid "Installation failed."
 msgstr "Diegimas nepavyko."
 
-#: src/window.cr:693
+#: src/window.cr:802
 msgid "Installation Cancelled"
 msgstr "Diegimas atšauktas"
 
-#: src/window.cr:693
+#: src/window.cr:802
 msgid "Installation Failed"
 msgstr "Diegimas nepavyko"
 
-#: src/window.cr:695
+#: src/window.cr:804
 msgid "Back to Archive Details"
 msgstr "Grįžti į archyvo informaciją"
 
-#: src/window.cr:711
+#: src/window.cr:820
 msgid "Updated %{name}"
 msgstr "Atnaujinta %{name}"
 
-#: src/window.cr:711
+#: src/window.cr:820
 msgid "Installed %{name}"
 msgstr "Įdiegta %{name}"
 
-#: src/window.cr:713
+#: src/window.cr:822
 msgid "Installed to %{path}"
 msgstr "Įdiegta į %{path}"
 
-#: src/window.cr:715
+#: src/window.cr:824
 msgid "Previous version backed up to %{bak}"
 msgstr "Ankstesnės versijos atsarginė kopija išsaugota %{bak}"
 
-#: src/window.cr:718
+#: src/window.cr:827
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "Išvalyta pasenusių atsarginių kopijų (senesnių nei 7 d.): %{count}."
 
-#: src/window.cr:725
+#: src/window.cr:834
 msgid "Open Folder"
 msgstr "Atverti aplanką"
 
-#: src/window.cr:730
+#: src/window.cr:839
 msgid "Launcher & Symlinks"
 msgstr "Leistukas ir nuorodos"
 
-#: src/window.cr:739
+#: src/window.cr:848
 msgid "Install Another"
 msgstr "Įdiegti kitą"
 
-#: src/window.cr:772
+#: src/window.cr:891 src/post_install_dialog.cr:695
+msgid "Could not apply integration settings."
+msgstr "Nepavyko pritaikyti integracijos nustatymų."
+
+#: src/window.cr:928
 msgid "Clean Up"
 msgstr "Išvalyti"
 
-#: src/window.cr:785
+#: src/window.cr:941
 msgid "Search installed programs by name, folder, or version…"
 msgstr "Ieškoti įdiegtų programų pagal pavadinimą, aplanką arba versiją…"
 
-#: src/window.cr:789 src/window.cr:848
+#: src/window.cr:945 src/window.cr:1004
 msgid "Add Existing…"
 msgstr "Pridėti esamą…"
 
-#: src/window.cr:791
+#: src/window.cr:947
 msgid "Add an already installed program from disk"
 msgstr "Pridėti diske jau įdiegtą programą"
 
-#: src/window.cr:826
+#: src/window.cr:982
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
@@ -284,11 +300,11 @@ msgstr ""
 "Atsarginių kopijų, senesnių nei 7 dienos: %{count}. Jas galima pašalinti, "
 "kad atlaisvintumėte vietos diske."
 
-#: src/window.cr:836
+#: src/window.cr:992
 msgid "No Installed Programs Yet"
 msgstr "Dar nėra įdiegtų programų"
 
-#: src/window.cr:837
+#: src/window.cr:993
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -296,38 +312,38 @@ msgstr ""
 "Su Archive Installer įdiegtos programos bus rodomos čia kartu su jų istorija "
 "ir atsarginėmis kopijomis."
 
-#: src/window.cr:842
+#: src/window.cr:998
 msgid "Install an Archive"
 msgstr "Įdiegti archyvą"
 
-#: src/window.cr:880
+#: src/window.cr:1036
 msgid "No Matching Programs"
 msgstr "Nerasta atitinkančių programų"
 
-#: src/window.cr:881
+#: src/window.cr:1037
 msgid "No installed programs match “%{query}”."
 msgstr "Jokia įdiegta programa neatitinka užklausos „%{query}“."
 
-#: src/window.cr:882
+#: src/window.cr:1038
 msgid "Clear Search"
 msgstr "Išvalyti paiešką"
 
-#: src/window.cr:892
+#: src/window.cr:1048
 msgid "Installed Programs"
 msgstr "Įdiegtos programos"
 
-#: src/window.cr:896
+#: src/window.cr:1052
 msgid ""
 "%{count} program(s) · %{apps_size} installed · %{backups_size} in backups"
 msgstr ""
 "Programų: %{count} · įdiegta %{apps_size} · atsarginėse kopijose %"
 "{backups_size}"
 
-#: src/window.cr:903
+#: src/window.cr:1059
 msgid "%{count} program(s) · %{apps_size} installed"
 msgstr "Programų: %{count} · įdiegta %{apps_size}"
 
-#: src/window.cr:909
+#: src/window.cr:1065
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -335,109 +351,113 @@ msgstr ""
 "Spustelėkite programą, kad peržiūrėtumėte jos istoriją, tvarkytumėte "
 "atsargines kopijas arba konfigūruotumėte leistukus ir simbolines nuorodas."
 
-#: src/window.cr:937
+#: src/window.cr:1090
+msgid "Manual"
+msgstr "Rankinis"
+
+#: src/window.cr:1099
 msgid "Missing"
 msgstr "Trūksta"
 
-#: src/window.cr:940
+#: src/window.cr:1105
 msgid "%{count} issue(s)"
 msgstr "Problemų: %{count}"
 
-#: src/window.cr:943
+#: src/window.cr:1111
 msgid "%{count} backup(s)"
 msgstr "Atsarginių kopijų: %{count}"
 
-#: src/window.cr:996
+#: src/window.cr:1163
 msgid "Health Check"
 msgstr "Būklės patikra"
 
-#: src/window.cr:997
+#: src/window.cr:1164
 msgid "Issues were detected with this installation."
 msgstr "Aptikta šio diegimo problemų."
 
-#: src/window.cr:1000
+#: src/window.cr:1167
 msgid "Repair Issues"
 msgstr "Ištaisyti problemas"
 
-#: src/window.cr:1008
+#: src/window.cr:1175
 msgid "Fix Launcher"
 msgstr "Pataisyti leistuką"
 
-#: src/window.cr:1032
+#: src/window.cr:1199
 msgid "Overview"
 msgstr "Apžvalga"
 
-#: src/window.cr:1035
+#: src/window.cr:1202
 msgid "Installation Folder"
 msgstr "Diegimo aplankas"
 
-#: src/window.cr:1036
+#: src/window.cr:1203
 msgid "%{path} (removed externally)"
 msgstr "%{path} (pašalinta išoriškai)"
 
-#: src/window.cr:1040
+#: src/window.cr:1207
 msgid "Open folder"
 msgstr "Atverti aplanką"
 
-#: src/window.cr:1050
+#: src/window.cr:1217
 msgid "Current Version"
 msgstr "Dabartinė versija"
 
-#: src/window.cr:1056
+#: src/window.cr:1223
 msgid "Last Installed Archive"
 msgstr "Paskutinis įdiegtas archyvas"
 
-#: src/window.cr:1057
+#: src/window.cr:1224
 msgid "Added manually"
 msgstr "Pridėta rankiniu būdu"
 
-#: src/window.cr:1061
+#: src/window.cr:1228
 msgid "Installed / Updated"
 msgstr "Įdiegta / atnaujinta"
 
-#: src/window.cr:1067
+#: src/window.cr:1234
 msgid "Disk Usage"
 msgstr "Disko naudojimas"
 
-#: src/window.cr:1071
+#: src/window.cr:1238
 msgid "Calculating…"
 msgstr "Skaičiuojama…"
 
-#: src/window.cr:1077 src/post_install_dialog.cr:122
+#: src/window.cr:1244 src/post_install_dialog.cr:152
 msgid "Application Launcher"
 msgstr "Programos leistukas"
 
-#: src/window.cr:1079
+#: src/window.cr:1246
 msgid "Not configured"
 msgstr "Nesukonfigūruota"
 
-#: src/window.cr:1083
+#: src/window.cr:1250
 msgid "CLI Symlinks"
 msgstr "CLI simbolinės nuorodos"
 
-#: src/window.cr:1084
+#: src/window.cr:1251
 msgid "None"
 msgstr "Nėra"
 
-#: src/window.cr:1094
+#: src/window.cr:1261
 msgid "Actions"
 msgstr "Veiksmai"
 
-#: src/window.cr:1098
+#: src/window.cr:1265
 msgid "Configure Launcher & Symlinks"
 msgstr "Konfigūruoti leistuką ir simbolines nuorodas"
 
-#: src/window.cr:1099
+#: src/window.cr:1266
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr ""
 "Redaguokite darbalaukio leistuką arba perjunkite komandinės eilutės "
 "simbolines nuorodas."
 
-#: src/window.cr:1112 src/window.cr:1254
+#: src/window.cr:1279 src/window.cr:1434
 msgid "Backups"
 msgstr "Atsarginės kopijos"
 
-#: src/window.cr:1115
+#: src/window.cr:1282
 msgid ""
 "Total backup size: %{size}. Backups older than 7 days are cleaned up "
 "automatically during installations."
@@ -445,18 +465,18 @@ msgstr ""
 "Bendras atsarginių kopijų dydis: %{size}. Senesnės nei 7 dienų atsarginės "
 "kopijos diegimo metu išvalomos automatiškai."
 
-#: src/window.cr:1119
+#: src/window.cr:1286
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr ""
 "Atsarginės kopijos, senesnės nei 7 dienos, automatiškai išvalomos diegimų "
 "metu."
 
-#: src/window.cr:1124
+#: src/window.cr:1291
 msgid "No backups stored"
 msgstr "Nėra išsaugotų atsarginių kopijų"
 
-#: src/window.cr:1125
+#: src/window.cr:1292
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -464,35 +484,35 @@ msgstr ""
 "Kitą kartą perrašant šią programą bus automatiškai sukurta atsarginė kopija "
 "su laiko žyma."
 
-#: src/window.cr:1131
+#: src/window.cr:1298
 msgid "Older than 7 days"
 msgstr "Senesnė nei 7 dienos"
 
-#: src/window.cr:1131
+#: src/window.cr:1298
 msgid "Created %{date}"
 msgstr "Sukurta %{date}"
 
-#: src/window.cr:1140
+#: src/window.cr:1307
 msgid "Restore this backup (Rollback)"
 msgstr "Atkurti šią atsarginę kopiją (grąžinti)"
 
-#: src/window.cr:1147
+#: src/window.cr:1314
 msgid "Delete backup"
 msgstr "Ištrinti atsarginę kopiją"
 
-#: src/window.cr:1161
+#: src/window.cr:1328
 msgid "Program History"
 msgstr "Programos istorija"
 
-#: src/window.cr:1164
+#: src/window.cr:1331
 msgid "No history entries"
 msgstr "Istorijos įrašų nėra"
 
-#: src/window.cr:1188 src/window.cr:1412
+#: src/window.cr:1355 src/window.cr:1710
 msgid "Remove"
 msgstr "Pašalinti"
 
-#: src/window.cr:1190
+#: src/window.cr:1357
 msgid ""
 "Stop tracking in Archive Installer without deleting program files, launcher, "
 "or symlinks."
@@ -500,71 +520,87 @@ msgstr ""
 "Nebesekti „Archive Installer“ neištrinant programos failų, paleidiklio ar "
 "simbolinių nuorodų."
 
-#: src/window.cr:1200 src/window.cr:1385
+#: src/window.cr:1369 src/window.cr:1611
 msgid "Uninstall"
 msgstr "Pašalinti"
 
-#: src/window.cr:1202
+#: src/window.cr:1371
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr ""
 "Pašalinti diegimo aplanką, atsargines kopijas, leistuką ir simbolines "
 "nuorodas."
 
-#: src/window.cr:1213
+#: src/window.cr:1380 src/window.cr:1681
+msgid "Delete App"
+msgstr "Ištrinti programą"
+
+#: src/window.cr:1382
+msgid ""
+"Delete this manually added program folder, detected launcher, and tracked "
+"symlinks."
+msgstr ""
+"Ištrinti šį rankiniu būdu pridėtą programos aplanką, aptiktą leistuką ir "
+"stebimas simbolines nuorodas."
+
+#: src/window.cr:1393
 msgid "Open"
 msgstr "Atverti"
 
-#: src/window.cr:1215
+#: src/window.cr:1395
 msgid "Launch %{name}"
 msgstr "Paleisti %{name}"
 
-#: src/window.cr:1244
+#: src/window.cr:1424
 msgid "Filter log by program, archive, or path…"
 msgstr "Filtruoti žurnalą pagal programą, archyvą ar kelią…"
 
-#: src/window.cr:1249
+#: src/window.cr:1429
 msgid "All Events"
 msgstr "Visi įvykiai"
 
-#: src/window.cr:1251 src/window.cr:1734
+#: src/window.cr:1431 src/window.cr:2076
 msgid "Overwritten"
 msgstr "Perrašyta"
 
-#: src/window.cr:1252 src/window.cr:1735
+#: src/window.cr:1432 src/window.cr:2077
 msgid "Rolled Back"
 msgstr "Grąžinta"
 
-#: src/window.cr:1253 src/window.cr:1736
+#: src/window.cr:1433 src/window.cr:2078
 msgid "Uninstalled"
 msgstr "Pašalinta"
 
-#: src/window.cr:1255
+#: src/window.cr:1435
 msgid "Integration"
 msgstr "Integracija"
 
-#: src/window.cr:1307
+#: src/window.cr:1487
 msgid "No Log Entries"
 msgstr "Nėra žurnalo įrašų"
 
-#: src/window.cr:1308
+#: src/window.cr:1488
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "Visi diegimai, atnaujinimai, grąžinimai ir šalinimai bus registruojami čia."
 
-#: src/window.cr:1308
+#: src/window.cr:1488
 msgid "No log entries match your filter."
 msgstr "Joks žurnalo įrašas neatitinka jūsų filtro."
 
-#: src/window.cr:1314
+#: src/window.cr:1494
 msgid "Activity Log"
 msgstr "Veiklos žurnalas"
 
-#: src/window.cr:1325
+#: src/window.cr:1512 src/post_install_dialog.cr:694
+msgid "Authorization was cancelled."
+msgstr "Autorizacija atšaukta."
+
+#: src/window.cr:1545
 msgid "Restore Backup?"
 msgstr "Atkurti atsarginę kopiją?"
 
-#: src/window.cr:1326
+#: src/window.cr:1546
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -572,52 +608,43 @@ msgstr ""
 "Atkurti %{bak} į %{target}? Dabartinė versija bus išsaugota kaip nauja "
 "atsarginė kopija."
 
-#: src/window.cr:1328 src/window.cr:1384 src/window.cr:1411 src/window.cr:1448
-msgid "Cancel"
-msgstr "Atšaukti"
-
-#: src/window.cr:1329
+#: src/window.cr:1549
 msgid "Restore Backup"
 msgstr "Atkurti kopiją"
 
-#: src/window.cr:1338
-msgid "Restored backup %{bak} for %{name}."
-msgstr "Atkurta atsarginė kopija %{bak} programai %{name}."
-
-#: src/window.cr:1340 src/window.cr:1354 src/window.cr:1373 src/window.cr:1398
-#: src/window.cr:1650 src/post_install_dialog.cr:701
-msgid "Authorization was cancelled."
-msgstr "Autorizacija atšaukta."
-
-#: src/window.cr:1340 src/window.cr:1342
+#: src/window.cr:1558
 msgid "Rollback failed."
 msgstr "Grąžinimas nepavyko."
 
-#: src/window.cr:1352
-msgid "Deleted backup %{bak}."
-msgstr "Atsarginė kopija %{bak} ištrinta."
+#: src/window.cr:1561
+msgid "Restored backup %{bak} for %{name}."
+msgstr "Atkurta atsarginė kopija %{bak} programai %{name}."
 
-#: src/window.cr:1354 src/window.cr:1356
+#: src/window.cr:1574
 msgid "Could not delete backup."
 msgstr "Nepavyko ištrinti atsarginės kopijos."
 
-#: src/window.cr:1364
+#: src/window.cr:1577
+msgid "Deleted backup %{bak}."
+msgstr "Atsarginė kopija %{bak} ištrinta."
+
+#: src/window.cr:1588
 msgid "No backups older than 7 days found."
 msgstr "Atsarginių kopijų, senesnių nei 7 dienos, nerasta."
 
-#: src/window.cr:1371
-msgid "Removed %{count} expired backup(s)."
-msgstr "Pašalinta pasenusių atsarginių kopijų: %{count}."
-
-#: src/window.cr:1373 src/window.cr:1375
+#: src/window.cr:1595
 msgid "Cleanup failed."
 msgstr "Valymas nepavyko."
 
-#: src/window.cr:1381
+#: src/window.cr:1598
+msgid "Removed %{count} expired backup(s)."
+msgstr "Pašalinta pasenusių atsarginių kopijų: %{count}."
+
+#: src/window.cr:1607
 msgid "Uninstall %{name}?"
 msgstr "Pašalinti %{name}?"
 
-#: src/window.cr:1382
+#: src/window.cr:1608
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -625,19 +652,46 @@ msgstr ""
 "Tai pašalins %{path}, visas susijusias atsargines kopijas, darbalaukio "
 "leistuką ir valdomas simbolines nuorodas."
 
-#: src/window.cr:1396
-msgid "Uninstalled %{name}."
-msgstr "Pašalinta %{name}."
-
-#: src/window.cr:1398 src/window.cr:1400
+#: src/window.cr:1620 src/window.cr:1690
 msgid "Uninstall failed."
 msgstr "Šalinimas nepavyko."
 
-#: src/window.cr:1408
+#: src/window.cr:1625
+msgid "Uninstalled %{name}."
+msgstr "Pašalinta %{name}."
+
+#: src/window.cr:1664
+msgid ""
+"This program was added manually. Deleting it removes %{path}, tracked CLI "
+"symlinks, and user-writable desktop launchers. Files stored elsewhere (such "
+"as configuration, cache, or system files) may remain on disk."
+msgstr ""
+"Ši programa buvo pridėta rankiniu būdu. Ją ištrynus pašalinamas %{path}, "
+"stebimos CLI simbolinės nuorodos ir naudotojui įrašyti prieinami darbalaukio "
+"leistukai. Kitur saugomi failai (pvz., konfigūracijos, podėlio ar sistemos "
+"failai) gali likti diske."
+
+#: src/window.cr:1669
+msgid ""
+"Warning: This folder appears to be managed by your system package manager (%"
+"{pkg}). Removing it via your package manager is recommended instead."
+msgstr ""
+"Įspėjimas: Atrodo, kad šį aplanką tvarko jūsų sistemos paketų tvarkyklė (%"
+"{pkg}). Vietoj to rekomenduojama jį pašalinti per paketų tvarkyklę."
+
+#: src/window.cr:1677
+msgid "Delete %{name} Manually?"
+msgstr "Ištrinti %{name} rankiniu būdu?"
+
+#: src/window.cr:1695
+msgid "Deleted %{name}."
+msgstr "Ištrinta %{name}."
+
+#: src/window.cr:1706
 msgid "Remove %{name} from List?"
 msgstr "Pašalinti %{name} iš sąrašo?"
 
-#: src/window.cr:1409
+#: src/window.cr:1707
 msgid ""
 "This removes %{name} from Archive Installer only. Program files in %{path}, "
 "desktop launchers, and CLI symlinks will not be deleted."
@@ -645,27 +699,27 @@ msgstr ""
 "Tai pašalina %{name} tik iš „Archive Installer“. Programos failai kataloge %"
 "{path}, darbalaukio paleidikliai ir CLI simbolinės nuorodos nebus ištrinti."
 
-#: src/window.cr:1422
+#: src/window.cr:1720
 msgid "Removed %{name} from Installed Programs."
 msgstr "%{name} pašalinta iš įdiegtų programų."
 
-#: src/window.cr:1424
+#: src/window.cr:1722
 msgid "Could not remove program."
 msgstr "Nepavyko pašalinti programos."
 
-#: src/window.cr:1436
+#: src/window.cr:1734
 msgid "Add Existing Program"
 msgstr "Pridėti esamą programą"
 
-#: src/window.cr:1452
+#: src/window.cr:1750
 msgid "Browse Folder…"
 msgstr "Naršyti aplanką…"
 
-#: src/window.cr:1474
+#: src/window.cr:1772
 msgid "Found in %{root}"
 msgstr "Rasta aplanke %{root}"
 
-#: src/window.cr:1475
+#: src/window.cr:1773
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
@@ -674,19 +728,19 @@ msgstr ""
 "Installer, susietumėte vykdomuosius failus arba sukurtumėte darbalaukio "
 "leistuką."
 
-#: src/window.cr:1478
+#: src/window.cr:1776
 msgid "Scanning %{root}…"
 msgstr "Nuskaitoma %{root}…"
 
-#: src/window.cr:1487
+#: src/window.cr:1785
 msgid "Other Location"
 msgstr "Kita vieta"
 
-#: src/window.cr:1491
+#: src/window.cr:1789
 msgid "Choose Another Folder…"
 msgstr "Pasirinkti kitą aplanką…"
 
-#: src/window.cr:1492
+#: src/window.cr:1790
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
@@ -694,230 +748,230 @@ msgstr ""
 "Pasirinkite bet kurį esamą programos katalogą stebėjimui, CLI dvejetainių "
 "failų susiejimui arba darbalaukio leistuko sukūrimui."
 
-#: src/window.cr:1559
+#: src/window.cr:1857
 msgid "No unmanaged folders found in %{root}"
 msgstr "Aplanke %{root} netvarkomų aplankų nerasta"
 
-#: src/window.cr:1560
+#: src/window.cr:1858
 msgid "Use Browse Folder to add a program from another directory."
 msgstr ""
 "Norėdami pridėti programą iš kito katalogo, naudokite „Naršyti aplanką“."
 
-#: src/window.cr:1572
+#: src/window.cr:1870
 msgid "%{count} executable(s)"
 msgstr "Vykdomųjų failų: %{count}"
 
-#: src/window.cr:1575
+#: src/window.cr:1873
 msgid "Launcher found"
 msgstr "Leistukas rastas"
 
-#: src/window.cr:1582
+#: src/window.cr:1880
 msgid "Add"
 msgstr "Pridėti"
 
-#: src/window.cr:1602
+#: src/window.cr:1900
 msgid "Choose Installed Program Folder"
 msgstr "Pasirinkite įdiegtos programos aplanką"
 
-#: src/window.cr:1624
-msgid "Added %{name} to Installed Programs."
-msgstr "%{name} pridėta prie įdiegtų programų."
-
-#: src/window.cr:1627 src/window.cr:1629
+#: src/window.cr:1931
 msgid "Could not add folder."
 msgstr "Nepavyko pridėti aplanko."
 
-#: src/window.cr:1634
+#: src/window.cr:1956
+msgid "Added %{name} to Installed Programs."
+msgstr "%{name} pridėta prie įdiegtų programų."
+
+#: src/window.cr:1968
 msgid "Launched %{name}."
 msgstr "%{name} paleista."
 
-#: src/window.cr:1636
+#: src/window.cr:1970
 msgid "No executable or launcher found for %{name}."
 msgstr "Nerastas vykdomasis failas arba paleidiklis programai %{name}."
 
-#: src/window.cr:1638
+#: src/window.cr:1972
 msgid "Could not launch %{name}: %{reason}"
 msgstr "Nepavyko paleisti %{name}: %{reason}"
 
-#: src/window.cr:1645
-msgid "Repaired issues for %{name}."
-msgstr "Ištaisytos programos %{name} problemos."
-
-#: src/window.cr:1647
-msgid "No automatically repairable issues found."
-msgstr "Automatiškai ištaisomų problemų nerasta."
-
-#: src/window.cr:1650 src/window.cr:1652
+#: src/window.cr:1983
 msgid "Could not repair issues."
 msgstr "Nepavyko ištaisyti problemų."
 
-#: src/window.cr:1657
+#: src/window.cr:1987
+msgid "Repaired issues for %{name}."
+msgstr "Ištaisytos programos %{name} problemos."
+
+#: src/window.cr:1989
+msgid "No automatically repairable issues found."
+msgstr "Automatiškai ištaisomų problemų nerasta."
+
+#: src/window.cr:1999
 msgid "Installation folder is missing"
 msgstr "Trūksta diegimo aplanko"
 
-#: src/window.cr:1658
+#: src/window.cr:2000
 msgid "Broken CLI symlink"
 msgstr "Pažeista CLI simbolinė nuoroda"
 
-#: src/window.cr:1659
+#: src/window.cr:2001
 msgid "Desktop launcher file is missing"
 msgstr "Trūksta darbalaukio leistuko failo"
 
-#: src/window.cr:1660
+#: src/window.cr:2002
 msgid "Desktop launcher target is missing"
 msgstr "Trūksta darbalaukio leistuko paskirties"
 
-#: src/window.cr:1661
+#: src/window.cr:2003
 msgid "Installation issue"
 msgstr "Diegimo problema"
 
-#: src/window.cr:1667
+#: src/window.cr:2009
 msgid "Choose Archive to Install"
 msgstr "Pasirinkite archyvą diegimui"
 
-#: src/window.cr:1669
+#: src/window.cr:2011
 msgid "Supported archives"
 msgstr "Palaikomi archyvai"
 
-#: src/window.cr:1697
+#: src/window.cr:2039
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr ""
 "Diekite, atnaujinkite ir švariai tvarkykite Linux tar archyvus kataloge /opt."
 
-#: src/window.cr:1720
+#: src/window.cr:2062
 msgid "Backup: %{name}"
 msgstr "Atsarginė kopija: %{name}"
 
-#: src/window.cr:1733
+#: src/window.cr:2075
 msgid "Added Existing"
 msgstr "Pridėta esama"
 
-#: src/window.cr:1737
+#: src/window.cr:2079
 msgid "Removed from List"
 msgstr "Pašalinta iš sąrašo"
 
-#: src/window.cr:1738
+#: src/window.cr:2080
 msgid "Backup Deleted"
 msgstr "Atsarginė kopija ištrinta"
 
-#: src/window.cr:1739
+#: src/window.cr:2081
 msgid "Expired Backups Cleaned"
 msgstr "Pasenusios kopijos išvalytos"
 
-#: src/window.cr:1740
+#: src/window.cr:2082
 msgid "Launcher Updated"
 msgstr "Leistukas atnaujintas"
 
-#: src/window.cr:1741
+#: src/window.cr:2083
 msgid "Symlinks Updated"
 msgstr "Simbolinės nuorodos atnaujintos"
 
-#: src/window.cr:1825
+#: src/window.cr:2167
 msgid "Could not open folder %{path}."
 msgstr "Nepavyko atverti aplanko %{path}."
 
-#: src/post_install_dialog.cr:56
+#: src/post_install_dialog.cr:82
 msgid "Desktop & CLI Integration"
 msgstr "Darbalaukio ir CLI integracija"
 
-#: src/post_install_dialog.cr:84
+#: src/post_install_dialog.cr:112
 msgid "Skip"
 msgstr "Praleisti"
 
-#: src/post_install_dialog.cr:89
+#: src/post_install_dialog.cr:118
 msgid "Apply"
 msgstr "Taikyti"
 
-#: src/post_install_dialog.cr:123
+#: src/post_install_dialog.cr:153
 msgid "Make %{name} available in your application menu."
 msgstr "Padaryti %{name} pasiekiamą programų meniu."
 
-#: src/post_install_dialog.cr:128
+#: src/post_install_dialog.cr:158
 msgid "Replace existing application launcher"
 msgstr "Pakeisti esamą programos leistuką"
 
-#: src/post_install_dialog.cr:129
+#: src/post_install_dialog.cr:159
 msgid ""
 "An existing launcher was found and will be kept unchanged unless enabled."
 msgstr ""
 "Rastas esamas leistukas; jis liks nepakeistas, jei ši parinktis neįjungta."
 
-#: src/post_install_dialog.cr:132
+#: src/post_install_dialog.cr:162
 msgid "Install application launcher"
 msgstr "Įdiegti programos leistuką"
 
-#: src/post_install_dialog.cr:133
+#: src/post_install_dialog.cr:163
 msgid "This archive includes a .desktop launcher file."
 msgstr "Šiame archyve yra .desktop leistuko failas."
 
-#: src/post_install_dialog.cr:136
+#: src/post_install_dialog.cr:166
 msgid "Create application launcher"
 msgstr "Sukurti programos leistuką"
 
-#: src/post_install_dialog.cr:137
+#: src/post_install_dialog.cr:167
 msgid "Generate a .desktop entry in your user applications folder."
 msgstr "Sugeneruoti .desktop įrašą jūsų naudotojo programų aplanke."
 
-#: src/post_install_dialog.cr:154
+#: src/post_install_dialog.cr:184
 msgid "Use included .desktop file"
 msgstr "Naudoti įtrauktą .desktop failą"
 
-#: src/post_install_dialog.cr:162
+#: src/post_install_dialog.cr:192
 msgid "Included launcher file"
 msgstr "Įtrauktas leistuko failas"
 
-#: src/post_install_dialog.cr:170
+#: src/post_install_dialog.cr:200
 msgid "Create custom launcher instead"
 msgstr "Vietoje to sukurti pasirinktinį leistuką"
 
-#: src/post_install_dialog.cr:171
+#: src/post_install_dialog.cr:201
 msgid "Customize display name, executable, categories, and icon."
 msgstr ""
 "Pritaikykite rodomą pavadinimą, vykdomąjį failą, kategorijas ir piktogramą."
 
-#: src/post_install_dialog.cr:210
+#: src/post_install_dialog.cr:240
 msgid "Launcher Details"
 msgstr "Leistuko informacija"
 
-#: src/post_install_dialog.cr:216
+#: src/post_install_dialog.cr:246
 msgid "Display Name"
 msgstr "Rodomas pavadinimas"
 
-#: src/post_install_dialog.cr:230
+#: src/post_install_dialog.cr:261
 msgid "Executable"
 msgstr "Vykdomasis failas"
 
-#: src/post_install_dialog.cr:252
+#: src/post_install_dialog.cr:283
 msgid "Executable Path"
 msgstr "Vykdomojo failo kelias"
 
-#: src/post_install_dialog.cr:272
+#: src/post_install_dialog.cr:304
 msgid "Window Class (StartupWMClass)"
 msgstr "Lango klasė (StartupWMClass)"
 
-#: src/post_install_dialog.cr:273
+#: src/post_install_dialog.cr:305
 msgid "Matches running windows to this launcher icon in the taskbar and dock."
 msgstr ""
 "Susieja veikiančius langus su šia leistuko piktograma užduočių juostoje ir "
 "doke."
 
-#: src/post_install_dialog.cr:291
+#: src/post_install_dialog.cr:323
 msgid "Description (optional)"
 msgstr "Aprašymas (nebūtinas)"
 
-#: src/post_install_dialog.cr:297
+#: src/post_install_dialog.cr:329
 msgid "Run in Terminal"
 msgstr "Paleisti terminale"
 
-#: src/post_install_dialog.cr:309
+#: src/post_install_dialog.cr:341
 msgid "Categories"
 msgstr "Kategorijos"
 
-#: src/post_install_dialog.cr:388
+#: src/post_install_dialog.cr:420
 msgid "Icon"
 msgstr "Piktograma"
 
-#: src/post_install_dialog.cr:401
+#: src/post_install_dialog.cr:433
 msgid ""
 "Choose a detected icon below, browse, or drag & drop an image onto the "
 "preview."
@@ -925,103 +979,99 @@ msgstr ""
 "Pasirinkite aptiktą piktogramą žemiau, naršykite arba nutempkite paveikslėlį "
 "ant peržiūros."
 
-#: src/post_install_dialog.cr:411
+#: src/post_install_dialog.cr:443
 msgid "Browse…"
 msgstr "Naršyti…"
 
-#: src/post_install_dialog.cr:416
+#: src/post_install_dialog.cr:448
 msgid "Clear icon"
 msgstr "Išvalyti piktogramą"
 
-#: src/post_install_dialog.cr:462
+#: src/post_install_dialog.cr:494
 msgid "Command-Line Symlinks"
 msgstr "Komandinės eilutės simbolinės nuorodos"
 
-#: src/post_install_dialog.cr:463
+#: src/post_install_dialog.cr:495
 msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
 msgstr ""
 "Sukurti simbolines nuorodas kataloge %{dir} vykdomiesiems failams "
 "pagrindiniame aplanke arba bin/."
 
-#: src/post_install_dialog.cr:467
+#: src/post_install_dialog.cr:499
 msgid "No executables detected"
 msgstr "Vykdomųjų failų neaptikta"
 
-#: src/post_install_dialog.cr:468
+#: src/post_install_dialog.cr:500
 msgid ""
 "No executable files were found directly in the install directory or bin/."
 msgstr "Tiesiogiai diegimo kataloge arba bin/ vykdomųjų failų nerasta."
 
-#: src/post_install_dialog.cr:478
+#: src/post_install_dialog.cr:510
 msgid "Select all executables"
 msgstr "Pažymėti visus vykdomuosius failus"
 
-#: src/post_install_dialog.cr:479
+#: src/post_install_dialog.cr:511
 msgid "Toggle all available command-line binaries at once."
 msgstr ""
 "Perjungti visus galimus komandinės eilutės dvejetainius failus iš karto."
 
-#: src/post_install_dialog.cr:493
+#: src/post_install_dialog.cr:525
 msgid "%{rel} — blocked by an existing file at %{link}"
 msgstr "%{rel} — blokuoja esamas failas vietoje %{link}"
 
-#: src/post_install_dialog.cr:568
+#: src/post_install_dialog.cr:600
 msgid "No icon selected"
 msgstr "Piktograma nepasirinkta"
 
-#: src/post_install_dialog.cr:580
+#: src/post_install_dialog.cr:612
 msgid "Choose Icon Image"
 msgstr "Pasirinkite piktogramos paveikslėlį"
 
-#: src/post_install_dialog.cr:582
+#: src/post_install_dialog.cr:614
 msgid "Image files"
 msgstr "Paveikslėlių failai"
 
-#: src/post_install_dialog.cr:698
+#: src/post_install_dialog.cr:780
 msgid "Integration settings applied for %{name}."
 msgstr "Integracijos nustatymai pritaikyti programai %{name}."
 
-#: src/post_install_dialog.cr:703 src/post_install_dialog.cr:706
-msgid "Could not apply integration settings."
-msgstr "Nepavyko pritaikyti integracijos nustatymų."
-
-#: src/post_install_dialog.cr:729
+#: src/post_install_dialog.cr:809
 msgid "Utility"
 msgstr "Pagalbinės priemonės"
 
-#: src/post_install_dialog.cr:730
+#: src/post_install_dialog.cr:810
 msgid "Development"
 msgstr "Programavimas"
 
-#: src/post_install_dialog.cr:731
+#: src/post_install_dialog.cr:811
 msgid "Graphics"
 msgstr "Grafika"
 
-#: src/post_install_dialog.cr:732
+#: src/post_install_dialog.cr:812
 msgid "Network"
 msgstr "Tinklas"
 
-#: src/post_install_dialog.cr:733
+#: src/post_install_dialog.cr:813
 msgid "Audio & Video"
 msgstr "Garsas ir vaizdas"
 
-#: src/post_install_dialog.cr:734
+#: src/post_install_dialog.cr:814
 msgid "Office"
 msgstr "Biuras"
 
-#: src/post_install_dialog.cr:735
+#: src/post_install_dialog.cr:815
 msgid "System"
 msgstr "Sistema"
 
-#: src/post_install_dialog.cr:736
+#: src/post_install_dialog.cr:816
 msgid "Games"
 msgstr "Žaidimai"
 
-#: src/post_install_dialog.cr:737
+#: src/post_install_dialog.cr:817
 msgid "Education"
 msgstr "Švietimas"
 
-#: src/post_install_dialog.cr:738
+#: src/post_install_dialog.cr:818
 msgid "Science"
 msgstr "Mokslas"
 

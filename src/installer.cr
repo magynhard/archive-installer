@@ -59,6 +59,11 @@ module ArchiveInstaller
       @runner = runner || PrivilegedRunner.new(@opt_root, @bin_dir)
     end
 
+    PROTECTED_HOME_SUBDIRS = Set{
+      "desktop", "documents", "downloads", "music", "pictures", "videos",
+      "public", "templates", ".config", ".local", ".cache", ".ssh", ".gnupg",
+    }
+
     def target_path_for(folder_name : String) : String
       File.join(@opt_root, folder_name)
     end
@@ -73,6 +78,77 @@ module ArchiveInstaller
       root = canonical_dir(@opt_root)
       parent = canonical_dir(File.dirname(target_path))
       parent == root && Normalizer.valid_folder_name?(File.basename(target_path))
+    end
+
+    def under_opt_root?(target_path : String) : Bool
+      root = canonical_dir(@opt_root)
+      expanded = canonical_dir(target_path)
+      prefix = root.ends_with?("/") ? root : "#{root}/"
+      expanded.starts_with?(prefix) && expanded != root
+    end
+
+    # Returns true when a manually added directory is safe to delete: either
+    # strictly inside `@opt_root` (including nested /opt/<vendor>/<app>) or
+    # inside a non-protected path under the user's home directory.
+    def can_delete_manually?(target_path : String, home_dir : String = Path.home.to_s) : Bool
+      return false if target_path.strip.empty?
+      return false if File.symlink?(target_path)
+      return true if under_opt_root?(target_path)
+      safe_user_deletable_path?(target_path, home_dir)
+    rescue File::Error
+      false
+    end
+
+    def safe_user_deletable_path?(target_path : String, home_dir : String = Path.home.to_s) : Bool
+      home = canonical_dir(home_dir)
+      expanded = canonical_dir(target_path)
+      prefix = home.ends_with?("/") ? home : "#{home}/"
+      return false unless expanded.starts_with?(prefix) && expanded != home
+
+      rel = expanded[prefix.size..]
+      parts = rel.split('/').reject(&.empty?)
+      return false if parts.empty?
+      return false if parts.size == 1 && PROTECTED_HOME_SUBDIRS.includes?(parts.first.downcase)
+      true
+    end
+
+    # Best-effort read-only check whether `target_path` is owned by the host's
+    # system package manager (pacman, dpkg, or rpm).
+    def package_manager_owner(target_path : String) : String?
+      return nil unless Dir.exists?(target_path) || File.exists?(target_path)
+      sandboxed = PrivilegedRunner.sandboxed?
+      spawn_prefix = sandboxed && Process.find_executable("flatpak-spawn") ? ["flatpak-spawn", "--host"] : [] of String
+      env = {"LC_ALL" => "C", "LANG" => "C"}
+
+      if sandboxed || Process.find_executable("pacman")
+        res = SubprocessOutput.run(spawn_prefix + ["pacman", "-Qoq", target_path], env)
+        if res.success?
+          pkg = res.stdout.lines.map(&.strip).reject(&.empty?).first?
+          return "pacman: #{pkg}" if pkg
+        end
+      end
+
+      if sandboxed || Process.find_executable("dpkg")
+        res = SubprocessOutput.run(spawn_prefix + ["dpkg", "-S", target_path], env)
+        if res.success?
+          line = res.stdout.lines.map(&.strip).reject(&.empty?).first?
+          if line && (pkg = line.split(':', 2).first?.try(&.strip)) && !pkg.empty?
+            return "dpkg: #{pkg}"
+          end
+        end
+      end
+
+      if sandboxed || Process.find_executable("rpm")
+        res = SubprocessOutput.run(spawn_prefix + ["rpm", "-qf", "--qf", "%{NAME}\n", target_path], env)
+        if res.success?
+          pkg = res.stdout.lines.map(&.strip).reject(&.empty?).first?
+          return "rpm: #{pkg}" if pkg
+        end
+      end
+
+      nil
+    rescue
+      nil
     end
 
     # Scans `@opt_root` for existing subdirectories that are not yet tracked in
@@ -378,6 +454,8 @@ module ArchiveInstaller
       folder_name : String,
       remove_backups : Bool = true,
       remove_files : Bool = true,
+      allow_manual_delete : Bool = false,
+      home_dir : String = Path.home.to_s,
       now : Time = Time.utc,
     ) : Nil
       unless Normalizer.valid_folder_name?(folder_name)
@@ -387,16 +465,28 @@ module ArchiveInstaller
       record = @store.app(folder_name)
       target = record ? record.target_path : target_path_for(folder_name)
       in_opt = managed_in_opt_root?(target)
+      under_opt = under_opt_root?(target)
+      deleted_files = false
 
-      if remove_files && in_opt
-        opt_paths = [] of String
-        opt_paths << target if File.exists?(target) || File.symlink?(target)
+      if remove_files
+        if in_opt || (allow_manual_delete && under_opt)
+          opt_paths = [] of String
+          opt_paths << target if File.exists?(target) || File.symlink?(target)
 
-        if remove_backups
-          list_backups(folder_name, now).each { |b| opt_paths << b.path }
+          if remove_backups && in_opt
+            list_backups(folder_name, now).each { |b| opt_paths << b.path }
+          end
+
+          unless opt_paths.empty?
+            @runner.run_remove_paths(opt_paths)
+            deleted_files = true
+          end
+        elsif allow_manual_delete && safe_user_deletable_path?(target, home_dir)
+          if File.exists?(target) && !File.symlink?(target)
+            FileUtils.rm_rf(target)
+            deleted_files = true
+          end
         end
-
-        @runner.run_remove_paths(opt_paths) unless opt_paths.empty?
       end
 
       if record
@@ -404,14 +494,24 @@ module ArchiveInstaller
           @runner.run_sync_symlinks([] of {String, String}, record.symlinks)
         end
         if (desktop = record.desktop_file_path) && File.file?(desktop)
-          if remove_files || File.basename(desktop).starts_with?("archive-installer-")
+          can_remove_desktop = if allow_manual_delete
+                                 writable_path?(desktop) || writable_path?(File.dirname(desktop))
+                               else
+                                 remove_files || File.basename(desktop).starts_with?("archive-installer-")
+                               end
+          if can_remove_desktop
             File.delete(desktop) rescue nil
+            if updater = Process.find_executable("update-desktop-database")
+              SubprocessOutput.run([updater, "-q", File.dirname(desktop)], {"LC_ALL" => "C", "LANG" => "C"}) rescue nil
+            end
           end
         end
       end
 
-      details = if !remove_files || !in_opt
+      details = if !remove_files || (!in_opt && !deleted_files)
                   "Removed from list"
+                elsif allow_manual_delete
+                  "Deleted manually added program"
                 elsif remove_backups
                   "Removed program and backups"
                 else
@@ -441,6 +541,12 @@ module ArchiveInstaller
       lines.last?.try(&.to_u64?)
     rescue
       nil
+    end
+
+    private def writable_path?(path : String) : Bool
+      File::Info.writable?(path)
+    rescue File::Error
+      false
     end
 
     private def canonical_dir(path : String) : String

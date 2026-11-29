@@ -271,7 +271,7 @@ module ArchiveInstaller
       fields = {} of String => String
 
       File.each_line(path) do |raw_line|
-        line = raw_line.strip
+        line = raw_line.scrub.strip
         next if line.empty? || line.starts_with?("#")
         if line.starts_with?("[")
           in_entry = (line == "[Desktop Entry]")
@@ -309,12 +309,13 @@ module ArchiveInstaller
       exec_path : String? = nil,
       folder_name : String = "",
       included_desktop : ParsedDesktopFile? = nil,
+      included_desktops : Array(ParsedDesktopFile)? = nil,
     ) : String?
       if included_desktop && !included_desktop.startup_wm_class.strip.empty?
         return included_desktop.startup_wm_class.strip
       end
 
-      find_included_desktop_files(install_dir).each do |desktop|
+      (included_desktops || find_included_desktop_files(install_dir)).each do |desktop|
         return desktop.startup_wm_class.strip unless desktop.startup_wm_class.strip.empty?
       end
 

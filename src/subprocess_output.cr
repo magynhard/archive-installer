@@ -35,7 +35,10 @@ module ArchiveInstaller::SubprocessOutput
         pointerof(stderr_ptr),
         pointerof(error)
       )
-      GLib.raise_gerror(error) unless error.null?
+      unless error.null?
+        process.force_exit if cancellable.try(&.is_cancelled)
+        GLib.raise_gerror(error)
+      end
       stdout_str = extract_bytes(stdout_ptr)
       stderr_str = extract_bytes(stderr_ptr)
       status = process.if_exited ? process.exit_status : (process.successful ? 0 : 1)

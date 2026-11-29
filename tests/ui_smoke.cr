@@ -169,6 +169,8 @@ app.window_factory = -> do
           phase = 3
         end
       when 3
+        # Wait for async apply_changes to finish and close PostInstallDialog
+        next true if widgets.select(Gtk::Button).any? { |b| b.name == "post-install-apply" }
         # Verify desktop file and symlinks created
         desktop_file = File.join(apps_dir, "archive-installer-sample-custom.desktop")
         check(File.file?(desktop_file), "custom .desktop launcher created")
@@ -237,10 +239,14 @@ app.window_factory = -> do
           phase = 10
         end
       when 10
+        next true if descendants(window).select(Gtk::Button).any? { |b| b.name == "post-install-apply" }
         manual_desktop = File.join(apps_dir, "archive-installer-manual-tool.desktop")
         check(File.file?(manual_desktop), "adopted program .desktop launcher created")
         check(File.symlink?(File.join(bin_dir, "manual-tool")), "adopted program CLI symlink created")
         check(descendants(window).select(Adw::ActionRow).any? { |r| r.name == "installed-app-manual-tool" }, "adopted program appears in Installed list")
+        check(descendants(window).select(Gtk::Label).any? { |l| l.name == "installed-badge-manual-manual-tool" }, "manually added program displays Manual badge")
+        check(descendants(window).select(Gtk::Label).none? { |l| l.has_css_class("status-pill") && l.text == "Installed" }, "redundant Installed badge is no longer shown")
+        screenshot(window, "archive-installer-installed-manual")
         descendants(window).select(Adw::ActionRow).find { |r| r.name == "installed-app-sample-custom" }.not_nil!.activate
         phase = 11
       when 11
@@ -266,11 +272,14 @@ app.window_factory = -> do
         repair_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "detail-repair-health-button" }
         if repair_btn
           check(true, "detail view displays Health Check and Repair button for missing launcher")
+          check(descendants(window).select(Gtk::Button).any? { |b| b.name == "detail-delete-app-button" }, "manually added program offers Delete App button instead of Uninstall")
+          check(descendants(window).select(Gtk::Button).none? { |b| b.name == "detail-uninstall-button" }, "manually added program does not show Uninstall button")
           repair_btn.clicked_signal.emit
           phase = 14
         end
       when 14
-        check(descendants(window).select(Gtk::Button).none? { |b| b.name == "detail-repair-health-button" }, "Health Check cleared after clicking Repair")
+        next true if descendants(window).select(Gtk::Button).any? { |b| b.name == "detail-repair-health-button" }
+        check(true, "Health Check cleared after clicking Repair")
         remove_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "detail-remove-from-list-button" }
         if remove_btn
           remove_btn.clicked_signal.emit

@@ -9,6 +9,7 @@ require "./desktop_entry"
 require "./symlink_manager"
 require "./health_and_usage"
 require "./app_launcher"
+require "./gtk_async"
 require "./post_install_dialog"
 
 module ArchiveInstaller
@@ -57,6 +58,10 @@ module ArchiveInstaller
         background-color: alpha(@success_bg_color, 0.18);
         color: @success_color;
       }
+      .status-pill.manual {
+        background-color: alpha(@accent_bg_color, 0.16);
+        color: @accent_color;
+      }
       .status-pill.warn {
         background-color: alpha(@warning_bg_color, 0.22);
         color: @warning_color;
@@ -75,6 +80,9 @@ module ArchiveInstaller
     @header = Adw::HeaderBar.new
 
     @install_nav = Adw::NavigationView.new
+    @drop_zone_stack = Gtk::Stack.new
+    @drop_loading_spinner = Gtk::Spinner.new
+    @drop_loading_file_label = Gtk::Label.new("")
     @installed_nav = Adw::NavigationView.new
     @installed_banner = Adw::Banner.new("")
     @installed_search = Gtk::SearchEntry.new
@@ -102,6 +110,12 @@ module ArchiveInstaller
 
     @current_archive : ArchiveInfo? = nil
     @current_install_busy = false
+    @inspecting_archive = false
+    @inspect_gen = 0_i64
+    @inspect_cancellable : Gio::Cancellable? = nil
+    @adopting_existing = false
+    @opening_integration_dialog = false
+    @busy_privileged_op = false
     @selected_detail_folder : String? = nil
     @detail_size_row : Adw::ActionRow? = nil
     @storage_summary : StorageSummary? = nil
@@ -130,6 +144,7 @@ module ArchiveInstaller
       build_layout
       close_request_signal.connect do
         @closed = true
+        @inspect_cancellable.try(&.cancel)
         false
       end
       refresh_installed_view
@@ -138,18 +153,66 @@ module ArchiveInstaller
     end
 
     def open_archive(path : String) : Nil
+      return if @current_install_busy
+
       @view_stack.visible_child_name = "install"
-      begin
-        info = ArchiveInspector.inspect(path)
-        @current_archive = info
-        show_preview_page(info)
-      rescue ex : UnsafeArchiveError
-        show_toast(translate("Unsafe archive rejected: %{reason}", reason: ex.message || ""))
-      rescue ex : ArchiveError
-        show_toast(translate("Could not open archive: %{reason}", reason: ex.message || ""))
-      rescue ex
-        show_toast(translate("Could not open archive: %{reason}", reason: ex.message || ""))
+      @install_nav.pop_to_tag("drop")
+
+      @inspect_cancellable.try(&.cancel)
+      @inspect_gen += 1
+      gen = @inspect_gen
+      cancellable = Gio::Cancellable.new
+      @inspect_cancellable = cancellable
+      @inspecting_archive = true
+      @drop_loading_file_label.text = File.basename(path)
+      @drop_loading_spinner.spinning = true
+      @drop_zone_stack.visible_child_name = "loading"
+
+      results = Channel(ArchiveInfo | Exception).new(1)
+      Fiber::ExecutionContext::Isolated.new("inspect-archive-#{gen}") do
+        outcome : ArchiveInfo | Exception = begin
+          ArchiveInspector.inspect(path, cancellable: cancellable)
+        rescue ex : Exception
+          ex
+        end
+        results.send(outcome)
       end
+
+      GLib.timeout(40.milliseconds) do
+        next false if @closed || gen != @inspect_gen
+        select
+        when outcome = results.receive
+          @inspecting_archive = false
+          @inspect_cancellable = nil
+          @drop_loading_spinner.spinning = false
+          @drop_zone_stack.visible_child_name = "idle"
+
+          case outcome
+          when ArchiveInfo
+            @current_archive = outcome
+            show_preview_page(outcome)
+          when UnsafeArchiveError
+            show_toast(translate("Unsafe archive rejected: %{reason}", reason: outcome.message || ""))
+          when ArchiveError
+            show_toast(translate("Could not open archive: %{reason}", reason: outcome.message || ""))
+          else
+            show_toast(translate("Could not open archive: %{reason}", reason: outcome.message || ""))
+          end
+          false
+        else
+          true
+        end
+      end
+    end
+
+    private def cancel_archive_inspection : Nil
+      return unless @inspecting_archive
+      @inspect_gen += 1
+      @inspect_cancellable.try(&.cancel)
+      @inspect_cancellable = nil
+      @inspecting_archive = false
+      @drop_loading_spinner.spinning = false
+      @drop_zone_stack.visible_child_name = "idle"
     end
 
     def switch_to_tab(name : String) : Nil
@@ -361,34 +424,41 @@ module ArchiveInstaller
       logo_slot.append(app_logo)
       outer.append(logo_slot)
 
-      drop_box = Gtk::Box.new(:vertical, 14)
+      drop_box = Gtk::Box.new(:vertical, 0)
       drop_box.name = "archive-drop-zone"
       drop_box.add_css_class("drop-zone")
       drop_box.halign = :fill
       drop_box.valign = :center
       drop_box.vexpand = false
 
+      @drop_zone_stack.transition_type = Gtk::StackTransitionType::Crossfade
+      @drop_zone_stack.transition_duration = 150_u32
+      @drop_zone_stack.vhomogeneous = true
+
+      idle_box = Gtk::Box.new(:vertical, 14)
+      idle_box.valign = :center
+
       icon = Gtk::Image.new_from_icon_name("archive-installer-drop-symbolic")
       icon.pixel_size = 64
       icon.add_css_class("dim-label")
-      drop_box.append(icon)
+      idle_box.append(icon)
 
       title_lbl = Gtk::Label.new(translate("Drop a Linux archive here"))
       title_lbl.add_css_class("title-2")
       title_lbl.wrap = true
       title_lbl.justify = :center
-      drop_box.append(title_lbl)
+      idle_box.append(title_lbl)
 
       desc_lbl = Gtk::Label.new(translate("Click anywhere in this area to choose a file, or right-click an archive and select Open With Archive Installer."))
       desc_lbl.add_css_class("dim-label")
       desc_lbl.wrap = true
       desc_lbl.justify = :center
-      drop_box.append(desc_lbl)
+      idle_box.append(desc_lbl)
 
       formats_lbl = Gtk::Label.new(".tar.gz · .tgz · .tar.xz · .tar.zst · .tar.bz2 · .tar · .zip")
       formats_lbl.add_css_class("caption")
       formats_lbl.add_css_class("dim-label")
-      drop_box.append(formats_lbl)
+      idle_box.append(formats_lbl)
 
       choose_btn = Gtk::Button.new(label: translate("Choose Archive…"))
       choose_btn.name = "choose-archive-button"
@@ -397,11 +467,50 @@ module ArchiveInstaller
       choose_btn.halign = :center
       choose_btn.margin_top = 8
       choose_btn.clicked_signal.connect { open_archive_file_dialog }
-      drop_box.append(choose_btn)
+      idle_box.append(choose_btn)
 
-      # Click anywhere on drop area opens file dialog
+      loading_box = Gtk::Box.new(:vertical, 12)
+      loading_box.name = "archive-drop-loading"
+      loading_box.valign = :center
+
+      @drop_loading_spinner.set_size_request(48, 48)
+      @drop_loading_spinner.halign = :center
+      loading_box.append(@drop_loading_spinner)
+
+      loading_title = Gtk::Label.new(translate("Analyzing Archive…"))
+      loading_title.add_css_class("title-2")
+      loading_title.wrap = true
+      loading_title.justify = :center
+      loading_box.append(loading_title)
+
+      @drop_loading_file_label.add_css_class("heading")
+      @drop_loading_file_label.ellipsize = Pango::EllipsizeMode::Middle
+      @drop_loading_file_label.halign = :center
+      loading_box.append(@drop_loading_file_label)
+
+      loading_desc = Gtk::Label.new(translate("Reading archive contents and checking safety…"))
+      loading_desc.add_css_class("dim-label")
+      loading_desc.wrap = true
+      loading_desc.justify = :center
+      loading_box.append(loading_desc)
+
+      cancel_inspect_btn = Gtk::Button.new(label: translate("Cancel"))
+      cancel_inspect_btn.name = "cancel-inspect-button"
+      cancel_inspect_btn.add_css_class("pill")
+      cancel_inspect_btn.halign = :center
+      cancel_inspect_btn.margin_top = 4
+      cancel_inspect_btn.clicked_signal.connect { cancel_archive_inspection }
+      loading_box.append(cancel_inspect_btn)
+
+      @drop_zone_stack.add_named(idle_box, "idle")
+      @drop_zone_stack.add_named(loading_box, "loading")
+      @drop_zone_stack.visible_child_name = "idle"
+      drop_box.append(@drop_zone_stack)
+
+      # Click anywhere on drop area opens file dialog when idle
       click = Gtk::GestureClick.new
       click.released_signal.connect do |_n_press, _x, _y|
+        next if @inspecting_archive
         open_archive_file_dialog
       end
       drop_box.add_controller(click)
@@ -746,7 +855,53 @@ module ArchiveInstaller
       status_page.child = btn_box
     end
 
-    private def open_post_install_dialog(record : InstalledAppRecord, is_update : Bool) : Nil
+    private def open_post_install_dialog(
+      record : InstalledAppRecord,
+      is_update : Bool,
+      preloaded : PostInstallScanData? = nil,
+    ) : Nil
+      if preloaded
+        present_post_install_dialog(record, is_update, preloaded)
+        return
+      end
+
+      return if @opening_integration_dialog
+      @opening_integration_dialog = true
+
+      desktop_mgr = @desktop_manager
+      symlink_mgr = @symlink_manager.not_nil!
+      scan_ch = Channel(PostInstallScanData?).new(1)
+      Fiber::ExecutionContext::Isolated.new("scan-post-install") do
+        data = begin
+          PostInstallScanData.scan(record, desktop_mgr, symlink_mgr)
+        rescue
+          nil
+        end
+        scan_ch.send(data)
+      end
+
+      GLib.timeout(40.milliseconds) do
+        next false if @closed
+        select
+        when data = scan_ch.receive
+          @opening_integration_dialog = false
+          if data
+            present_post_install_dialog(record, is_update, data)
+          else
+            show_toast(translate("Could not apply integration settings."))
+          end
+          false
+        else
+          true
+        end
+      end
+    end
+
+    private def present_post_install_dialog(
+      record : InstalledAppRecord,
+      is_update : Bool,
+      scan_data : PostInstallScanData,
+    ) : Nil
       dialog = PostInstallDialog.new(
         record: record,
         desktop_manager: @desktop_manager,
@@ -759,7 +914,8 @@ module ArchiveInstaller
         },
         on_error: ->(err : String) {
           show_toast(err)
-        }
+        },
+        preloaded: scan_data
       )
       dialog.present(self)
     end
@@ -930,23 +1086,34 @@ module ArchiveInstaller
 
         row.add_prefix(build_app_icon_widget(rec, 32))
 
-        badge = Gtk::Label.new
-        badge.valign = :center
-        badge.add_css_class("status-pill")
-        if health.missing_directory?
-          badge.text = translate("Missing")
-          badge.add_css_class("missing")
-        elsif !health.healthy?
-          badge.text = translate("%{count} issue(s)", count: health.issues.size)
-          badge.add_css_class("warn")
-        elsif !backups.empty?
-          badge.text = translate("%{count} backup(s)", count: backups.size)
-          badge.add_css_class("warn")
-        else
-          badge.text = translate("Installed")
-          badge.add_css_class("ok")
+        if rec.last_archive.empty?
+          manual_badge = Gtk::Label.new(translate("Manual"))
+          manual_badge.name = "installed-badge-manual-#{rec.folder_name}"
+          manual_badge.valign = :center
+          manual_badge.add_css_class("status-pill")
+          manual_badge.add_css_class("manual")
+          row.add_suffix(manual_badge)
         end
-        row.add_suffix(badge)
+
+        if health.missing_directory?
+          badge = Gtk::Label.new(translate("Missing"))
+          badge.valign = :center
+          badge.add_css_class("status-pill")
+          badge.add_css_class("missing")
+          row.add_suffix(badge)
+        elsif !health.healthy?
+          badge = Gtk::Label.new(translate("%{count} issue(s)", count: health.issues.size))
+          badge.valign = :center
+          badge.add_css_class("status-pill")
+          badge.add_css_class("warn")
+          row.add_suffix(badge)
+        elsif !backups.empty?
+          badge = Gtk::Label.new(translate("%{count} backup(s)", count: backups.size))
+          badge.valign = :center
+          badge.add_css_class("status-pill")
+          badge.add_css_class("warn")
+          row.add_suffix(badge)
+        end
 
         chevron = Gtk::Image.new_from_icon_name("go-next-symbolic")
         chevron.valign = :center
@@ -1192,7 +1359,9 @@ module ArchiveInstaller
       remove_btn.clicked_signal.connect { confirm_remove_from_list(rec) }
       header_actions.append(remove_btn)
 
-      if in_opt
+      is_manual = rec.last_archive.empty?
+
+      if !is_manual && in_opt
         uninstall_btn = Gtk::Button.new
         uninstall_btn.name = "detail-uninstall-button"
         uninstall_btn.child = Adw::ButtonContent.new(
@@ -1203,6 +1372,17 @@ module ArchiveInstaller
         uninstall_btn.add_css_class("destructive-action")
         uninstall_btn.clicked_signal.connect { confirm_uninstall(rec) }
         header_actions.append(uninstall_btn)
+      elsif is_manual && installer.can_delete_manually?(rec.target_path)
+        delete_btn = Gtk::Button.new
+        delete_btn.name = "detail-delete-app-button"
+        delete_btn.child = Adw::ButtonContent.new(
+          icon_name: "archive-installer-delete-symbolic",
+          label: translate("Delete App")
+        )
+        delete_btn.tooltip_text = translate("Delete this manually added program folder, detected launcher, and tracked symlinks.")
+        delete_btn.add_css_class("destructive-action")
+        delete_btn.clicked_signal.connect { confirm_manual_delete(rec) }
+        header_actions.append(delete_btn)
       end
 
       if exists && !AppLauncher.resolve_launch_command(rec, @desktop_manager, @symlink_manager).nil?
@@ -1320,6 +1500,46 @@ module ArchiveInstaller
 
     # --- Action Helpers & Dialogs ---
 
+    private def run_privileged_background(
+      worker_name : String,
+      fallback_error : String,
+      on_success : Proc(Nil),
+      &work : -> Nil
+    ) : Nil
+      return if @busy_privileged_op
+      @busy_privileged_op = true
+
+      cancelled_msg = translate("Authorization was cancelled.")
+      result_ch = Channel(String?).new(1)
+      Fiber::ExecutionContext::Isolated.new(worker_name) do
+        err : String? = nil
+        begin
+          work.call
+        rescue ex : PrivilegedError
+          err = ex.cancelled? ? cancelled_msg : (ex.message || fallback_error)
+        rescue ex
+          err = ex.message || fallback_error
+        end
+        result_ch.send(err)
+      end
+
+      GLib.timeout(40.milliseconds) do
+        next false if @closed
+        select
+        when err = result_ch.receive
+          @busy_privileged_op = false
+          if err
+            show_toast(err)
+          else
+            on_success.call
+          end
+          false
+        else
+          true
+        end
+      end
+    end
+
     private def confirm_rollback(rec : InstalledAppRecord, bak : BackupInfo) : Nil
       dialog = Adw::AlertDialog.new(
         heading: translate("Restore Backup?"),
@@ -1332,28 +1552,32 @@ module ArchiveInstaller
       dialog.close_response = "cancel"
       dialog.response_signal.connect do |response|
         next unless response == "rollback"
-        begin
-          @installer.not_nil!.rollback(rec.folder_name, bak)
-          refresh_all
-          show_toast(translate("Restored backup %{bak} for %{name}.", bak: bak.name, name: rec.display_name))
-        rescue ex : PrivilegedError
-          show_toast(ex.cancelled? ? translate("Authorization was cancelled.") : (ex.message || translate("Rollback failed.")))
-        rescue ex
-          show_toast(ex.message || translate("Rollback failed."))
+        installer = @installer.not_nil!
+        run_privileged_background(
+          "rollback-#{rec.folder_name}",
+          translate("Rollback failed."),
+          -> {
+            refresh_all
+            show_toast(translate("Restored backup %{bak} for %{name}.", bak: bak.name, name: rec.display_name))
+          }
+        ) do
+          installer.rollback(rec.folder_name, bak)
         end
       end
       dialog.present(self)
     end
 
     private def delete_single_backup(rec : InstalledAppRecord, bak : BackupInfo) : Nil
-      begin
-        @installer.not_nil!.delete_backups([bak], rec.folder_name)
-        refresh_all
-        show_toast(translate("Deleted backup %{bak}.", bak: bak.name))
-      rescue ex : PrivilegedError
-        show_toast(ex.cancelled? ? translate("Authorization was cancelled.") : (ex.message || translate("Could not delete backup.")))
-      rescue ex
-        show_toast(ex.message || translate("Could not delete backup."))
+      installer = @installer.not_nil!
+      run_privileged_background(
+        "delete-backup-#{rec.folder_name}",
+        translate("Could not delete backup."),
+        -> {
+          refresh_all
+          show_toast(translate("Deleted backup %{bak}.", bak: bak.name))
+        }
+      ) do
+        installer.delete_backups([bak], rec.folder_name)
       end
     end
 
@@ -1365,14 +1589,16 @@ module ArchiveInstaller
         return
       end
 
-      begin
-        removed = installer.cleanup_expired_backups
-        refresh_all
-        show_toast(translate("Removed %{count} expired backup(s).", count: removed.size))
-      rescue ex : PrivilegedError
-        show_toast(ex.cancelled? ? translate("Authorization was cancelled.") : (ex.message || translate("Cleanup failed.")))
-      rescue ex
-        show_toast(ex.message || translate("Cleanup failed."))
+      removed_count = 0
+      run_privileged_background(
+        "cleanup-expired-backups",
+        translate("Cleanup failed."),
+        -> {
+          refresh_all
+          show_toast(translate("Removed %{count} expired backup(s).", count: removed_count))
+        }
+      ) do
+        removed_count = installer.cleanup_expired_backups.size
       end
     end
 
@@ -1388,16 +1614,88 @@ module ArchiveInstaller
       dialog.close_response = "cancel"
       dialog.response_signal.connect do |response|
         next unless response == "uninstall"
-        begin
-          @installer.not_nil!.uninstall(rec.folder_name, remove_backups: true)
-          @selected_detail_folder = nil
-          @installed_nav.pop_to_tag("installed-list")
-          refresh_all
-          show_toast(translate("Uninstalled %{name}.", name: rec.display_name))
-        rescue ex : PrivilegedError
-          show_toast(ex.cancelled? ? translate("Authorization was cancelled.") : (ex.message || translate("Uninstall failed.")))
-        rescue ex
-          show_toast(ex.message || translate("Uninstall failed."))
+        installer = @installer.not_nil!
+        run_privileged_background(
+          "uninstall-#{rec.folder_name}",
+          translate("Uninstall failed."),
+          -> {
+            @selected_detail_folder = nil
+            @installed_nav.pop_to_tag("installed-list")
+            refresh_all
+            show_toast(translate("Uninstalled %{name}.", name: rec.display_name))
+          }
+        ) do
+          installer.uninstall(rec.folder_name, remove_backups: true)
+        end
+      end
+      dialog.present(self)
+    end
+
+    private def confirm_manual_delete(rec : InstalledAppRecord) : Nil
+      return if @busy_privileged_op
+      @busy_privileged_op = true
+
+      installer = @installer
+      owner_ch = Channel(String?).new(1)
+      Fiber::ExecutionContext::Isolated.new("check-pkg-owner") do
+        owner = begin
+          installer.package_manager_owner(rec.target_path)
+        rescue
+          nil
+        end
+        owner_ch.send(owner)
+      end
+
+      GLib.timeout(40.milliseconds) do
+        next false if @closed
+        select
+        when pkg_owner = owner_ch.receive
+          @busy_privileged_op = false
+          present_manual_delete_dialog(rec, pkg_owner)
+          false
+        else
+          true
+        end
+      end
+    end
+
+    private def present_manual_delete_dialog(rec : InstalledAppRecord, pkg_owner : String?) : Nil
+      base_body = translate(
+        "This program was added manually. Deleting it removes %{path}, tracked CLI symlinks, and user-writable desktop launchers. Files stored elsewhere (such as configuration, cache, or system files) may remain on disk.",
+        path: rec.target_path
+      )
+      body = if pkg_owner
+               translate(
+                 "Warning: This folder appears to be managed by your system package manager (%{pkg}). Removing it via your package manager is recommended instead.",
+                 pkg: pkg_owner
+               ) + "\n\n" + base_body
+             else
+               base_body
+             end
+
+      dialog = Adw::AlertDialog.new(
+        heading: translate("Delete %{name} Manually?", name: rec.display_name),
+        body: body
+      )
+      dialog.add_response("cancel", translate("Cancel"))
+      dialog.add_response("delete", translate("Delete App"))
+      dialog.set_response_appearance("delete", :destructive)
+      dialog.default_response = "cancel"
+      dialog.close_response = "cancel"
+      dialog.response_signal.connect do |response|
+        next unless response == "delete"
+        installer = @installer
+        run_privileged_background(
+          "manual-delete-#{rec.folder_name}",
+          translate("Uninstall failed."),
+          -> {
+            @selected_detail_folder = nil
+            @installed_nav.pop_to_tag("installed-list")
+            refresh_all
+            show_toast(translate("Deleted %{name}.", name: rec.display_name))
+          }
+        ) do
+          installer.uninstall(rec.folder_name, remove_backups: true, remove_files: true, allow_manual_delete: true)
         end
       end
       dialog.present(self)
@@ -1601,11 +1899,16 @@ module ArchiveInstaller
       file_dialog = Gtk::FileDialog.new
       file_dialog.title = translate("Choose Installed Program Folder")
       opt_root = @installer.not_nil!.opt_root
-      if Dir.exists?(opt_root)
+      opt_exists = begin
+        Dir.exists?(opt_root)
+      rescue File::Error
+        false
+      end
+      if opt_exists
         file_dialog.initial_folder = Gio::File.new_for_path(opt_root)
       end
 
-      file_dialog.select_folder(self, nil) do |_source, result|
+      GtkAsync.select_folder(file_dialog, self) do |_source, result|
         begin
           folder = file_dialog.select_folder_finish(result)
           if path = folder.try(&.path).try(&.to_s)
@@ -1618,15 +1921,46 @@ module ArchiveInstaller
     end
 
     private def adopt_existing_folder(path : String, parent_dialog : Adw::Dialog? = nil) : Nil
-      record = @installer.not_nil!.adopt_existing(path, @desktop_manager, @symlink_manager.not_nil!)
+      return if @adopting_existing
+      @adopting_existing = true
       parent_dialog.try(&.close)
-      refresh_all
-      show_toast(translate("Added %{name} to Installed Programs.", name: record.display_name))
-      open_post_install_dialog(record, is_update: true)
-    rescue ex : ArchiveError
-      show_toast(ex.message || translate("Could not add folder."))
-    rescue ex
-      show_toast(ex.message || translate("Could not add folder."))
+
+      installer = @installer.not_nil!
+      desktop_mgr = @desktop_manager
+      symlink_mgr = @symlink_manager.not_nil!
+      fallback_error = translate("Could not add folder.")
+
+      result_ch = Channel({InstalledAppRecord?, PostInstallScanData?, String?}).new(1)
+      Fiber::ExecutionContext::Isolated.new("adopt-existing") do
+        begin
+          record = installer.adopt_existing(path, desktop_mgr, symlink_mgr)
+          scan_data = PostInstallScanData.scan(record, desktop_mgr, symlink_mgr)
+          result_ch.send({record, scan_data, nil})
+        rescue ex : ArchiveError
+          result_ch.send({nil, nil, ex.message || fallback_error})
+        rescue ex
+          result_ch.send({nil, nil, ex.message || fallback_error})
+        end
+      end
+
+      GLib.timeout(40.milliseconds) do
+        next false if @closed
+        select
+        when outcome = result_ch.receive
+          @adopting_existing = false
+          record, scan_data, err = outcome
+          if err
+            show_toast(err)
+          elsif record && scan_data
+            refresh_all
+            show_toast(translate("Added %{name} to Installed Programs.", name: record.display_name))
+            open_post_install_dialog(record, is_update: true, preloaded: scan_data)
+          end
+          false
+        else
+          true
+        end
+      end
     end
 
     private def launch_installed_app(rec : InstalledAppRecord) : Nil
@@ -1639,17 +1973,25 @@ module ArchiveInstaller
     end
 
     private def repair_app_health(rec : InstalledAppRecord) : Nil
-      result = HealthChecker.repair(rec, @store, @installer, @desktop_manager)
-      refresh_all
-      if !result.removed_symlinks.empty? || result.cleared_missing_desktop
-        show_toast(translate("Repaired issues for %{name}.", name: rec.display_name))
-      else
-        show_toast(translate("No automatically repairable issues found."))
+      store = @store
+      installer = @installer
+      desktop_mgr = @desktop_manager
+      repair_result : RepairResult? = nil
+
+      run_privileged_background(
+        "repair-#{rec.folder_name}",
+        translate("Could not repair issues."),
+        -> {
+          refresh_all
+          if (res = repair_result) && (!res.removed_symlinks.empty? || res.cleared_missing_desktop)
+            show_toast(translate("Repaired issues for %{name}.", name: rec.display_name))
+          else
+            show_toast(translate("No automatically repairable issues found."))
+          end
+        }
+      ) do
+        repair_result = HealthChecker.repair(rec, store, installer, desktop_mgr)
       end
-    rescue ex : PrivilegedError
-      show_toast(ex.cancelled? ? translate("Authorization was cancelled.") : (ex.message || translate("Could not repair issues.")))
-    rescue ex
-      show_toast(ex.message || translate("Could not repair issues."))
     end
 
     private def localized_health_issue(kind : HealthIssueKind) : String
@@ -1672,7 +2014,7 @@ module ArchiveInstaller
       end
       dialog.default_filter = filter
 
-      dialog.open(self, nil) do |_source, result|
+      GtkAsync.open_file(dialog, self) do |_source, result|
         begin
           file = dialog.open_finish(result)
           if path = file.try(&.path).try(&.to_s)
@@ -1818,7 +2160,7 @@ module ArchiveInstaller
 
     private def default_open_folder(path : String) : Nil
       launcher = Gtk::FileLauncher.new(file: Gio::File.new_for_path(path))
-      launcher.launch(self, nil) do |_source, result|
+      GtkAsync.launch_file(launcher, self) do |_source, result|
         begin
           launcher.launch_finish(result)
         rescue
