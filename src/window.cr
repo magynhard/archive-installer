@@ -92,9 +92,11 @@ module ArchiveInstaller
 
     private record UnmanagedFolderPreview,
       folder : UnmanagedFolderInfo,
+      display_name : String,
       exec_count : Int32,
       has_launcher : Bool,
-      icon_path : String?
+      icon_path : String?,
+      fallback_icon_path : String? = nil
 
     @current_archive : ArchiveInfo? = nil
     @current_install_busy = false
@@ -1489,27 +1491,38 @@ module ArchiveInstaller
       Fiber::ExecutionContext::Isolated.new("scan-unmanaged-opt") do
         previews = [] of UnmanagedFolderPreview
         begin
-          unmanaged = installer.discover_unmanaged_folders
+          unmanaged = installer.discover_unmanaged_folders(symlink_mgr)
           launcher_map = desktop_mgr.find_existing_launchers(
             unmanaged.map { |f| {f.target_path, f.folder_name} }
           )
           unmanaged.each do |folder|
-            execs = symlink_mgr.discover_executables(folder.target_path)
             launcher_path = launcher_map[folder.target_path]?
-            icon_path = if launcher_path && (parsed = desktop_mgr.parse_desktop_file(launcher_path)) && !parsed.icon.empty?
-                          desktop_mgr.resolve_desktop_icon(parsed.icon, folder.target_path)
-                        end
-            icon_path ||= desktop_mgr.find_icons(
-              folder.target_path,
-              folder.folder_name,
-              max_depth: 3,
-              max_entries: 400
-            ).first?
+            parsed_launcher = launcher_path ? desktop_mgr.parse_desktop_file(launcher_path) : nil
+            display_name = if parsed_launcher && !parsed_launcher.name.strip.empty?
+                             parsed_launcher.name.strip
+                           else
+                             folder.display_name
+                           end
+            launcher_icon = if parsed_launcher && !parsed_launcher.icon.empty?
+                              desktop_mgr.resolve_desktop_icon(parsed_launcher.icon, folder.target_path)
+                            end
+            discovered_icon = if launcher_icon && launcher_icon.starts_with?("/")
+                                nil
+                              else
+                                desktop_mgr.find_icons(
+                                  folder.target_path,
+                                  folder.folder_name,
+                                  max_depth: 3,
+                                  max_entries: 400
+                                ).first?
+                              end
             previews << UnmanagedFolderPreview.new(
               folder: folder,
-              exec_count: execs.size,
+              display_name: display_name,
+              exec_count: folder.executable_count,
               has_launcher: !launcher_path.nil?,
-              icon_path: icon_path
+              icon_path: launcher_icon || discovered_icon,
+              fallback_icon_path: launcher_icon ? discovered_icon : nil
             )
           end
         rescue
@@ -1534,7 +1547,7 @@ module ArchiveInstaller
               folder = item.folder
               row = Adw::ActionRow.new(use_markup: false)
               row.name = "unmanaged-folder-#{folder.folder_name}"
-              row.title = folder.display_name
+              row.title = item.display_name
               row.activatable = true
 
               parts = [folder.target_path]
@@ -1546,7 +1559,7 @@ module ArchiveInstaller
               end
               row.subtitle = parts.join(" · ")
 
-              icon_img = create_icon_widget(item.icon_path, "archive-installer-folder-symbolic", 32)
+              icon_img = create_icon_widget(item.icon_path, "archive-installer-folder-symbolic", 32, item.fallback_icon_path)
               row.add_prefix(icon_img)
 
               add_btn = Gtk::Button.new(label: translate("Add"))
@@ -1722,28 +1735,35 @@ module ArchiveInstaller
       create_icon_widget(rec.icon_path, "archive-installer-archive-symbolic", size)
     end
 
-    private def create_icon_widget(icon_path : String?, fallback_icon : String, size : Int32) : Gtk::Image
-      img = if icon_path && !icon_path.empty?
-              readable_file = begin
-                File.file?(icon_path) && File::Info.readable?(icon_path)
-              rescue File::Error
-                false
-              end
-
-              if readable_file
-                Gtk::Image.new_from_file(icon_path)
-              elsif !icon_path.includes?("/") &&
-                    (display = Gdk::Display.default) &&
-                    Gtk::IconTheme.for_display(display).has_icon(icon_path)
-                Gtk::Image.new_from_icon_name(icon_path)
-              else
-                Gtk::Image.new_from_icon_name(fallback_icon)
-              end
-            else
-              Gtk::Image.new_from_icon_name(fallback_icon)
-            end
+    private def create_icon_widget(
+      icon_path : String?,
+      fallback_icon : String,
+      size : Int32,
+      secondary_icon_path : String? = nil,
+    ) : Gtk::Image
+      img = resolve_image_widget(icon_path) ||
+            resolve_image_widget(secondary_icon_path) ||
+            Gtk::Image.new_from_icon_name(fallback_icon)
       img.pixel_size = size
       img
+    end
+
+    private def resolve_image_widget(icon_path : String?) : Gtk::Image?
+      return nil unless icon_path && !icon_path.empty?
+      readable_file = begin
+        File.file?(icon_path) && File::Info.readable?(icon_path)
+      rescue File::Error
+        false
+      end
+      return Gtk::Image.new_from_file(icon_path) if readable_file
+
+      if !icon_path.includes?("/") &&
+         (display = Gdk::Display.default) &&
+         Gtk::IconTheme.for_display(display).has_icon(icon_path)
+        return Gtk::Image.new_from_icon_name(icon_path)
+      end
+
+      nil
     end
 
     private def extract_dropped_file_path(value : GObject::Value) : String?

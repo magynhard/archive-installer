@@ -169,4 +169,68 @@ describe ArchiveInstaller::Installer do
       installer.discover_unmanaged_folders.map(&.folder_name).should eq(["manual-editor"])
     end
   end
+
+  it "expands vendor container folders in /opt and ignores folders without executables" do
+    SpecHelpers.with_temp_dir do |dir|
+      opt_root = File.join(dir, "opt")
+      bin_dir = File.join(dir, "bin")
+      data_dir = File.join(dir, "data")
+      apps_dir = File.join(dir, "applications")
+      icons_dir = File.join(dir, "icons")
+      [opt_root, bin_dir, data_dir, apps_dir, icons_dir].each { |d| Dir.mkdir_p(d) }
+
+      # Single-child vendor container: /opt/google/chrome
+      chrome_dir = File.join(opt_root, "google", "chrome")
+      Dir.mkdir_p(chrome_dir)
+      chrome_exe = File.join(chrome_dir, "google-chrome")
+      File.write(chrome_exe, "#!/bin/sh\necho chrome\n")
+      File.chmod(chrome_exe, 0o755)
+
+      # Multi-child vendor container: /opt/jetbrains/{idea, pycharm, notes-without-bin}
+      idea_dir = File.join(opt_root, "jetbrains", "idea")
+      pycharm_dir = File.join(opt_root, "jetbrains", "pycharm")
+      notes_dir = File.join(opt_root, "jetbrains", "notes")
+      [File.join(idea_dir, "bin"), File.join(pycharm_dir, "bin"), notes_dir].each { |d| Dir.mkdir_p(d) }
+      File.write(File.join(idea_dir, "bin", "idea.sh"), "#!/bin/sh\n")
+      File.chmod(File.join(idea_dir, "bin", "idea.sh"), 0o755)
+      File.write(File.join(pycharm_dir, "bin", "pycharm.sh"), "#!/bin/sh\n")
+      File.chmod(File.join(pycharm_dir, "bin", "pycharm.sh"), 0o755)
+      File.write(File.join(notes_dir, "README.txt"), "not an app\n")
+
+      # Regular app folder containing an app-internal subdir (lib/) + nested dir should NOT expand
+      normal_app = File.join(opt_root, "mygame")
+      Dir.mkdir_p(File.join(normal_app, "lib"))
+      Dir.mkdir_p(File.join(normal_app, "subtool"))
+      File.write(File.join(normal_app, "mygame"), "#!/bin/sh\n")
+      File.chmod(File.join(normal_app, "mygame"), 0o755)
+      File.write(File.join(normal_app, "subtool", "helper"), "#!/bin/sh\n")
+      File.chmod(File.join(normal_app, "subtool", "helper"), 0o755)
+
+      # Folder without any executables should be ignored
+      empty_data = File.join(opt_root, "data-only")
+      Dir.mkdir_p(empty_data)
+      File.write(File.join(empty_data, "info.txt"), "just text\n")
+
+      store = ArchiveInstaller::StateStore.new(data_dir)
+      installer = ArchiveInstaller::Installer.new(store, opt_root: opt_root, bin_dir: bin_dir)
+      desktop_mgr = ArchiveInstaller::DesktopEntryManager.new(applications_dir: apps_dir, icons_dir: icons_dir)
+      symlink_mgr = ArchiveInstaller::SymlinkManager.new(installer.runner)
+
+      discovered = installer.discover_unmanaged_folders(symlink_mgr)
+      discovered.map(&.target_path).sort.should eq([
+        chrome_dir,
+        idea_dir,
+        pycharm_dir,
+        normal_app,
+      ].sort)
+
+      # Adopt one JetBrains app -> only the remaining one stays proposed, never /opt/jetbrains itself
+      rec = installer.adopt_existing(idea_dir, desktop_mgr, symlink_mgr)
+      rec.target_path.should eq(idea_dir)
+      remaining_paths = installer.discover_unmanaged_folders(symlink_mgr).map(&.target_path)
+      remaining_paths.should contain(pycharm_dir)
+      remaining_paths.should_not contain(idea_dir)
+      remaining_paths.should_not contain(File.join(opt_root, "jetbrains"))
+    end
+  end
 end

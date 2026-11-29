@@ -10,7 +10,8 @@ module ArchiveInstaller
     folder_name : String,
     display_name : String,
     target_path : String,
-    detected_version : String?
+    detected_version : String?,
+    executable_count : Int32 = 0
 
   record BackupInfo,
     folder_name : String,
@@ -31,6 +32,19 @@ module ArchiveInstaller
     BACKUP_RETENTION = 7.days
     BACKUP_PATTERN   = /\A(.+)\.bak\.(\d{4}-\d{2}-\d{2})(?:-(\d{6}))?\z/
     STAGING_PATTERN  = /\A.+\.installing\.\d+\z/
+
+    # Typical subdirectories inside a single application installation.
+    # If an /opt folder contains any of these, it is treated as an app folder
+    # itself rather than a vendor container (like /opt/google or /opt/jetbrains).
+    APP_INTERNAL_DIRS = Set{
+      "bin", "sbin", "lib", "lib64", "lib32", "libs", "libexec",
+      "share", "include", "etc", "var", "opt", "usr",
+      "src", "doc", "docs", "man", "info", "redist", "resources",
+      "locales", "plugins", "modules", "jre", "jbr", "jdk", "runtime",
+      "data", "assets", "config", "cache", "logs", "tmp", "templates",
+      "themes", "icons", "fonts", "licenses", "help", "scripts", "tools",
+      "vendor", "node_modules", "contents", "app", "meta-inf", "web-inf",
+    }
 
     getter opt_root : String
     getter runner : PrivilegedRunner
@@ -62,9 +76,13 @@ module ArchiveInstaller
     end
 
     # Scans `@opt_root` for existing subdirectories that are not yet tracked in
-    # the state store, excluding backup and staging directories.
-    def discover_unmanaged_folders : Array(UnmanagedFolderInfo)
+    # the state store, excluding backup/staging directories and folders without
+    # executables. Pure vendor containers (e.g. /opt/google or /opt/jetbrains:
+    # no direct files, no typical app-internal subdirs) are expanded one level
+    # deep to propose each app subdirectory containing executables.
+    def discover_unmanaged_folders(symlink_manager : SymlinkManager? = nil) : Array(UnmanagedFolderInfo)
       return [] of UnmanagedFolderInfo unless Dir.exists?(@opt_root)
+      sm = symlink_manager || SymlinkManager.new(@runner)
       results = [] of UnmanagedFolderInfo
 
       Dir.each_child(@opt_root) do |entry|
@@ -79,21 +97,71 @@ module ArchiveInstaller
           next unless File::Info.readable?(full_path)
           next if @store.app(entry) || @store.app_by_target_path(full_path)
 
-          norm = Normalizer.normalize(entry)
-          results << UnmanagedFolderInfo.new(
-            folder_name: entry,
-            display_name: norm.display_name,
-            target_path: full_path,
-            detected_version: norm.detected_version
-          )
+          vendor_children = inspect_vendor_children(full_path)
+          if vendor_children
+            vendor_children.each do |child_name, child_path|
+              next if @store.app_by_target_path(child_path)
+              execs = sm.discover_executables(child_path)
+              next if execs.empty?
+
+              norm = Normalizer.normalize(child_name)
+              results << UnmanagedFolderInfo.new(
+                folder_name: child_name,
+                display_name: norm.display_name,
+                target_path: child_path,
+                detected_version: norm.detected_version,
+                executable_count: execs.size
+              )
+            end
+          else
+            execs = sm.discover_executables(full_path)
+            next if execs.empty?
+
+            norm = Normalizer.normalize(entry)
+            results << UnmanagedFolderInfo.new(
+              folder_name: entry,
+              display_name: norm.display_name,
+              target_path: full_path,
+              detected_version: norm.detected_version,
+              executable_count: execs.size
+            )
+          end
         rescue File::Error
           next
         end
       end
 
-      results.sort_by { |f| f.display_name.downcase }
+      results.sort_by { |f| {f.display_name.downcase, f.target_path.downcase} }
     rescue File::Error
       [] of UnmanagedFolderInfo
+    end
+
+    # Returns direct app-candidate subdirectories when `dir_path` looks like a
+    # vendor container (no direct files/symlinks, no typical app-internal
+    # subdirectories, and at least one readable subdirectory), or `nil` otherwise.
+    private def inspect_vendor_children(dir_path : String) : Array({String, String})?
+      subdirs = [] of {String, String}
+
+      Dir.each_child(dir_path) do |child|
+        next if child.starts_with?(".")
+        child_path = File.join(dir_path, child)
+        begin
+          info = File.info(child_path, follow_symlinks: false)
+          return nil if info.file? || info.symlink?
+          next unless info.directory?
+          return nil if APP_INTERNAL_DIRS.includes?(child.downcase)
+          next if child.matches?(BACKUP_PATTERN) || child.matches?(STAGING_PATTERN)
+          next unless Normalizer.valid_folder_name?(child)
+          next unless File::Info.readable?(child_path)
+          subdirs << {child, child_path}
+        rescue File::Error
+          next
+        end
+      end
+
+      subdirs.empty? ? nil : subdirs
+    rescue File::Error
+      nil
     end
 
     # Registers a previously manually installed directory in Archive Installer,

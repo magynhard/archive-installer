@@ -13,7 +13,9 @@ module ArchiveInstaller
     categories : Array(String),
     terminal : Bool,
     startup_wm_class : String = "",
-    work_dir : String = ""
+    work_dir : String = "",
+    no_display : Bool = false,
+    hidden : Bool = false
 
   record DesktopEntryConfig,
     display_name : String,
@@ -107,6 +109,7 @@ module ArchiveInstaller
 
       return results if remaining.empty?
 
+      exec_target_cache = {} of String => {String?, String?}
       search_application_dirs.each do |apps_dir|
         break if remaining.empty?
         begin
@@ -119,10 +122,11 @@ module ArchiveInstaller
             next unless safe_file?(full)
             parsed = parse_desktop_file(full)
             next unless parsed
+            next if parsed.no_display || parsed.hidden || pwa_desktop_entry?(parsed)
             next if parsed.exec_line.empty? && parsed.work_dir.empty?
 
             remaining.reject! do |install_dir, _folder_name, roots|
-              if exec_references_dir?(parsed.exec_line, roots) || path_matches_dir?(parsed.work_dir, roots)
+              if exec_references_dir?(parsed.exec_line, roots, exec_target_cache) || path_matches_dir?(parsed.work_dir, roots)
                 results[install_dir] = full
                 true
               else
@@ -135,6 +139,26 @@ module ArchiveInstaller
       end
 
       results
+    end
+
+    # Returns true for browser-installed Progressive Web Apps (PWAs) / site-specific
+    # browser shortcuts (Chrome, Chromium, Edge, Brave, Vivaldi, Opera, Firefox,
+    # GNOME Web / Epiphany) so they are never mistaken for the browser itself.
+    def pwa_desktop_entry?(parsed : ParsedDesktopFile) : Bool
+      base = File.basename(parsed.source_path)
+      return true if base =~ /\A(?:google-)?(?:chrome|chromium|msedge|brave|vivaldi|opera)-[a-z0-9]{16,}-.+\.desktop\z/i
+
+      wm = parsed.startup_wm_class.strip.downcase
+      return true if wm.starts_with?("crx_") || wm.starts_with?("webapp-")
+
+      exec_lower = parsed.exec_line.downcase
+      return true if exec_lower =~ /(?:^|\s)--app-id(?:=|\s)/
+      return true if exec_lower =~ /(?:^|\s)--app(?:=|\s)/
+      return true if exec_lower =~ /(?:^|\s)--application-mode(?:\s|$)/
+      return true if exec_lower =~ /(?:^|\s)--ssb(?:\s|$)/
+      return true if exec_lower =~ /(?:^|\s|\/)firefoxpwa(?:\s|$)/
+
+      false
     end
 
     # Resolves an `Icon=` value from a `.desktop` file into a concrete image
@@ -150,10 +174,12 @@ module ArchiveInstaller
 
       return cleaned if cleaned.starts_with?("/") && safe_file?(cleaned)
 
-      # Check relative to the program's installation directory
+      # Check relative to the program's installation directory (must have a valid icon extension)
       rel_base = cleaned.lstrip("./")
-      rel_candidates = [File.join(install_dir, rel_base)]
-      if File.extname(rel_base).empty?
+      rel_candidates = [] of String
+      if ICON_EXTENSIONS.includes?(File.extname(rel_base).downcase)
+        rel_candidates << File.join(install_dir, rel_base)
+      elsif File.extname(rel_base).empty?
         {".svg", ".png", ".xpm", ".ico"}.each do |ext|
           rel_candidates << File.join(install_dir, "#{rel_base}#{ext}")
         end
@@ -270,7 +296,9 @@ module ArchiveInstaller
         categories: cats,
         terminal: fields["Terminal"]?.try(&.downcase) == "true",
         startup_wm_class: fields["StartupWMClass"]? || "",
-        work_dir: fields["Path"]? || ""
+        work_dir: fields["Path"]? || "",
+        no_display: fields["NoDisplay"]?.try(&.downcase) == "true",
+        hidden: fields["Hidden"]?.try(&.downcase) == "true"
       )
     rescue
       nil
@@ -541,18 +569,93 @@ module ArchiveInstaller
       end
     end
 
-    private def exec_references_dir?(exec_line : String, roots : Array(String)) : Bool
+    private def exec_references_dir?(
+      exec_line : String,
+      roots : Array(String),
+      target_cache : Hash(String, {String?, String?}) = {} of String => {String?, String?},
+    ) : Bool
+      if direct_exec_matches?(exec_line, roots)
+        return true
+      end
+
+      # Also follow symlinked executables (e.g. /usr/bin/google-chrome-stable ->
+      # /opt/google/chrome/google-chrome) and tiny `#!` wrapper scripts in /usr/bin.
+      resolved, wrapper_content = resolve_exec_target(exec_line, target_cache)
+      if resolved && path_matches_dir?(resolved, roots)
+        return true
+      end
+      if wrapper_content && direct_exec_matches?(wrapper_content, roots)
+        return true
+      end
+
+      false
+    end
+
+    private def direct_exec_matches?(exec_line : String, roots : Array(String)) : Bool
       roots.any? do |root|
         next false if root.empty?
         idx = exec_line.index(root)
         while idx
-          before_ok = idx == 0 || {' ', '\t', '"', '\'', '='}.includes?(exec_line[idx - 1])
+          before_ok = idx == 0 || {' ', '\t', '"', '\'', '=', '\n'}.includes?(exec_line[idx - 1])
           after_idx = idx + root.size
-          after_ok = after_idx >= exec_line.size || {'/', ' ', '\t', '"', '\''}.includes?(exec_line[after_idx])
+          after_ok = after_idx >= exec_line.size || {'/', ' ', '\t', '"', '\'', '\n', '\r'}.includes?(exec_line[after_idx])
           return true if before_ok && after_ok
           idx = exec_line.index(root, idx + 1)
         end
         false
+      end
+    end
+
+    private def resolve_exec_target(
+      exec_line : String,
+      cache : Hash(String, {String?, String?}),
+    ) : {String?, String?}
+      cmd = extract_first_exec_token(exec_line)
+      return {nil, nil} unless cmd && !cmd.empty?
+
+      if cached = cache[cmd]?
+        return cached
+      end
+
+      resolved : String? = nil
+      wrapper_content : String? = nil
+      begin
+        target = if cmd.starts_with?("/")
+                   cmd
+                 else
+                   Process.find_executable(cmd)
+                 end
+        if target
+          resolved = File.realpath(target)
+          if safe_file?(resolved) && File.size(resolved) <= 16_384
+            head = File.open(resolved, "rb") do |io|
+              buf = Bytes.new(2)
+              io.read(buf) == 2 ? buf : nil
+            end
+            if head && head[0] == '#'.ord && head[1] == '!'.ord
+              wrapper_content = File.read(resolved)
+            end
+          end
+        end
+      rescue File::Error
+      end
+
+      entry = {resolved, wrapper_content}
+      cache[cmd] = entry
+      entry
+    end
+
+    private def extract_first_exec_token(exec_line : String) : String?
+      s = exec_line.strip
+      return nil if s.empty?
+      if s.starts_with?('"')
+        end_idx = s.index('"', 1)
+        end_idx ? s[1...end_idx] : s[1..]
+      elsif s.starts_with?('\'')
+        end_idx = s.index('\'', 1)
+        end_idx ? s[1...end_idx] : s[1..]
+      else
+        s.split(/\s+/, 2).first?
       end
     end
 
@@ -570,41 +673,42 @@ module ArchiveInstaller
       value.gsub(/[\r\n]+/, " ").strip
     end
 
-    private class WalkBudget
-      property remaining : Int32
-
-      def initialize(@remaining : Int32)
-      end
-    end
-
+    # Breadth-first traversal so top-level files (e.g. /opt/google/chrome/product_logo_256.png)
+    # are always inspected before deep subdirectories consume `max_entries`.
     private def walk_files(
       dir : String,
       max_depth : Int32,
-      depth : Int32 = 0,
       max_entries : Int32 = 2500,
-      budget : WalkBudget? = nil,
       &block : String, UInt64 ->
     ) : Nil
-      active_budget = budget || WalkBudget.new(max_entries)
-      return if depth > max_depth || active_budget.remaining <= 0
-      Dir.each_child(dir) do |entry|
-        break if active_budget.remaining <= 0
-        active_budget.remaining -= 1
-        full = File.join(dir, entry)
+      remaining = max_entries
+      queue = Deque({String, Int32}).new
+      queue << {dir, 0}
+
+      while item = queue.shift?
+        current_dir, depth = item
+        next if depth > max_depth || remaining <= 0
         begin
-          info = File.info(full, follow_symlinks: false)
-          next if info.symlink?
-          if info.directory?
-            walk_files(full, max_depth, depth + 1, max_entries, active_budget, &block)
-          elsif info.file?
-            yield full, info.size.to_u64
+          Dir.each_child(current_dir) do |entry|
+            break if remaining <= 0
+            remaining -= 1
+            full = File.join(current_dir, entry)
+            begin
+              info = File.info(full, follow_symlinks: false)
+              next if info.symlink?
+              if info.directory?
+                queue << {full, depth + 1} if depth < max_depth
+              elsif info.file?
+                yield full, info.size.to_u64
+              end
+            rescue File::Error
+              next
+            end
           end
         rescue File::Error
           next
         end
       end
-    rescue File::Error
-      nil
     end
   end
 end

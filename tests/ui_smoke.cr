@@ -72,6 +72,15 @@ File.write(manual_exe, "#!/bin/sh\necho manual\n")
 File.chmod(manual_exe, 0o755)
 File.write(File.join(manual_dir, "manual-tool.svg"), "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\"><rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#2ec27e\"/></svg>")
 
+# Pre-create a vendor container (/opt/jetbrains/pycharm + non-app subdir)
+vendor_app_dir = File.join(opt_root, "jetbrains", "pycharm")
+Dir.mkdir_p(File.join(vendor_app_dir, "bin"))
+pycharm_exe = File.join(vendor_app_dir, "bin", "pycharm.sh")
+File.write(pycharm_exe, "#!/bin/sh\necho pycharm\n")
+File.chmod(pycharm_exe, 0o755)
+Dir.mkdir_p(File.join(opt_root, "jetbrains", "docs-only"))
+File.write(File.join(opt_root, "jetbrains", "docs-only", "readme.txt"), "docs\n")
+
 # Simulate root-restricted system dirs in /opt (e.g. /opt/containerd/bin mode 0700)
 restricted_parent = File.join(opt_root, "containerd")
 restricted_bin = File.join(restricted_parent, "bin")
@@ -208,6 +217,9 @@ app.window_factory = -> do
         adopt_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "adopt-folder-manual-tool" }
         if adopt_btn
           check(true, "Add Existing dialog discovered unmanaged /opt folder")
+          check(descendants(window).select(Gtk::Button).any? { |b| b.name == "adopt-folder-pycharm" }, "Add Existing dialog expanded vendor container to propose pycharm")
+          check(descendants(window).select(Gtk::Button).none? { |b| b.name == "adopt-folder-jetbrains" }, "Add Existing dialog did not propose vendor parent jetbrains")
+          check(descendants(window).select(Gtk::Button).none? { |b| b.name == "adopt-folder-containerd" }, "Add Existing dialog ignored folder without executables")
           screenshot(window, "archive-installer-add-existing")
           adopt_btn.clicked_signal.emit
           phase = 9

@@ -186,6 +186,80 @@ describe "DesktopEntryManager and SymlinkManager" do
     end
   end
 
+  it "ignores browser PWA desktop entries and resolves symlinked browser launchers" do
+    SpecHelpers.with_temp_dir do |dir|
+      opt_root = File.join(dir, "opt")
+      bin_dir = File.join(dir, "bin")
+      data_dir = File.join(dir, "data")
+      apps_dir = File.join(dir, "applications")
+      icons_dir = File.join(dir, "icons")
+      chrome_dir = File.join(opt_root, "google", "chrome")
+      [chrome_dir, bin_dir, data_dir, apps_dir, icons_dir].each { |d| Dir.mkdir_p(d) }
+
+      chrome_exe = File.join(chrome_dir, "google-chrome")
+      File.write(chrome_exe, "#!/bin/sh\necho chrome\n")
+      File.chmod(chrome_exe, 0o755)
+      chrome_symlink = File.join(bin_dir, "google-chrome-stable")
+      File.symlink(chrome_exe, chrome_symlink)
+
+      # Teams PWA installed via Chrome (alphabetically BEFORE google-chrome.desktop!)
+      pwa_desktop = File.join(apps_dir, "chrome-cifhbcnohmdccbgoicgdjpfamggdegmo-Default.desktop")
+      File.write(pwa_desktop, <<-DESKTOP)
+        [Desktop Entry]
+        Version=1.0
+        Name=Microsoft Teams
+        Exec=#{chrome_exe} --profile-directory=Default --app-id=cifhbcnohmdccbgoicgdjpfamggdegmo
+        Icon=chrome-cifhbcnohmdccbgoicgdjpfamggdegmo-Default
+        StartupWMClass=crx_cifhbcnohmdccbgoicgdjpfamggdegmo
+        Type=Application
+      DESKTOP
+
+      # Edge / Epiphany / Firefox PWA variants
+      edge_pwa = File.join(apps_dir, "a-edge-app.desktop")
+      File.write(edge_pwa, <<-DESKTOP)
+        [Desktop Entry]
+        Name=Web App
+        Exec=#{chrome_exe} --app=https://example.com
+        Type=Application
+      DESKTOP
+
+      # Real Google Chrome launcher referencing symlinked /usr/bin-style path
+      chrome_desktop = File.join(apps_dir, "google-chrome.desktop")
+      File.write(chrome_desktop, <<-DESKTOP)
+        [Desktop Entry]
+        Name=Google Chrome
+        Exec=#{chrome_symlink} %U
+        Icon=google-chrome
+        Type=Application
+      DESKTOP
+
+      store = ArchiveInstaller::StateStore.new(data_dir)
+      installer = ArchiveInstaller::Installer.new(store, opt_root: opt_root, bin_dir: bin_dir)
+      desktop_mgr = ArchiveInstaller::DesktopEntryManager.new(applications_dir: apps_dir, icons_dir: icons_dir)
+      symlink_mgr = ArchiveInstaller::SymlinkManager.new(installer.runner)
+
+      desktop_mgr.find_existing_launcher_for(chrome_dir, "chrome").should eq(chrome_desktop)
+      rec = installer.adopt_existing(chrome_dir, desktop_mgr, symlink_mgr)
+      rec.display_name.should eq("Google Chrome")
+      rec.desktop_file_path.should eq(chrome_desktop)
+      rec.icon_path.should eq("google-chrome")
+
+      # Also matches shell wrapper scripts (e.g. Arch /usr/bin/google-chrome-stable)
+      # and BFS find_icons discovers top-level product_logo_256.png even with huge subdirs.
+      File.delete(chrome_symlink)
+      File.write(chrome_symlink, "#!/bin/sh\nexec #{chrome_exe} \"$@\"\n")
+      File.chmod(chrome_symlink, 0o755)
+      desktop_mgr.find_existing_launcher_for(chrome_dir, "chrome").should eq(chrome_desktop)
+
+      locales_dir = File.join(chrome_dir, "locales")
+      Dir.mkdir_p(locales_dir)
+      200.times { |i| File.write(File.join(locales_dir, "lang_#{i}.pak"), "x") }
+      logo = File.join(chrome_dir, "product_logo_256.png")
+      File.write(logo, "png")
+      desktop_mgr.find_icons(chrome_dir, "chrome", max_depth: 3, max_entries: 100).should contain(logo)
+    end
+  end
+
   it "skips unreadable directories without crashing during discovery" do
     SpecHelpers.with_temp_dir do |dir|
       opt_root = File.join(dir, "opt")
