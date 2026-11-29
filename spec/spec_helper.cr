@@ -8,6 +8,7 @@ require "../src/installer"
 require "../src/desktop_entry"
 require "../src/symlink_manager"
 require "../src/health_and_usage"
+require "../src/app_launcher"
 require "../src/cli"
 
 module SpecHelpers

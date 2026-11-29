@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
-"POT-Creation-Date: 2026-11-29 15:02+0100\n"
+"POT-Creation-Date: 2026-11-29 17:03+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Translators\n"
 "Language-Team: Chinese (Traditional)\n"
@@ -17,57 +17,57 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/window.cr:141
+#: src/window.cr:147
 msgid "Unsafe archive rejected: %{reason}"
 msgstr "已拒絕不安全的封存檔：%{reason}"
 
-#: src/window.cr:143 src/window.cr:145
+#: src/window.cr:149 src/window.cr:151
 msgid "Could not open archive: %{reason}"
 msgstr "無法開啟封存檔：%{reason}"
 
-#: src/window.cr:210
+#: src/window.cr:216
 msgid "%{app_size} (plus %{backup_size} in backups)"
 msgstr "%{app_size}（另含 %{backup_size} 備份）"
 
-#: src/window.cr:271
+#: src/window.cr:277
 msgid "Main menu"
 msgstr "主選單"
 
-#: src/window.cr:274
+#: src/window.cr:280
 msgid "Refresh"
 msgstr "重新整理"
 
-#: src/window.cr:275
+#: src/window.cr:281
 msgid "Clean Up Expired Backups"
 msgstr "清理過期備份"
 
-#: src/window.cr:276
+#: src/window.cr:282
 msgid "About Archive Installer"
 msgstr "關於 Archive Installer"
 
-#: src/window.cr:277
+#: src/window.cr:283
 msgid "Close"
 msgstr "關閉"
 
-#: src/window.cr:299 src/window.cr:443 src/window.cr:574 src/window.cr:590
-#: src/window.cr:605
+#: src/window.cr:305 src/window.cr:449 src/window.cr:580 src/window.cr:596
+#: src/window.cr:611
 msgid "Install"
 msgstr "安裝"
 
-#: src/window.cr:309 src/window.cr:809 src/window.cr:940 src/window.cr:1231
-#: src/window.cr:1704
+#: src/window.cr:315 src/window.cr:815 src/window.cr:946 src/window.cr:1250
+#: src/window.cr:1732
 msgid "Installed"
 msgstr "已安裝"
 
-#: src/window.cr:312
+#: src/window.cr:318
 msgid "Log"
 msgstr "紀錄"
 
-#: src/window.cr:370
+#: src/window.cr:376
 msgid "Drop a Linux archive here"
 msgstr "將 Linux 封存檔拖放到此處"
 
-#: src/window.cr:376
+#: src/window.cr:382
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
@@ -75,525 +75,533 @@ msgstr ""
 "點擊此區域任意位置以選擇檔案，或在封存檔上按右鍵並選擇「以 Archive Installer "
 "開啟」。"
 
-#: src/window.cr:387
+#: src/window.cr:393
 msgid "Choose Archive…"
 msgstr "選擇封存檔…"
 
-#: src/window.cr:430
+#: src/window.cr:436
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
 msgstr "封存檔將安全解壓縮至 %{root}，覆寫安裝時會自動建立含時間戳記的備份。"
 
-#: src/window.cr:472
+#: src/window.cr:478
 msgid "Archive Information"
 msgstr "封存檔資訊"
 
-#: src/window.cr:475
+#: src/window.cr:481
 msgid "Archive"
 msgstr "封存檔"
 
-#: src/window.cr:481
+#: src/window.cr:487
 msgid "Format & Size"
 msgstr "格式與大小"
 
-#: src/window.cr:484
+#: src/window.cr:490
 msgid "%{free} free"
 msgstr "可用 %{free}"
 
-#: src/window.cr:491
+#: src/window.cr:497
 msgid "Detected Version"
 msgstr "偵測到的版本"
 
-#: src/window.cr:497
+#: src/window.cr:503
 msgid "Archive Structure"
 msgstr "封存檔結構"
 
-#: src/window.cr:499
+#: src/window.cr:505
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
 msgstr "單一頂層資料夾（%{dir}）— 內容將直接解壓縮至目標目錄"
 
-#: src/window.cr:501
+#: src/window.cr:507
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "扁平封存檔（%{count} 個檔案）— 將建立目標目錄"
 
-#: src/window.cr:509
+#: src/window.cr:515
 msgid "Installation Target"
 msgstr "安裝目標"
 
-#: src/window.cr:511
+#: src/window.cr:517
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "已還原您先前為 %{norm} 自訂的資料夾名稱。"
 
-#: src/window.cr:516
+#: src/window.cr:522
 msgid "Folder Name"
 msgstr "資料夾名稱"
 
-#: src/window.cr:522
+#: src/window.cr:528
 msgid "Target Directory"
 msgstr "目標目錄"
 
-#: src/window.cr:528
+#: src/window.cr:534
 msgid "Action"
 msgstr "動作"
 
-#: src/window.cr:536
+#: src/window.cr:542
 msgid "Archive Contents"
 msgstr "封存檔內容"
 
-#: src/window.cr:537
+#: src/window.cr:543
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{dirs} 個資料夾中共有 %{files} 個檔案"
 
-#: src/window.cr:541
+#: src/window.cr:547
 msgid "Included .desktop files"
 msgstr "內含的 .desktop 檔案"
 
-#: src/window.cr:548
+#: src/window.cr:554
 msgid "Detected executables"
 msgstr "偵測到的可執行檔"
 
-#: src/window.cr:560
+#: src/window.cr:566
 msgid "… and %{more} more entries"
 msgstr "… 以及另外 %{more} 個項目"
 
-#: src/window.cr:570
+#: src/window.cr:576
 msgid "Back"
 msgstr "返回"
 
-#: src/window.cr:586
+#: src/window.cr:592
 msgid "Invalid folder name"
 msgstr "無效的資料夾名稱"
 
-#: src/window.cr:587
+#: src/window.cr:593
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
 msgstr "請使用字母、數字、連字號、底線或點號（不可由點號開頭）。"
 
-#: src/window.cr:598
+#: src/window.cr:604
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr "覆寫現有安裝（舊版本將備份至 %{bak}）"
 
-#: src/window.cr:599
+#: src/window.cr:605
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} 已存在 — 將移至 %{bak}"
 
-#: src/window.cr:601
+#: src/window.cr:607
 msgid "Overwrite"
 msgstr "覆寫"
 
-#: src/window.cr:603
+#: src/window.cr:609
 msgid "Fresh installation into %{path}"
 msgstr "全新安裝至 %{path}"
 
-#: src/window.cr:638
+#: src/window.cr:644
 msgid "Installing %{name}…"
 msgstr "正在安裝 %{name}…"
 
-#: src/window.cr:639
+#: src/window.cr:645
 msgid "Extracting archive safely and preparing target directory."
 msgstr "正在安全解壓縮封存檔並準備目標目錄。"
 
-#: src/window.cr:653
+#: src/window.cr:659
 msgid "Installing"
 msgstr "正在安裝"
 
-#: src/window.cr:685
+#: src/window.cr:691
 msgid "Installation failed."
 msgstr "安裝失敗。"
 
-#: src/window.cr:687
+#: src/window.cr:693
 msgid "Installation Cancelled"
 msgstr "安裝已取消"
 
-#: src/window.cr:687
+#: src/window.cr:693
 msgid "Installation Failed"
 msgstr "安裝失敗"
 
-#: src/window.cr:689
+#: src/window.cr:695
 msgid "Back to Archive Details"
 msgstr "返回封存檔詳情"
 
-#: src/window.cr:705
+#: src/window.cr:711
 msgid "Updated %{name}"
 msgstr "已更新 %{name}"
 
-#: src/window.cr:705
+#: src/window.cr:711
 msgid "Installed %{name}"
 msgstr "已安裝 %{name}"
 
-#: src/window.cr:707
+#: src/window.cr:713
 msgid "Installed to %{path}"
 msgstr "已安裝至 %{path}"
 
-#: src/window.cr:709
+#: src/window.cr:715
 msgid "Previous version backed up to %{bak}"
 msgstr "舊版本已備份至 %{bak}"
 
-#: src/window.cr:712
+#: src/window.cr:718
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "已清理 %{count} 個超過 7 天的過期備份。"
 
-#: src/window.cr:719
+#: src/window.cr:725
 msgid "Open Folder"
 msgstr "開啟資料夾"
 
-#: src/window.cr:724
+#: src/window.cr:730
 msgid "Launcher & Symlinks"
 msgstr "啟動器與符號連結"
 
-#: src/window.cr:733
+#: src/window.cr:739
 msgid "Install Another"
 msgstr "安裝其他封存檔"
 
-#: src/window.cr:766
+#: src/window.cr:772
 msgid "Clean Up"
 msgstr "清理"
 
-#: src/window.cr:779
+#: src/window.cr:785
 msgid "Search installed programs by name, folder, or version…"
 msgstr "依名稱、資料夾或版本搜尋已安裝的程式…"
 
-#: src/window.cr:783 src/window.cr:842
+#: src/window.cr:789 src/window.cr:848
 msgid "Add Existing…"
 msgstr "新增現有程式…"
 
-#: src/window.cr:785
+#: src/window.cr:791
 msgid "Add an already installed program from disk"
 msgstr "從磁碟新增已安裝的程式"
 
-#: src/window.cr:820
+#: src/window.cr:826
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
 msgstr "有 %{count} 個備份已超過 7 天，可移除以釋放磁碟空間。"
 
-#: src/window.cr:830
+#: src/window.cr:836
 msgid "No Installed Programs Yet"
 msgstr "尚未安裝任何程式"
 
-#: src/window.cr:831
+#: src/window.cr:837
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
 msgstr "您透過 Archive Installer 安裝的程式及其歷史紀錄與備份將顯示於此。"
 
-#: src/window.cr:836
+#: src/window.cr:842
 msgid "Install an Archive"
 msgstr "安裝封存檔"
 
-#: src/window.cr:874
+#: src/window.cr:880
 msgid "No Matching Programs"
 msgstr "沒有符合的程式"
 
-#: src/window.cr:875
+#: src/window.cr:881
 msgid "No installed programs match “%{query}”."
 msgstr "沒有符合「%{query}」的已安裝程式。"
 
-#: src/window.cr:876
+#: src/window.cr:882
 msgid "Clear Search"
 msgstr "清除搜尋"
 
-#: src/window.cr:886
+#: src/window.cr:892
 msgid "Installed Programs"
 msgstr "已安裝的程式"
 
-#: src/window.cr:890
+#: src/window.cr:896
 msgid ""
 "%{count} program(s) · %{apps_size} installed · %{backups_size} in backups"
 msgstr "%{count} 個程式 · 已安裝 %{apps_size} · 備份占 %{backups_size}"
 
-#: src/window.cr:897
+#: src/window.cr:903
 msgid "%{count} program(s) · %{apps_size} installed"
 msgstr "%{count} 個程式 · 已安裝 %{apps_size}"
 
-#: src/window.cr:903
+#: src/window.cr:909
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
 msgstr "點擊程式以檢視歷史紀錄、管理備份，或設定啟動器與符號連結。"
 
-#: src/window.cr:931
+#: src/window.cr:937
 msgid "Missing"
 msgstr "已遺失"
 
-#: src/window.cr:934
+#: src/window.cr:940
 msgid "%{count} issue(s)"
 msgstr "%{count} 個問題"
 
-#: src/window.cr:937
+#: src/window.cr:943
 msgid "%{count} backup(s)"
 msgstr "%{count} 個備份"
 
-#: src/window.cr:990
+#: src/window.cr:996
 msgid "Health Check"
 msgstr "健康檢查"
 
-#: src/window.cr:991
+#: src/window.cr:997
 msgid "Issues were detected with this installation."
 msgstr "偵測到此安裝有問題。"
 
-#: src/window.cr:994
+#: src/window.cr:1000
 msgid "Repair Issues"
 msgstr "修復問題"
 
-#: src/window.cr:1002
+#: src/window.cr:1008
 msgid "Fix Launcher"
 msgstr "修復啟動器"
 
-#: src/window.cr:1026
+#: src/window.cr:1032
 msgid "Overview"
 msgstr "概覽"
 
-#: src/window.cr:1029
+#: src/window.cr:1035
 msgid "Installation Folder"
 msgstr "安裝資料夾"
 
-#: src/window.cr:1030
+#: src/window.cr:1036
 msgid "%{path} (removed externally)"
 msgstr "%{path}（已於外部移除）"
 
-#: src/window.cr:1034
+#: src/window.cr:1040
 msgid "Open folder"
 msgstr "開啟資料夾"
 
-#: src/window.cr:1044
+#: src/window.cr:1050
 msgid "Current Version"
 msgstr "目前版本"
 
-#: src/window.cr:1050
+#: src/window.cr:1056
 msgid "Last Installed Archive"
 msgstr "上次安裝的封存檔"
 
-#: src/window.cr:1051
+#: src/window.cr:1057
 msgid "Added manually"
 msgstr "手動新增"
 
-#: src/window.cr:1055
+#: src/window.cr:1061
 msgid "Installed / Updated"
 msgstr "安裝 / 更新時間"
 
-#: src/window.cr:1061
+#: src/window.cr:1067
 msgid "Disk Usage"
 msgstr "磁碟使用量"
 
-#: src/window.cr:1065
+#: src/window.cr:1071
 msgid "Calculating…"
 msgstr "正在計算…"
 
-#: src/window.cr:1071 src/post_install_dialog.cr:120
+#: src/window.cr:1077 src/post_install_dialog.cr:122
 msgid "Application Launcher"
 msgstr "應用程式啟動器"
 
-#: src/window.cr:1073
+#: src/window.cr:1079
 msgid "Not configured"
 msgstr "未設定"
 
-#: src/window.cr:1077
+#: src/window.cr:1083
 msgid "CLI Symlinks"
 msgstr "CLI 符號連結"
 
-#: src/window.cr:1078
+#: src/window.cr:1084
 msgid "None"
 msgstr "無"
 
-#: src/window.cr:1088
+#: src/window.cr:1094
 msgid "Actions"
 msgstr "動作"
 
-#: src/window.cr:1092
+#: src/window.cr:1098
 msgid "Configure Launcher & Symlinks"
 msgstr "設定啟動器與符號連結"
 
-#: src/window.cr:1093
+#: src/window.cr:1099
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr "編輯桌面捷徑或切換命令列符號連結。"
 
-#: src/window.cr:1106 src/window.cr:1235
+#: src/window.cr:1112 src/window.cr:1254
 msgid "Backups"
 msgstr "備份"
 
-#: src/window.cr:1109
+#: src/window.cr:1115
 msgid ""
 "Total backup size: %{size}. Backups older than 7 days are cleaned up "
 "automatically during installations."
 msgstr "備份總大小：%{size}。超過 7 天的備份會在安裝期間自動清理。"
 
-#: src/window.cr:1113
+#: src/window.cr:1119
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr "超過 7 天的備份會在後續安裝時自動清理。"
 
-#: src/window.cr:1118
+#: src/window.cr:1124
 msgid "No backups stored"
 msgstr "沒有已儲存的備份"
 
-#: src/window.cr:1119
+#: src/window.cr:1125
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
 msgstr "下次覆寫安裝此程式時，將自動建立含時間戳記的備份。"
 
-#: src/window.cr:1125
+#: src/window.cr:1131
 msgid "Older than 7 days"
 msgstr "超過 7 天"
 
-#: src/window.cr:1125
+#: src/window.cr:1131
 msgid "Created %{date}"
 msgstr "建立於 %{date}"
 
-#: src/window.cr:1134
+#: src/window.cr:1140
 msgid "Restore this backup (Rollback)"
 msgstr "還原此備份（回溯）"
 
-#: src/window.cr:1141
+#: src/window.cr:1147
 msgid "Delete backup"
 msgstr "刪除備份"
 
-#: src/window.cr:1155
+#: src/window.cr:1161
 msgid "Program History"
 msgstr "程式歷史紀錄"
 
-#: src/window.cr:1158
+#: src/window.cr:1164
 msgid "No history entries"
 msgstr "尚無歷史紀錄"
 
-#: src/window.cr:1182 src/window.cr:1393
+#: src/window.cr:1188 src/window.cr:1412
 msgid "Remove"
 msgstr "移除"
 
-#: src/window.cr:1184
+#: src/window.cr:1190
 msgid ""
 "Stop tracking in Archive Installer without deleting program files, launcher, "
 "or symlinks."
 msgstr "停止在 Archive Installer 中追蹤，不刪除程式檔案、啟動器或符號連結。"
 
-#: src/window.cr:1194 src/window.cr:1366
+#: src/window.cr:1200 src/window.cr:1385
 msgid "Uninstall"
 msgstr "解除安裝"
 
-#: src/window.cr:1196
+#: src/window.cr:1202
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr "移除安裝資料夾、備份、桌面啟動器與符號連結。"
 
-#: src/window.cr:1225
+#: src/window.cr:1213
+msgid "Open"
+msgstr "開啟"
+
+#: src/window.cr:1215
+msgid "Launch %{name}"
+msgstr "啟動 %{name}"
+
+#: src/window.cr:1244
 msgid "Filter log by program, archive, or path…"
 msgstr "依程式、封存檔或路徑篩選紀錄…"
 
-#: src/window.cr:1230
+#: src/window.cr:1249
 msgid "All Events"
 msgstr "所有事件"
 
-#: src/window.cr:1232 src/window.cr:1706
+#: src/window.cr:1251 src/window.cr:1734
 msgid "Overwritten"
 msgstr "已覆寫"
 
-#: src/window.cr:1233 src/window.cr:1707
+#: src/window.cr:1252 src/window.cr:1735
 msgid "Rolled Back"
 msgstr "已回溯"
 
-#: src/window.cr:1234 src/window.cr:1708
+#: src/window.cr:1253 src/window.cr:1736
 msgid "Uninstalled"
 msgstr "已解除安裝"
 
-#: src/window.cr:1236
+#: src/window.cr:1255
 msgid "Integration"
 msgstr "系統整合"
 
-#: src/window.cr:1288
+#: src/window.cr:1307
 msgid "No Log Entries"
 msgstr "尚無紀錄項目"
 
-#: src/window.cr:1289
+#: src/window.cr:1308
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr "所有安裝、更新、回溯與移除操作都會記錄於此。"
 
-#: src/window.cr:1289
+#: src/window.cr:1308
 msgid "No log entries match your filter."
 msgstr "沒有符合篩選條件的紀錄項目。"
 
-#: src/window.cr:1295
+#: src/window.cr:1314
 msgid "Activity Log"
 msgstr "活動紀錄"
 
-#: src/window.cr:1306
+#: src/window.cr:1325
 msgid "Restore Backup?"
 msgstr "還原備份？"
 
-#: src/window.cr:1307
+#: src/window.cr:1326
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
 msgstr "要將 %{bak} 還原至 %{target} 嗎？目前版本將保留為新的備份。"
 
-#: src/window.cr:1309 src/window.cr:1365 src/window.cr:1392 src/window.cr:1429
+#: src/window.cr:1328 src/window.cr:1384 src/window.cr:1411 src/window.cr:1448
 msgid "Cancel"
 msgstr "取消"
 
-#: src/window.cr:1310
+#: src/window.cr:1329
 msgid "Restore Backup"
 msgstr "還原備份"
 
-#: src/window.cr:1319
+#: src/window.cr:1338
 msgid "Restored backup %{bak} for %{name}."
 msgstr "已為 %{name} 還原備份 %{bak}。"
 
-#: src/window.cr:1321 src/window.cr:1335 src/window.cr:1354 src/window.cr:1379
-#: src/window.cr:1622 src/post_install_dialog.cr:689
+#: src/window.cr:1340 src/window.cr:1354 src/window.cr:1373 src/window.cr:1398
+#: src/window.cr:1650 src/post_install_dialog.cr:701
 msgid "Authorization was cancelled."
 msgstr "已取消授權。"
 
-#: src/window.cr:1321 src/window.cr:1323
+#: src/window.cr:1340 src/window.cr:1342
 msgid "Rollback failed."
 msgstr "回溯失敗。"
 
-#: src/window.cr:1333
+#: src/window.cr:1352
 msgid "Deleted backup %{bak}."
 msgstr "已刪除備份 %{bak}。"
 
-#: src/window.cr:1335 src/window.cr:1337
+#: src/window.cr:1354 src/window.cr:1356
 msgid "Could not delete backup."
 msgstr "無法刪除備份。"
 
-#: src/window.cr:1345
+#: src/window.cr:1364
 msgid "No backups older than 7 days found."
 msgstr "找不到超過 7 天的備份。"
 
-#: src/window.cr:1352
+#: src/window.cr:1371
 msgid "Removed %{count} expired backup(s)."
 msgstr "已移除 %{count} 個過期備份。"
 
-#: src/window.cr:1354 src/window.cr:1356
+#: src/window.cr:1373 src/window.cr:1375
 msgid "Cleanup failed."
 msgstr "清理失敗。"
 
-#: src/window.cr:1362
+#: src/window.cr:1381
 msgid "Uninstall %{name}?"
 msgstr "解除安裝 %{name}？"
 
-#: src/window.cr:1363
+#: src/window.cr:1382
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
 msgstr "此操作將移除 %{path}、所有相關備份、桌面啟動器與受管理的符號連結。"
 
-#: src/window.cr:1377
+#: src/window.cr:1396
 msgid "Uninstalled %{name}."
 msgstr "已解除安裝 %{name}。"
 
-#: src/window.cr:1379 src/window.cr:1381
+#: src/window.cr:1398 src/window.cr:1400
 msgid "Uninstall failed."
 msgstr "解除安裝失敗。"
 
-#: src/window.cr:1389
+#: src/window.cr:1408
 msgid "Remove %{name} from List?"
 msgstr "要從清單中移除 %{name} 嗎？"
 
-#: src/window.cr:1390
+#: src/window.cr:1409
 msgid ""
 "This removes %{name} from Archive Installer only. Program files in %{path}, "
 "desktop launchers, and CLI symlinks will not be deleted."
@@ -601,27 +609,27 @@ msgstr ""
 "此操作只會將 %{name} 從 Archive Installer 中移除。%{path} 中的程式檔案、桌面"
 "啟動器和 CLI 符號連結不會被刪除。"
 
-#: src/window.cr:1403
+#: src/window.cr:1422
 msgid "Removed %{name} from Installed Programs."
 msgstr "已從「已安裝的程式」移除 %{name}。"
 
-#: src/window.cr:1405
+#: src/window.cr:1424
 msgid "Could not remove program."
 msgstr "無法移除程式。"
 
-#: src/window.cr:1417
+#: src/window.cr:1436
 msgid "Add Existing Program"
 msgstr "新增現有程式"
 
-#: src/window.cr:1433
+#: src/window.cr:1452
 msgid "Browse Folder…"
 msgstr "瀏覽資料夾…"
 
-#: src/window.cr:1455
+#: src/window.cr:1474
 msgid "Found in %{root}"
 msgstr "在 %{root} 中找到"
 
-#: src/window.cr:1456
+#: src/window.cr:1475
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
@@ -629,129 +637,141 @@ msgstr ""
 "選取先前已安裝的程式，將其新增至 Archive Installer、連結可執行檔或建立桌面啟"
 "動器。"
 
-#: src/window.cr:1459
+#: src/window.cr:1478
 msgid "Scanning %{root}…"
 msgstr "正在掃描 %{root}…"
 
-#: src/window.cr:1468
+#: src/window.cr:1487
 msgid "Other Location"
 msgstr "其他位置"
 
-#: src/window.cr:1472
+#: src/window.cr:1491
 msgid "Choose Another Folder…"
 msgstr "選擇其他資料夾…"
 
-#: src/window.cr:1473
+#: src/window.cr:1492
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
 msgstr "挑選任何現有程式目錄以進行追蹤、連結 CLI 二進位檔或建立桌面啟動器。"
 
-#: src/window.cr:1525
+#: src/window.cr:1559
 msgid "No unmanaged folders found in %{root}"
 msgstr "在 %{root} 中找不到未受管的資料夾"
 
-#: src/window.cr:1526
+#: src/window.cr:1560
 msgid "Use Browse Folder to add a program from another directory."
 msgstr "請使用「瀏覽資料夾」從其他目錄新增程式。"
 
-#: src/window.cr:1538
+#: src/window.cr:1572
 msgid "%{count} executable(s)"
 msgstr "%{count} 個可執行檔"
 
-#: src/window.cr:1541
+#: src/window.cr:1575
 msgid "Launcher found"
 msgstr "已找到啟動器"
 
-#: src/window.cr:1563
+#: src/window.cr:1582
 msgid "Add"
 msgstr "新增"
 
-#: src/window.cr:1583
+#: src/window.cr:1602
 msgid "Choose Installed Program Folder"
 msgstr "選擇已安裝程式資料夾"
 
-#: src/window.cr:1605
+#: src/window.cr:1624
 msgid "Added %{name} to Installed Programs."
 msgstr "已將 %{name} 新增至「已安裝的程式」。"
 
-#: src/window.cr:1608 src/window.cr:1610
+#: src/window.cr:1627 src/window.cr:1629
 msgid "Could not add folder."
 msgstr "無法新增資料夾。"
 
-#: src/window.cr:1617
+#: src/window.cr:1634
+msgid "Launched %{name}."
+msgstr "已啟動 %{name}。"
+
+#: src/window.cr:1636
+msgid "No executable or launcher found for %{name}."
+msgstr "找不到 %{name} 的執行檔或啟動器。"
+
+#: src/window.cr:1638
+msgid "Could not launch %{name}: %{reason}"
+msgstr "無法啟動 %{name}：%{reason}"
+
+#: src/window.cr:1645
 msgid "Repaired issues for %{name}."
 msgstr "已修復 %{name} 的問題。"
 
-#: src/window.cr:1619
+#: src/window.cr:1647
 msgid "No automatically repairable issues found."
 msgstr "找不到可自動修復的問題。"
 
-#: src/window.cr:1622 src/window.cr:1624
+#: src/window.cr:1650 src/window.cr:1652
 msgid "Could not repair issues."
 msgstr "無法修復問題。"
 
-#: src/window.cr:1629
+#: src/window.cr:1657
 msgid "Installation folder is missing"
 msgstr "安裝資料夾遺失"
 
-#: src/window.cr:1630
+#: src/window.cr:1658
 msgid "Broken CLI symlink"
 msgstr "損壞的 CLI 符號連結"
 
-#: src/window.cr:1631
+#: src/window.cr:1659
 msgid "Desktop launcher file is missing"
 msgstr "桌面啟動器檔案遺失"
 
-#: src/window.cr:1632
+#: src/window.cr:1660
 msgid "Desktop launcher target is missing"
 msgstr "桌面啟動器目標遺失"
 
-#: src/window.cr:1633
+#: src/window.cr:1661
 msgid "Installation issue"
 msgstr "安裝問題"
 
-#: src/window.cr:1639
+#: src/window.cr:1667
 msgid "Choose Archive to Install"
 msgstr "選擇要安裝的封存檔"
 
-#: src/window.cr:1641
+#: src/window.cr:1669
 msgid "Supported archives"
 msgstr "支援的封存檔"
 
-#: src/window.cr:1669
+#: src/window.cr:1697
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr "在 /opt 中整潔地安裝、更新與管理 Linux tar 封存檔。"
 
-#: src/window.cr:1692
+#: src/window.cr:1720
 msgid "Backup: %{name}"
 msgstr "備份：%{name}"
 
-#: src/window.cr:1705
+#: src/window.cr:1733
 msgid "Added Existing"
 msgstr "已新增現有程式"
 
-#: src/window.cr:1709
+#: src/window.cr:1737
 msgid "Removed from List"
 msgstr "已從清單移除"
 
-#: src/window.cr:1710
+#: src/window.cr:1738
 msgid "Backup Deleted"
 msgstr "已刪除備份"
 
-#: src/window.cr:1711
+#: src/window.cr:1739
 msgid "Expired Backups Cleaned"
 msgstr "已清理過期備份"
 
-#: src/window.cr:1712
+#: src/window.cr:1740
 msgid "Launcher Updated"
 msgstr "已更新啟動器"
 
-#: src/window.cr:1713
+#: src/window.cr:1741
 msgid "Symlinks Updated"
 msgstr "已更新符號連結"
 
-#: src/window.cr:1781
+#: src/window.cr:1825
 msgid "Could not open folder %{path}."
 msgstr "無法開啟資料夾 %{path}。"
 
@@ -759,199 +779,199 @@ msgstr "無法開啟資料夾 %{path}。"
 msgid "Desktop & CLI Integration"
 msgstr "桌面與 CLI 整合"
 
-#: src/post_install_dialog.cr:82
+#: src/post_install_dialog.cr:84
 msgid "Skip"
 msgstr "略過"
 
-#: src/post_install_dialog.cr:87
+#: src/post_install_dialog.cr:89
 msgid "Apply"
 msgstr "套用"
 
-#: src/post_install_dialog.cr:121
+#: src/post_install_dialog.cr:123
 msgid "Make %{name} available in your application menu."
 msgstr "讓 %{name} 顯示在您的應用程式選單中。"
 
-#: src/post_install_dialog.cr:126
+#: src/post_install_dialog.cr:128
 msgid "Replace existing application launcher"
 msgstr "取代現有應用程式啟動器"
 
-#: src/post_install_dialog.cr:127
+#: src/post_install_dialog.cr:129
 msgid ""
 "An existing launcher was found and will be kept unchanged unless enabled."
 msgstr "找到現有的啟動器；除非啟用此選項，否則將保持不變。"
 
-#: src/post_install_dialog.cr:130
+#: src/post_install_dialog.cr:132
 msgid "Install application launcher"
 msgstr "安裝應用程式啟動器"
 
-#: src/post_install_dialog.cr:131
+#: src/post_install_dialog.cr:133
 msgid "This archive includes a .desktop launcher file."
 msgstr "此封存檔內含 .desktop 啟動器檔案。"
 
-#: src/post_install_dialog.cr:134
+#: src/post_install_dialog.cr:136
 msgid "Create application launcher"
 msgstr "建立應用程式啟動器"
 
-#: src/post_install_dialog.cr:135
+#: src/post_install_dialog.cr:137
 msgid "Generate a .desktop entry in your user applications folder."
 msgstr "在您的使用者應用程式資料夾中產生 .desktop 項目。"
 
-#: src/post_install_dialog.cr:152
+#: src/post_install_dialog.cr:154
 msgid "Use included .desktop file"
 msgstr "使用內含的 .desktop 檔案"
 
-#: src/post_install_dialog.cr:160
+#: src/post_install_dialog.cr:162
 msgid "Included launcher file"
 msgstr "內含的啟動器檔案"
 
-#: src/post_install_dialog.cr:168
+#: src/post_install_dialog.cr:170
 msgid "Create custom launcher instead"
 msgstr "改為建立自訂啟動器"
 
-#: src/post_install_dialog.cr:169
+#: src/post_install_dialog.cr:171
 msgid "Customize display name, executable, categories, and icon."
 msgstr "自訂顯示名稱、可執行檔、分類與圖示。"
 
-#: src/post_install_dialog.cr:208
+#: src/post_install_dialog.cr:210
 msgid "Launcher Details"
 msgstr "啟動器詳細資訊"
 
-#: src/post_install_dialog.cr:214
+#: src/post_install_dialog.cr:216
 msgid "Display Name"
 msgstr "顯示名稱"
 
-#: src/post_install_dialog.cr:228
+#: src/post_install_dialog.cr:230
 msgid "Executable"
 msgstr "可執行檔"
 
-#: src/post_install_dialog.cr:250
+#: src/post_install_dialog.cr:252
 msgid "Executable Path"
 msgstr "可執行檔路徑"
 
-#: src/post_install_dialog.cr:270
+#: src/post_install_dialog.cr:272
 msgid "Window Class (StartupWMClass)"
 msgstr "視窗類別（StartupWMClass）"
 
-#: src/post_install_dialog.cr:271
+#: src/post_install_dialog.cr:273
 msgid "Matches running windows to this launcher icon in the taskbar and dock."
 msgstr "在工作列與 Dock 中將執行中的視窗對應至此啟動器圖示。"
 
-#: src/post_install_dialog.cr:289
+#: src/post_install_dialog.cr:291
 msgid "Description (optional)"
 msgstr "描述（選填）"
 
-#: src/post_install_dialog.cr:295
+#: src/post_install_dialog.cr:297
 msgid "Run in Terminal"
 msgstr "在終端機中執行"
 
-#: src/post_install_dialog.cr:307
+#: src/post_install_dialog.cr:309
 msgid "Categories"
 msgstr "分類"
 
-#: src/post_install_dialog.cr:386
+#: src/post_install_dialog.cr:388
 msgid "Icon"
 msgstr "圖示"
 
-#: src/post_install_dialog.cr:399
+#: src/post_install_dialog.cr:401
 msgid ""
 "Choose a detected icon below, browse, or drag & drop an image onto the "
 "preview."
 msgstr "從下方選擇偵測到的圖示、瀏覽檔案，或將圖片拖放到預覽區。"
 
-#: src/post_install_dialog.cr:409
+#: src/post_install_dialog.cr:411
 msgid "Browse…"
 msgstr "瀏覽…"
 
-#: src/post_install_dialog.cr:414
+#: src/post_install_dialog.cr:416
 msgid "Clear icon"
 msgstr "清除圖示"
 
-#: src/post_install_dialog.cr:460
+#: src/post_install_dialog.cr:462
 msgid "Command-Line Symlinks"
 msgstr "命令列符號連結"
 
-#: src/post_install_dialog.cr:461
+#: src/post_install_dialog.cr:463
 msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
 msgstr "在 %{dir} 中為主資料夾或 bin/ 內的可執行檔建立符號連結。"
 
-#: src/post_install_dialog.cr:465
+#: src/post_install_dialog.cr:467
 msgid "No executables detected"
 msgstr "未偵測到可執行檔"
 
-#: src/post_install_dialog.cr:466
+#: src/post_install_dialog.cr:468
 msgid ""
 "No executable files were found directly in the install directory or bin/."
 msgstr "在安裝目錄或 bin/ 中未直接找到可執行檔。"
 
-#: src/post_install_dialog.cr:476
+#: src/post_install_dialog.cr:478
 msgid "Select all executables"
 msgstr "全選可執行檔"
 
-#: src/post_install_dialog.cr:477
+#: src/post_install_dialog.cr:479
 msgid "Toggle all available command-line binaries at once."
 msgstr "一次切換所有可用的命令列二進位檔。"
 
-#: src/post_install_dialog.cr:491
+#: src/post_install_dialog.cr:493
 msgid "%{rel} — blocked by an existing file at %{link}"
 msgstr "%{rel} — 已被 %{link} 的現有檔案阻擋"
 
-#: src/post_install_dialog.cr:560
+#: src/post_install_dialog.cr:568
 msgid "No icon selected"
 msgstr "未選擇圖示"
 
-#: src/post_install_dialog.cr:572
+#: src/post_install_dialog.cr:580
 msgid "Choose Icon Image"
 msgstr "選擇圖示圖片"
 
-#: src/post_install_dialog.cr:574
+#: src/post_install_dialog.cr:582
 msgid "Image files"
 msgstr "圖片檔案"
 
-#: src/post_install_dialog.cr:686
+#: src/post_install_dialog.cr:698
 msgid "Integration settings applied for %{name}."
 msgstr "已為 %{name} 套用系統整合設定。"
 
-#: src/post_install_dialog.cr:691 src/post_install_dialog.cr:694
+#: src/post_install_dialog.cr:703 src/post_install_dialog.cr:706
 msgid "Could not apply integration settings."
 msgstr "無法套用系統整合設定。"
 
-#: src/post_install_dialog.cr:717
+#: src/post_install_dialog.cr:729
 msgid "Utility"
 msgstr "公用程式"
 
-#: src/post_install_dialog.cr:718
+#: src/post_install_dialog.cr:730
 msgid "Development"
 msgstr "開發"
 
-#: src/post_install_dialog.cr:719
+#: src/post_install_dialog.cr:731
 msgid "Graphics"
 msgstr "美工繪圖"
 
-#: src/post_install_dialog.cr:720
+#: src/post_install_dialog.cr:732
 msgid "Network"
 msgstr "網路"
 
-#: src/post_install_dialog.cr:721
+#: src/post_install_dialog.cr:733
 msgid "Audio & Video"
 msgstr "影音"
 
-#: src/post_install_dialog.cr:722
+#: src/post_install_dialog.cr:734
 msgid "Office"
 msgstr "辦公"
 
-#: src/post_install_dialog.cr:723
+#: src/post_install_dialog.cr:735
 msgid "System"
 msgstr "系統"
 
-#: src/post_install_dialog.cr:724
+#: src/post_install_dialog.cr:736
 msgid "Games"
 msgstr "遊戲"
 
-#: src/post_install_dialog.cr:725
+#: src/post_install_dialog.cr:737
 msgid "Education"
 msgstr "教育"
 
-#: src/post_install_dialog.cr:726
+#: src/post_install_dialog.cr:738
 msgid "Science"
 msgstr "科學"
 

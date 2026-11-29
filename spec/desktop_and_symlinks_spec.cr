@@ -294,4 +294,53 @@ describe "DesktopEntryManager and SymlinkManager" do
       end
     end
   end
+
+  it "resolves launch commands from .desktop files and falls back to discovered executables" do
+    ArchiveInstaller::AppLauncher.parse_exec_argv(%("/opt/my app/bin/run" --flag "a b" %U %%foo)).should eq([
+      "/opt/my app/bin/run",
+      "--flag",
+      "a b",
+      "%foo",
+    ])
+
+    SpecHelpers.with_temp_dir do |dir|
+      opt_root = File.join(dir, "opt")
+      bin_dir = File.join(dir, "bin")
+      data_dir = File.join(dir, "data")
+      apps_dir = File.join(dir, "applications")
+      icons_dir = File.join(dir, "icons")
+      app_dir = File.join(opt_root, "launch-demo")
+      [File.join(app_dir, "bin"), bin_dir, data_dir, apps_dir, icons_dir].each { |d| Dir.mkdir_p(d) }
+
+      exe = File.join(app_dir, "bin", "launch-demo")
+      File.write(exe, "#!/bin/sh\necho hi\n")
+      File.chmod(exe, 0o755)
+
+      store = ArchiveInstaller::StateStore.new(data_dir)
+      installer = ArchiveInstaller::Installer.new(store, opt_root: opt_root, bin_dir: bin_dir)
+      desktop_mgr = ArchiveInstaller::DesktopEntryManager.new(applications_dir: apps_dir, icons_dir: icons_dir)
+      symlink_mgr = ArchiveInstaller::SymlinkManager.new(installer.runner)
+
+      rec = installer.adopt_existing(app_dir, desktop_mgr, symlink_mgr)
+      cmd = ArchiveInstaller::AppLauncher.resolve_launch_command(rec, desktop_mgr, symlink_mgr).not_nil!
+      cmd.argv.should eq([exe])
+      cmd.working_dir.should eq(app_dir)
+      cmd.terminal.should be_false
+
+      desktop_path = File.join(apps_dir, "archive-installer-launch-demo.desktop")
+      File.write(desktop_path, <<-DESKTOP)
+        [Desktop Entry]
+        Type=Application
+        Name=Launch Demo
+        Path=#{app_dir}
+        Exec=./bin/launch-demo --start %U
+        Terminal=true
+      DESKTOP
+      rec2 = store.update_integration(rec.folder_name, desktop_file_path: desktop_path, update_desktop: true).not_nil!
+      cmd2 = ArchiveInstaller::AppLauncher.resolve_launch_command(rec2, desktop_mgr, symlink_mgr).not_nil!
+      cmd2.argv.should eq([exe, "--start"])
+      cmd2.working_dir.should eq(app_dir)
+      cmd2.terminal.should be_true
+    end
+  end
 end

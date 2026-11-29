@@ -103,6 +103,7 @@ ArchiveInstaller::I18n.setup
 app = ArchiveInstaller::App.new
 
 opened_folders = [] of String
+launched_apps = [] of String
 
 app.window_factory = -> do
   store = ArchiveInstaller::StateStore.new(data_dir)
@@ -116,7 +117,8 @@ app.window_factory = -> do
     installer: installer,
     desktop_manager: desktop_mgr,
     symlink_manager: symlink_mgr,
-    folder_opener: ->(path : String) { opened_folders << path; nil }
+    folder_opener: ->(path : String) { opened_folders << path; nil },
+    app_launcher: ->(rec : ArchiveInstaller::InstalledAppRecord) { launched_apps << rec.folder_name; nil }
   )
 
   phase = 0
@@ -132,7 +134,7 @@ app.window_factory = -> do
       when 0
         # Verify icons load from GResource
         icon_theme = Gtk::IconTheme.for_display(Gdk::Display.default.not_nil!)
-        %w(install installed log archive drop folder menu warning rollback delete launcher symlink unlink refresh).each do |name|
+        %w(install installed log archive drop folder menu warning rollback delete launcher symlink unlink open refresh).each do |name|
           icon = icon_theme.lookup_icon("archive-installer-#{name}-symbolic", nil, 16, 1, Gtk::TextDirection::None, Gtk::IconLookupFlags::None)
           check(icon.file.try(&.uri).try(&.includes?("/icons/scalable/actions/archive-installer-#{name}-symbolic.svg")) == true,
             "#{name} symbolic icon loaded from GResource")
@@ -244,6 +246,10 @@ app.window_factory = -> do
       when 11
         check(descendants(window).select(Gtk::Button).any? { |b| b.name == "detail-remove-from-list-button" }, "detail header offers Remove button")
         check(descendants(window).select(Gtk::Button).any? { |b| b.name == "detail-uninstall-button" }, "detail header offers Uninstall button for /opt app")
+        open_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "detail-open-button" }
+        check(!open_btn.nil?, "detail header offers primary Open button")
+        open_btn.not_nil!.clicked_signal.emit
+        check(launched_apps == ["sample-custom"], "detail Open button launches the program")
         check(descendants(window).select(Adw::ActionRow).any? { |r| r.name == "detail-disk-usage-row" }, "detail view displays Disk Usage row")
         screenshot(window, "archive-installer-detail")
         # Return to list, simulate a missing .desktop launcher on manual-tool, test Health Check & Repair, then remove from list

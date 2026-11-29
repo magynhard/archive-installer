@@ -16,6 +16,7 @@
     <file alias="icons/scalable/actions/archive-installer-launcher-symbolic.svg">icons/archive-installer-launcher-symbolic.svg</file>
     <file alias="icons/scalable/actions/archive-installer-symlink-symbolic.svg">icons/archive-installer-symlink-symbolic.svg</file>
     <file alias="icons/scalable/actions/archive-installer-unlink-symbolic.svg">icons/archive-installer-unlink-symbolic.svg</file>
+    <file alias="icons/scalable/actions/archive-installer-open-symbolic.svg">icons/archive-installer-open-symbolic.svg</file>
     <file alias="icons/scalable/actions/archive-installer-refresh-symbolic.svg">icons/archive-installer-refresh-symbolic.svg</file>
   </gresource>
 </gresources>

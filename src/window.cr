@@ -8,6 +8,7 @@ require "./installer"
 require "./desktop_entry"
 require "./symlink_manager"
 require "./health_and_usage"
+require "./app_launcher"
 require "./post_install_dialog"
 
 module ArchiveInstaller
@@ -89,6 +90,7 @@ module ArchiveInstaller
     @desktop_manager : DesktopEntryManager
     @symlink_manager : SymlinkManager
     @folder_opener : Proc(String, Nil)
+    @app_launcher : Proc(InstalledAppRecord, Nil)
 
     private record UnmanagedFolderPreview,
       folder : UnmanagedFolderInfo,
@@ -113,6 +115,7 @@ module ArchiveInstaller
       @desktop_manager : DesktopEntryManager = DesktopEntryManager.new,
       symlink_manager : SymlinkManager? = nil,
       folder_opener : Proc(String, Nil)? = nil,
+      app_launcher : Proc(InstalledAppRecord, Nil)? = nil,
     )
       super(application: app, title: APP_NAME, default_width: 900, default_height: 700)
       set_size_request(380, 480)
@@ -120,6 +123,7 @@ module ArchiveInstaller
       @installer = installer || Installer.new(@store)
       @symlink_manager = symlink_manager || SymlinkManager.new(@installer.runner)
       @folder_opener = folder_opener || ->(path : String) { default_open_folder(path) }
+      @app_launcher = app_launcher || ->(rec : InstalledAppRecord) { launch_installed_app(rec) }
 
       install_css
       setup_actions(app)
@@ -1201,6 +1205,19 @@ module ArchiveInstaller
         header_actions.append(uninstall_btn)
       end
 
+      if exists && !AppLauncher.resolve_launch_command(rec, @desktop_manager, @symlink_manager).nil?
+        open_app_btn = Gtk::Button.new
+        open_app_btn.name = "detail-open-button"
+        open_app_btn.child = Adw::ButtonContent.new(
+          icon_name: "archive-installer-open-symbolic",
+          label: translate("Open")
+        )
+        open_app_btn.tooltip_text = translate("Launch %{name}", name: rec.display_name)
+        open_app_btn.add_css_class("suggested-action")
+        open_app_btn.clicked_signal.connect { @app_launcher.call(rec) }
+        header_actions.append(open_app_btn)
+      end
+
       page_header.pack_end(header_actions)
       page_toolbar.add_top_bar(page_header)
       page_toolbar.content = scroll
@@ -1610,6 +1627,15 @@ module ArchiveInstaller
       show_toast(ex.message || translate("Could not add folder."))
     rescue ex
       show_toast(ex.message || translate("Could not add folder."))
+    end
+
+    private def launch_installed_app(rec : InstalledAppRecord) : Nil
+      AppLauncher.launch(rec, @desktop_manager, @symlink_manager)
+      show_toast(translate("Launched %{name}.", name: rec.display_name))
+    rescue ex : ArchiveError
+      show_toast(translate("No executable or launcher found for %{name}.", name: rec.display_name))
+    rescue ex
+      show_toast(translate("Could not launch %{name}: %{reason}", name: rec.display_name, reason: ex.message || ""))
     end
 
     private def repair_app_health(rec : InstalledAppRecord) : Nil

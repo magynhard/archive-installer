@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
-"POT-Creation-Date: 2026-11-29 15:02+0100\n"
+"POT-Creation-Date: 2026-11-29 17:03+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Localization Team\n"
 "Language-Team: Arabic\n"
@@ -18,57 +18,57 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
-#: src/window.cr:141
+#: src/window.cr:147
 msgid "Unsafe archive rejected: %{reason}"
 msgstr "تم رفض أرشيف غير آمن: %{reason}"
 
-#: src/window.cr:143 src/window.cr:145
+#: src/window.cr:149 src/window.cr:151
 msgid "Could not open archive: %{reason}"
 msgstr "تعذّر فتح الأرشيف: %{reason}"
 
-#: src/window.cr:210
+#: src/window.cr:216
 msgid "%{app_size} (plus %{backup_size} in backups)"
 msgstr "%{app_size} (بالإضافة إلى %{backup_size} في النسخ الاحتياطية)"
 
-#: src/window.cr:271
+#: src/window.cr:277
 msgid "Main menu"
 msgstr "القائمة الرئيسية"
 
-#: src/window.cr:274
+#: src/window.cr:280
 msgid "Refresh"
 msgstr "تحديث"
 
-#: src/window.cr:275
+#: src/window.cr:281
 msgid "Clean Up Expired Backups"
 msgstr "تنظيف النسخ الاحتياطية المنتهية الصلاحية"
 
-#: src/window.cr:276
+#: src/window.cr:282
 msgid "About Archive Installer"
 msgstr "حول Archive Installer"
 
-#: src/window.cr:277
+#: src/window.cr:283
 msgid "Close"
 msgstr "إغلاق"
 
-#: src/window.cr:299 src/window.cr:443 src/window.cr:574 src/window.cr:590
-#: src/window.cr:605
+#: src/window.cr:305 src/window.cr:449 src/window.cr:580 src/window.cr:596
+#: src/window.cr:611
 msgid "Install"
 msgstr "تثبيت"
 
-#: src/window.cr:309 src/window.cr:809 src/window.cr:940 src/window.cr:1231
-#: src/window.cr:1704
+#: src/window.cr:315 src/window.cr:815 src/window.cr:946 src/window.cr:1250
+#: src/window.cr:1732
 msgid "Installed"
 msgstr "مثبّت"
 
-#: src/window.cr:312
+#: src/window.cr:318
 msgid "Log"
 msgstr "السجل"
 
-#: src/window.cr:370
+#: src/window.cr:376
 msgid "Drop a Linux archive here"
 msgstr "أفلت أرشيف لينكس هنا"
 
-#: src/window.cr:376
+#: src/window.cr:382
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
@@ -76,11 +76,11 @@ msgstr ""
 "انقر في أي مكان بهذه المساحة لاختيار ملف، أو انقر بزر الفأرة الأيمن على "
 "أرشيف واختر «فتح باستخدام Archive Installer»."
 
-#: src/window.cr:387
+#: src/window.cr:393
 msgid "Choose Archive…"
 msgstr "اختر أرشيفًا…"
 
-#: src/window.cr:430
+#: src/window.cr:436
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
@@ -88,188 +88,188 @@ msgstr ""
 "يُفك ضغط الأرشيفات بأمان في %{root} مع إنشاء نسخ احتياطية تلقائية مؤرّخة عند "
 "الاستبدال."
 
-#: src/window.cr:472
+#: src/window.cr:478
 msgid "Archive Information"
 msgstr "معلومات الأرشيف"
 
-#: src/window.cr:475
+#: src/window.cr:481
 msgid "Archive"
 msgstr "الأرشيف"
 
-#: src/window.cr:481
+#: src/window.cr:487
 msgid "Format & Size"
 msgstr "التنسيق والحجم"
 
-#: src/window.cr:484
+#: src/window.cr:490
 msgid "%{free} free"
 msgstr "%{free} متاحة"
 
-#: src/window.cr:491
+#: src/window.cr:497
 msgid "Detected Version"
 msgstr "الإصدار المكتشف"
 
-#: src/window.cr:497
+#: src/window.cr:503
 msgid "Archive Structure"
 msgstr "بنية الأرشيف"
 
-#: src/window.cr:499
+#: src/window.cr:505
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
 msgstr "مجلد جذري واحد (%{dir}) — ستُستخرج المحتويات بنظافة إلى المجلد الهدف"
 
-#: src/window.cr:501
+#: src/window.cr:507
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "أرشيف مسطّح (%{count} ملف) — سيُنشأ المجلد الهدف"
 
-#: src/window.cr:509
+#: src/window.cr:515
 msgid "Installation Target"
 msgstr "هدف التثبيت"
 
-#: src/window.cr:511
+#: src/window.cr:517
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "تمت استعادة اسم المجلد المخصّص سابقًا لـ %{norm}."
 
-#: src/window.cr:516
+#: src/window.cr:522
 msgid "Folder Name"
 msgstr "اسم المجلد"
 
-#: src/window.cr:522
+#: src/window.cr:528
 msgid "Target Directory"
 msgstr "المجلد الهدف"
 
-#: src/window.cr:528
+#: src/window.cr:534
 msgid "Action"
 msgstr "الإجراء"
 
-#: src/window.cr:536
+#: src/window.cr:542
 msgid "Archive Contents"
 msgstr "محتويات الأرشيف"
 
-#: src/window.cr:537
+#: src/window.cr:543
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{files} ملف في %{dirs} مجلد"
 
-#: src/window.cr:541
+#: src/window.cr:547
 msgid "Included .desktop files"
 msgstr "ملفات .desktop المضمّنة"
 
-#: src/window.cr:548
+#: src/window.cr:554
 msgid "Detected executables"
 msgstr "الملفات التنفيذية المكتشفة"
 
-#: src/window.cr:560
+#: src/window.cr:566
 msgid "… and %{more} more entries"
 msgstr "… و%{more} عناصر إضافية"
 
-#: src/window.cr:570
+#: src/window.cr:576
 msgid "Back"
 msgstr "رجوع"
 
-#: src/window.cr:586
+#: src/window.cr:592
 msgid "Invalid folder name"
 msgstr "اسم المجلد غير صالح"
 
-#: src/window.cr:587
+#: src/window.cr:593
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
 msgstr ""
 "استخدم أحرفًا أو أرقامًا أو شرطات أو شرطات سفلية أو نقاطًا (دون البدء بنقطة)."
 
-#: src/window.cr:598
+#: src/window.cr:604
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr "استبدال التثبيت الحالي (سيُحفظ الإصدار السابق كنسخة احتياطية في %{bak})"
 
-#: src/window.cr:599
+#: src/window.cr:605
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} موجود بالفعل — سيُنقل إلى %{bak}"
 
-#: src/window.cr:601
+#: src/window.cr:607
 msgid "Overwrite"
 msgstr "استبدال"
 
-#: src/window.cr:603
+#: src/window.cr:609
 msgid "Fresh installation into %{path}"
 msgstr "تثبيت جديد في %{path}"
 
-#: src/window.cr:638
+#: src/window.cr:644
 msgid "Installing %{name}…"
 msgstr "جارٍ تثبيت %{name}…"
 
-#: src/window.cr:639
+#: src/window.cr:645
 msgid "Extracting archive safely and preparing target directory."
 msgstr "جارٍ استخراج الأرشيف بأمان وتجهيز المجلد الهدف."
 
-#: src/window.cr:653
+#: src/window.cr:659
 msgid "Installing"
 msgstr "جارٍ التثبيت"
 
-#: src/window.cr:685
+#: src/window.cr:691
 msgid "Installation failed."
 msgstr "فشل التثبيت."
 
-#: src/window.cr:687
+#: src/window.cr:693
 msgid "Installation Cancelled"
 msgstr "أُلغي التثبيت"
 
-#: src/window.cr:687
+#: src/window.cr:693
 msgid "Installation Failed"
 msgstr "فشل التثبيت"
 
-#: src/window.cr:689
+#: src/window.cr:695
 msgid "Back to Archive Details"
 msgstr "العودة إلى تفاصيل الأرشيف"
 
-#: src/window.cr:705
+#: src/window.cr:711
 msgid "Updated %{name}"
 msgstr "تم تحديث %{name}"
 
-#: src/window.cr:705
+#: src/window.cr:711
 msgid "Installed %{name}"
 msgstr "تم تثبيت %{name}"
 
-#: src/window.cr:707
+#: src/window.cr:713
 msgid "Installed to %{path}"
 msgstr "مثبّت في %{path}"
 
-#: src/window.cr:709
+#: src/window.cr:715
 msgid "Previous version backed up to %{bak}"
 msgstr "حُفظ الإصدار السابق كنسخة احتياطية في %{bak}"
 
-#: src/window.cr:712
+#: src/window.cr:718
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "تم تنظيف %{count} نسخة احتياطية منتهية الصلاحية أقدم من 7 أيام."
 
-#: src/window.cr:719
+#: src/window.cr:725
 msgid "Open Folder"
 msgstr "فتح المجلد"
 
-#: src/window.cr:724
+#: src/window.cr:730
 msgid "Launcher & Symlinks"
 msgstr "المشغّل والروابط الرمزية"
 
-#: src/window.cr:733
+#: src/window.cr:739
 msgid "Install Another"
 msgstr "تثبيت أرشيف آخر"
 
-#: src/window.cr:766
+#: src/window.cr:772
 msgid "Clean Up"
 msgstr "تنظيف"
 
-#: src/window.cr:779
+#: src/window.cr:785
 msgid "Search installed programs by name, folder, or version…"
 msgstr "ابحث في البرامج المثبّتة بالاسم أو المجلد أو الإصدار…"
 
-#: src/window.cr:783 src/window.cr:842
+#: src/window.cr:789 src/window.cr:848
 msgid "Add Existing…"
 msgstr "إضافة برنامج موجود…"
 
-#: src/window.cr:785
+#: src/window.cr:791
 msgid "Add an already installed program from disk"
 msgstr "إضافة برنامج مثبّت مسبقًا من القرص"
 
-#: src/window.cr:820
+#: src/window.cr:826
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
@@ -277,11 +277,11 @@ msgstr ""
 "توجد %{count} نسخة احتياطية أقدم من 7 أيام ويمكن حذفها لتوفير مساحة على "
 "القرص."
 
-#: src/window.cr:830
+#: src/window.cr:836
 msgid "No Installed Programs Yet"
 msgstr "لا توجد برامج مثبّتة بعد"
 
-#: src/window.cr:831
+#: src/window.cr:837
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -289,37 +289,37 @@ msgstr ""
 "ستظهر البرامج التي تثبّتها عبر Archive Installer هنا مع سجلّها ونسخها "
 "الاحتياطية."
 
-#: src/window.cr:836
+#: src/window.cr:842
 msgid "Install an Archive"
 msgstr "تثبيت أرشيف"
 
-#: src/window.cr:874
+#: src/window.cr:880
 msgid "No Matching Programs"
 msgstr "لا توجد برامج مطابقة"
 
-#: src/window.cr:875
+#: src/window.cr:881
 msgid "No installed programs match “%{query}”."
 msgstr "لا توجد برامج مثبّتة تطابق «%{query}»."
 
-#: src/window.cr:876
+#: src/window.cr:882
 msgid "Clear Search"
 msgstr "مسح البحث"
 
-#: src/window.cr:886
+#: src/window.cr:892
 msgid "Installed Programs"
 msgstr "البرامج المثبّتة"
 
-#: src/window.cr:890
+#: src/window.cr:896
 msgid ""
 "%{count} program(s) · %{apps_size} installed · %{backups_size} in backups"
 msgstr ""
 "%{count} برنامج · %{apps_size} مثبّتة · %{backups_size} في النسخ الاحتياطية"
 
-#: src/window.cr:897
+#: src/window.cr:903
 msgid "%{count} program(s) · %{apps_size} installed"
 msgstr "%{count} برنامج · %{apps_size} مثبّتة"
 
-#: src/window.cr:903
+#: src/window.cr:909
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -327,107 +327,107 @@ msgstr ""
 "انقر على برنامج لعرض سجلّه أو إدارة نسخه الاحتياطية أو إعداد المشغّلات "
 "والروابط الرمزية."
 
-#: src/window.cr:931
+#: src/window.cr:937
 msgid "Missing"
 msgstr "مفقود"
 
-#: src/window.cr:934
+#: src/window.cr:940
 msgid "%{count} issue(s)"
 msgstr "%{count} مشكلة"
 
-#: src/window.cr:937
+#: src/window.cr:943
 msgid "%{count} backup(s)"
 msgstr "%{count} نسخة احتياطية"
 
-#: src/window.cr:990
+#: src/window.cr:996
 msgid "Health Check"
 msgstr "فحص السلامة"
 
-#: src/window.cr:991
+#: src/window.cr:997
 msgid "Issues were detected with this installation."
 msgstr "تم اكتشاف مشكلات في هذا التثبيت."
 
-#: src/window.cr:994
+#: src/window.cr:1000
 msgid "Repair Issues"
 msgstr "إصلاح المشكلات"
 
-#: src/window.cr:1002
+#: src/window.cr:1008
 msgid "Fix Launcher"
 msgstr "إصلاح المشغّل"
 
-#: src/window.cr:1026
+#: src/window.cr:1032
 msgid "Overview"
 msgstr "نظرة عامة"
 
-#: src/window.cr:1029
+#: src/window.cr:1035
 msgid "Installation Folder"
 msgstr "مجلد التثبيت"
 
-#: src/window.cr:1030
+#: src/window.cr:1036
 msgid "%{path} (removed externally)"
 msgstr "%{path} (أُزيل خارجيًا)"
 
-#: src/window.cr:1034
+#: src/window.cr:1040
 msgid "Open folder"
 msgstr "فتح المجلد"
 
-#: src/window.cr:1044
+#: src/window.cr:1050
 msgid "Current Version"
 msgstr "الإصدار الحالي"
 
-#: src/window.cr:1050
+#: src/window.cr:1056
 msgid "Last Installed Archive"
 msgstr "آخر أرشيف مثبّت"
 
-#: src/window.cr:1051
+#: src/window.cr:1057
 msgid "Added manually"
 msgstr "أُضيف يدويًا"
 
-#: src/window.cr:1055
+#: src/window.cr:1061
 msgid "Installed / Updated"
 msgstr "تاريخ التثبيت / التحديث"
 
-#: src/window.cr:1061
+#: src/window.cr:1067
 msgid "Disk Usage"
 msgstr "استخدام القرص"
 
-#: src/window.cr:1065
+#: src/window.cr:1071
 msgid "Calculating…"
 msgstr "جارٍ الحساب…"
 
-#: src/window.cr:1071 src/post_install_dialog.cr:120
+#: src/window.cr:1077 src/post_install_dialog.cr:122
 msgid "Application Launcher"
 msgstr "مشغّل التطبيق"
 
-#: src/window.cr:1073
+#: src/window.cr:1079
 msgid "Not configured"
 msgstr "غير مُعدّ"
 
-#: src/window.cr:1077
+#: src/window.cr:1083
 msgid "CLI Symlinks"
 msgstr "روابط CLI الرمزية"
 
-#: src/window.cr:1078
+#: src/window.cr:1084
 msgid "None"
 msgstr "لا يوجد"
 
-#: src/window.cr:1088
+#: src/window.cr:1094
 msgid "Actions"
 msgstr "الإجراءات"
 
-#: src/window.cr:1092
+#: src/window.cr:1098
 msgid "Configure Launcher & Symlinks"
 msgstr "إعداد المشغّل والروابط الرمزية"
 
-#: src/window.cr:1093
+#: src/window.cr:1099
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr "تعديل اختصار سطح المكتب أو تبديل الروابط الرمزية لسطر الأوامر."
 
-#: src/window.cr:1106 src/window.cr:1235
+#: src/window.cr:1112 src/window.cr:1254
 msgid "Backups"
 msgstr "النسخ الاحتياطية"
 
-#: src/window.cr:1109
+#: src/window.cr:1115
 msgid ""
 "Total backup size: %{size}. Backups older than 7 days are cleaned up "
 "automatically during installations."
@@ -435,16 +435,16 @@ msgstr ""
 "الحجم الإجمالي للنسخ الاحتياطية: %{size}. يتم تنظيف النسخ الاحتياطية الأقدم "
 "من 7 أيام تلقائياً أثناء عمليات التثبيت."
 
-#: src/window.cr:1113
+#: src/window.cr:1119
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr "تُحذف النسخ الاحتياطية الأقدم من 7 أيام تلقائيًا أثناء عمليات التثبيت."
 
-#: src/window.cr:1118
+#: src/window.cr:1124
 msgid "No backups stored"
 msgstr "لا توجد نسخ احتياطية محفوظة"
 
-#: src/window.cr:1119
+#: src/window.cr:1125
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -452,35 +452,35 @@ msgstr ""
 "ستُنشأ نسخة احتياطية مؤرّخة تلقائيًا في المرة القادمة التي يُستبدل فيها هذا "
 "البرنامج."
 
-#: src/window.cr:1125
+#: src/window.cr:1131
 msgid "Older than 7 days"
 msgstr "أقدم من 7 أيام"
 
-#: src/window.cr:1125
+#: src/window.cr:1131
 msgid "Created %{date}"
 msgstr "أُنشئت في %{date}"
 
-#: src/window.cr:1134
+#: src/window.cr:1140
 msgid "Restore this backup (Rollback)"
 msgstr "استعادة هذه النسخة الاحتياطية (تراجع)"
 
-#: src/window.cr:1141
+#: src/window.cr:1147
 msgid "Delete backup"
 msgstr "حذف النسخة الاحتياطية"
 
-#: src/window.cr:1155
+#: src/window.cr:1161
 msgid "Program History"
 msgstr "سجل البرنامج"
 
-#: src/window.cr:1158
+#: src/window.cr:1164
 msgid "No history entries"
 msgstr "لا توجد إدخالات في السجل"
 
-#: src/window.cr:1182 src/window.cr:1393
+#: src/window.cr:1188 src/window.cr:1412
 msgid "Remove"
 msgstr "إزالة"
 
-#: src/window.cr:1184
+#: src/window.cr:1190
 msgid ""
 "Stop tracking in Archive Installer without deleting program files, launcher, "
 "or symlinks."
@@ -488,60 +488,68 @@ msgstr ""
 "إيقاف التتبع في Archive Installer دون حذف ملفات البرنامج أو المُشغِّل أو "
 "الروابط الرمزية."
 
-#: src/window.cr:1194 src/window.cr:1366
+#: src/window.cr:1200 src/window.cr:1385
 msgid "Uninstall"
 msgstr "إلغاء التثبيت"
 
-#: src/window.cr:1196
+#: src/window.cr:1202
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr "حذف مجلد التثبيت والنسخ الاحتياطية ومشغّل سطح المكتب والروابط الرمزية."
 
-#: src/window.cr:1225
+#: src/window.cr:1213
+msgid "Open"
+msgstr "فتح"
+
+#: src/window.cr:1215
+msgid "Launch %{name}"
+msgstr "تشغيل %{name}"
+
+#: src/window.cr:1244
 msgid "Filter log by program, archive, or path…"
 msgstr "تصفية السجل حسب البرنامج أو الأرشيف أو المسار…"
 
-#: src/window.cr:1230
+#: src/window.cr:1249
 msgid "All Events"
 msgstr "جميع الأحداث"
 
-#: src/window.cr:1232 src/window.cr:1706
+#: src/window.cr:1251 src/window.cr:1734
 msgid "Overwritten"
 msgstr "مُستبدَل"
 
-#: src/window.cr:1233 src/window.cr:1707
+#: src/window.cr:1252 src/window.cr:1735
 msgid "Rolled Back"
 msgstr "تم التراجع"
 
-#: src/window.cr:1234 src/window.cr:1708
+#: src/window.cr:1253 src/window.cr:1736
 msgid "Uninstalled"
 msgstr "أُلغي تثبيته"
 
-#: src/window.cr:1236
+#: src/window.cr:1255
 msgid "Integration"
 msgstr "التكامل"
 
-#: src/window.cr:1288
+#: src/window.cr:1307
 msgid "No Log Entries"
 msgstr "لا توجد إدخالات في السجل"
 
-#: src/window.cr:1289
+#: src/window.cr:1308
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr "ستُسجّل هنا جميع عمليات التثبيت والتحديث والتراجع والإزالة."
 
-#: src/window.cr:1289
+#: src/window.cr:1308
 msgid "No log entries match your filter."
 msgstr "لا توجد إدخالات في السجل تطابق التصفية."
 
-#: src/window.cr:1295
+#: src/window.cr:1314
 msgid "Activity Log"
 msgstr "سجل النشاط"
 
-#: src/window.cr:1306
+#: src/window.cr:1325
 msgid "Restore Backup?"
 msgstr "هل تريد استعادة النسخة الاحتياطية؟"
 
-#: src/window.cr:1307
+#: src/window.cr:1326
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -549,52 +557,52 @@ msgstr ""
 "هل تريد استعادة %{bak} إلى %{target}؟ سيُحتفظ بالإصدار الحالي كنسخة احتياطية "
 "جديدة."
 
-#: src/window.cr:1309 src/window.cr:1365 src/window.cr:1392 src/window.cr:1429
+#: src/window.cr:1328 src/window.cr:1384 src/window.cr:1411 src/window.cr:1448
 msgid "Cancel"
 msgstr "إلغاء"
 
-#: src/window.cr:1310
+#: src/window.cr:1329
 msgid "Restore Backup"
 msgstr "استعادة النسخة الاحتياطية"
 
-#: src/window.cr:1319
+#: src/window.cr:1338
 msgid "Restored backup %{bak} for %{name}."
 msgstr "تمت استعادة النسخة الاحتياطية %{bak} لـ %{name}."
 
-#: src/window.cr:1321 src/window.cr:1335 src/window.cr:1354 src/window.cr:1379
-#: src/window.cr:1622 src/post_install_dialog.cr:689
+#: src/window.cr:1340 src/window.cr:1354 src/window.cr:1373 src/window.cr:1398
+#: src/window.cr:1650 src/post_install_dialog.cr:701
 msgid "Authorization was cancelled."
 msgstr "أُلغيت المصادقة."
 
-#: src/window.cr:1321 src/window.cr:1323
+#: src/window.cr:1340 src/window.cr:1342
 msgid "Rollback failed."
 msgstr "فشل التراجع."
 
-#: src/window.cr:1333
+#: src/window.cr:1352
 msgid "Deleted backup %{bak}."
 msgstr "تم حذف النسخة الاحتياطية %{bak}."
 
-#: src/window.cr:1335 src/window.cr:1337
+#: src/window.cr:1354 src/window.cr:1356
 msgid "Could not delete backup."
 msgstr "تعذّر حذف النسخة الاحتياطية."
 
-#: src/window.cr:1345
+#: src/window.cr:1364
 msgid "No backups older than 7 days found."
 msgstr "لم يُعثر على نسخ احتياطية أقدم من 7 أيام."
 
-#: src/window.cr:1352
+#: src/window.cr:1371
 msgid "Removed %{count} expired backup(s)."
 msgstr "تمت إزالة %{count} نسخة احتياطية منتهية الصلاحية."
 
-#: src/window.cr:1354 src/window.cr:1356
+#: src/window.cr:1373 src/window.cr:1375
 msgid "Cleanup failed."
 msgstr "فشل التنظيف."
 
-#: src/window.cr:1362
+#: src/window.cr:1381
 msgid "Uninstall %{name}?"
 msgstr "هل تريد إلغاء تثبيت %{name}؟"
 
-#: src/window.cr:1363
+#: src/window.cr:1382
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -602,19 +610,19 @@ msgstr ""
 "سيؤدي هذا إلى إزالة %{path} وجميع النسخ الاحتياطية المرتبطة به ومشغّل سطح "
 "المكتب والروابط الرمزية المُدارة."
 
-#: src/window.cr:1377
+#: src/window.cr:1396
 msgid "Uninstalled %{name}."
 msgstr "تم إلغاء تثبيت %{name}."
 
-#: src/window.cr:1379 src/window.cr:1381
+#: src/window.cr:1398 src/window.cr:1400
 msgid "Uninstall failed."
 msgstr "فشل إلغاء التثبيت."
 
-#: src/window.cr:1389
+#: src/window.cr:1408
 msgid "Remove %{name} from List?"
 msgstr "هل تريد إزالة %{name} من القائمة؟"
 
-#: src/window.cr:1390
+#: src/window.cr:1409
 msgid ""
 "This removes %{name} from Archive Installer only. Program files in %{path}, "
 "desktop launchers, and CLI symlinks will not be deleted."
@@ -622,27 +630,27 @@ msgstr ""
 "يزيل هذا %{name} من Archive Installer فقط. لن يتم حذف ملفات البرنامج في %"
 "{path} أو مشغّلات سطح المكتب أو روابط سطر الأوامر الرمزية."
 
-#: src/window.cr:1403
+#: src/window.cr:1422
 msgid "Removed %{name} from Installed Programs."
 msgstr "تمت إزالة %{name} من البرامج المثبّتة."
 
-#: src/window.cr:1405
+#: src/window.cr:1424
 msgid "Could not remove program."
 msgstr "تعذّرت إزالة البرنامج."
 
-#: src/window.cr:1417
+#: src/window.cr:1436
 msgid "Add Existing Program"
 msgstr "إضافة برنامج موجود"
 
-#: src/window.cr:1433
+#: src/window.cr:1452
 msgid "Browse Folder…"
 msgstr "استعراض مجلد…"
 
-#: src/window.cr:1455
+#: src/window.cr:1474
 msgid "Found in %{root}"
 msgstr "عُثر عليه في %{root}"
 
-#: src/window.cr:1456
+#: src/window.cr:1475
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
@@ -650,19 +658,19 @@ msgstr ""
 "اختر برنامجًا مثبّتًا مسبقًا لإضافته إلى Archive Installer أو ربط الملفات "
 "التنفيذية أو إنشاء مشغّل سطح مكتب."
 
-#: src/window.cr:1459
+#: src/window.cr:1478
 msgid "Scanning %{root}…"
 msgstr "جارٍ فحص %{root}…"
 
-#: src/window.cr:1468
+#: src/window.cr:1487
 msgid "Other Location"
 msgstr "موقع آخر"
 
-#: src/window.cr:1472
+#: src/window.cr:1491
 msgid "Choose Another Folder…"
 msgstr "اختيار مجلد آخر…"
 
-#: src/window.cr:1473
+#: src/window.cr:1492
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
@@ -670,111 +678,123 @@ msgstr ""
 "اختر أي دليل برنامج موجود لتتبّعه أو ربط ملفات CLI التنفيذية أو إنشاء مشغّل "
 "سطح مكتب."
 
-#: src/window.cr:1525
+#: src/window.cr:1559
 msgid "No unmanaged folders found in %{root}"
 msgstr "لم يُعثر على مجلدات غير مُدارة في %{root}"
 
-#: src/window.cr:1526
+#: src/window.cr:1560
 msgid "Use Browse Folder to add a program from another directory."
 msgstr "استخدم «استعراض مجلد» لإضافة برنامج من دليل آخر."
 
-#: src/window.cr:1538
+#: src/window.cr:1572
 msgid "%{count} executable(s)"
 msgstr "%{count} ملف تنفيذي"
 
-#: src/window.cr:1541
+#: src/window.cr:1575
 msgid "Launcher found"
 msgstr "تم العثور على مشغّل"
 
-#: src/window.cr:1563
+#: src/window.cr:1582
 msgid "Add"
 msgstr "إضافة"
 
-#: src/window.cr:1583
+#: src/window.cr:1602
 msgid "Choose Installed Program Folder"
 msgstr "اختيار مجلد البرنامج المثبّت"
 
-#: src/window.cr:1605
+#: src/window.cr:1624
 msgid "Added %{name} to Installed Programs."
 msgstr "تمت إضافة %{name} إلى البرامج المثبّتة."
 
-#: src/window.cr:1608 src/window.cr:1610
+#: src/window.cr:1627 src/window.cr:1629
 msgid "Could not add folder."
 msgstr "تعذّرت إضافة المجلد."
 
-#: src/window.cr:1617
+#: src/window.cr:1634
+msgid "Launched %{name}."
+msgstr "تم تشغيل %{name}."
+
+#: src/window.cr:1636
+msgid "No executable or launcher found for %{name}."
+msgstr "لم يُعثر على ملف تنفيذي أو مُشغّل لـ %{name}."
+
+#: src/window.cr:1638
+msgid "Could not launch %{name}: %{reason}"
+msgstr "تعذّر تشغيل %{name}: %{reason}"
+
+#: src/window.cr:1645
 msgid "Repaired issues for %{name}."
 msgstr "تم إصلاح مشكلات %{name}."
 
-#: src/window.cr:1619
+#: src/window.cr:1647
 msgid "No automatically repairable issues found."
 msgstr "لم يتم العثور على مشكلات قابلة للإصلاح تلقائياً."
 
-#: src/window.cr:1622 src/window.cr:1624
+#: src/window.cr:1650 src/window.cr:1652
 msgid "Could not repair issues."
 msgstr "تعذّر إصلاح المشكلات."
 
-#: src/window.cr:1629
+#: src/window.cr:1657
 msgid "Installation folder is missing"
 msgstr "مجلد التثبيت مفقود"
 
-#: src/window.cr:1630
+#: src/window.cr:1658
 msgid "Broken CLI symlink"
 msgstr "رابط CLI رمزي معطّل"
 
-#: src/window.cr:1631
+#: src/window.cr:1659
 msgid "Desktop launcher file is missing"
 msgstr "ملف مشغّل سطح المكتب مفقود"
 
-#: src/window.cr:1632
+#: src/window.cr:1660
 msgid "Desktop launcher target is missing"
 msgstr "هدف مشغّل سطح المكتب مفقود"
 
-#: src/window.cr:1633
+#: src/window.cr:1661
 msgid "Installation issue"
 msgstr "مشكلة في التثبيت"
 
-#: src/window.cr:1639
+#: src/window.cr:1667
 msgid "Choose Archive to Install"
 msgstr "اختر أرشيفًا لتثبيته"
 
-#: src/window.cr:1641
+#: src/window.cr:1669
 msgid "Supported archives"
 msgstr "الأرشيفات المدعومة"
 
-#: src/window.cr:1669
+#: src/window.cr:1697
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr "تثبيت وتحديث وإدارة أرشيفات tar لنظام لينكس بنظافة داخل /opt."
 
-#: src/window.cr:1692
+#: src/window.cr:1720
 msgid "Backup: %{name}"
 msgstr "نسخة احتياطية: %{name}"
 
-#: src/window.cr:1705
+#: src/window.cr:1733
 msgid "Added Existing"
 msgstr "أُضيف موجود"
 
-#: src/window.cr:1709
+#: src/window.cr:1737
 msgid "Removed from List"
 msgstr "أُزيل من القائمة"
 
-#: src/window.cr:1710
+#: src/window.cr:1738
 msgid "Backup Deleted"
 msgstr "حُذفت النسخة الاحتياطية"
 
-#: src/window.cr:1711
+#: src/window.cr:1739
 msgid "Expired Backups Cleaned"
 msgstr "نُظّفت النسخ المنتهية الصلاحية"
 
-#: src/window.cr:1712
+#: src/window.cr:1740
 msgid "Launcher Updated"
 msgstr "حُدّث المشغّل"
 
-#: src/window.cr:1713
+#: src/window.cr:1741
 msgid "Symlinks Updated"
 msgstr "حُدّثت الروابط الرمزية"
 
-#: src/window.cr:1781
+#: src/window.cr:1825
 msgid "Could not open folder %{path}."
 msgstr "تعذّر فتح المجلد %{path}."
 
@@ -782,201 +802,201 @@ msgstr "تعذّر فتح المجلد %{path}."
 msgid "Desktop & CLI Integration"
 msgstr "تكامل سطح المكتب و CLI"
 
-#: src/post_install_dialog.cr:82
+#: src/post_install_dialog.cr:84
 msgid "Skip"
 msgstr "تخطّي"
 
-#: src/post_install_dialog.cr:87
+#: src/post_install_dialog.cr:89
 msgid "Apply"
 msgstr "تطبيق"
 
-#: src/post_install_dialog.cr:121
+#: src/post_install_dialog.cr:123
 msgid "Make %{name} available in your application menu."
 msgstr "اجعل %{name} متاحًا في قائمة التطبيقات."
 
-#: src/post_install_dialog.cr:126
+#: src/post_install_dialog.cr:128
 msgid "Replace existing application launcher"
 msgstr "استبدال مشغّل التطبيق الحالي"
 
-#: src/post_install_dialog.cr:127
+#: src/post_install_dialog.cr:129
 msgid ""
 "An existing launcher was found and will be kept unchanged unless enabled."
 msgstr "تم العثور على مشغّل موجود وسيبقى دون تغيير ما لم يُفعّل هذا الخيار."
 
-#: src/post_install_dialog.cr:130
+#: src/post_install_dialog.cr:132
 msgid "Install application launcher"
 msgstr "تثبيت مشغّل التطبيق"
 
-#: src/post_install_dialog.cr:131
+#: src/post_install_dialog.cr:133
 msgid "This archive includes a .desktop launcher file."
 msgstr "يتضمّن هذا الأرشيف ملف مشغّل .desktop."
 
-#: src/post_install_dialog.cr:134
+#: src/post_install_dialog.cr:136
 msgid "Create application launcher"
 msgstr "إنشاء مشغّل للتطبيق"
 
-#: src/post_install_dialog.cr:135
+#: src/post_install_dialog.cr:137
 msgid "Generate a .desktop entry in your user applications folder."
 msgstr "إنشاء ملف .desktop في مجلد تطبيقات المستخدم."
 
-#: src/post_install_dialog.cr:152
+#: src/post_install_dialog.cr:154
 msgid "Use included .desktop file"
 msgstr "استخدام ملف .desktop المضمّن"
 
-#: src/post_install_dialog.cr:160
+#: src/post_install_dialog.cr:162
 msgid "Included launcher file"
 msgstr "ملف المشغّل المضمّن"
 
-#: src/post_install_dialog.cr:168
+#: src/post_install_dialog.cr:170
 msgid "Create custom launcher instead"
 msgstr "إنشاء مشغّل مخصّص بدلًا من ذلك"
 
-#: src/post_install_dialog.cr:169
+#: src/post_install_dialog.cr:171
 msgid "Customize display name, executable, categories, and icon."
 msgstr "تخصيص اسم العرض والملف التنفيذي والفئات والأيقونة."
 
-#: src/post_install_dialog.cr:208
+#: src/post_install_dialog.cr:210
 msgid "Launcher Details"
 msgstr "تفاصيل المشغّل"
 
-#: src/post_install_dialog.cr:214
+#: src/post_install_dialog.cr:216
 msgid "Display Name"
 msgstr "اسم العرض"
 
-#: src/post_install_dialog.cr:228
+#: src/post_install_dialog.cr:230
 msgid "Executable"
 msgstr "الملف التنفيذي"
 
-#: src/post_install_dialog.cr:250
+#: src/post_install_dialog.cr:252
 msgid "Executable Path"
 msgstr "مسار الملف التنفيذي"
 
-#: src/post_install_dialog.cr:270
+#: src/post_install_dialog.cr:272
 msgid "Window Class (StartupWMClass)"
 msgstr "فئة النافذة (StartupWMClass)"
 
-#: src/post_install_dialog.cr:271
+#: src/post_install_dialog.cr:273
 msgid "Matches running windows to this launcher icon in the taskbar and dock."
 msgstr "يطابق النوافذ قيد التشغيل مع أيقونة هذا المشغّل في شريط المهام والرصيف."
 
-#: src/post_install_dialog.cr:289
+#: src/post_install_dialog.cr:291
 msgid "Description (optional)"
 msgstr "الوصف (اختياري)"
 
-#: src/post_install_dialog.cr:295
+#: src/post_install_dialog.cr:297
 msgid "Run in Terminal"
 msgstr "التشغيل في الطرفية"
 
-#: src/post_install_dialog.cr:307
+#: src/post_install_dialog.cr:309
 msgid "Categories"
 msgstr "الفئات"
 
-#: src/post_install_dialog.cr:386
+#: src/post_install_dialog.cr:388
 msgid "Icon"
 msgstr "الأيقونة"
 
-#: src/post_install_dialog.cr:399
+#: src/post_install_dialog.cr:401
 msgid ""
 "Choose a detected icon below, browse, or drag & drop an image onto the "
 "preview."
 msgstr ""
 "اختر أيقونة مكتشفة أدناه، أو استعرض، أو اسحب صورة وأفلتها فوق المعاينة."
 
-#: src/post_install_dialog.cr:409
+#: src/post_install_dialog.cr:411
 msgid "Browse…"
 msgstr "استعراض…"
 
-#: src/post_install_dialog.cr:414
+#: src/post_install_dialog.cr:416
 msgid "Clear icon"
 msgstr "مسح الأيقونة"
 
-#: src/post_install_dialog.cr:460
+#: src/post_install_dialog.cr:462
 msgid "Command-Line Symlinks"
 msgstr "روابط سطر الأوامر الرمزية"
 
-#: src/post_install_dialog.cr:461
+#: src/post_install_dialog.cr:463
 msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
 msgstr ""
 "إنشاء روابط رمزية في %{dir} للملفات التنفيذية في المجلد الرئيسي أو bin/."
 
-#: src/post_install_dialog.cr:465
+#: src/post_install_dialog.cr:467
 msgid "No executables detected"
 msgstr "لم تُكتشف أي ملفات تنفيذية"
 
-#: src/post_install_dialog.cr:466
+#: src/post_install_dialog.cr:468
 msgid ""
 "No executable files were found directly in the install directory or bin/."
 msgstr "لم يُعثر على أي ملفات تنفيذية مباشرةً في مجلد التثبيت أو bin/."
 
-#: src/post_install_dialog.cr:476
+#: src/post_install_dialog.cr:478
 msgid "Select all executables"
 msgstr "تحديد جميع الملفات التنفيذية"
 
-#: src/post_install_dialog.cr:477
+#: src/post_install_dialog.cr:479
 msgid "Toggle all available command-line binaries at once."
 msgstr "تبديل جميع ملفات سطر الأوامر المتاحة دفعة واحدة."
 
-#: src/post_install_dialog.cr:491
+#: src/post_install_dialog.cr:493
 msgid "%{rel} — blocked by an existing file at %{link}"
 msgstr "%{rel} — محجوب بملف موجود في %{link}"
 
-#: src/post_install_dialog.cr:560
+#: src/post_install_dialog.cr:568
 msgid "No icon selected"
 msgstr "لم تُحدّد أي أيقونة"
 
-#: src/post_install_dialog.cr:572
+#: src/post_install_dialog.cr:580
 msgid "Choose Icon Image"
 msgstr "اختر صورة الأيقونة"
 
-#: src/post_install_dialog.cr:574
+#: src/post_install_dialog.cr:582
 msgid "Image files"
 msgstr "ملفات الصور"
 
-#: src/post_install_dialog.cr:686
+#: src/post_install_dialog.cr:698
 msgid "Integration settings applied for %{name}."
 msgstr "طُبّقت إعدادات التكامل لـ %{name}."
 
-#: src/post_install_dialog.cr:691 src/post_install_dialog.cr:694
+#: src/post_install_dialog.cr:703 src/post_install_dialog.cr:706
 msgid "Could not apply integration settings."
 msgstr "تعذّر تطبيق إعدادات التكامل."
 
-#: src/post_install_dialog.cr:717
+#: src/post_install_dialog.cr:729
 msgid "Utility"
 msgstr "الأدوات المساعدة"
 
-#: src/post_install_dialog.cr:718
+#: src/post_install_dialog.cr:730
 msgid "Development"
 msgstr "التطوير"
 
-#: src/post_install_dialog.cr:719
+#: src/post_install_dialog.cr:731
 msgid "Graphics"
 msgstr "الرسوميات"
 
-#: src/post_install_dialog.cr:720
+#: src/post_install_dialog.cr:732
 msgid "Network"
 msgstr "الشبكة"
 
-#: src/post_install_dialog.cr:721
+#: src/post_install_dialog.cr:733
 msgid "Audio & Video"
 msgstr "الصوت والفيديو"
 
-#: src/post_install_dialog.cr:722
+#: src/post_install_dialog.cr:734
 msgid "Office"
 msgstr "المكتب"
 
-#: src/post_install_dialog.cr:723
+#: src/post_install_dialog.cr:735
 msgid "System"
 msgstr "النظام"
 
-#: src/post_install_dialog.cr:724
+#: src/post_install_dialog.cr:736
 msgid "Games"
 msgstr "الألعاب"
 
-#: src/post_install_dialog.cr:725
+#: src/post_install_dialog.cr:737
 msgid "Education"
 msgstr "التعليم"
 
-#: src/post_install_dialog.cr:726
+#: src/post_install_dialog.cr:738
 msgid "Science"
 msgstr "العلوم"
 
