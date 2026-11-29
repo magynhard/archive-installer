@@ -10,7 +10,7 @@
 [![libadwaita](https://img.shields.io/badge/_-libadwaita-Sub?style=plastic&color=gray&logo=gnome&logoColor=white)](https://gnome.pages.gitlab.gnome.org/libadwaita/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-gold.svg?style=plastic&logo=mit)](LICENSE)
 
-A native GTK4 and libadwaita application for cleanly installing, updating, and managing standalone Linux tar releases in `/opt`.
+A native GTK4 and libadwaita application — with a built-in headless CLI — for cleanly installing, updating, and managing standalone Linux tar releases in `/opt`.
 
 ![Archive Installer showing the archive drag-and-drop install view](doc/screenshot.png)
 
@@ -47,8 +47,61 @@ flatpak install --user --from https://flatpak.magynhard.de/archive-installer/de.
 
 Each standalone package ships with a separate `.sha256` checksum file.
 
+## Command-Line Interface (CLI)
+
+Archive Installer includes a full **headless CLI** for terminal workflows, scripts, and SSH sessions — no display server required. Passing a bare archive path (`archive-installer tool.tar.gz`) continues to open the graphical interface for file-manager **Open With** integration, while CLI flags and subcommands run directly in the terminal.
+
+Depending on how you installed Archive Installer, invoke it as:
+
+- **Native:** `archive-installer <command> [options]`
+- **Flatpak:** `flatpak run de.magynhard.ArchiveInstaller <command> [options]`
+- **AppImage:** `./Archive_Installer-*.AppImage <command> [options]`
+
+### Available commands
+
+| Command | Description |
+| --- | --- |
+| `--version`, `-v`, `version` | Print the installed version |
+| `--help`, `-h`, `help [command]` | Show general help or detailed options for a single command |
+| `--list`, `-l`, `list [--json]` | List all tracked programs with version, launcher, symlinks, and path |
+| `info <name> [--json]` | Show detailed metadata, launcher, symlinks, backups, and recent history |
+| `install <archive> [options]` | Inspect and install/update a tar archive in `/opt` (`--name`, `--desktop`, `--replace-desktop`, `--link-all`, `--link <exe>`, `--dry-run`) |
+| `add <directory> [options]` | Add a previously manually installed folder to Archive Installer (`--desktop`, `--replace-desktop`, `--link-all`, `--link <exe>`) |
+| `remove <name>` | Remove a program from the Installed list without deleting its files, launcher, or symlinks |
+| `uninstall <name> [options]` | Uninstall an `/opt` program and remove its files, launcher, symlinks, and backups (`--keep-backups`, `-y`/`--yes`) |
+| `backups [name] [--json]` | List stored timestamped backups in `/opt` |
+| `rollback <name> [backup]` | Restore the latest or a specific backup for a program |
+| `cleanup-backups` | Delete all backups older than 7 days |
+| `log [options]` | Show the chronological activity log (`--limit <n>`, `--action <type>`, `--json`) |
+
+### Examples
+
+```sh
+# Print version or full command reference
+archive-installer --version
+archive-installer --help
+
+# List all managed programs (table or machine-readable JSON)
+archive-installer --list
+archive-installer list --json
+
+# Preview an archive without making changes, then install with launcher & CLI symlinks
+archive-installer install ~/Downloads/tool-1.2.0-linux-x86_64.tar.gz --dry-run
+archive-installer install ~/Downloads/tool-1.2.0-linux-x86_64.tar.gz --desktop --link-all
+
+# Adopt an already manually installed directory
+archive-installer add /opt/my-tool --desktop --link my-tool
+
+# Stop tracking in Archive Installer without deleting any files
+archive-installer remove my-tool
+
+# Completely uninstall an /opt program (non-interactive / scripted)
+archive-installer uninstall tool --yes
+```
+
 ## Features
 
+- **GUI & headless CLI:** Use the native GTK4/libadwaita desktop app or automate every operation (`--list`, `install`, `add`, `remove`, `uninstall`, `rollback`, `log`, `--json`) from the terminal.
 - **Supported archive formats:** `.tar.gz`, `.tgz`, `.tar.xz`, `.txz`, `.tar.zst`, `.tzst`, `.tar.bz2`, `.tbz2`, `.tbz`, and `.tar`.
 - **Three effortless entry points:** Drag and drop an archive into the window, click the drop zone to browse, or right-click an archive in your file manager and select **Open With Archive Installer**.
 - **Smart normalization & remembered custom paths:** Automatically strips version numbers, architecture tags, and OS suffixes (for both single-root and flat archives) to derive a clean `/opt/<name>` folder name. If you customize the target folder name, the mapping is saved and pre-filled automatically on future updates.
@@ -56,7 +109,7 @@ Each standalone package ships with a separate `.sha256` checksum file.
 - **Post-install Desktop & CLI integration:**
   - Install an included `.desktop` launcher (with rewritten `/opt/<name>` paths) or create a custom one with pre-filled name, executable, categories, and automatic icon discovery (plus custom icon browsing or drag & drop). Existing launchers are preserved on updates by default.
   - Link executables found in the main folder or `bin/` into `/usr/local/bin` with a select-all checkbox.
-- **Installed list & Activity Log:** Inspect every installed program, view its per-app history, restore backups (rollback), clean up backups, uninstall cleanly, and browse a searchable chronological log.
+- **Installed list, manual adoption & Activity Log:** Inspect every installed program, add already manually installed folders, untrack entries without deleting files, view per-app history, restore backups (rollback), clean up backups, uninstall cleanly, and browse a searchable chronological log.
 - **Localized:** Ships with 44 languages via `gettext` (see `po/LINGUAS`).
 
 ## Build & Run

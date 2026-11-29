@@ -7,6 +7,7 @@ require "../src/privileged_runner"
 require "../src/installer"
 require "../src/desktop_entry"
 require "../src/symlink_manager"
+require "../src/cli"
 
 module SpecHelpers
   extend self

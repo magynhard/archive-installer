@@ -2,10 +2,10 @@ require "libadwaita"
 require "./i18n"
 require "./metadata"
 require "./app"
+require "./cli"
 
-if ARGV.includes?("--version") || ARGV.includes?("-v")
-  puts "#{ArchiveInstaller::APP_NAME} #{ArchiveInstaller::VERSION}"
-  exit 0
+if exit_code = ArchiveInstaller::CLI.run_if_cli(ARGV)
+  exit exit_code
 end
 
 exit(ArchiveInstaller::GtkRuntime.run(ArchiveInstaller::App.new, ARGV))

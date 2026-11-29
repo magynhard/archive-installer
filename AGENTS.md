@@ -61,8 +61,15 @@ Application ID: `de.magynhard.ArchiveInstaller`.
 - `src/subprocess_output.cr`: GIO child-process I/O for background workers. Do
   not use Crystal `Process.run`/`IO::Memory` pipes while GTK occupies the main
   thread; their copy fibers depend on the blocked default Crystal scheduler.
+- `src/cli.cr`: headless command-line interface (`--version`, `--help`,
+  `--list`/`list`, `info`, `install`, `add`, `remove`, `uninstall`, `backups`,
+  `rollback`, `cleanup-backups`, `log`) dispatched before GTK initialization
+  while preserving bare archive file arguments and GTK/GApplication flags for
+  GUI launch.
 - `src/i18n.cr`: gettext integration (`de` and `en` initially).
-- `src/metadata.cr`: application identity, version and embedded `GResource`.
+- `src/version.cr` & `src/metadata.cr`: application identity, version (read
+  from `shard.yml` without requiring GResource in headless/spec builds) and
+  embedded `GResource`.
 - `spec/`: deterministic unit tests using temporary writable roots; never touch
   the developer's real `/opt`, `/usr/local/bin` or `~/.local/share`.
 - `tests/ui_smoke.cr`: headless Xvfb end-to-end UI checks saving screenshots
