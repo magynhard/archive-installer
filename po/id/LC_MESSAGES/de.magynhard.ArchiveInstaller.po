@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
-"POT-Creation-Date: 2026-11-28 22:52+0100\n"
+"POT-Creation-Date: 2026-11-29 10:46+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Localization Team\n"
 "Language-Team: Indonesian\n"
@@ -50,8 +50,8 @@ msgstr "Tutup"
 msgid "Install"
 msgstr "Pasang"
 
-#: src/window.cr:243 src/window.cr:743 src/window.cr:851 src/window.cr:1060
-#: src/window.cr:1453
+#: src/window.cr:243 src/window.cr:743 src/window.cr:851 src/window.cr:1065
+#: src/window.cr:1465
 msgid "Installed"
 msgstr "Terpasang"
 
@@ -383,41 +383,41 @@ msgstr "Atur Peluncur & Tautan Simbolis"
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr "Sunting pintasan desktop atau atur tautan simbolis baris perintah."
 
+#: src/window.cr:956
+msgid "Remove %{name} from List"
+msgstr "Hapus %{name} dari Daftar"
+
 #: src/window.cr:957
+msgid ""
+"Stop tracking in Archive Installer without deleting program files, launcher, "
+"or symlinks."
+msgstr "Hentikan pelacakan di Archive Installer tanpa menghapus berkas program, peluncur, atau tautan simbolis."
+
+#: src/window.cr:966
 msgid "Uninstall %{name}"
 msgstr "Copot pemasangan %{name}"
 
-#: src/window.cr:958
+#: src/window.cr:967
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr ""
 "Hapus folder pemasangan, cadangan, peluncur desktop, dan tautan simbolis."
 
-#: src/window.cr:961
-msgid "Remove %{name} from List"
-msgstr "Hapus %{name} dari Daftar"
-
-#: src/window.cr:962
-msgid ""
-"Remove from Archive Installer and clean up managed launcher and symlinks "
-"without deleting %{path}."
-msgstr "Hapus dari Archive Installer dan bersihkan peluncur serta tautan simbolis terkelola tanpa menghapus %{path}."
-
-#: src/window.cr:975 src/window.cr:1064
+#: src/window.cr:980 src/window.cr:1069
 msgid "Backups"
 msgstr "Cadangan"
 
-#: src/window.cr:976
+#: src/window.cr:981
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr ""
 "Cadangan yang berusia lebih dari 7 hari akan dibersihkan secara otomatis "
 "saat pemasangan."
 
-#: src/window.cr:980
+#: src/window.cr:985
 msgid "No backups stored"
 msgstr "Tidak ada cadangan tersimpan"
 
-#: src/window.cr:981
+#: src/window.cr:986
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -425,78 +425,78 @@ msgstr ""
 "Cadangan bertanda waktu akan dibuat secara otomatis saat program ini ditimpa "
 "berikutnya."
 
-#: src/window.cr:987
+#: src/window.cr:992
 msgid "Older than 7 days"
 msgstr "Lebih dari 7 hari"
 
-#: src/window.cr:987
+#: src/window.cr:992
 msgid "Created %{date}"
 msgstr "Dibuat %{date}"
 
-#: src/window.cr:992
+#: src/window.cr:997
 msgid "Restore this backup (Rollback)"
 msgstr "Pulihkan cadangan ini (Rollback)"
 
-#: src/window.cr:999
+#: src/window.cr:1004
 msgid "Delete backup"
 msgstr "Hapus cadangan"
 
-#: src/window.cr:1013
+#: src/window.cr:1018
 msgid "Program History"
 msgstr "Riwayat Program"
 
-#: src/window.cr:1016
+#: src/window.cr:1021
 msgid "No history entries"
 msgstr "Tidak ada entri riwayat"
 
-#: src/window.cr:1054
+#: src/window.cr:1059
 msgid "Filter log by program, archive, or path…"
 msgstr "Saring log berdasarkan program, arsip, atau jalur…"
 
-#: src/window.cr:1059
+#: src/window.cr:1064
 msgid "All Events"
 msgstr "Semua Peristiwa"
 
-#: src/window.cr:1061 src/window.cr:1455
+#: src/window.cr:1066 src/window.cr:1467
 msgid "Overwritten"
 msgstr "Ditimpa"
 
-#: src/window.cr:1062 src/window.cr:1456
+#: src/window.cr:1067 src/window.cr:1468
 msgid "Rolled Back"
 msgstr "Dikembalikan"
 
-#: src/window.cr:1063 src/window.cr:1457
+#: src/window.cr:1068 src/window.cr:1469
 msgid "Uninstalled"
 msgstr "Dicopot"
 
-#: src/window.cr:1065
+#: src/window.cr:1070
 msgid "Integration"
 msgstr "Integrasi"
 
-#: src/window.cr:1116
+#: src/window.cr:1122
 msgid "No Log Entries"
 msgstr "Tidak Ada Entri Log"
 
-#: src/window.cr:1117
+#: src/window.cr:1123
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "Semua pemasangan, pembaruan, pemulihan versi, dan penghapusan akan dicatat "
 "di sini."
 
-#: src/window.cr:1117
+#: src/window.cr:1123
 msgid "No log entries match your filter."
 msgstr "Tidak ada entri log yang cocok dengan saringan Anda."
 
-#: src/window.cr:1123
+#: src/window.cr:1129
 msgid "Activity Log"
 msgstr "Log Aktivitas"
 
-#: src/window.cr:1134
+#: src/window.cr:1140
 msgid "Restore Backup?"
 msgstr "Pulihkan Cadangan?"
 
-#: src/window.cr:1135
+#: src/window.cr:1141
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -504,52 +504,52 @@ msgstr ""
 "Pulihkan %{bak} ke %{target}? Versi saat ini akan disimpan sebagai cadangan "
 "baru."
 
-#: src/window.cr:1137 src/window.cr:1193 src/window.cr:1220 src/window.cr:1258
+#: src/window.cr:1143 src/window.cr:1199 src/window.cr:1226 src/window.cr:1261
 msgid "Cancel"
 msgstr "Batal"
 
-#: src/window.cr:1138
+#: src/window.cr:1144
 msgid "Restore Backup"
 msgstr "Pulihkan Cadangan"
 
-#: src/window.cr:1147
+#: src/window.cr:1153
 msgid "Restored backup %{bak} for %{name}."
 msgstr "Cadangan %{bak} untuk %{name} dipulihkan."
 
-#: src/window.cr:1149 src/window.cr:1163 src/window.cr:1182 src/window.cr:1207
-#: src/window.cr:1234 src/post_install_dialog.cr:689
+#: src/window.cr:1155 src/window.cr:1169 src/window.cr:1188 src/window.cr:1213
+#: src/post_install_dialog.cr:689
 msgid "Authorization was cancelled."
 msgstr "Otorisasi dibatalkan."
 
-#: src/window.cr:1149 src/window.cr:1151
+#: src/window.cr:1155 src/window.cr:1157
 msgid "Rollback failed."
 msgstr "Pemulihan gagal."
 
-#: src/window.cr:1161
+#: src/window.cr:1167
 msgid "Deleted backup %{bak}."
 msgstr "Cadangan %{bak} dihapus."
 
-#: src/window.cr:1163 src/window.cr:1165
+#: src/window.cr:1169 src/window.cr:1171
 msgid "Could not delete backup."
 msgstr "Tidak dapat menghapus cadangan."
 
-#: src/window.cr:1173
+#: src/window.cr:1179
 msgid "No backups older than 7 days found."
 msgstr "Tidak ditemukan cadangan yang berusia lebih dari 7 hari."
 
-#: src/window.cr:1180
+#: src/window.cr:1186
 msgid "Removed %{count} expired backup(s)."
 msgstr "%{count} cadangan kedaluwarsa dihapus."
 
-#: src/window.cr:1182 src/window.cr:1184
+#: src/window.cr:1188 src/window.cr:1190
 msgid "Cleanup failed."
 msgstr "Pembersihan gagal."
 
-#: src/window.cr:1190
+#: src/window.cr:1196
 msgid "Uninstall %{name}?"
 msgstr "Copot pemasangan %{name}?"
 
-#: src/window.cr:1191
+#: src/window.cr:1197
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -557,141 +557,149 @@ msgstr ""
 "Tindakan ini akan menghapus %{path}, semua cadangan terkait, peluncur "
 "desktop, dan tautan simbolis yang dikelola."
 
-#: src/window.cr:1194
+#: src/window.cr:1200
 msgid "Uninstall"
 msgstr "Copot Pemasangan"
 
-#: src/window.cr:1205
+#: src/window.cr:1211
 msgid "Uninstalled %{name}."
 msgstr "Pemasangan %{name} dicopot."
 
-#: src/window.cr:1207 src/window.cr:1209
+#: src/window.cr:1213 src/window.cr:1215
 msgid "Uninstall failed."
 msgstr "Pencopotan pemasangan gagal."
 
-#: src/window.cr:1217
+#: src/window.cr:1223
 msgid "Remove %{name} from List?"
 msgstr "Hapus %{name} dari Daftar?"
 
-#: src/window.cr:1218
+#: src/window.cr:1224
 msgid ""
-"This removes %{name} from Archive Installer and cleans up any managed "
-"launcher and symlinks. Files inside %{path} will not be deleted."
-msgstr "Tindakan ini menghapus %{name} dari Archive Installer dan membersihkan peluncur serta tautan simbolis terkelola. Berkas di dalam %{path} tidak akan dihapus."
+"This removes %{name} from Archive Installer only. Program files in %{path}, "
+"desktop launchers, and CLI symlinks will not be deleted."
+msgstr "Ini hanya menghapus %{name} dari Archive Installer. Berkas program di %{path}, peluncur desktop, dan tautan simbolis CLI tidak akan dihapus."
 
-#: src/window.cr:1221
+#: src/window.cr:1227
 msgid "Remove"
 msgstr "Hapus"
 
-#: src/window.cr:1232
+#: src/window.cr:1237
 msgid "Removed %{name} from Installed Programs."
 msgstr "%{name} dihapus dari Program Terpasang."
 
-#: src/window.cr:1234 src/window.cr:1236
+#: src/window.cr:1239
 msgid "Could not remove program."
 msgstr "Tidak dapat menghapus program."
 
-#: src/window.cr:1248
+#: src/window.cr:1251
 msgid "Add Existing Program"
 msgstr "Tambah Program yang Ada"
 
-#: src/window.cr:1262
+#: src/window.cr:1265
 msgid "Browse Folder…"
 msgstr "Jelajahi Folder…"
 
-#: src/window.cr:1284
+#: src/window.cr:1287
 msgid "Found in %{root}"
 msgstr "Ditemukan di %{root}"
 
-#: src/window.cr:1285
+#: src/window.cr:1288
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
-msgstr "Pilih program yang sudah terpasang untuk ditambahkan ke Archive Installer, menautkan berkas eksekusi, atau membuat peluncur desktop."
+msgstr ""
+"Pilih program yang sudah terpasang untuk ditambahkan ke Archive Installer, "
+"menautkan berkas eksekusi, atau membuat peluncur desktop."
 
-#: src/window.cr:1289
+#: src/window.cr:1292
 msgid "No unmanaged folders found in %{root}"
 msgstr "Tidak ada folder tak terkelola yang ditemukan di %{root}"
 
-#: src/window.cr:1290
+#: src/window.cr:1293
 msgid "Use Browse Folder to add a program from another directory."
 msgstr "Gunakan Jelajahi Folder untuk menambahkan program dari direktori lain."
 
-#: src/window.cr:1305
+#: src/window.cr:1308
 msgid "%{count} executable(s)"
 msgstr "%{count} berkas eksekusi"
 
-#: src/window.cr:1308
+#: src/window.cr:1311
 msgid "Launcher found"
 msgstr "Peluncur ditemukan"
 
-#: src/window.cr:1320
+#: src/window.cr:1332
 msgid "Add"
 msgstr "Tambah"
 
-#: src/window.cr:1334
+#: src/window.cr:1346
 msgid "Other Location"
 msgstr "Lokasi Lain"
 
-#: src/window.cr:1338
+#: src/window.cr:1350
 msgid "Choose Another Folder…"
 msgstr "Pilih Folder Lain…"
 
-#: src/window.cr:1339
+#: src/window.cr:1351
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
-msgstr "Pilih direktori program yang sudah ada untuk dilacak, menautkan biner CLI, atau membuat peluncur desktop."
+msgstr ""
+"Pilih direktori program yang sudah ada untuk dilacak, menautkan biner CLI, "
+"atau membuat peluncur desktop."
 
-#: src/window.cr:1356
+#: src/window.cr:1368
 msgid "Choose Installed Program Folder"
 msgstr "Pilih Folder Program Terpasang"
 
-#: src/window.cr:1378
+#: src/window.cr:1390
 msgid "Added %{name} to Installed Programs."
 msgstr "%{name} ditambahkan ke Program Terpasang."
 
-#: src/window.cr:1381 src/window.cr:1383
+#: src/window.cr:1393 src/window.cr:1395
 msgid "Could not add folder."
 msgstr "Tidak dapat menambahkan folder."
 
-#: src/window.cr:1388
+#: src/window.cr:1400
 msgid "Choose Archive to Install"
 msgstr "Pilih Arsip untuk Dipasang"
 
-#: src/window.cr:1390
+#: src/window.cr:1402
 msgid "Tar archives"
 msgstr "Arsip tar"
 
-#: src/window.cr:1418
+#: src/window.cr:1430
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr "Pasang, perbarui, dan kelola arsip tar Linux secara rapi di /opt."
 
-#: src/window.cr:1441
+#: src/window.cr:1453
 msgid "Backup: %{name}"
 msgstr "Cadangan: %{name}"
 
-#: src/window.cr:1454
+#: src/window.cr:1466
 msgid "Added Existing"
 msgstr "Program Ada Ditambahkan"
 
-#: src/window.cr:1458
+#: src/window.cr:1470
+msgid "Removed from List"
+msgstr "Dihapus dari daftar"
+
+#: src/window.cr:1471
 msgid "Backup Deleted"
 msgstr "Cadangan Dihapus"
 
-#: src/window.cr:1459
+#: src/window.cr:1472
 msgid "Expired Backups Cleaned"
 msgstr "Cadangan Kedaluwarsa Dibersihkan"
 
-#: src/window.cr:1460
+#: src/window.cr:1473
 msgid "Launcher Updated"
 msgstr "Peluncur Diperbarui"
 
-#: src/window.cr:1461
+#: src/window.cr:1474
 msgid "Symlinks Updated"
 msgstr "Tautan Simbolis Diperbarui"
 
-#: src/window.cr:1519
+#: src/window.cr:1542
 msgid "Could not open folder %{path}."
 msgstr "Tidak dapat membuka folder %{path}."
 
@@ -903,3 +911,18 @@ msgstr "Pendidikan"
 #: src/post_install_dialog.cr:726
 msgid "Science"
 msgstr "Sains"
+
+#~ msgid ""
+#~ "Remove from Archive Installer and clean up managed launcher and symlinks "
+#~ "without deleting %{path}."
+#~ msgstr ""
+#~ "Hapus dari Archive Installer dan bersihkan peluncur serta tautan simbolis "
+#~ "terkelola tanpa menghapus %{path}."
+
+#~ msgid ""
+#~ "This removes %{name} from Archive Installer and cleans up any managed "
+#~ "launcher and symlinks. Files inside %{path} will not be deleted."
+#~ msgstr ""
+#~ "Tindakan ini menghapus %{name} dari Archive Installer dan membersihkan "
+#~ "peluncur serta tautan simbolis terkelola. Berkas di dalam %{path} tidak "
+#~ "akan dihapus."

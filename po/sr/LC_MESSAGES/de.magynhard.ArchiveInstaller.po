@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
-"POT-Creation-Date: 2026-11-28 22:52+0100\n"
+"POT-Creation-Date: 2026-11-29 10:46+0100\n"
 "PO-Revision-Date: 2026-11-27 16:47+0100\n"
 "Last-Translator: Archive Installer Translators\n"
 "Language-Team: Serbian\n"
@@ -47,8 +47,8 @@ msgstr "Затвори"
 msgid "Install"
 msgstr "Инсталирај"
 
-#: src/window.cr:243 src/window.cr:743 src/window.cr:851 src/window.cr:1060
-#: src/window.cr:1453
+#: src/window.cr:243 src/window.cr:743 src/window.cr:851 src/window.cr:1065
+#: src/window.cr:1465
 msgid "Installed"
 msgstr "Инсталирано"
 
@@ -383,41 +383,41 @@ msgstr ""
 "Уредите пречицу за радну површину или укључите/искључите симболичке везе за "
 "командну линију."
 
+#: src/window.cr:956
+msgid "Remove %{name} from List"
+msgstr "Уклони %{name} са списка"
+
 #: src/window.cr:957
+msgid ""
+"Stop tracking in Archive Installer without deleting program files, launcher, "
+"or symlinks."
+msgstr "Престани са праћењем у Archive Installer-у без брисања датотека програма, покретача или симболичких веза."
+
+#: src/window.cr:966
 msgid "Uninstall %{name}"
 msgstr "Деинсталирај %{name}"
 
-#: src/window.cr:958
+#: src/window.cr:967
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr ""
 "Уклоните инсталациону фасциклу, резервне копије, покретач апликације и "
 "симболичке везе."
 
-#: src/window.cr:961
-msgid "Remove %{name} from List"
-msgstr "Уклони %{name} са списка"
-
-#: src/window.cr:962
-msgid ""
-"Remove from Archive Installer and clean up managed launcher and symlinks "
-"without deleting %{path}."
-msgstr "Уклони из Archive Installer и очисти управљани покретач и симболичке везе без брисања %{path}."
-
-#: src/window.cr:975 src/window.cr:1064
+#: src/window.cr:980 src/window.cr:1069
 msgid "Backups"
 msgstr "Резервне копије"
 
-#: src/window.cr:976
+#: src/window.cr:981
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr ""
 "Резервне копије старије од 7 дана аутоматски се бришу током инсталација."
 
-#: src/window.cr:980
+#: src/window.cr:985
 msgid "No backups stored"
 msgstr "Нема сачуваних резервних копија"
 
-#: src/window.cr:981
+#: src/window.cr:986
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -425,77 +425,77 @@ msgstr ""
 "Резервна копија са временском ознаком биће аутоматски направљена следећи пут "
 "када се овај програм препише."
 
-#: src/window.cr:987
+#: src/window.cr:992
 msgid "Older than 7 days"
 msgstr "Старије од 7 дана"
 
-#: src/window.cr:987
+#: src/window.cr:992
 msgid "Created %{date}"
 msgstr "Направљено %{date}"
 
-#: src/window.cr:992
+#: src/window.cr:997
 msgid "Restore this backup (Rollback)"
 msgstr "Врати ову резервну копију (повратак верзије)"
 
-#: src/window.cr:999
+#: src/window.cr:1004
 msgid "Delete backup"
 msgstr "Обриши резервну копију"
 
-#: src/window.cr:1013
+#: src/window.cr:1018
 msgid "Program History"
 msgstr "Историја програма"
 
-#: src/window.cr:1016
+#: src/window.cr:1021
 msgid "No history entries"
 msgstr "Нема уноса у историји"
 
-#: src/window.cr:1054
+#: src/window.cr:1059
 msgid "Filter log by program, archive, or path…"
 msgstr "Филтрирај дневник по програму, архиви или путањи…"
 
-#: src/window.cr:1059
+#: src/window.cr:1064
 msgid "All Events"
 msgstr "Сви догађаји"
 
-#: src/window.cr:1061 src/window.cr:1455
+#: src/window.cr:1066 src/window.cr:1467
 msgid "Overwritten"
 msgstr "Преписано"
 
-#: src/window.cr:1062 src/window.cr:1456
+#: src/window.cr:1067 src/window.cr:1468
 msgid "Rolled Back"
 msgstr "Враћено на претходну верзију"
 
-#: src/window.cr:1063 src/window.cr:1457
+#: src/window.cr:1068 src/window.cr:1469
 msgid "Uninstalled"
 msgstr "Деинсталирано"
 
-#: src/window.cr:1065
+#: src/window.cr:1070
 msgid "Integration"
 msgstr "Интеграција"
 
-#: src/window.cr:1116
+#: src/window.cr:1122
 msgid "No Log Entries"
 msgstr "Нема уноса у дневнику"
 
-#: src/window.cr:1117
+#: src/window.cr:1123
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "Све инсталације, ажурирања, повраци верзија и уклањања биће забележени овде."
 
-#: src/window.cr:1117
+#: src/window.cr:1123
 msgid "No log entries match your filter."
 msgstr "Ниједан унос у дневнику не одговара вашем филтеру."
 
-#: src/window.cr:1123
+#: src/window.cr:1129
 msgid "Activity Log"
 msgstr "Дневник активности"
 
-#: src/window.cr:1134
+#: src/window.cr:1140
 msgid "Restore Backup?"
 msgstr "Вратити резервну копију?"
 
-#: src/window.cr:1135
+#: src/window.cr:1141
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -503,52 +503,52 @@ msgstr ""
 "Вратити %{bak} у %{target}? Тренутна верзија биће сачувана као нова резервна "
 "копија."
 
-#: src/window.cr:1137 src/window.cr:1193 src/window.cr:1220 src/window.cr:1258
+#: src/window.cr:1143 src/window.cr:1199 src/window.cr:1226 src/window.cr:1261
 msgid "Cancel"
 msgstr "Откажи"
 
-#: src/window.cr:1138
+#: src/window.cr:1144
 msgid "Restore Backup"
 msgstr "Врати резервну копију"
 
-#: src/window.cr:1147
+#: src/window.cr:1153
 msgid "Restored backup %{bak} for %{name}."
 msgstr "Враћена је резервна копија %{bak} за %{name}."
 
-#: src/window.cr:1149 src/window.cr:1163 src/window.cr:1182 src/window.cr:1207
-#: src/window.cr:1234 src/post_install_dialog.cr:689
+#: src/window.cr:1155 src/window.cr:1169 src/window.cr:1188 src/window.cr:1213
+#: src/post_install_dialog.cr:689
 msgid "Authorization was cancelled."
 msgstr "Ауторизација је отказана."
 
-#: src/window.cr:1149 src/window.cr:1151
+#: src/window.cr:1155 src/window.cr:1157
 msgid "Rollback failed."
 msgstr "Повратак на претходну верзију није успео."
 
-#: src/window.cr:1161
+#: src/window.cr:1167
 msgid "Deleted backup %{bak}."
 msgstr "Обрисана је резервна копија %{bak}."
 
-#: src/window.cr:1163 src/window.cr:1165
+#: src/window.cr:1169 src/window.cr:1171
 msgid "Could not delete backup."
 msgstr "Није могуће обрисати резервну копију."
 
-#: src/window.cr:1173
+#: src/window.cr:1179
 msgid "No backups older than 7 days found."
 msgstr "Нису пронађене резервне копије старије од 7 дана."
 
-#: src/window.cr:1180
+#: src/window.cr:1186
 msgid "Removed %{count} expired backup(s)."
 msgstr "Уклоњено је %{count} истеклих резервних копија."
 
-#: src/window.cr:1182 src/window.cr:1184
+#: src/window.cr:1188 src/window.cr:1190
 msgid "Cleanup failed."
 msgstr "Чишћење није успело."
 
-#: src/window.cr:1190
+#: src/window.cr:1196
 msgid "Uninstall %{name}?"
 msgstr "Деинсталирати %{name}?"
 
-#: src/window.cr:1191
+#: src/window.cr:1197
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -556,142 +556,151 @@ msgstr ""
 "Ово уклања %{path}, све повезане резервне копије, покретач апликације и "
 "управљане симболичке везе."
 
-#: src/window.cr:1194
+#: src/window.cr:1200
 msgid "Uninstall"
 msgstr "Деинсталирај"
 
-#: src/window.cr:1205
+#: src/window.cr:1211
 msgid "Uninstalled %{name}."
 msgstr "Програм %{name} је деинсталиран."
 
-#: src/window.cr:1207 src/window.cr:1209
+#: src/window.cr:1213 src/window.cr:1215
 msgid "Uninstall failed."
 msgstr "Деинсталација није успела."
 
-#: src/window.cr:1217
+#: src/window.cr:1223
 msgid "Remove %{name} from List?"
 msgstr "Уклонити %{name} са списка?"
 
-#: src/window.cr:1218
+#: src/window.cr:1224
 msgid ""
-"This removes %{name} from Archive Installer and cleans up any managed "
-"launcher and symlinks. Files inside %{path} will not be deleted."
-msgstr "Ово уклања %{name} из Archive Installer и чисти управљани покретач и симболичке везе. Датотеке унутар %{path} неће бити обрисане."
+"This removes %{name} from Archive Installer only. Program files in %{path}, "
+"desktop launchers, and CLI symlinks will not be deleted."
+msgstr "Ово уклања %{name} само из Archive Installer-а. Датотеке програма у %{path}, покретачи радне површине и CLI симболичке везе неће бити обрисани."
 
-#: src/window.cr:1221
+#: src/window.cr:1227
 msgid "Remove"
 msgstr "Уклони"
 
-#: src/window.cr:1232
+#: src/window.cr:1237
 msgid "Removed %{name} from Installed Programs."
 msgstr "Програм %{name} је уклоњен из Инсталираних програма."
 
-#: src/window.cr:1234 src/window.cr:1236
+#: src/window.cr:1239
 msgid "Could not remove program."
 msgstr "Није могуће уклонити програм."
 
-#: src/window.cr:1248
+#: src/window.cr:1251
 msgid "Add Existing Program"
 msgstr "Додај постојећи програм"
 
-#: src/window.cr:1262
+#: src/window.cr:1265
 msgid "Browse Folder…"
 msgstr "Прегледај фасциклу…"
 
-#: src/window.cr:1284
+#: src/window.cr:1287
 msgid "Found in %{root}"
 msgstr "Пронађено у %{root}"
 
-#: src/window.cr:1285
+#: src/window.cr:1288
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
-msgstr "Изаберите претходно инсталирани програм да бисте га додали у Archive Installer, повезали извршне датотеке или направили покретач радне површине."
+msgstr ""
+"Изаберите претходно инсталирани програм да бисте га додали у Archive "
+"Installer, повезали извршне датотеке или направили покретач радне површине."
 
-#: src/window.cr:1289
+#: src/window.cr:1292
 msgid "No unmanaged folders found in %{root}"
 msgstr "Нема неуправљаних фасцикли у %{root}"
 
-#: src/window.cr:1290
+#: src/window.cr:1293
 msgid "Use Browse Folder to add a program from another directory."
-msgstr "Користите Прегледај фасциклу да додате програм из другог директоријума."
+msgstr ""
+"Користите Прегледај фасциклу да додате програм из другог директоријума."
 
-#: src/window.cr:1305
+#: src/window.cr:1308
 msgid "%{count} executable(s)"
 msgstr "Извршних датотека: %{count}"
 
-#: src/window.cr:1308
+#: src/window.cr:1311
 msgid "Launcher found"
 msgstr "Покретач пронађен"
 
-#: src/window.cr:1320
+#: src/window.cr:1332
 msgid "Add"
 msgstr "Додај"
 
-#: src/window.cr:1334
+#: src/window.cr:1346
 msgid "Other Location"
 msgstr "Друга локација"
 
-#: src/window.cr:1338
+#: src/window.cr:1350
 msgid "Choose Another Folder…"
 msgstr "Изабери другу фасциклу…"
 
-#: src/window.cr:1339
+#: src/window.cr:1351
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
-msgstr "Изаберите било који постојећи директоријум програма за праћење, повезивање CLI бинарних датотека или прављење покретача."
+msgstr ""
+"Изаберите било који постојећи директоријум програма за праћење, повезивање "
+"CLI бинарних датотека или прављење покретача."
 
-#: src/window.cr:1356
+#: src/window.cr:1368
 msgid "Choose Installed Program Folder"
 msgstr "Изабери фасциклу инсталираног програма"
 
-#: src/window.cr:1378
+#: src/window.cr:1390
 msgid "Added %{name} to Installed Programs."
 msgstr "Програм %{name} је додат у Инсталиране програме."
 
-#: src/window.cr:1381 src/window.cr:1383
+#: src/window.cr:1393 src/window.cr:1395
 msgid "Could not add folder."
 msgstr "Није могуће додати фасциклу."
 
-#: src/window.cr:1388
+#: src/window.cr:1400
 msgid "Choose Archive to Install"
 msgstr "Изаберите архиву за инсталацију"
 
-#: src/window.cr:1390
+#: src/window.cr:1402
 msgid "Tar archives"
 msgstr "Tar архиве"
 
-#: src/window.cr:1418
+#: src/window.cr:1430
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr ""
 "Инсталирајте, ажурирајте и уредно управљајте Linux tar архивама у /opt."
 
-#: src/window.cr:1441
+#: src/window.cr:1453
 msgid "Backup: %{name}"
 msgstr "Резервна копија: %{name}"
 
-#: src/window.cr:1454
+#: src/window.cr:1466
 msgid "Added Existing"
 msgstr "Додат постојећи"
 
-#: src/window.cr:1458
+#: src/window.cr:1470
+msgid "Removed from List"
+msgstr "Уклоњено са листе"
+
+#: src/window.cr:1471
 msgid "Backup Deleted"
 msgstr "Резервна копија обрисана"
 
-#: src/window.cr:1459
+#: src/window.cr:1472
 msgid "Expired Backups Cleaned"
 msgstr "Истекле резервне копије очишћене"
 
-#: src/window.cr:1460
+#: src/window.cr:1473
 msgid "Launcher Updated"
 msgstr "Покретач ажуриран"
 
-#: src/window.cr:1461
+#: src/window.cr:1474
 msgid "Symlinks Updated"
 msgstr "Симболичке везе ажуриране"
 
-#: src/window.cr:1519
+#: src/window.cr:1542
 msgid "Could not open folder %{path}."
 msgstr "Није могуће отворити фасциклу %{path}."
 
@@ -904,3 +913,17 @@ msgstr "Образовање"
 #: src/post_install_dialog.cr:726
 msgid "Science"
 msgstr "Наука"
+
+#~ msgid ""
+#~ "Remove from Archive Installer and clean up managed launcher and symlinks "
+#~ "without deleting %{path}."
+#~ msgstr ""
+#~ "Уклони из Archive Installer и очисти управљани покретач и симболичке везе "
+#~ "без брисања %{path}."
+
+#~ msgid ""
+#~ "This removes %{name} from Archive Installer and cleans up any managed "
+#~ "launcher and symlinks. Files inside %{path} will not be deleted."
+#~ msgstr ""
+#~ "Ово уклања %{name} из Archive Installer и чисти управљани покретач и "
+#~ "симболичке везе. Датотеке унутар %{path} неће бити обрисане."

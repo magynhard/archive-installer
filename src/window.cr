@@ -933,11 +933,13 @@ module ArchiveInstaller
 
       body.append(summary_group)
 
-      # Actions group
-      actions_group = Adw::PreferencesGroup.new
-      actions_group.title = translate("Actions")
+      in_opt = installer.managed_in_opt_root?(rec.target_path)
 
+      # Actions group
       if exists
+        actions_group = Adw::PreferencesGroup.new
+        actions_group.title = translate("Actions")
+
         config_row = Adw::ActionRow.new(use_markup: false)
         config_row.name = "detail-configure-integration"
         config_row.title = translate("Configure Launcher & Symlinks")
@@ -947,27 +949,9 @@ module ArchiveInstaller
         config_row.add_suffix(Gtk::Image.new_from_icon_name("go-next-symbolic"))
         config_row.activated_signal.connect { open_post_install_dialog(rec, is_update: true) }
         actions_group.add(config_row)
+
+        body.append(actions_group)
       end
-
-      in_opt = installer.managed_in_opt_root?(rec.target_path)
-
-      uninstall_row = Adw::ActionRow.new(use_markup: false)
-      uninstall_row.name = "detail-uninstall-row"
-      if in_opt
-        uninstall_row.title = translate("Uninstall %{name}", name: rec.display_name)
-        uninstall_row.subtitle = translate("Remove installation folder, backups, desktop launcher, and symlinks.")
-        uninstall_row.activated_signal.connect { confirm_uninstall(rec) }
-      else
-        uninstall_row.title = translate("Remove %{name} from List", name: rec.display_name)
-        uninstall_row.subtitle = translate("Remove from Archive Installer and clean up managed launcher and symlinks without deleting %{path}.", path: rec.target_path)
-        uninstall_row.activated_signal.connect { confirm_remove_from_list(rec) }
-      end
-      uninstall_row.activatable = true
-      uninstall_row.add_css_class("error")
-      uninstall_row.add_prefix(Gtk::Image.new_from_icon_name("archive-installer-delete-symbolic"))
-      actions_group.add(uninstall_row)
-
-      body.append(actions_group)
 
       # Backups group
       if in_opt || !backups.empty?
@@ -1029,11 +1013,40 @@ module ArchiveInstaller
       page_header = Adw::HeaderBar.new
       page_header.show_end_title_buttons = false
       page_header.show_start_title_buttons = false
+
+      header_actions = Gtk::Box.new(:horizontal, 8)
+      header_actions.valign = :center
+
+      remove_btn = Gtk::Button.new
+      remove_btn.name = "detail-remove-from-list-button"
+      remove_btn.child = Adw::ButtonContent.new(
+        icon_name: "archive-installer-unlink-symbolic",
+        label: translate("Remove")
+      )
+      remove_btn.tooltip_text = translate("Stop tracking in Archive Installer without deleting program files, launcher, or symlinks.")
+      remove_btn.add_css_class("raised")
+      remove_btn.clicked_signal.connect { confirm_remove_from_list(rec) }
+      header_actions.append(remove_btn)
+
+      if in_opt
+        uninstall_btn = Gtk::Button.new
+        uninstall_btn.name = "detail-uninstall-button"
+        uninstall_btn.child = Adw::ButtonContent.new(
+          icon_name: "archive-installer-delete-symbolic",
+          label: translate("Uninstall")
+        )
+        uninstall_btn.tooltip_text = translate("Remove installation folder, backups, desktop launcher, and symlinks.")
+        uninstall_btn.add_css_class("destructive-action")
+        uninstall_btn.clicked_signal.connect { confirm_uninstall(rec) }
+        header_actions.append(uninstall_btn)
+      end
+
+      page_header.pack_end(header_actions)
       page_toolbar.add_top_bar(page_header)
       page_toolbar.content = scroll
 
-      page = Adw::NavigationPage.new(child: page_toolbar, title: rec.display_name, tag: "installed-detail")
-      if replace && @installed_nav.visible_page.try(&.tag) == "installed-detail"
+      page = Adw::NavigationPage.new(child: page_toolbar, title: rec.display_name)
+      if @installed_nav.visible_page.try(&.tag) != "installed-list"
         @installed_nav.pop_to_tag("installed-list")
       end
       @installed_nav.push(page)
@@ -1100,6 +1113,7 @@ module ArchiveInstaller
         matches_filter = case selected_key
                          when "all"         then true
                          when "installed"   then ev.action == "installed" || ev.action == "added"
+                         when "uninstalled" then ev.action == "uninstalled" || ev.action == "removed"
                          when "backups"     then ev.action == "backup_deleted" || ev.action == "backups_cleaned"
                          when "integration" then ev.action == "desktop_updated" || ev.action == "symlinks_updated"
                          else                    ev.action == selected_key
@@ -1215,23 +1229,20 @@ module ArchiveInstaller
     private def confirm_remove_from_list(rec : InstalledAppRecord) : Nil
       dialog = Adw::AlertDialog.new(
         heading: translate("Remove %{name} from List?", name: rec.display_name),
-        body: translate("This removes %{name} from Archive Installer and cleans up any managed launcher and symlinks. Files inside %{path} will not be deleted.", name: rec.display_name, path: rec.target_path)
+        body: translate("This removes %{name} from Archive Installer only. Program files in %{path}, desktop launchers, and CLI symlinks will not be deleted.", name: rec.display_name, path: rec.target_path)
       )
       dialog.add_response("cancel", translate("Cancel"))
       dialog.add_response("remove", translate("Remove"))
-      dialog.set_response_appearance("remove", :destructive)
       dialog.default_response = "cancel"
       dialog.close_response = "cancel"
       dialog.response_signal.connect do |response|
         next unless response == "remove"
         begin
-          @installer.not_nil!.uninstall(rec.folder_name, remove_backups: false, remove_files: false)
+          @installer.not_nil!.remove_from_list(rec.folder_name)
           @selected_detail_folder = nil
           @installed_nav.pop_to_tag("installed-list")
           refresh_all
           show_toast(translate("Removed %{name} from Installed Programs.", name: rec.display_name))
-        rescue ex : PrivilegedError
-          show_toast(ex.cancelled? ? translate("Authorization was cancelled.") : (ex.message || translate("Could not remove program.")))
         rescue ex
           show_toast(ex.message || translate("Could not remove program."))
         end
@@ -1450,7 +1461,7 @@ module ArchiveInstaller
         parts << translate("Backup: %{name}", name: File.basename(bak))
       end
       if det = ev.details
-        parts << det unless det.empty?
+        parts << det unless det.empty? || det == ev.target_path
       end
       row.subtitle = parts.join(" · ")
       row.add_prefix(Gtk::Image.new_from_icon_name(icon_for_action(ev.action)))
@@ -1464,6 +1475,7 @@ module ArchiveInstaller
       when "overwritten"      then translate("Overwritten")
       when "rolled_back"      then translate("Rolled Back")
       when "uninstalled"      then translate("Uninstalled")
+      when "removed"          then translate("Removed from List")
       when "backup_deleted"   then translate("Backup Deleted")
       when "backups_cleaned"  then translate("Expired Backups Cleaned")
       when "desktop_updated"  then translate("Launcher Updated")
@@ -1479,6 +1491,7 @@ module ArchiveInstaller
       when "rolled_back"              then "archive-installer-rollback-symbolic"
       when "uninstalled", "backup_deleted", "backups_cleaned"
         "archive-installer-delete-symbolic"
+      when "removed"          then "archive-installer-unlink-symbolic"
       when "desktop_updated"  then "archive-installer-launcher-symbolic"
       when "symlinks_updated" then "archive-installer-symlink-symbolic"
       else                         "archive-installer-log-symbolic"
@@ -1486,7 +1499,16 @@ module ArchiveInstaller
     end
 
     private def build_app_icon_widget(rec : InstalledAppRecord, size : Int32) : Gtk::Image
-      img = if (icon_path = rec.icon_path) && File.file?(icon_path)
+      readable_icon = if icon_path = rec.icon_path
+                        begin
+                          File.file?(icon_path) && File::Info.readable?(icon_path)
+                        rescue File::Error
+                          false
+                        end
+                      else
+                        false
+                      end
+      img = if readable_icon && (icon_path = rec.icon_path)
               Gtk::Image.new_from_file(icon_path)
             else
               Gtk::Image.new_from_icon_name("archive-installer-archive-symbolic")

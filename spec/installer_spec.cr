@@ -156,6 +156,17 @@ describe ArchiveInstaller::Installer do
       Dir.exists?(external_app).should be_true
       File.file?(ext_exe).should be_true
       store.app(ext_rec.folder_name).should be_nil
+
+      # Removing an /opt app from list only untracks it without deleting files, backups, launcher, or symlinks
+      installer.remove_from_list("manual-editor")
+      store.app("manual-editor").should be_nil
+      Dir.exists?(manual_opt).should be_true
+      File.file?(manual_exe).should be_true
+      Dir.exists?(File.join(opt_root, "manual-editor.bak.2026-11-20")).should be_true
+      File.file?(existing_desktop).should be_true
+      File.symlink?(File.join(bin_dir, "manual-editor")).should be_true
+      store.all_events.first.action.should eq("removed")
+      installer.discover_unmanaged_folders.map(&.folder_name).should eq(["manual-editor"])
     end
   end
 end

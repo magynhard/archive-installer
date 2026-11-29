@@ -330,6 +330,22 @@ module ArchiveInstaller
       save!
     end
 
+    def record_removed_from_list(folder_name : String, details : String? = nil, now : Time = Time.utc) : Nil
+      record = @state.apps.delete(folder_name)
+      display = record ? record.display_name : folder_name
+      target = record ? record.target_path : File.join("/opt", folder_name)
+
+      @state.events << HistoryEvent.new(
+        action: "removed",
+        folder_name: folder_name,
+        display_name: display,
+        target_path: target,
+        details: details || target,
+        timestamp: now.to_rfc3339
+      )
+      save!
+    end
+
     def record_backup_cleanup(removed_backups : Array(String), folder_name : String = "*", now : Time = Time.utc) : Nil
       return if removed_backups.empty?
       record = @state.apps[folder_name]?

@@ -123,7 +123,7 @@ app.window_factory = -> do
       when 0
         # Verify icons load from GResource
         icon_theme = Gtk::IconTheme.for_display(Gdk::Display.default.not_nil!)
-        %w(install installed log archive drop folder menu warning rollback delete launcher symlink refresh).each do |name|
+        %w(install installed log archive drop folder menu warning rollback delete launcher symlink unlink refresh).each do |name|
           icon = icon_theme.lookup_icon("archive-installer-#{name}-symbolic", nil, 16, 1, Gtk::TextDirection::None, Gtk::IconLookupFlags::None)
           check(icon.file.try(&.uri).try(&.includes?("/icons/scalable/actions/archive-installer-#{name}-symbolic.svg")) == true,
             "#{name} symbolic icon loaded from GResource")
@@ -230,13 +230,44 @@ app.window_factory = -> do
         descendants(window).select(Adw::ActionRow).find { |r| r.name == "installed-app-sample-custom" }.not_nil!.activate
         phase = 11
       when 11
+        check(descendants(window).select(Gtk::Button).any? { |b| b.name == "detail-remove-from-list-button" }, "detail header offers Remove button")
+        check(descendants(window).select(Gtk::Button).any? { |b| b.name == "detail-uninstall-button" }, "detail header offers Uninstall button for /opt app")
         screenshot(window, "archive-installer-detail")
-        window.switch_to_tab("log")
+        # Return to list, open manual-tool detail, and remove it from list without deleting files
+        descendants(window).select(Adw::NavigationView).find { |nv| !nv.find_page("installed-list").nil? }.not_nil!.pop_to_tag("installed-list")
         phase = 12
       when 12
+        manual_row = descendants(window).select(Adw::ActionRow).find { |r| r.name == "installed-app-manual-tool" }
+        if manual_row
+          manual_row.activate
+          phase = 13
+        end
+      when 13
+        remove_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "detail-remove-from-list-button" }
+        if remove_btn
+          remove_btn.clicked_signal.emit
+          phase = 14
+        end
+      when 14
+        confirm_btn = descendants(window).select(Gtk::Button).find { |b| b.label == "Remove" }
+        if confirm_btn
+          confirm_btn.clicked_signal.emit
+          phase = 15
+        end
+      when 15
+        manual_desktop = File.join(apps_dir, "archive-installer-manual-tool.desktop")
+        check(store.app("manual-tool").nil?, "removed program untracked from state store")
+        check(descendants(window).select(Adw::ActionRow).none? { |r| r.name == "installed-app-manual-tool" }, "removed program no longer appears in Installed list")
+        check(Dir.exists?(manual_dir), "removed program files kept on disk")
+        check(File.file?(manual_desktop), "removed program .desktop launcher kept intact")
+        check(File.symlink?(File.join(bin_dir, "manual-tool")), "removed program CLI symlink kept intact")
+        window.switch_to_tab("log")
+        phase = 16
+      when 16
         screenshot(window, "archive-installer-log")
         check(store.all_events.any? { |e| e.action == "added" }, "chronological log captured added existing program")
-        check(store.all_events.size >= 5, "chronological log captured all actions")
+        check(store.all_events.any? { |e| e.action == "removed" }, "chronological log captured removed-from-list event")
+        check(store.all_events.size >= 6, "chronological log captured all actions")
         window.close
         next false
       end

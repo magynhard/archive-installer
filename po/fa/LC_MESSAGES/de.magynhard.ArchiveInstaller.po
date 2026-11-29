@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
-"POT-Creation-Date: 2026-11-28 22:52+0100\n"
+"POT-Creation-Date: 2026-11-29 10:46+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Localization Team\n"
 "Language-Team: Persian\n"
@@ -50,8 +50,8 @@ msgstr "بستن"
 msgid "Install"
 msgstr "نصب"
 
-#: src/window.cr:243 src/window.cr:743 src/window.cr:851 src/window.cr:1060
-#: src/window.cr:1453
+#: src/window.cr:243 src/window.cr:743 src/window.cr:851 src/window.cr:1065
+#: src/window.cr:1465
 msgid "Installed"
 msgstr "نصب‌شده"
 
@@ -381,38 +381,38 @@ msgstr "پیکربندی راه‌انداز و پیوندهای نمادین"
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr "ویرایش میان‌بر میزکار یا تغییر وضعیت پیوندهای نمادین خط فرمان."
 
-#: src/window.cr:957
-msgid "Uninstall %{name}"
-msgstr "حذف نصب %{name}"
-
-#: src/window.cr:958
-msgid "Remove installation folder, backups, desktop launcher, and symlinks."
-msgstr "حذف پوشه نصب، پشتیبان‌ها، راه‌انداز میزکار و پیوندهای نمادین."
-
-#: src/window.cr:961
+#: src/window.cr:956
 msgid "Remove %{name} from List"
 msgstr "حذف %{name} از فهرست"
 
-#: src/window.cr:962
+#: src/window.cr:957
 msgid ""
-"Remove from Archive Installer and clean up managed launcher and symlinks "
-"without deleting %{path}."
-msgstr "حذف از Archive Installer و پاک‌سازی راه‌انداز و پیوندهای نمادین مدیریت‌شده بدون حذف %{path}."
+"Stop tracking in Archive Installer without deleting program files, launcher, "
+"or symlinks."
+msgstr "توقف پیگیری در Archive Installer بدون حذف فایل‌های برنامه، اجراکننده یا پیوندهای نمادین."
 
-#: src/window.cr:975 src/window.cr:1064
+#: src/window.cr:966
+msgid "Uninstall %{name}"
+msgstr "حذف نصب %{name}"
+
+#: src/window.cr:967
+msgid "Remove installation folder, backups, desktop launcher, and symlinks."
+msgstr "حذف پوشه نصب، پشتیبان‌ها، راه‌انداز میزکار و پیوندهای نمادین."
+
+#: src/window.cr:980 src/window.cr:1069
 msgid "Backups"
 msgstr "پشتیبان‌ها"
 
-#: src/window.cr:976
+#: src/window.cr:981
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr "پشتیبان‌های قدیمی‌تر از ۷ روز هنگام نصب به‌طور خودکار پاک‌سازی می‌شوند."
 
-#: src/window.cr:980
+#: src/window.cr:985
 msgid "No backups stored"
 msgstr "پشتیبانی ذخیره نشده است"
 
-#: src/window.cr:981
+#: src/window.cr:986
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -420,76 +420,76 @@ msgstr ""
 "دفعه بعدی که این برنامه بازنویسی شود، به‌طور خودکار یک پشتیبان تاریخ‌دار ایجاد "
 "خواهد شد."
 
-#: src/window.cr:987
+#: src/window.cr:992
 msgid "Older than 7 days"
 msgstr "قدیمی‌تر از ۷ روز"
 
-#: src/window.cr:987
+#: src/window.cr:992
 msgid "Created %{date}"
 msgstr "ایجاد شده در %{date}"
 
-#: src/window.cr:992
+#: src/window.cr:997
 msgid "Restore this backup (Rollback)"
 msgstr "بازیابی این پشتیبان (بازگشت به نسخه قبلی)"
 
-#: src/window.cr:999
+#: src/window.cr:1004
 msgid "Delete backup"
 msgstr "حذف پشتیبان"
 
-#: src/window.cr:1013
+#: src/window.cr:1018
 msgid "Program History"
 msgstr "تاریخچه برنامه"
 
-#: src/window.cr:1016
+#: src/window.cr:1021
 msgid "No history entries"
 msgstr "موردی در تاریخچه وجود ندارد"
 
-#: src/window.cr:1054
+#: src/window.cr:1059
 msgid "Filter log by program, archive, or path…"
 msgstr "فیلتر گزارش بر اساس برنامه، بایگانی یا مسیر…"
 
-#: src/window.cr:1059
+#: src/window.cr:1064
 msgid "All Events"
 msgstr "همه رویدادها"
 
-#: src/window.cr:1061 src/window.cr:1455
+#: src/window.cr:1066 src/window.cr:1467
 msgid "Overwritten"
 msgstr "بازنویسی‌شده"
 
-#: src/window.cr:1062 src/window.cr:1456
+#: src/window.cr:1067 src/window.cr:1468
 msgid "Rolled Back"
 msgstr "بازگردانده‌شده"
 
-#: src/window.cr:1063 src/window.cr:1457
+#: src/window.cr:1068 src/window.cr:1469
 msgid "Uninstalled"
 msgstr "حذف‌شده"
 
-#: src/window.cr:1065
+#: src/window.cr:1070
 msgid "Integration"
 msgstr "یکپارچه‌سازی"
 
-#: src/window.cr:1116
+#: src/window.cr:1122
 msgid "No Log Entries"
 msgstr "موردی در گزارش وجود ندارد"
 
-#: src/window.cr:1117
+#: src/window.cr:1123
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr "تمام نصب‌ها، به‌روزرسانی‌ها، بازگردانی‌ها و حذف‌ها در اینجا ثبت می‌شوند."
 
-#: src/window.cr:1117
+#: src/window.cr:1123
 msgid "No log entries match your filter."
 msgstr "هیچ موردی در گزارش با فیلتر شما مطابقت ندارد."
 
-#: src/window.cr:1123
+#: src/window.cr:1129
 msgid "Activity Log"
 msgstr "گزارش فعالیت"
 
-#: src/window.cr:1134
+#: src/window.cr:1140
 msgid "Restore Backup?"
 msgstr "پشتیبان بازیابی شود؟"
 
-#: src/window.cr:1135
+#: src/window.cr:1141
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -497,52 +497,52 @@ msgstr ""
 "آیا %{bak} در %{target} بازیابی شود؟ نسخه فعلی به‌عنوان یک پشتیبان جدید "
 "نگهداری خواهد شد."
 
-#: src/window.cr:1137 src/window.cr:1193 src/window.cr:1220 src/window.cr:1258
+#: src/window.cr:1143 src/window.cr:1199 src/window.cr:1226 src/window.cr:1261
 msgid "Cancel"
 msgstr "لغو"
 
-#: src/window.cr:1138
+#: src/window.cr:1144
 msgid "Restore Backup"
 msgstr "بازیابی پشتیبان"
 
-#: src/window.cr:1147
+#: src/window.cr:1153
 msgid "Restored backup %{bak} for %{name}."
 msgstr "پشتیبان %{bak} برای %{name} بازیابی شد."
 
-#: src/window.cr:1149 src/window.cr:1163 src/window.cr:1182 src/window.cr:1207
-#: src/window.cr:1234 src/post_install_dialog.cr:689
+#: src/window.cr:1155 src/window.cr:1169 src/window.cr:1188 src/window.cr:1213
+#: src/post_install_dialog.cr:689
 msgid "Authorization was cancelled."
 msgstr "احراز هویت لغو شد."
 
-#: src/window.cr:1149 src/window.cr:1151
+#: src/window.cr:1155 src/window.cr:1157
 msgid "Rollback failed."
 msgstr "بازگردانی ناموفق بود."
 
-#: src/window.cr:1161
+#: src/window.cr:1167
 msgid "Deleted backup %{bak}."
 msgstr "پشتیبان %{bak} حذف شد."
 
-#: src/window.cr:1163 src/window.cr:1165
+#: src/window.cr:1169 src/window.cr:1171
 msgid "Could not delete backup."
 msgstr "حذف پشتیبان ممکن نشد."
 
-#: src/window.cr:1173
+#: src/window.cr:1179
 msgid "No backups older than 7 days found."
 msgstr "هیچ پشتیبانی قدیمی‌تر از ۷ روز یافت نشد."
 
-#: src/window.cr:1180
+#: src/window.cr:1186
 msgid "Removed %{count} expired backup(s)."
 msgstr "%{count} پشتیبان منقضی‌شده حذف شد."
 
-#: src/window.cr:1182 src/window.cr:1184
+#: src/window.cr:1188 src/window.cr:1190
 msgid "Cleanup failed."
 msgstr "پاک‌سازی ناموفق بود."
 
-#: src/window.cr:1190
+#: src/window.cr:1196
 msgid "Uninstall %{name}?"
 msgstr "آیا %{name} حذف نصب شود؟"
 
-#: src/window.cr:1191
+#: src/window.cr:1197
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -550,142 +550,150 @@ msgstr ""
 "این کار %{path}، تمام پشتیبان‌های مرتبط، راه‌انداز میزکار و پیوندهای نمادین "
 "مدیریت‌شده را حذف می‌کند."
 
-#: src/window.cr:1194
+#: src/window.cr:1200
 msgid "Uninstall"
 msgstr "حذف نصب"
 
-#: src/window.cr:1205
+#: src/window.cr:1211
 msgid "Uninstalled %{name}."
 msgstr "%{name} حذف نصب شد."
 
-#: src/window.cr:1207 src/window.cr:1209
+#: src/window.cr:1213 src/window.cr:1215
 msgid "Uninstall failed."
 msgstr "حذف نصب ناموفق بود."
 
-#: src/window.cr:1217
+#: src/window.cr:1223
 msgid "Remove %{name} from List?"
 msgstr "%{name} از فهرست حذف شود؟"
 
-#: src/window.cr:1218
+#: src/window.cr:1224
 msgid ""
-"This removes %{name} from Archive Installer and cleans up any managed "
-"launcher and symlinks. Files inside %{path} will not be deleted."
-msgstr "این کار %{name} را از Archive Installer حذف کرده و راه‌انداز و پیوندهای نمادین مدیریت‌شده را پاک‌سازی می‌کند. پرونده‌های داخل %{path} حذف نخواهند شد."
+"This removes %{name} from Archive Installer only. Program files in %{path}, "
+"desktop launchers, and CLI symlinks will not be deleted."
+msgstr "این کار فقط %{name} را از Archive Installer حذف می‌کند. فایل‌های برنامه در %{path}، اجراکننده‌های دسکتاپ و پیوندهای نمادین CLI حذف نخواهند شد."
 
-#: src/window.cr:1221
+#: src/window.cr:1227
 msgid "Remove"
 msgstr "حذف"
 
-#: src/window.cr:1232
+#: src/window.cr:1237
 msgid "Removed %{name} from Installed Programs."
 msgstr "%{name} از برنامه‌های نصب‌شده حذف شد."
 
-#: src/window.cr:1234 src/window.cr:1236
+#: src/window.cr:1239
 msgid "Could not remove program."
 msgstr "حذف برنامه ممکن نشد."
 
-#: src/window.cr:1248
+#: src/window.cr:1251
 msgid "Add Existing Program"
 msgstr "افزودن برنامه موجود"
 
-#: src/window.cr:1262
+#: src/window.cr:1265
 msgid "Browse Folder…"
 msgstr "مرور پوشه…"
 
-#: src/window.cr:1284
+#: src/window.cr:1287
 msgid "Found in %{root}"
 msgstr "یافت‌شده در %{root}"
 
-#: src/window.cr:1285
+#: src/window.cr:1288
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
-msgstr "یک برنامه نصب‌شده قبلی را برای افزودن به Archive Installer، پیوند دادن پرونده‌های اجرایی یا ایجاد راه‌انداز میزکار انتخاب کنید."
+msgstr ""
+"یک برنامه نصب‌شده قبلی را برای افزودن به Archive Installer، پیوند دادن "
+"پرونده‌های اجرایی یا ایجاد راه‌انداز میزکار انتخاب کنید."
 
-#: src/window.cr:1289
+#: src/window.cr:1292
 msgid "No unmanaged folders found in %{root}"
 msgstr "هیچ پوشه مدیریت‌نشده‌ای در %{root} یافت نشد"
 
-#: src/window.cr:1290
+#: src/window.cr:1293
 msgid "Use Browse Folder to add a program from another directory."
 msgstr "برای افزودن برنامه از دایرکتوری دیگر از «مرور پوشه» استفاده کنید."
 
-#: src/window.cr:1305
+#: src/window.cr:1308
 msgid "%{count} executable(s)"
 msgstr "%{count} پرونده اجرایی"
 
-#: src/window.cr:1308
+#: src/window.cr:1311
 msgid "Launcher found"
 msgstr "راه‌انداز یافت شد"
 
-#: src/window.cr:1320
+#: src/window.cr:1332
 msgid "Add"
 msgstr "افزودن"
 
-#: src/window.cr:1334
+#: src/window.cr:1346
 msgid "Other Location"
 msgstr "مکان دیگر"
 
-#: src/window.cr:1338
+#: src/window.cr:1350
 msgid "Choose Another Folder…"
 msgstr "انتخاب پوشه دیگر…"
 
-#: src/window.cr:1339
+#: src/window.cr:1351
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
-msgstr "هر دایرکتوری برنامه موجودی را برای ردیابی، پیوند دادن باینری‌های CLI یا ایجاد راه‌انداز میزکار انتخاب کنید."
+msgstr ""
+"هر دایرکتوری برنامه موجودی را برای ردیابی، پیوند دادن باینری‌های CLI یا ایجاد "
+"راه‌انداز میزکار انتخاب کنید."
 
-#: src/window.cr:1356
+#: src/window.cr:1368
 msgid "Choose Installed Program Folder"
 msgstr "انتخاب پوشه برنامه نصب‌شده"
 
-#: src/window.cr:1378
+#: src/window.cr:1390
 msgid "Added %{name} to Installed Programs."
 msgstr "%{name} به برنامه‌های نصب‌شده افزوده شد."
 
-#: src/window.cr:1381 src/window.cr:1383
+#: src/window.cr:1393 src/window.cr:1395
 msgid "Could not add folder."
 msgstr "افزودن پوشه ممکن نشد."
 
-#: src/window.cr:1388
+#: src/window.cr:1400
 msgid "Choose Archive to Install"
 msgstr "انتخاب بایگانی برای نصب"
 
-#: src/window.cr:1390
+#: src/window.cr:1402
 msgid "Tar archives"
 msgstr "بایگانی‌های Tar"
 
-#: src/window.cr:1418
+#: src/window.cr:1430
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr ""
 "بایگانی‌های tar لینوکس را به‌صورت تمیز در /opt نصب، به‌روزرسانی و مدیریت کنید."
 
-#: src/window.cr:1441
+#: src/window.cr:1453
 msgid "Backup: %{name}"
 msgstr "پشتیبان: %{name}"
 
-#: src/window.cr:1454
+#: src/window.cr:1466
 msgid "Added Existing"
 msgstr "موجود افزوده شد"
 
-#: src/window.cr:1458
+#: src/window.cr:1470
+msgid "Removed from List"
+msgstr "از فهرست حذف شد"
+
+#: src/window.cr:1471
 msgid "Backup Deleted"
 msgstr "پشتیبان حذف شد"
 
-#: src/window.cr:1459
+#: src/window.cr:1472
 msgid "Expired Backups Cleaned"
 msgstr "پشتیبان‌های منقضی پاک‌سازی شدند"
 
-#: src/window.cr:1460
+#: src/window.cr:1473
 msgid "Launcher Updated"
 msgstr "راه‌انداز به‌روزرسانی شد"
 
-#: src/window.cr:1461
+#: src/window.cr:1474
 msgid "Symlinks Updated"
 msgstr "پیوندهای نمادین به‌روزرسانی شدند"
 
-#: src/window.cr:1519
+#: src/window.cr:1542
 msgid "Could not open folder %{path}."
 msgstr "باز کردن پوشه %{path} ممکن نشد."
 
@@ -894,3 +902,17 @@ msgstr "آموزش"
 #: src/post_install_dialog.cr:726
 msgid "Science"
 msgstr "علمی"
+
+#~ msgid ""
+#~ "Remove from Archive Installer and clean up managed launcher and symlinks "
+#~ "without deleting %{path}."
+#~ msgstr ""
+#~ "حذف از Archive Installer و پاک‌سازی راه‌انداز و پیوندهای نمادین مدیریت‌شده "
+#~ "بدون حذف %{path}."
+
+#~ msgid ""
+#~ "This removes %{name} from Archive Installer and cleans up any managed "
+#~ "launcher and symlinks. Files inside %{path} will not be deleted."
+#~ msgstr ""
+#~ "این کار %{name} را از Archive Installer حذف کرده و راه‌انداز و پیوندهای "
+#~ "نمادین مدیریت‌شده را پاک‌سازی می‌کند. پرونده‌های داخل %{path} حذف نخواهند شد."

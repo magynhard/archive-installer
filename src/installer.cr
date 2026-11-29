@@ -352,6 +352,17 @@ module ArchiveInstaller
       @store.record_uninstall(folder_name, details, now)
     end
 
+    # Stops tracking a program in Archive Installer without deleting its
+    # installation directory, backups, desktop launcher, or CLI symlinks.
+    def remove_from_list(folder_name : String, now : Time = Time.utc) : Nil
+      unless Normalizer.valid_folder_name?(folder_name)
+        raise ArchiveError.new("Invalid folder name: #{folder_name}")
+      end
+
+      record = @store.app(folder_name)
+      @store.record_removed_from_list(folder_name, record.try(&.target_path), now)
+    end
+
     def free_space_bytes : UInt64?
       check_path = Dir.exists?(@opt_root) ? @opt_root : "/"
       df = Process.find_executable("df") || "/usr/bin/df"

@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
-"POT-Creation-Date: 2026-11-28 22:52+0100\n"
+"POT-Creation-Date: 2026-11-29 10:46+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Localization Team\n"
 "Language-Team: Urdu\n"
@@ -50,8 +50,8 @@ msgstr "بند کریں"
 msgid "Install"
 msgstr "انسٹال کریں"
 
-#: src/window.cr:243 src/window.cr:743 src/window.cr:851 src/window.cr:1060
-#: src/window.cr:1453
+#: src/window.cr:243 src/window.cr:743 src/window.cr:851 src/window.cr:1065
+#: src/window.cr:1465
 msgid "Installed"
 msgstr "انسٹال شدہ"
 
@@ -384,38 +384,38 @@ msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr ""
 "ڈیسک ٹاپ شارٹ کٹ میں ترمیم کریں یا کمانڈ لائن سملنکس کو فعال/غیر فعال کریں۔"
 
-#: src/window.cr:957
-msgid "Uninstall %{name}"
-msgstr "%{name} ان انسٹال کریں"
-
-#: src/window.cr:958
-msgid "Remove installation folder, backups, desktop launcher, and symlinks."
-msgstr "انسٹالیشن فولڈر، بیک اپ، ڈیسک ٹاپ لانچر اور سملنکس ہٹائیں۔"
-
-#: src/window.cr:961
+#: src/window.cr:956
 msgid "Remove %{name} from List"
 msgstr "فہرست سے %{name} ہٹائیں"
 
-#: src/window.cr:962
+#: src/window.cr:957
 msgid ""
-"Remove from Archive Installer and clean up managed launcher and symlinks "
-"without deleting %{path}."
-msgstr "%{path} کو حذف کیے بغیر Archive Installer سے ہٹائیں اور زیرِ انتظام لانچر اور سملنکس صاف کریں۔"
+"Stop tracking in Archive Installer without deleting program files, launcher, "
+"or symlinks."
+msgstr "پروگرام فائلوں، لانچر یا سم لنکس کو حذف کیے بغیر Archive Installer میں ٹریکنگ بند کریں۔"
 
-#: src/window.cr:975 src/window.cr:1064
+#: src/window.cr:966
+msgid "Uninstall %{name}"
+msgstr "%{name} ان انسٹال کریں"
+
+#: src/window.cr:967
+msgid "Remove installation folder, backups, desktop launcher, and symlinks."
+msgstr "انسٹالیشن فولڈر، بیک اپ، ڈیسک ٹاپ لانچر اور سملنکس ہٹائیں۔"
+
+#: src/window.cr:980 src/window.cr:1069
 msgid "Backups"
 msgstr "بیک اپس"
 
-#: src/window.cr:976
+#: src/window.cr:981
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr "7 دن سے پرانے بیک اپ انسٹالیشن کے دوران خودکار طور پر صاف ہو جاتے ہیں۔"
 
-#: src/window.cr:980
+#: src/window.cr:985
 msgid "No backups stored"
 msgstr "کوئی بیک اپ محفوظ نہیں"
 
-#: src/window.cr:981
+#: src/window.cr:986
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -423,77 +423,77 @@ msgstr ""
 "اگلی بار جب یہ پروگرام اوور رائٹ ہو گا تو تاریخ کے ساتھ خودکار بیک اپ بنایا "
 "جائے گا۔"
 
-#: src/window.cr:987
+#: src/window.cr:992
 msgid "Older than 7 days"
 msgstr "7 دن سے پرانا"
 
-#: src/window.cr:987
+#: src/window.cr:992
 msgid "Created %{date}"
 msgstr "%{date} کو بنایا گیا"
 
-#: src/window.cr:992
+#: src/window.cr:997
 msgid "Restore this backup (Rollback)"
 msgstr "اس بیک اپ کو بحال کریں (رول بیک)"
 
-#: src/window.cr:999
+#: src/window.cr:1004
 msgid "Delete backup"
 msgstr "بیک اپ حذف کریں"
 
-#: src/window.cr:1013
+#: src/window.cr:1018
 msgid "Program History"
 msgstr "پروگرام کی تاریخ"
 
-#: src/window.cr:1016
+#: src/window.cr:1021
 msgid "No history entries"
 msgstr "تاریخ کا کوئی اندراج نہیں"
 
-#: src/window.cr:1054
+#: src/window.cr:1059
 msgid "Filter log by program, archive, or path…"
 msgstr "پروگرام، آرکائیو یا راستے کے لحاظ سے لاگ فلٹر کریں…"
 
-#: src/window.cr:1059
+#: src/window.cr:1064
 msgid "All Events"
 msgstr "تمام واقعات"
 
-#: src/window.cr:1061 src/window.cr:1455
+#: src/window.cr:1066 src/window.cr:1467
 msgid "Overwritten"
 msgstr "اوور رائٹ شدہ"
 
-#: src/window.cr:1062 src/window.cr:1456
+#: src/window.cr:1067 src/window.cr:1468
 msgid "Rolled Back"
 msgstr "رول بیک کیا گیا"
 
-#: src/window.cr:1063 src/window.cr:1457
+#: src/window.cr:1068 src/window.cr:1469
 msgid "Uninstalled"
 msgstr "ان انسٹال شدہ"
 
-#: src/window.cr:1065
+#: src/window.cr:1070
 msgid "Integration"
 msgstr "انضمام"
 
-#: src/window.cr:1116
+#: src/window.cr:1122
 msgid "No Log Entries"
 msgstr "کوئی لاگ اندراج نہیں"
 
-#: src/window.cr:1117
+#: src/window.cr:1123
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "تمام انسٹالیشنز، اپ ڈیٹس، رول بیکس اور حذف کرنے کے اعمال یہاں درج ہوں گے۔"
 
-#: src/window.cr:1117
+#: src/window.cr:1123
 msgid "No log entries match your filter."
 msgstr "آپ کے فلٹر سے کوئی لاگ اندراج میل نہیں کھاتا۔"
 
-#: src/window.cr:1123
+#: src/window.cr:1129
 msgid "Activity Log"
 msgstr "سرگرمی کا لاگ"
 
-#: src/window.cr:1134
+#: src/window.cr:1140
 msgid "Restore Backup?"
 msgstr "بیک اپ بحال کریں؟"
 
-#: src/window.cr:1135
+#: src/window.cr:1141
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -501,52 +501,52 @@ msgstr ""
 "کیا %{bak} کو %{target} میں بحال کیا جائے؟ موجودہ ورژن نئے بیک اپ کے طور پر "
 "محفوظ رکھا جائے گا۔"
 
-#: src/window.cr:1137 src/window.cr:1193 src/window.cr:1220 src/window.cr:1258
+#: src/window.cr:1143 src/window.cr:1199 src/window.cr:1226 src/window.cr:1261
 msgid "Cancel"
 msgstr "منسوخ کریں"
 
-#: src/window.cr:1138
+#: src/window.cr:1144
 msgid "Restore Backup"
 msgstr "بیک اپ بحال کریں"
 
-#: src/window.cr:1147
+#: src/window.cr:1153
 msgid "Restored backup %{bak} for %{name}."
 msgstr "%{name} کے لیے بیک اپ %{bak} بحال کر دیا گیا۔"
 
-#: src/window.cr:1149 src/window.cr:1163 src/window.cr:1182 src/window.cr:1207
-#: src/window.cr:1234 src/post_install_dialog.cr:689
+#: src/window.cr:1155 src/window.cr:1169 src/window.cr:1188 src/window.cr:1213
+#: src/post_install_dialog.cr:689
 msgid "Authorization was cancelled."
 msgstr "اجازت منسوخ کر دی گئی۔"
 
-#: src/window.cr:1149 src/window.cr:1151
+#: src/window.cr:1155 src/window.cr:1157
 msgid "Rollback failed."
 msgstr "رول بیک ناکام ہو گیا۔"
 
-#: src/window.cr:1161
+#: src/window.cr:1167
 msgid "Deleted backup %{bak}."
 msgstr "بیک اپ %{bak} حذف کر دیا گیا۔"
 
-#: src/window.cr:1163 src/window.cr:1165
+#: src/window.cr:1169 src/window.cr:1171
 msgid "Could not delete backup."
 msgstr "بیک اپ حذف نہیں کیا جا سکا۔"
 
-#: src/window.cr:1173
+#: src/window.cr:1179
 msgid "No backups older than 7 days found."
 msgstr "7 دن سے پرانا کوئی بیک اپ نہیں ملا۔"
 
-#: src/window.cr:1180
+#: src/window.cr:1186
 msgid "Removed %{count} expired backup(s)."
 msgstr "%{count} میعاد ختم شدہ بیک اپ ہٹا دیے گئے۔"
 
-#: src/window.cr:1182 src/window.cr:1184
+#: src/window.cr:1188 src/window.cr:1190
 msgid "Cleanup failed."
 msgstr "صفائی ناکام ہو گئی۔"
 
-#: src/window.cr:1190
+#: src/window.cr:1196
 msgid "Uninstall %{name}?"
 msgstr "کیا %{name} ان انسٹال کریں؟"
 
-#: src/window.cr:1191
+#: src/window.cr:1197
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -554,142 +554,152 @@ msgstr ""
 "اس سے %{path}، تمام متعلقہ بیک اپ، ڈیسک ٹاپ لانچر اور منظم سملنکس ہٹا دیے "
 "جائیں گے۔"
 
-#: src/window.cr:1194
+#: src/window.cr:1200
 msgid "Uninstall"
 msgstr "ان انسٹال کریں"
 
-#: src/window.cr:1205
+#: src/window.cr:1211
 msgid "Uninstalled %{name}."
 msgstr "%{name} ان انسٹال کر دیا گیا۔"
 
-#: src/window.cr:1207 src/window.cr:1209
+#: src/window.cr:1213 src/window.cr:1215
 msgid "Uninstall failed."
 msgstr "ان انسٹالیشن ناکام ہو گئی۔"
 
-#: src/window.cr:1217
+#: src/window.cr:1223
 msgid "Remove %{name} from List?"
 msgstr "فہرست سے %{name} ہٹائیں؟"
 
-#: src/window.cr:1218
+#: src/window.cr:1224
 msgid ""
-"This removes %{name} from Archive Installer and cleans up any managed "
-"launcher and symlinks. Files inside %{path} will not be deleted."
-msgstr "اس سے %{name} Archive Installer سے ہٹ جاتا ہے اور زیرِ انتظام لانچر اور سملنکس صاف ہو جاتے ہیں۔ %{path} کے اندر موجود فائلیں حذف نہیں کی جائیں گی۔"
+"This removes %{name} from Archive Installer only. Program files in %{path}, "
+"desktop launchers, and CLI symlinks will not be deleted."
+msgstr "یہ %{name} کو صرف Archive Installer سے ہٹاتا ہے۔ %{path} میں موجود پروگرام فائلیں، ڈیسک ٹاپ لانچرز اور CLI سم لنکس حذف نہیں کیے جائیں گے۔"
 
-#: src/window.cr:1221
+#: src/window.cr:1227
 msgid "Remove"
 msgstr "ہٹائیں"
 
-#: src/window.cr:1232
+#: src/window.cr:1237
 msgid "Removed %{name} from Installed Programs."
 msgstr "%{name} کو انسٹال شدہ پروگرام سے ہٹا دیا گیا۔"
 
-#: src/window.cr:1234 src/window.cr:1236
+#: src/window.cr:1239
 msgid "Could not remove program."
 msgstr "پروگرام ہٹایا نہیں جا سکا۔"
 
-#: src/window.cr:1248
+#: src/window.cr:1251
 msgid "Add Existing Program"
 msgstr "موجودہ پروگرام شامل کریں"
 
-#: src/window.cr:1262
+#: src/window.cr:1265
 msgid "Browse Folder…"
 msgstr "فولڈر براؤز کریں…"
 
-#: src/window.cr:1284
+#: src/window.cr:1287
 msgid "Found in %{root}"
 msgstr "%{root} میں ملا"
 
-#: src/window.cr:1285
+#: src/window.cr:1288
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
-msgstr "Archive Installer میں شامل کرنے، قابلِ عمل فائلوں کو لنک کرنے، یا ڈیسک ٹاپ لانچر بنانے کے لیے پہلے سے انسٹال شدہ پروگرام منتخب کریں۔"
+msgstr ""
+"Archive Installer میں شامل کرنے، قابلِ عمل فائلوں کو لنک کرنے، یا ڈیسک ٹاپ "
+"لانچر بنانے کے لیے پہلے سے انسٹال شدہ پروگرام منتخب کریں۔"
 
-#: src/window.cr:1289
+#: src/window.cr:1292
 msgid "No unmanaged folders found in %{root}"
 msgstr "%{root} میں کوئی غیر منظم فولڈر نہیں ملا"
 
-#: src/window.cr:1290
+#: src/window.cr:1293
 msgid "Use Browse Folder to add a program from another directory."
-msgstr "کسی دوسری ڈائریکٹری سے پروگرام شامل کرنے کے لیے فولڈر براؤز کریں استعمال کریں۔"
+msgstr ""
+"کسی دوسری ڈائریکٹری سے پروگرام شامل کرنے کے لیے فولڈر براؤز کریں استعمال "
+"کریں۔"
 
-#: src/window.cr:1305
+#: src/window.cr:1308
 msgid "%{count} executable(s)"
 msgstr "%{count} قابلِ عمل فائل(یں)"
 
-#: src/window.cr:1308
+#: src/window.cr:1311
 msgid "Launcher found"
 msgstr "لانچر مل گیا"
 
-#: src/window.cr:1320
+#: src/window.cr:1332
 msgid "Add"
 msgstr "شامل کریں"
 
-#: src/window.cr:1334
+#: src/window.cr:1346
 msgid "Other Location"
 msgstr "دیگر مقام"
 
-#: src/window.cr:1338
+#: src/window.cr:1350
 msgid "Choose Another Folder…"
 msgstr "دوسرا فولڈر منتخب کریں…"
 
-#: src/window.cr:1339
+#: src/window.cr:1351
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
-msgstr "ٹریک کرنے، CLI بائنریز لنک کرنے، یا ڈیسک ٹاپ لانچر بنانے کے لیے کوئی بھی موجودہ پروگرام ڈائریکٹری منتخب کریں۔"
+msgstr ""
+"ٹریک کرنے، CLI بائنریز لنک کرنے، یا ڈیسک ٹاپ لانچر بنانے کے لیے کوئی بھی "
+"موجودہ پروگرام ڈائریکٹری منتخب کریں۔"
 
-#: src/window.cr:1356
+#: src/window.cr:1368
 msgid "Choose Installed Program Folder"
 msgstr "انسٹال شدہ پروگرام کا فولڈر منتخب کریں"
 
-#: src/window.cr:1378
+#: src/window.cr:1390
 msgid "Added %{name} to Installed Programs."
 msgstr "%{name} کو انسٹال شدہ پروگرام میں شامل کر دیا گیا۔"
 
-#: src/window.cr:1381 src/window.cr:1383
+#: src/window.cr:1393 src/window.cr:1395
 msgid "Could not add folder."
 msgstr "فولڈر شامل نہیں کیا جا سکا۔"
 
-#: src/window.cr:1388
+#: src/window.cr:1400
 msgid "Choose Archive to Install"
 msgstr "انسٹال کرنے کے لیے آرکائیو منتخب کریں"
 
-#: src/window.cr:1390
+#: src/window.cr:1402
 msgid "Tar archives"
 msgstr "Tar آرکائیوز"
 
-#: src/window.cr:1418
+#: src/window.cr:1430
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr ""
 "لینکس tar آرکائیوز کو صاف طریقے سے /opt میں انسٹال، اپ ڈیٹ اور منظم کریں۔"
 
-#: src/window.cr:1441
+#: src/window.cr:1453
 msgid "Backup: %{name}"
 msgstr "بیک اپ: %{name}"
 
-#: src/window.cr:1454
+#: src/window.cr:1466
 msgid "Added Existing"
 msgstr "موجودہ شامل کیا گیا"
 
-#: src/window.cr:1458
+#: src/window.cr:1470
+msgid "Removed from List"
+msgstr "فہرست سے ہٹا دیا گیا"
+
+#: src/window.cr:1471
 msgid "Backup Deleted"
 msgstr "بیک اپ حذف ہوا"
 
-#: src/window.cr:1459
+#: src/window.cr:1472
 msgid "Expired Backups Cleaned"
 msgstr "میعاد ختم شدہ بیک اپ صاف ہوئے"
 
-#: src/window.cr:1460
+#: src/window.cr:1473
 msgid "Launcher Updated"
 msgstr "لانچر اپ ڈیٹ ہوا"
 
-#: src/window.cr:1461
+#: src/window.cr:1474
 msgid "Symlinks Updated"
 msgstr "سملنکس اپ ڈیٹ ہوئے"
 
-#: src/window.cr:1519
+#: src/window.cr:1542
 msgid "Could not open folder %{path}."
 msgstr "فولڈر %{path} کھولا نہیں جا سکا۔"
 
@@ -897,3 +907,17 @@ msgstr "تعلیم"
 #: src/post_install_dialog.cr:726
 msgid "Science"
 msgstr "سائنس"
+
+#~ msgid ""
+#~ "Remove from Archive Installer and clean up managed launcher and symlinks "
+#~ "without deleting %{path}."
+#~ msgstr ""
+#~ "%{path} کو حذف کیے بغیر Archive Installer سے ہٹائیں اور زیرِ انتظام لانچر "
+#~ "اور سملنکس صاف کریں۔"
+
+#~ msgid ""
+#~ "This removes %{name} from Archive Installer and cleans up any managed "
+#~ "launcher and symlinks. Files inside %{path} will not be deleted."
+#~ msgstr ""
+#~ "اس سے %{name} Archive Installer سے ہٹ جاتا ہے اور زیرِ انتظام لانچر اور "
+#~ "سملنکس صاف ہو جاتے ہیں۔ %{path} کے اندر موجود فائلیں حذف نہیں کی جائیں گی۔"

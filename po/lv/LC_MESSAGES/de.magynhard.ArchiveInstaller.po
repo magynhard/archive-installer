@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
-"POT-Creation-Date: 2026-11-28 22:52+0100\n"
+"POT-Creation-Date: 2026-11-29 10:46+0100\n"
 "PO-Revision-Date: 2026-11-27 17:00+0100\n"
 "Last-Translator: Archive Installer Translators\n"
 "Language-Team: Latvian\n"
@@ -51,8 +51,8 @@ msgstr "Aizvērt"
 msgid "Install"
 msgstr "Instalēt"
 
-#: src/window.cr:243 src/window.cr:743 src/window.cr:851 src/window.cr:1060
-#: src/window.cr:1453
+#: src/window.cr:243 src/window.cr:743 src/window.cr:851 src/window.cr:1065
+#: src/window.cr:1465
 msgid "Installed"
 msgstr "Instalētās"
 
@@ -388,41 +388,41 @@ msgstr ""
 "Rediģējiet darbvirsmas saīsni vai pārslēdziet komandrindas simboliskās "
 "saites."
 
+#: src/window.cr:956
+msgid "Remove %{name} from List"
+msgstr "Noņemt %{name} no saraksta"
+
 #: src/window.cr:957
+msgid ""
+"Stop tracking in Archive Installer without deleting program files, launcher, "
+"or symlinks."
+msgstr "Pārtraukt izsekošanu Archive Installer, neizdzēšot programmas failus, palaidēju vai simboliskās saites."
+
+#: src/window.cr:966
 msgid "Uninstall %{name}"
 msgstr "Atinstalēt %{name}"
 
-#: src/window.cr:958
+#: src/window.cr:967
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr ""
 "Noņemt instalācijas mapi, dublējumkopijas, darbvirsmas palaidēju un saites."
 
-#: src/window.cr:961
-msgid "Remove %{name} from List"
-msgstr "Noņemt %{name} no saraksta"
-
-#: src/window.cr:962
-msgid ""
-"Remove from Archive Installer and clean up managed launcher and symlinks "
-"without deleting %{path}."
-msgstr "Noņemt no Archive Installer un sakopt pārvaldīto palaidēju un simboliskās saites, neizdzēšot %{path}."
-
-#: src/window.cr:975 src/window.cr:1064
+#: src/window.cr:980 src/window.cr:1069
 msgid "Backups"
 msgstr "Dublējumkopijas"
 
-#: src/window.cr:976
+#: src/window.cr:981
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr ""
 "Dublējumkopijas, kas vecākas par 7 dienām, instalāciju laikā tiek "
 "automātiski notīrītas."
 
-#: src/window.cr:980
+#: src/window.cr:985
 msgid "No backups stored"
 msgstr "Nav saglabātu dublējumkopiju"
 
-#: src/window.cr:981
+#: src/window.cr:986
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -430,78 +430,78 @@ msgstr ""
 "Nākamajā reizē, kad šī programma tiks pārrakstīta, automātiski tiks "
 "izveidota dublējumkopija ar laika zīmogu."
 
-#: src/window.cr:987
+#: src/window.cr:992
 msgid "Older than 7 days"
 msgstr "Vecāka par 7 dienām"
 
-#: src/window.cr:987
+#: src/window.cr:992
 msgid "Created %{date}"
 msgstr "Izveidota %{date}"
 
-#: src/window.cr:992
+#: src/window.cr:997
 msgid "Restore this backup (Rollback)"
 msgstr "Atjaunot šo dublējumkopiju (atritināt)"
 
-#: src/window.cr:999
+#: src/window.cr:1004
 msgid "Delete backup"
 msgstr "Dzēst dublējumkopiju"
 
-#: src/window.cr:1013
+#: src/window.cr:1018
 msgid "Program History"
 msgstr "Programmas vēsture"
 
-#: src/window.cr:1016
+#: src/window.cr:1021
 msgid "No history entries"
 msgstr "Nav vēstures ierakstu"
 
-#: src/window.cr:1054
+#: src/window.cr:1059
 msgid "Filter log by program, archive, or path…"
 msgstr "Filtrēt žurnālu pēc programmas, arhīva vai ceļa…"
 
-#: src/window.cr:1059
+#: src/window.cr:1064
 msgid "All Events"
 msgstr "Visi notikumi"
 
-#: src/window.cr:1061 src/window.cr:1455
+#: src/window.cr:1066 src/window.cr:1467
 msgid "Overwritten"
 msgstr "Pārrakstīts"
 
-#: src/window.cr:1062 src/window.cr:1456
+#: src/window.cr:1067 src/window.cr:1468
 msgid "Rolled Back"
 msgstr "Atritināts"
 
-#: src/window.cr:1063 src/window.cr:1457
+#: src/window.cr:1068 src/window.cr:1469
 msgid "Uninstalled"
 msgstr "Atinstalēts"
 
-#: src/window.cr:1065
+#: src/window.cr:1070
 msgid "Integration"
 msgstr "Integrācija"
 
-#: src/window.cr:1116
+#: src/window.cr:1122
 msgid "No Log Entries"
 msgstr "Nav žurnāla ierakstu"
 
-#: src/window.cr:1117
+#: src/window.cr:1123
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "Šeit tiks reģistrētas visas instalācijas, atjauninājumi, atritināšanas un "
 "noņemšanas."
 
-#: src/window.cr:1117
+#: src/window.cr:1123
 msgid "No log entries match your filter."
 msgstr "Neviens žurnāla ieraksts neatbilst jūsu filtram."
 
-#: src/window.cr:1123
+#: src/window.cr:1129
 msgid "Activity Log"
 msgstr "Darbību žurnāls"
 
-#: src/window.cr:1134
+#: src/window.cr:1140
 msgid "Restore Backup?"
 msgstr "Atjaunot dublējumkopiju?"
 
-#: src/window.cr:1135
+#: src/window.cr:1141
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -509,52 +509,52 @@ msgstr ""
 "Atjaunot %{bak} uz %{target}? Pašreizējā versija tiks saglabāta kā jauna "
 "dublējumkopija."
 
-#: src/window.cr:1137 src/window.cr:1193 src/window.cr:1220 src/window.cr:1258
+#: src/window.cr:1143 src/window.cr:1199 src/window.cr:1226 src/window.cr:1261
 msgid "Cancel"
 msgstr "Atcelt"
 
-#: src/window.cr:1138
+#: src/window.cr:1144
 msgid "Restore Backup"
 msgstr "Atjaunot dublējumkopiju"
 
-#: src/window.cr:1147
+#: src/window.cr:1153
 msgid "Restored backup %{bak} for %{name}."
 msgstr "Atjaunota dublējumkopija %{bak} programmai %{name}."
 
-#: src/window.cr:1149 src/window.cr:1163 src/window.cr:1182 src/window.cr:1207
-#: src/window.cr:1234 src/post_install_dialog.cr:689
+#: src/window.cr:1155 src/window.cr:1169 src/window.cr:1188 src/window.cr:1213
+#: src/post_install_dialog.cr:689
 msgid "Authorization was cancelled."
 msgstr "Autorizācija tika atcelta."
 
-#: src/window.cr:1149 src/window.cr:1151
+#: src/window.cr:1155 src/window.cr:1157
 msgid "Rollback failed."
 msgstr "Atritināšana neizdevās."
 
-#: src/window.cr:1161
+#: src/window.cr:1167
 msgid "Deleted backup %{bak}."
 msgstr "Dzēsta dublējumkopija %{bak}."
 
-#: src/window.cr:1163 src/window.cr:1165
+#: src/window.cr:1169 src/window.cr:1171
 msgid "Could not delete backup."
 msgstr "Neizdevās dzēst dublējumkopiju."
 
-#: src/window.cr:1173
+#: src/window.cr:1179
 msgid "No backups older than 7 days found."
 msgstr "Netika atrastas dublējumkopijas, kas vecākas par 7 dienām."
 
-#: src/window.cr:1180
+#: src/window.cr:1186
 msgid "Removed %{count} expired backup(s)."
 msgstr "Noņemtas novecojušās dublējumkopijas: %{count}."
 
-#: src/window.cr:1182 src/window.cr:1184
+#: src/window.cr:1188 src/window.cr:1190
 msgid "Cleanup failed."
 msgstr "Notīrīšana neizdevās."
 
-#: src/window.cr:1190
+#: src/window.cr:1196
 msgid "Uninstall %{name}?"
 msgstr "Atinstalēt %{name}?"
 
-#: src/window.cr:1191
+#: src/window.cr:1197
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -562,142 +562,151 @@ msgstr ""
 "Tas noņems %{path}, visas saistītās dublējumkopijas, darbvirsmas palaidēju "
 "un pārvaldītās simboliskās saites."
 
-#: src/window.cr:1194
+#: src/window.cr:1200
 msgid "Uninstall"
 msgstr "Atinstalēt"
 
-#: src/window.cr:1205
+#: src/window.cr:1211
 msgid "Uninstalled %{name}."
 msgstr "Atinstalēta %{name}."
 
-#: src/window.cr:1207 src/window.cr:1209
+#: src/window.cr:1213 src/window.cr:1215
 msgid "Uninstall failed."
 msgstr "Atinstalēšana neizdevās."
 
-#: src/window.cr:1217
+#: src/window.cr:1223
 msgid "Remove %{name} from List?"
 msgstr "Noņemt %{name} no saraksta?"
 
-#: src/window.cr:1218
+#: src/window.cr:1224
 msgid ""
-"This removes %{name} from Archive Installer and cleans up any managed "
-"launcher and symlinks. Files inside %{path} will not be deleted."
-msgstr "Tas noņem %{name} no Archive Installer un sakopj jebkuru pārvaldīto palaidēju un simboliskās saites. Datnes mapē %{path} netiks dzēstas."
+"This removes %{name} from Archive Installer only. Program files in %{path}, "
+"desktop launchers, and CLI symlinks will not be deleted."
+msgstr "Tas noņem %{name} tikai no Archive Installer. Programmas faili mapē %{path}, darbvirsmas palaidēji un CLI simboliskās saites netiks dzēstas."
 
-#: src/window.cr:1221
+#: src/window.cr:1227
 msgid "Remove"
 msgstr "Noņemt"
 
-#: src/window.cr:1232
+#: src/window.cr:1237
 msgid "Removed %{name} from Installed Programs."
 msgstr "%{name} noņemta no instalētajām programmām."
 
-#: src/window.cr:1234 src/window.cr:1236
+#: src/window.cr:1239
 msgid "Could not remove program."
 msgstr "Neizdevās noņemt programmu."
 
-#: src/window.cr:1248
+#: src/window.cr:1251
 msgid "Add Existing Program"
 msgstr "Pievienot esošu programmu"
 
-#: src/window.cr:1262
+#: src/window.cr:1265
 msgid "Browse Folder…"
 msgstr "Pārlūkot mapi…"
 
-#: src/window.cr:1284
+#: src/window.cr:1287
 msgid "Found in %{root}"
 msgstr "Atrasts mapē %{root}"
 
-#: src/window.cr:1285
+#: src/window.cr:1288
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
-msgstr "Atlasiet iepriekš instalētu programmu, lai pievienotu to Archive Installer, sasaistītu izpildāmās datnes vai izveidotu darbvirsmas palaidēju."
+msgstr ""
+"Atlasiet iepriekš instalētu programmu, lai pievienotu to Archive Installer, "
+"sasaistītu izpildāmās datnes vai izveidotu darbvirsmas palaidēju."
 
-#: src/window.cr:1289
+#: src/window.cr:1292
 msgid "No unmanaged folders found in %{root}"
 msgstr "Mapē %{root} netika atrastas nepārvaldītas mapes"
 
-#: src/window.cr:1290
+#: src/window.cr:1293
 msgid "Use Browse Folder to add a program from another directory."
-msgstr "Izmantojiet Pārlūkot mapi, lai pievienotu programmu no citas direktorijas."
+msgstr ""
+"Izmantojiet Pārlūkot mapi, lai pievienotu programmu no citas direktorijas."
 
-#: src/window.cr:1305
+#: src/window.cr:1308
 msgid "%{count} executable(s)"
 msgstr "Izpildāmās datnes: %{count}"
 
-#: src/window.cr:1308
+#: src/window.cr:1311
 msgid "Launcher found"
 msgstr "Palaidējs atrasts"
 
-#: src/window.cr:1320
+#: src/window.cr:1332
 msgid "Add"
 msgstr "Pievienot"
 
-#: src/window.cr:1334
+#: src/window.cr:1346
 msgid "Other Location"
 msgstr "Cita atrašanās vieta"
 
-#: src/window.cr:1338
+#: src/window.cr:1350
 msgid "Choose Another Folder…"
 msgstr "Izvēlēties citu mapi…"
 
-#: src/window.cr:1339
+#: src/window.cr:1351
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
-msgstr "Izvēlieties jebkuru esošu programmas direktoriju izsekošanai, CLI bināro datņu sasaistei vai darbvirsmas palaidēja izveidei."
+msgstr ""
+"Izvēlieties jebkuru esošu programmas direktoriju izsekošanai, CLI bināro "
+"datņu sasaistei vai darbvirsmas palaidēja izveidei."
 
-#: src/window.cr:1356
+#: src/window.cr:1368
 msgid "Choose Installed Program Folder"
 msgstr "Izvēlieties instalētās programmas mapi"
 
-#: src/window.cr:1378
+#: src/window.cr:1390
 msgid "Added %{name} to Installed Programs."
 msgstr "%{name} pievienota instalētajām programmām."
 
-#: src/window.cr:1381 src/window.cr:1383
+#: src/window.cr:1393 src/window.cr:1395
 msgid "Could not add folder."
 msgstr "Neizdevās pievienot mapi."
 
-#: src/window.cr:1388
+#: src/window.cr:1400
 msgid "Choose Archive to Install"
 msgstr "Izvēlieties arhīvu instalēšanai"
 
-#: src/window.cr:1390
+#: src/window.cr:1402
 msgid "Tar archives"
 msgstr "Tar arhīvi"
 
-#: src/window.cr:1418
+#: src/window.cr:1430
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr ""
 "Instalējiet, atjauniniet un kārtīgi pārvaldiet Linux tar arhīvus mapē /opt."
 
-#: src/window.cr:1441
+#: src/window.cr:1453
 msgid "Backup: %{name}"
 msgstr "Dublējumkopija: %{name}"
 
-#: src/window.cr:1454
+#: src/window.cr:1466
 msgid "Added Existing"
 msgstr "Pievienota esoša"
 
-#: src/window.cr:1458
+#: src/window.cr:1470
+msgid "Removed from List"
+msgstr "Noņemts no saraksta"
+
+#: src/window.cr:1471
 msgid "Backup Deleted"
 msgstr "Dublējumkopija dzēsta"
 
-#: src/window.cr:1459
+#: src/window.cr:1472
 msgid "Expired Backups Cleaned"
 msgstr "Novecojušās kopijas notīrītas"
 
-#: src/window.cr:1460
+#: src/window.cr:1473
 msgid "Launcher Updated"
 msgstr "Palaidējs atjaunināts"
 
-#: src/window.cr:1461
+#: src/window.cr:1474
 msgid "Symlinks Updated"
 msgstr "Simboliskās saites atjauninātas"
 
-#: src/window.cr:1519
+#: src/window.cr:1542
 msgid "Could not open folder %{path}."
 msgstr "Neizdevās atvērt mapi %{path}."
 
@@ -907,3 +916,17 @@ msgstr "Izglītība"
 #: src/post_install_dialog.cr:726
 msgid "Science"
 msgstr "Zinātne"
+
+#~ msgid ""
+#~ "Remove from Archive Installer and clean up managed launcher and symlinks "
+#~ "without deleting %{path}."
+#~ msgstr ""
+#~ "Noņemt no Archive Installer un sakopt pārvaldīto palaidēju un simboliskās "
+#~ "saites, neizdzēšot %{path}."
+
+#~ msgid ""
+#~ "This removes %{name} from Archive Installer and cleans up any managed "
+#~ "launcher and symlinks. Files inside %{path} will not be deleted."
+#~ msgstr ""
+#~ "Tas noņem %{name} no Archive Installer un sakopj jebkuru pārvaldīto "
+#~ "palaidēju un simboliskās saites. Datnes mapē %{path} netiks dzēstas."
