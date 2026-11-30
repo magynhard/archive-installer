@@ -106,7 +106,13 @@ module ArchiveInstaller
       normalized = Normalizer.normalize(File.basename(archive_path), single_root)
 
       sorted_execs = executables.sort!
-      source_project = SourceBuilder.detect(entries, single_root, sorted_execs)
+      source_project = SourceBuilder.detect(
+        entries,
+        single_root,
+        sorted_execs,
+        archive_path: archive_path,
+        cancellable: cancellable
+      )
 
       ArchiveInfo.new(
         archive_path: File.expand_path(archive_path),

@@ -185,9 +185,11 @@ module ArchiveInstaller
                SH
              when .crystal?
                <<-SH
+               shards install
+               if [ -x bin/gi-crystal ]; then ./bin/gi-crystal; fi
                shards build --release
                mkdir -p "$STAGE$PREFIX/bin"
-               cp -a bin/* "$STAGE$PREFIX/bin/"
+               find bin -maxdepth 1 -type f -executable ! -name 'gi-crystal' -exec cp -a {} "$STAGE$PREFIX/bin/" \\;
                SH
              when .node_js?
                <<-SH
@@ -222,7 +224,8 @@ module ArchiveInstaller
     pro_reasons : Array(String),
     contra_reasons : Array(String),
     readme_files : Array(String),
-    default_commands : String do
+    default_commands : String,
+    extra_tool_requirements : Array(ToolRequirement) = [] of ToolRequirement do
     def likely_source? : Bool
       confidence.high?
     end
@@ -319,6 +322,9 @@ module ArchiveInstaller
       entries : Array(ArchiveEntry),
       single_root : String?,
       executable_candidates : Array(String),
+      archive_path : String? = nil,
+      cancellable : Gio::Cancellable? = nil,
+      makefile_content : String? = nil,
     ) : SourceProjectInfo?
       root_files = {} of String => String   # lower basename => relative path
       nested_files = {} of String => String # lower basename => relative path (depth 1)
@@ -492,6 +498,31 @@ module ArchiveInstaller
         {priority, lower}
       end
 
+      default_cmds = detected_system.default_commands(detected_file)
+      extra_reqs = [] of ToolRequirement
+
+      companion_makefile : String? = if detected_system.crystal?
+        find_companion_makefile(detected_file, root_files, nested_files)
+      elsif detected_system.make?
+        detected_file
+      end
+
+      if companion_makefile
+        mf_text = makefile_content || (archive_path ? extract_doc_file(archive_path, single_root, companion_makefile, cancellable: cancellable) : nil)
+        if mf_text && !mf_text.empty?
+          mf = inspect_makefile(mf_text)
+          if detected_system.crystal?
+            if custom = crystal_makefile_recipe(companion_makefile, mf)
+              default_cmds = custom[0]
+              extra_reqs = custom[1]
+              pro << companion_makefile unless pro.includes?(companion_makefile)
+            end
+          elsif detected_system.make?
+            extra_reqs = makefile_extra_tools(mf, include_make: false)
+          end
+        end
+      end
+
       SourceProjectInfo.new(
         confidence: confidence,
         build_system: detected_system,
@@ -500,14 +531,23 @@ module ArchiveInstaller
         pro_reasons: pro,
         contra_reasons: contra,
         readme_files: sorted_readmes,
-        default_commands: detected_system.default_commands(detected_file)
+        default_commands: default_cmds,
+        extra_tool_requirements: extra_reqs
       )
+    end
+
+    def check_tools(
+      src : SourceProjectInfo,
+      checker : Proc(String, Bool)? = nil,
+    ) : ToolCheckResult
+      check_tools(src.build_system, src.build_file, checker, src.extra_tool_requirements)
     end
 
     def check_tools(
       build_system : BuildSystem,
       build_file : String = "",
       checker : Proc(String, Bool)? = nil,
+      extra_requirements : Array(ToolRequirement) = [] of ToolRequirement,
     ) : ToolCheckResult
       available = [] of String
       missing = [] of String
@@ -516,7 +556,15 @@ module ArchiveInstaller
 
       probe = checker || ->(tool : String) { tool_available?(tool) }
 
-      build_system.tool_requirements(build_file).each do |req|
+      reqs = build_system.tool_requirements(build_file).dup
+      seen_primary = reqs.map(&.commands.first).to_set
+      extra_requirements.each do |req|
+        next if req.commands.empty? || seen_primary.includes?(req.commands.first)
+        seen_primary << req.commands.first
+        reqs << req
+      end
+
+      reqs.each do |req|
         found = req.commands.find { |cmd| probe.call(cmd) }
         if found
           available << req.available_label(found)
@@ -545,13 +593,19 @@ module ArchiveInstaller
       false
     end
 
-    # Extracts a small documentation file (README / INSTALL) directly from the archive.
-    def extract_doc_file(archive_path : String, single_root : String?, rel_path : String, max_bytes : Int32 = 65_536) : String?
+    # Extracts a small documentation or build file directly from the archive.
+    def extract_doc_file(
+      archive_path : String,
+      single_root : String?,
+      rel_path : String,
+      max_bytes : Int32 = 65_536,
+      cancellable : Gio::Cancellable? = nil,
+    ) : String?
       member = single_root && !single_root.empty? ? "#{single_root}/#{rel_path}" : rel_path
 
       if Normalizer.zip_archive?(archive_path)
         Compress::Zip::File.open(archive_path) do |zip|
-          entry = zip.entries.find { |e| e.filename.lstrip("./") == member }
+          entry = zip.entries.find { |e| e.filename.lchop("./") == member }
           return nil unless entry
           entry.open do |io|
             buf = Bytes.new(max_bytes)
@@ -562,7 +616,7 @@ module ArchiveInstaller
       else
         tar = Process.find_executable("tar") || "/usr/bin/tar"
         [member, "./#{member}"].each do |candidate|
-          res = SubprocessOutput.run([tar, "--auto-compress", "-xOf", archive_path, candidate], {"LC_ALL" => "C", "LANG" => "C"})
+          res = SubprocessOutput.run([tar, "--auto-compress", "-xOf", archive_path, candidate], {"LC_ALL" => "C", "LANG" => "C"}, cancellable: cancellable)
           if res.success? && !res.stdout.empty?
             return res.stdout.byte_slice(0, Math.min(res.stdout.bytesize, max_bytes)).scrub
           end
@@ -605,6 +659,12 @@ module ArchiveInstaller
           add_hint.call("Missing development header: #{m[1]}")
         elsif m = line.match(/cannot find -l([A-Za-z0-9_+.-]+)/i)
           add_hint.call("Missing linker library: lib#{m[1]}")
+        elsif m = line.match(/GICrystal\.require\("([^"]+)"(?:,\s*"([^"]+)")?\)/)
+          ver = m[2]? ? " #{m[2]}" : ""
+          add_hint.call("Missing GI-Crystal bindings for #{m[1]}#{ver} (run ./bin/gi-crystal and ensure the matching .gir development package is installed)")
+        elsif m = line.match(/Namespace ['"]?([A-Za-z0-9_.-]+)['"]?(?:\s+version ['"]?([^'"]+)['"]?)?\s+not found/i)
+          ver = m[2]? ? " #{m[2]}" : ""
+          add_hint.call("Missing GObject Introspection typelib/GIR: #{m[1]}#{ver}")
         elsif m = line.match(/:\s*([A-Za-z0-9_+.-]+):\s*(?:not found|command not found)/i)
           add_hint.call("Missing command: #{m[1]}")
         end
@@ -833,6 +893,115 @@ module ArchiveInstaller
           raise ArchiveError.new(detail.empty? ? "Archive extraction failed." : detail)
         end
       end
+    end
+
+    private record MakefileInfo,
+      targets : Hash(String, Array(String)),
+      uses_crystal_flags : Bool,
+      uses_destdir : Bool,
+      uses_prefix : Bool,
+      uses_gresource : Bool,
+      uses_msgfmt : Bool
+
+    private def find_companion_makefile(
+      detected_file : String,
+      root_files : Hash(String, String),
+      nested_files : Hash(String, String),
+    ) : String?
+      dir = File.dirname(detected_file)
+      if dir.empty? || dir == "."
+        root_files["gnumakefile"]? || root_files["makefile"]?
+      else
+        ["gnumakefile", "makefile"].each do |needle|
+          if cand = nested_files[needle]?
+            return cand if File.dirname(cand) == dir
+          end
+        end
+        nil
+      end
+    end
+
+    private def inspect_makefile(content : String) : MakefileInfo
+      targets = {} of String => Array(String)
+      content.each_line do |line|
+        next if line.empty? || line.starts_with?('\t') || line.lstrip.starts_with?('#')
+        if m = line.match(/\A([A-Za-z0-9_.-]+)\s*:(?!=)(.*)\z/)
+          name = m[1]
+          next if name.starts_with?('.')
+          deps = m[2].split('#', 2).first.split(/\s+/, remove_empty: true)
+          targets[name] = deps
+        end
+      end
+
+      MakefileInfo.new(
+        targets: targets,
+        uses_crystal_flags: content.includes?("CRYSTAL_FLAGS"),
+        uses_destdir: content.includes?("DESTDIR"),
+        uses_prefix: content.includes?("PREFIX"),
+        uses_gresource: content.includes?("glib-compile-resources"),
+        uses_msgfmt: content.includes?("msgfmt"),
+      )
+    end
+
+    private def makefile_extra_tools(mf : MakefileInfo, include_make : Bool) : Array(ToolRequirement)
+      tools = [] of ToolRequirement
+      tools << ToolRequirement.new("GNU Make", ["make"]) if include_make
+      tools << ToolRequirement.new("GLib Resource Compiler", ["glib-compile-resources"]) if mf.uses_gresource
+      tools << ToolRequirement.new("GNU Gettext", ["msgfmt"]) if mf.uses_msgfmt
+      tools
+    end
+
+    private def crystal_makefile_recipe(makefile_rel : String, mf : MakefileInfo) : {String, Array(ToolRequirement)}?
+      has_setup = mf.targets.has_key?("setup")
+      has_build = mf.targets.has_key?("build")
+      has_all = mf.targets.has_key?("all")
+      has_install = mf.targets.has_key?("install")
+      return nil unless has_build || has_install
+
+      dir = File.dirname(makefile_rel)
+      subdir_prefix = (dir.empty? || dir == ".") ? "" : "cd \"#{dir.gsub("\"", "\\\"")}\"\n"
+
+      lines = [] of String
+      if has_setup
+        lines << "make setup"
+      else
+        lines << "shards install"
+        lines << "if [ -x bin/gi-crystal ]; then ./bin/gi-crystal; fi"
+      end
+
+      vars = [] of String
+      vars << "PREFIX=\"$PREFIX\"" if mf.uses_prefix
+      vars << "CRYSTAL_FLAGS=\"--release\"" if mf.uses_crystal_flags
+      var_str = vars.empty? ? "" : "#{vars.join(" ")} "
+
+      install_deps = mf.targets["install"]? || [] of String
+      install_runs_build = has_install && ((has_build && install_deps.includes?("build")) || (has_all && install_deps.includes?("all")))
+
+      if has_install && mf.uses_destdir
+        unless install_runs_build
+          if has_build
+            lines << "make #{var_str}build"
+          elsif has_all
+            lines << "make #{var_str}all"
+          end
+        end
+        lines << "make DESTDIR=\"$STAGE\" #{var_str}install"
+      elsif has_install
+        unless install_runs_build
+          if has_build
+            lines << "make #{var_str}build"
+          elsif has_all
+            lines << "make #{var_str}all"
+          end
+        end
+        lines << "make DESTDIR=\"$STAGE\" PREFIX=\"$PREFIX\" install || true"
+      else
+        lines << "make #{var_str}build"
+        lines << "mkdir -p \"$STAGE$PREFIX/bin\""
+        lines << "find bin -maxdepth 1 -type f -executable ! -name 'gi-crystal' -exec cp -a {} \"$STAGE$PREFIX/bin/\" \\;"
+      end
+
+      {"#{subdir_prefix}#{lines.join("\n")}", makefile_extra_tools(mf, include_make: true)}
     end
 
     private def strip_root(path : String, single_root : String?) : String

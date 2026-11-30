@@ -368,4 +368,118 @@ describe ArchiveInstaller::SourceBuilder do
     src.build_system.should eq(ArchiveInstaller::BuildSystem::UnknownSource)
     src.auto_build_supported?.should be_false
   end
+
+  it "runs gi-crystal and excludes bin/gi-crystal in default Crystal build commands" do
+    entries = [
+      make_entry("app-1.0/shard.yml"),
+      make_entry("app-1.0/src/app.cr"),
+      make_entry("app-1.0/src/a.cr"),
+      make_entry("app-1.0/src/b.cr"),
+    ]
+
+    src = ArchiveInstaller::SourceBuilder.detect(entries, "app-1.0", [] of String).not_nil!
+    src.build_system.should eq(ArchiveInstaller::BuildSystem::Crystal)
+    src.default_commands.should contain("shards install")
+    src.default_commands.should contain("if [ -x bin/gi-crystal ]; then ./bin/gi-crystal; fi")
+    src.default_commands.should contain("shards build --release")
+    src.default_commands.should contain("! -name 'gi-crystal'")
+  end
+
+  it "uses a companion Makefile for Crystal projects with setup/build/install targets and checks Makefile tools" do
+    entries = [
+      make_entry("disk-view-0.1.4/shard.yml"),
+      make_entry("disk-view-0.1.4/Makefile"),
+      make_entry("disk-view-0.1.4/src/disk-view.cr"),
+      make_entry("disk-view-0.1.4/src/window.cr"),
+      make_entry("disk-view-0.1.4/src/i18n.cr"),
+    ]
+
+    makefile = <<-MK
+    .PHONY: setup build install locales
+    PREFIX ?= /usr/local
+    DESTDIR ?=
+    CRYSTAL_FLAGS ?=
+
+    setup:
+    \tshards install
+    \t./bin/gi-crystal
+
+    data/app.gresource: data/app.gresource.xml
+    \tglib-compile-resources --sourcedir=data --target=$@ $<
+
+    locales:
+    \tmsgfmt --check po/de.po -o po/de.mo
+
+    build: locales data/app.gresource
+    \tcrystal build $(CRYSTAL_FLAGS) src/disk-view.cr -o bin/disk-view
+
+    install: build
+    \tinstall -Dm755 bin/disk-view "$(DESTDIR)$(PREFIX)/bin/disk-view"
+    MK
+
+    src = ArchiveInstaller::SourceBuilder.detect(
+      entries,
+      "disk-view-0.1.4",
+      [] of String,
+      makefile_content: makefile
+    ).not_nil!
+
+    src.build_system.should eq(ArchiveInstaller::BuildSystem::Crystal)
+    src.default_commands.should eq(
+      "make setup\nmake DESTDIR=\"$STAGE\" PREFIX=\"$PREFIX\" CRYSTAL_FLAGS=\"--release\" install"
+    )
+    src.pro_reasons.should contain("Makefile")
+
+    tools = ArchiveInstaller::SourceBuilder.check_tools(
+      src,
+      ->(cmd : String) { cmd == "shards" || cmd == "crystal" || cmd == "make" }
+    )
+    tools.all_available?.should be_false
+    tools.available.should contain("GNU Make (make)")
+    tools.missing.should contain("GLib Resource Compiler (glib-compile-resources)")
+    tools.missing.should contain("GNU Gettext (msgfmt)")
+  end
+
+  it "keeps the default shards recipe when a Crystal project's Makefile only defines non-build targets" do
+    entries = [
+      make_entry("lib-1.0/shard.yml"),
+      make_entry("lib-1.0/Makefile"),
+      make_entry("lib-1.0/src/main.cr"),
+      make_entry("lib-1.0/src/a.cr"),
+      make_entry("lib-1.0/src/b.cr"),
+    ]
+
+    makefile = <<-MK
+    .PHONY: test format
+    test:
+    \tcrystal spec
+    format:
+    \tcrystal tool format
+    MK
+
+    src = ArchiveInstaller::SourceBuilder.detect(
+      entries,
+      "lib-1.0",
+      [] of String,
+      makefile_content: makefile
+    ).not_nil!
+
+    src.default_commands.should contain("shards install")
+    src.default_commands.should contain("if [ -x bin/gi-crystal ]; then ./bin/gi-crystal; fi")
+    src.extra_tool_requirements.should be_empty
+  end
+
+  it "diagnoses GI-Crystal binding and GIR typelib failures" do
+    log = <<-LOG
+    In lib/libadwaita/src/libadwaita.cr:2:11
+
+     2 | GICrystal.require("Adw", "1")
+                   ^------
+    Namespace 'Adw' version '1' not found
+    LOG
+
+    hints = ArchiveInstaller::SourceBuilder.diagnose_failure(log)
+    hints.any?(&.includes?("GI-Crystal bindings for Adw 1")).should be_true
+    hints.any?(&.includes?("Missing GObject Introspection typelib/GIR: Adw 1")).should be_true
+  end
 end

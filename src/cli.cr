@@ -646,7 +646,7 @@ module ArchiveInstaller
       expanded = File.expand_path(archive_path)
       info = ArchiveInspector.inspect(expanded)
       src = info.source_project
-      tools = src ? SourceBuilder.check_tools(src.build_system, src.build_file, @tool_checker) : nil
+      tools = src ? SourceBuilder.check_tools(src, @tool_checker) : nil
 
       if json_mode
         payload = JSON.build(indent: 2) do |json|
@@ -890,7 +890,7 @@ module ArchiveInstaller
       overwriting = installer.target_exists?(folder_name)
 
       tools_check = if do_build && src && custom_build_cmd.nil?
-                      SourceBuilder.check_tools(src.build_system, src.build_file, @tool_checker)
+                      SourceBuilder.check_tools(src, @tool_checker)
                     end
 
       if dry_run

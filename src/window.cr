@@ -734,8 +734,7 @@ module ArchiveInstaller
         err_card.append(err_lbl)
         missing_tools_card = err_card
 
-        build_sys = src.build_system
-        build_file = src.build_file
+        src_info = src
         checker = @tool_checker
         check_gen = 0_i64
 
@@ -753,7 +752,7 @@ module ArchiveInstaller
           tool_ch = Channel(ToolCheckResult).new(1)
           Fiber::ExecutionContext::Isolated.new("check-build-tools-#{my_gen}") do
             res = begin
-              SourceBuilder.check_tools(build_sys, build_file, checker)
+              SourceBuilder.check_tools(src_info, checker)
             rescue
               ToolCheckResult.new([] of String, [] of String)
             end
