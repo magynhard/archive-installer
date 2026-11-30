@@ -203,8 +203,18 @@ When the user requests a release:
 
 1. Inspect Git status/diff, remote state and existing tags/releases. Choose an
    unused numeric version (no `v` prefix).
-2. Update `shard.yml` and add matching AppStream release notes in
-   `data/de.magynhard.ArchiveInstaller.metainfo.xml`.
+2. Update `shard.yml`, add release notes to `CHANGELOG.md`, and add matching
+   AppStream release notes in `data/de.magynhard.ArchiveInstaller.metainfo.xml`.
 3. Run all verification checks above and test AppImage/Flatpak builds locally
    (`make appimage`, `make flatpak`).
-4. Commit and tag only when explicitly requested by the user.
+4. Commit, create an annotated tag (`git tag -a <version> -m "Release <version>"`),
+   and push (`git push origin master <version>`) only when explicitly requested
+   by the user.
+5. Publishing packages via CI (`.github/workflows/linux-packages.yml`) is
+   triggered by a **published GitHub Release** (`release: types: [published]`),
+   not by pushing `master` or the tag alone — pushing only runs the read-only
+   build/test jobs. When the user wants to publish the release, remind them or
+   create a non-prerelease GitHub Release on the pushed tag (`gh release create
+   <version> --title <version> --notes-file ...`) so `release-assets` (AppImage
+   + x86_64/aarch64 Flatpak bundles) and `flatpak-publish` (signed Flatpak
+   repository when `FLATPAK_PUBLISH_ENABLED == 'true'`) run automatically.
