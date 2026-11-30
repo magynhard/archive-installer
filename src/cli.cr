@@ -670,6 +670,7 @@ module ArchiveInstaller
                 json.object do
                   json.field "confidence", src.confidence.to_s.downcase
                   json.field "likely_source", src.likely_source?
+                  json.field "auto_build_supported", src.auto_build_supported?
                   json.field "build_system", src.build_system.display_name
                   json.field "build_file", src.build_file
                   json.field "score", src.score
@@ -702,7 +703,8 @@ module ArchiveInstaller
       @stdout.puts "Single root:  #{info.single_root_dir || "No (flat archive)"}"
       @stdout.puts "Executables:  #{info.executable_candidates.empty? ? "None detected" : info.executable_candidates.join(", ")}"
       if src
-        @stdout.puts "Source Build: #{src.build_system.display_name} (#{src.confidence.to_s.downcase} confidence, #{src.build_file})"
+        recipe_note = src.auto_build_supported? ? "" : " — no automatic build recipe"
+        @stdout.puts "Source Build: #{src.build_system.display_name} (#{src.confidence.to_s.downcase} confidence, #{src.build_file}#{recipe_note})"
         @stdout.puts "  Pro:        #{src.pro_reasons.join(", ")}" unless src.pro_reasons.empty?
         @stdout.puts "  Contra:     #{src.contra_reasons.join(", ")}" unless src.contra_reasons.empty?
         if t = tools
@@ -710,6 +712,11 @@ module ArchiveInstaller
           @stdout.puts "  Missing:    #{t.missing.join(", ")}" unless t.all_available?
         end
         @stdout.puts "  Docs:       #{src.readme_files.join(", ")}" unless src.readme_files.empty?
+        if src.likely_source? && !src.auto_build_supported? && info.executable_candidates.empty?
+          @stdout.puts "Warning:      No ready-to-run Linux executables detected; this looks like a source-code repository."
+        end
+      elsif info.executable_candidates.empty?
+        @stdout.puts "Warning:      No Linux executables detected in the root folder or bin/."
       end
       0
     end
@@ -859,15 +866,23 @@ module ArchiveInstaller
       end
 
       src = info.source_project
+      unsupported_source_repo = !no_build && custom_build_cmd.nil? &&
+                                !src.nil? && src.likely_source? && !src.auto_build_supported?
+
       do_build = if no_build
                    false
                  elsif force_build
                    true
                  else
-                   src.try(&.likely_source?) == true
+                   !src.nil? && src.likely_source? && src.auto_build_supported?
                  end
 
-      if do_build && custom_build_cmd.nil? && src.nil?
+      if do_build && custom_build_cmd.nil? && (src.nil? || !src.auto_build_supported?)
+        if src && !src.auto_build_supported?
+          @stderr.puts "Error: #{src.build_system.display_name} source repositories (#{src.build_file}) have no automatic /opt build recipe."
+          @stderr.puts "Download a prebuilt Linux release, pass --build-cmd <script> to compile it, or pass --no-build to extract the source files anyway."
+          return 1
+        end
         return usage_error("No supported build system was detected in this archive. Provide --build-cmd <script> to build manually or omit --build.")
       end
 
@@ -883,7 +898,14 @@ module ArchiveInstaller
         @stdout.puts "Format:       #{info.format_label} (#{info.file_count} files, #{info.uncompressed_size} bytes uncompressed)"
         @stdout.puts "Version:      #{info.detected_version || "Unknown"}"
         @stdout.puts "Target:       #{target_path} (#{overwriting ? "overwrite with backup" : "fresh install"})"
-        @stdout.puts "Mode:         #{do_build ? "Build from source (#{src ? src.build_system.display_name : "Custom"})" : "Extract archive directly"}"
+        mode_str = if unsupported_source_repo && src
+                     "Source repository (#{src.build_system.display_name}) — no automatic build recipe"
+                   elsif do_build
+                     "Build from source (#{src ? src.build_system.display_name : "Custom"})"
+                   else
+                     "Extract archive directly"
+                   end
+        @stdout.puts "Mode:         #{mode_str}"
         @stdout.puts "Single root:  #{info.single_root_dir || "No (flat archive)"}"
         @stdout.puts "Executables:  #{info.executable_candidates.empty? ? "None detected" : info.executable_candidates.join(", ")}"
         if tc = tools_check
@@ -892,6 +914,12 @@ module ArchiveInstaller
         end
         @stdout.puts "Dry run complete; no changes were made."
         return 0
+      end
+
+      if unsupported_source_repo && src
+        @stderr.puts "Error: This archive appears to be a #{src.build_system.display_name} source-code repository (#{src.build_file}) with no ready-to-run Linux executables and no automatic build recipe."
+        @stderr.puts "Download a prebuilt Linux release, pass --build-cmd <script> to compile it, or pass --no-build to extract the source files into #{target_path} anyway."
+        return 1
       end
 
       result = if do_build

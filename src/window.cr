@@ -656,10 +656,34 @@ module ArchiveInstaller
 
       if (src = info.source_project) && src.buildable?
         tools_checked = false
+        if src.likely_source? && !src.auto_build_supported?
+          warn_card = Gtk::Box.new(:vertical, 4)
+          warn_card.name = "source-no-auto-build-warning"
+          warn_card.add_css_class("build-hints-card")
+
+          warn_title = Gtk::Label.new(translate("Source Code Archive Without Automatic Build"))
+          warn_title.halign = :start
+          warn_title.add_css_class("heading")
+          warn_card.append(warn_title)
+
+          warn_lbl = Gtk::Label.new(
+            translate(
+              "This archive appears to be a %{system} source-code repository with no ready-to-run Linux executables. Look for a prebuilt Linux release on the project's download page, or review the build instructions and enter custom build commands below.",
+              system: src.build_system.display_name
+            )
+          )
+          warn_lbl.halign = :start
+          warn_lbl.wrap = true
+          warn_card.append(warn_lbl)
+          body.append(warn_card)
+        end
+
         build_group = Adw::PreferencesGroup.new
         build_group.title = translate("Source Code Build")
-        build_group.description = if src.likely_source?
+        build_group.description = if src.likely_source? && src.auto_build_supported?
                                     translate("This archive appears to contain source code (%{system}) rather than prebuilt binaries.", system: src.build_system.display_name)
+                                  elsif src.likely_source?
+                                    translate("Source code (%{system}) was detected, but this project type has no automatic /opt build recipe.", system: src.build_system.display_name)
                                   else
                                     translate("Build files (%{system}) were detected alongside existing executables. You can extract as-is or build from source.", system: src.build_system.display_name)
                                   end
@@ -672,7 +696,7 @@ module ArchiveInstaller
           signal_parts << src.contra_reasons.join(", ")
         end
         sw.subtitle = "#{src.build_system.display_name} · #{signal_parts.join(" · ")}"
-        sw.active = src.likely_source?
+        sw.active = src.likely_source? && src.auto_build_supported?
         build_switch = sw
         build_group.add(sw)
 
@@ -822,6 +846,23 @@ module ArchiveInstaller
 
         body.append(build_group)
         body.append(err_card)
+      elsif info.executable_candidates.empty?
+        no_exec_card = Gtk::Box.new(:vertical, 4)
+        no_exec_card.name = "no-executables-warning"
+        no_exec_card.add_css_class("build-hints-card")
+
+        no_exec_title = Gtk::Label.new(translate("No Linux Executables Detected"))
+        no_exec_title.halign = :start
+        no_exec_title.add_css_class("heading")
+        no_exec_card.append(no_exec_title)
+
+        no_exec_lbl = Gtk::Label.new(
+          translate("No runnable Linux binaries were found in the root folder or bin/. This archive may contain source code, data files, or binaries for another operating system.")
+        )
+        no_exec_lbl.halign = :start
+        no_exec_lbl.wrap = true
+        no_exec_card.append(no_exec_lbl)
+        body.append(no_exec_card)
       end
 
       # Target installation group
@@ -904,13 +945,20 @@ module ArchiveInstaller
         valid = Normalizer.valid_folder_name?(raw_name)
         build_mode = build_switch.try(&.active?) == true
         tools_blocked = build_mode && (!tools_checked || !missing_build_tools.empty?)
+        source_extract_only = !build_mode && info.executable_candidates.empty? && (info.source_project.try(&.likely_source?) == true)
+        if source_extract_only
+          install_btn.remove_css_class("suggested-action")
+        else
+          install_btn.add_css_class("suggested-action")
+        end
+
         if !valid
           path_row.subtitle = translate("Invalid folder name")
           status_row.subtitle = translate("Use letters, numbers, hyphens, underscores, or dots (not starting with a dot).")
           conflict_banner.revealed = false
           install_btn.sensitive = false
           install_btn.tooltip_text = nil
-          install_btn.label = build_mode ? translate("Build & Install") : translate("Install")
+          install_btn.label = build_mode ? translate("Build & Install") : (source_extract_only ? translate("Extract Anyway") : translate("Install"))
         else
           target_path = installer.target_path_for(raw_name)
           path_row.subtitle = target_path
@@ -930,7 +978,7 @@ module ArchiveInstaller
           else
             status_row.subtitle = translate("Fresh installation into %{path}", path: target_path)
             conflict_banner.revealed = false
-            install_btn.label = build_mode ? translate("Build & Install") : translate("Install")
+            install_btn.label = build_mode ? translate("Build & Install") : (source_extract_only ? translate("Extract Anyway") : translate("Install"))
           end
         end
         nil

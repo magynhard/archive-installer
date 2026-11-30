@@ -1,5 +1,4 @@
 require "json"
-require "sync"
 require "uuid"
 
 module ArchiveInstaller
@@ -79,7 +78,7 @@ module ArchiveInstaller
     getter data_dir : String
     getter state_path : String
     getter state : StateData
-    @mutex = Sync::Mutex.new(:reentrant)
+    @mutex = Thread::Mutex.new
 
     def self.default_data_dir : String
       base = ENV["XDG_DATA_HOME"]?
@@ -111,7 +110,7 @@ module ArchiveInstaller
         else
           @state.mappings[normalized_name] = chosen_folder_name
         end
-        save!
+        save_unlocked!
       end
     end
 
@@ -211,7 +210,7 @@ module ArchiveInstaller
           timestamp: ts
         )
 
-        save!
+        save_unlocked!
         record
       end
     end
@@ -260,7 +259,7 @@ module ArchiveInstaller
           timestamp: ts
         )
 
-        save!
+        save_unlocked!
         record
       end
     end
@@ -313,7 +312,7 @@ module ArchiveInstaller
         end
 
         record.updated_at = ts
-        save!
+        save_unlocked!
         record
       end
     end
@@ -338,7 +337,7 @@ module ArchiveInstaller
           details: new_backup_path,
           timestamp: ts
         )
-        save!
+        save_unlocked!
       end
     end
 
@@ -356,7 +355,7 @@ module ArchiveInstaller
           details: details,
           timestamp: now.to_rfc3339
         )
-        save!
+        save_unlocked!
       end
     end
 
@@ -374,7 +373,7 @@ module ArchiveInstaller
           details: details || target,
           timestamp: now.to_rfc3339
         )
-        save!
+        save_unlocked!
       end
     end
 
@@ -393,17 +392,21 @@ module ArchiveInstaller
           details: removed_backups.map { |p| File.basename(p) }.join(", "),
           timestamp: now.to_rfc3339
         )
-        save!
+        save_unlocked!
       end
     end
 
     def save! : Nil
       @mutex.synchronize do
-        Dir.mkdir_p(@data_dir)
-        tmp = "#{@state_path}.tmp.#{Process.pid}"
-        File.write(tmp, @state.to_pretty_json)
-        File.rename(tmp, @state_path)
+        save_unlocked!
       end
+    end
+
+    private def save_unlocked! : Nil
+      Dir.mkdir_p(@data_dir)
+      tmp = "#{@state_path}.tmp.#{Process.pid}"
+      File.write(tmp, @state.to_pretty_json)
+      File.rename(tmp, @state_path)
     end
 
     private def canonical_path(path : String) : String

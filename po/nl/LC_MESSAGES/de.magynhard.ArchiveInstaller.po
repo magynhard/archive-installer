@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
-"POT-Creation-Date: 2026-11-30 08:29+0100\n"
+"POT-Creation-Date: 2026-11-30 19:30+0100\n"
 "PO-Revision-Date: 2026-11-27 17:00+0100\n"
 "Last-Translator: Archive Installer Localization Team\n"
 "Language-Team: Dutch <nl@li.org>\n"
@@ -45,16 +45,16 @@ msgstr "Verlopen back-ups opruimen"
 msgid "About Archive Installer"
 msgstr "Over Archive Installer"
 
-#: src/window.cr:372 src/window.cr:985
+#: src/window.cr:372 src/window.cr:1033
 msgid "Close"
 msgstr "Sluiten"
 
-#: src/window.cr:394 src/window.cr:584 src/window.cr:894 src/window.cr:913
-#: src/window.cr:933
+#: src/window.cr:394 src/window.cr:584 src/window.cr:935 src/window.cr:961
+#: src/window.cr:981
 msgid "Install"
 msgstr "Installeren"
 
-#: src/window.cr:404 src/window.cr:1584 src/window.cr:2043 src/window.cr:2687
+#: src/window.cr:404 src/window.cr:1632 src/window.cr:2091 src/window.cr:2735
 msgid "Installed"
 msgstr "Geïnstalleerd"
 
@@ -86,8 +86,8 @@ msgstr "Archief analyseren…"
 msgid "Reading archive contents and checking safety…"
 msgstr "Archiefinhoud lezen en veiligheid controleren…"
 
-#: src/window.cr:523 src/window.cr:1139 src/window.cr:2161 src/window.cr:2223
-#: src/window.cr:2293 src/window.cr:2322 src/window.cr:2359
+#: src/window.cr:523 src/window.cr:1187 src/window.cr:2209 src/window.cr:2271
+#: src/window.cr:2341 src/window.cr:2370 src/window.cr:2407
 msgid "Cancel"
 msgstr "Annuleren"
 
@@ -133,11 +133,23 @@ msgstr "Enkele hoofdmap (%{dir}) — inhoud wordt schoon in het doel uitgepakt"
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "Plat archief (%{count} bestanden) — doelmap wordt aangemaakt"
 
-#: src/window.cr:660
+#: src/window.cr:664
+msgid "Source Code Archive Without Automatic Build"
+msgstr "Broncode-archief zonder automatische build"
+
+#: src/window.cr:671
+msgid ""
+"This archive appears to be a %{system} source-code repository with no ready-"
+"to-run Linux executables. Look for a prebuilt Linux release on the project's "
+"download page, or review the build instructions and enter custom build "
+"commands below."
+msgstr "Dit archief lijkt een %{system}-broncoderepository te zijn zonder direct uitvoerbare Linux-programma's. Zoek op de downloadpagina van het project naar een vooraf gecompileerde Linux-release of bekijk de build-instructies en voer hieronder aangepaste build-opdrachten in."
+
+#: src/window.cr:682
 msgid "Source Code Build"
 msgstr "Bouwen vanuit broncode"
 
-#: src/window.cr:662
+#: src/window.cr:684
 msgid ""
 "This archive appears to contain source code (%{system}) rather than prebuilt "
 "binaries."
@@ -145,7 +157,13 @@ msgstr ""
 "Dit archief lijkt broncode (%{system}) te bevatten in plaats van "
 "voorgecompileerde binaire bestanden."
 
-#: src/window.cr:664
+#: src/window.cr:686
+msgid ""
+"Source code (%{system}) was detected, but this project type has no "
+"automatic /opt build recipe."
+msgstr "Er is broncode (%{system}) gedetecteerd, maar dit projecttype heeft geen automatisch build-recept voor /opt."
+
+#: src/window.cr:688
 msgid ""
 "Build files (%{system}) were detected alongside existing executables. You "
 "can extract as-is or build from source."
@@ -153,104 +171,118 @@ msgstr ""
 "Er zijn buildbestanden (%{system}) gevonden naast bestaande uitvoerbare "
 "bestanden. Je kunt ongewijzigd uitpakken of vanuit broncode bouwen."
 
-#: src/window.cr:669
+#: src/window.cr:693
 msgid "Build from source before installing"
 msgstr "Vanuit broncode bouwen vóór installatie"
 
-#: src/window.cr:681
+#: src/window.cr:705
 msgid "Build Tools"
 msgstr "Build-hulpprogramma’s"
 
-#: src/window.cr:682 src/window.cr:725
+#: src/window.cr:706 src/window.cr:749
 msgid "Checking installed build tools…"
 msgstr "Geïnstalleerde build-hulpprogramma’s controleren…"
 
-#: src/window.cr:691
+#: src/window.cr:715
 msgid "Re-check build tools"
 msgstr "Build-hulpprogramma’s opnieuw controleren"
 
-#: src/window.cr:702
+#: src/window.cr:726
 msgid "Required Build Tools Missing"
 msgstr "Vereiste build-hulpprogramma’s ontbreken"
 
-#: src/window.cr:749
+#: src/window.cr:773
 msgid "Available: %{tools}"
 msgstr "Beschikbaar: %{tools}"
 
-#: src/window.cr:752
+#: src/window.cr:776
 msgid "Missing required tools: %{tools}"
 msgstr "Ontbrekende vereiste hulpprogramma’s: %{tools}"
 
-#: src/window.cr:754
+#: src/window.cr:778
 msgid ""
 "Install %{tools} using your system package manager and click Re-check, or "
 "disable source building to extract the archive as-is."
-msgstr "Installeer %{tools} via je pakketbeheerder en klik op Opnieuw controleren, of schakel bouwen vanuit broncode uit om het archief ongewijzigd uit te pakken."
+msgstr ""
+"Installeer %{tools} via je pakketbeheerder en klik op Opnieuw controleren, "
+"of schakel bouwen vanuit broncode uit om het archief ongewijzigd uit te "
+"pakken."
 
-#: src/window.cr:774
+#: src/window.cr:798
 msgid "View Build Instructions"
 msgstr "Bouwinstructies bekijken"
 
-#: src/window.cr:785
+#: src/window.cr:809
 msgid "Customize Build Commands"
 msgstr "Buildopdrachten aanpassen"
 
-#: src/window.cr:786
+#: src/window.cr:810
 msgid ""
 "Runs unprivileged with $PREFIX set to target folder and $STAGE for staging"
 msgstr ""
 "Wordt zonder verhoogde rechten uitgevoerd met $PREFIX ingesteld op de "
 "doelmap en $STAGE voor staging"
 
-#: src/window.cr:829
+#: src/window.cr:854
+msgid "No Linux Executables Detected"
+msgstr "Geen uitvoerbare Linux-bestanden gedetecteerd"
+
+#: src/window.cr:860
+msgid ""
+"No runnable Linux binaries were found in the root folder or bin/. This "
+"archive may contain source code, data files, or binaries for another "
+"operating system."
+msgstr "Er zijn geen uitvoerbare Linux-binaire bestanden gevonden in de hoofdmap of bin/. Dit archief bevat mogelijk broncode, gegevensbestanden of binaire bestanden voor een ander besturingssysteem."
+
+#: src/window.cr:870
 msgid "Installation Target"
 msgstr "Installatiedoel"
 
-#: src/window.cr:831
+#: src/window.cr:872
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "Uw eerder aangepaste mapnaam voor %{norm} is hersteld."
 
-#: src/window.cr:836
+#: src/window.cr:877
 msgid "Folder Name"
 msgstr "Mapnaam"
 
-#: src/window.cr:842
+#: src/window.cr:883
 msgid "Target Directory"
 msgstr "Doelmap"
 
-#: src/window.cr:848
+#: src/window.cr:889
 msgid "Action"
 msgstr "Actie"
 
-#: src/window.cr:856
+#: src/window.cr:897
 msgid "Archive Contents"
 msgstr "Archiefinhoud"
 
-#: src/window.cr:857
+#: src/window.cr:898
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{files} bestanden in %{dirs} mappen"
 
-#: src/window.cr:861
+#: src/window.cr:902
 msgid "Included .desktop files"
 msgstr "Meegeleverde .desktop-bestanden"
 
-#: src/window.cr:868
+#: src/window.cr:909
 msgid "Detected executables"
 msgstr "Gedetecteerde uitvoerbare bestanden"
 
-#: src/window.cr:880
+#: src/window.cr:921
 msgid "… and %{more} more entries"
 msgstr "… en %{more} meer items"
 
-#: src/window.cr:890
+#: src/window.cr:931
 msgid "Back"
 msgstr "Terug"
 
-#: src/window.cr:908
+#: src/window.cr:956
 msgid "Invalid folder name"
 msgstr "Ongeldige mapnaam"
 
-#: src/window.cr:909
+#: src/window.cr:957
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
@@ -258,56 +290,62 @@ msgstr ""
 "Gebruik letters, cijfers, koppeltekens, underscores of punten (niet "
 "beginnend met een punt)."
 
-#: src/window.cr:913 src/window.cr:933
+#: src/window.cr:961 src/window.cr:981
 msgid "Build & Install"
 msgstr "Bouwen en installeren"
 
-#: src/window.cr:920
-msgid "Install the missing build tools before building from source."
-msgstr "Installeer de ontbrekende build-hulpprogramma’s voordat je vanuit broncode bouwt."
+#: src/window.cr:961 src/window.cr:981
+msgid "Extract Anyway"
+msgstr "Toch uitpakken"
 
-#: src/window.cr:926
+#: src/window.cr:968
+msgid "Install the missing build tools before building from source."
+msgstr ""
+"Installeer de ontbrekende build-hulpprogramma’s voordat je vanuit broncode "
+"bouwt."
+
+#: src/window.cr:974
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr ""
 "Bestaande installatie overschrijven (vorige versie geback-upt naar %{bak})"
 
-#: src/window.cr:927
+#: src/window.cr:975
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} bestaat al — wordt verplaatst naar %{bak}"
 
-#: src/window.cr:929
+#: src/window.cr:977
 msgid "Build & Overwrite"
 msgstr "Bouwen en overschrijven"
 
-#: src/window.cr:929
+#: src/window.cr:977
 msgid "Overwrite"
 msgstr "Overschrijven"
 
-#: src/window.cr:931
+#: src/window.cr:979
 msgid "Fresh installation into %{path}"
 msgstr "Nieuwe installatie in %{path}"
 
-#: src/window.cr:973
+#: src/window.cr:1021
 msgid "Build Instructions"
 msgstr "Bouwinstructies"
 
-#: src/window.cr:1002
+#: src/window.cr:1050
 msgid "Loading documentation…"
 msgstr "Documentatie laden…"
 
-#: src/window.cr:1027
+#: src/window.cr:1075
 msgid "Could not read documentation files from archive."
 msgstr "Kan documentatiebestanden niet uit het archief lezen."
 
-#: src/window.cr:1072
+#: src/window.cr:1120
 msgid "Building %{name}…"
 msgstr "%{name} bouwen…"
 
-#: src/window.cr:1077
+#: src/window.cr:1125
 msgid "Extracting source archive and compiling unprivileged…"
 msgstr "Bronarchief uitpakken en zonder verhoogde rechten compileren…"
 
-#: src/window.cr:1093
+#: src/window.cr:1141
 msgid ""
 "The build failed. Required build tools, development libraries/headers, or "
 "custom flags may be missing — inspect the build log below for details."
@@ -316,67 +354,67 @@ msgstr ""
 "ontwikkelbibliotheken/-headers of aangepaste flags — bekijk het buildlogboek "
 "hieronder voor details."
 
-#: src/window.cr:1128
+#: src/window.cr:1176
 msgid "Copy Log"
 msgstr "Logboek kopiëren"
 
-#: src/window.cr:1134
+#: src/window.cr:1182
 msgid "Build log copied to clipboard."
 msgstr "Buildlogboek naar klembord gekopieerd."
 
-#: src/window.cr:1145
+#: src/window.cr:1193
 msgid "Cancelling build…"
 msgstr "Bouwen annuleren…"
 
-#: src/window.cr:1164
+#: src/window.cr:1212
 msgid "Building"
 msgstr "Bouwen"
 
-#: src/window.cr:1248
+#: src/window.cr:1296
 msgid "Build Cancelled"
 msgstr "Bouwen geannuleerd"
 
-#: src/window.cr:1249
+#: src/window.cr:1297
 msgid "The source build was cancelled before completion."
 msgstr "Het bouwen vanuit broncode is geannuleerd voordat het voltooid was."
 
-#: src/window.cr:1252 src/window.cr:1415
+#: src/window.cr:1300 src/window.cr:1463
 msgid "Installation Cancelled"
 msgstr "Installatie geannuleerd"
 
-#: src/window.cr:1252 src/window.cr:1415
+#: src/window.cr:1300 src/window.cr:1463
 msgid "Installation Failed"
 msgstr "Installatie mislukt"
 
-#: src/window.cr:1253 src/window.cr:1413
+#: src/window.cr:1301 src/window.cr:1461
 msgid "Installation failed."
 msgstr "Installatie mislukt."
 
-#: src/window.cr:1255
+#: src/window.cr:1303
 msgid "Build Failed"
 msgstr "Bouwen mislukt"
 
-#: src/window.cr:1256
+#: src/window.cr:1304
 msgid "Build exited with status %{code}."
 msgstr "Bouwen afgesloten met status %{code}."
 
-#: src/window.cr:1264
+#: src/window.cr:1312
 msgid "Retry Build"
 msgstr "Opnieuw bouwen"
 
-#: src/window.cr:1272 src/window.cr:1541
+#: src/window.cr:1320 src/window.cr:1589
 msgid "Clean Up"
 msgstr "Opruimen"
 
-#: src/window.cr:1279
+#: src/window.cr:1327
 msgid "Temporary build files cleaned up."
 msgstr "Tijdelijke buildbestanden opgeruimd."
 
-#: src/window.cr:1286
+#: src/window.cr:1334
 msgid "Keep in %{root}"
 msgstr "Bewaren in %{root}"
 
-#: src/window.cr:1290
+#: src/window.cr:1338
 msgid ""
 "Copy the unpacked source directory into %{path} so you can fix and finish "
 "building manually."
@@ -384,19 +422,19 @@ msgstr ""
 "Kopieer de uitgepakte bronmap naar %{path} zodat je problemen kunt oplossen "
 "en het bouwen handmatig kunt afronden."
 
-#: src/window.cr:1300
+#: src/window.cr:1348
 msgid "Could not copy build directory."
 msgstr "Kan buildmap niet kopiëren."
 
-#: src/window.cr:1308
+#: src/window.cr:1356
 msgid "Saved source folder to %{path}."
 msgstr "Bronmap opgeslagen in %{path}."
 
-#: src/window.cr:1340
+#: src/window.cr:1388
 msgid "Kept in %{path}"
 msgstr "Bewaard in %{path}"
 
-#: src/window.cr:1341
+#: src/window.cr:1389
 msgid ""
 "The source files were placed in %{path} so you can inspect dependencies and "
 "finish building manually."
@@ -404,75 +442,75 @@ msgstr ""
 "De bronbestanden zijn in %{path} geplaatst zodat je afhankelijkheden kunt "
 "controleren en het bouwen handmatig kunt voltooien."
 
-#: src/window.cr:1346 src/window.cr:1447
+#: src/window.cr:1394 src/window.cr:1495
 msgid "Open Folder"
 msgstr "Map openen"
 
-#: src/window.cr:1352
+#: src/window.cr:1400
 msgid "Done"
 msgstr "Klaar"
 
-#: src/window.cr:1366
+#: src/window.cr:1414
 msgid "Installing %{name}…"
 msgstr "%{name} installeren…"
 
-#: src/window.cr:1367
+#: src/window.cr:1415
 msgid "Extracting archive safely and preparing target directory."
 msgstr "Archief veilig uitpakken en doelmap voorbereiden."
 
-#: src/window.cr:1381
+#: src/window.cr:1429
 msgid "Installing"
 msgstr "Bezig met installeren"
 
-#: src/window.cr:1417
+#: src/window.cr:1465
 msgid "Back to Archive Details"
 msgstr "Terug naar archiefdetails"
 
-#: src/window.cr:1433
+#: src/window.cr:1481
 msgid "Updated %{name}"
 msgstr "%{name} bijgewerkt"
 
-#: src/window.cr:1433
+#: src/window.cr:1481
 msgid "Installed %{name}"
 msgstr "%{name} geïnstalleerd"
 
-#: src/window.cr:1435
+#: src/window.cr:1483
 msgid "Installed to %{path}"
 msgstr "Geïnstalleerd in %{path}"
 
-#: src/window.cr:1437
+#: src/window.cr:1485
 msgid "Previous version backed up to %{bak}"
 msgstr "Vorige versie geback-upt naar %{bak}"
 
-#: src/window.cr:1440
+#: src/window.cr:1488
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "%{count} verlopen back-up(s) ouder dan 7 dagen opgeruimd."
 
-#: src/window.cr:1452
+#: src/window.cr:1500
 msgid "Launcher & Symlinks"
 msgstr "Starter & symlinks"
 
-#: src/window.cr:1461
+#: src/window.cr:1509
 msgid "Install Another"
 msgstr "Nog een installeren"
 
-#: src/window.cr:1504 src/post_install_dialog.cr:695
+#: src/window.cr:1552 src/post_install_dialog.cr:696
 msgid "Could not apply integration settings."
 msgstr "Kon integratie-instellingen niet toepassen."
 
-#: src/window.cr:1554
+#: src/window.cr:1602
 msgid "Search installed programs by name, folder, or version…"
 msgstr "Zoek geïnstalleerde programma's op naam, map of versie…"
 
-#: src/window.cr:1558 src/window.cr:1617
+#: src/window.cr:1606 src/window.cr:1665
 msgid "Add Existing…"
 msgstr "Bestaand toevoegen…"
 
-#: src/window.cr:1560
+#: src/window.cr:1608
 msgid "Add an already installed program from disk"
 msgstr "Een reeds geïnstalleerd programma van schijf toevoegen"
 
-#: src/window.cr:1595
+#: src/window.cr:1643
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
@@ -480,11 +518,11 @@ msgstr ""
 "%{count} back-up(s) zijn ouder dan 7 dagen en kunnen worden verwijderd om "
 "schijfruimte vrij te maken."
 
-#: src/window.cr:1605
+#: src/window.cr:1653
 msgid "No Installed Programs Yet"
 msgstr "Nog geen geïnstalleerde programma's"
 
-#: src/window.cr:1606
+#: src/window.cr:1654
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -492,38 +530,38 @@ msgstr ""
 "Programma's die u met Archive Installer installeert verschijnen hier met hun "
 "geschiedenis en back-ups."
 
-#: src/window.cr:1611
+#: src/window.cr:1659
 msgid "Install an Archive"
 msgstr "Een archief installeren"
 
-#: src/window.cr:1649
+#: src/window.cr:1697
 msgid "No Matching Programs"
 msgstr "Geen overeenkomende programma's"
 
-#: src/window.cr:1650
+#: src/window.cr:1698
 msgid "No installed programs match “%{query}”."
 msgstr "Geen geïnstalleerde programma's komen overeen met “%{query}”."
 
-#: src/window.cr:1651
+#: src/window.cr:1699
 msgid "Clear Search"
 msgstr "Zoekopdracht wissen"
 
-#: src/window.cr:1661
+#: src/window.cr:1709
 msgid "Installed Programs"
 msgstr "Geïnstalleerde programma's"
 
-#: src/window.cr:1665
+#: src/window.cr:1713
 msgid ""
 "%{count} program(s) · %{apps_size} installed · %{backups_size} in backups"
 msgstr ""
 "%{count} programma('s) · %{apps_size} geïnstalleerd · %{backups_size} aan "
 "back-ups"
 
-#: src/window.cr:1672
+#: src/window.cr:1720
 msgid "%{count} program(s) · %{apps_size} installed"
 msgstr "%{count} programma('s) · %{apps_size} geïnstalleerd"
 
-#: src/window.cr:1678
+#: src/window.cr:1726
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -531,113 +569,113 @@ msgstr ""
 "Klik op een programma om de geschiedenis te bekijken, back-ups te beheren of "
 "starters en symlinks te configureren."
 
-#: src/window.cr:1703
+#: src/window.cr:1751
 msgid "Manual"
 msgstr "Handmatig"
 
-#: src/window.cr:1712
+#: src/window.cr:1760
 msgid "Missing"
 msgstr "Ontbreekt"
 
-#: src/window.cr:1718
+#: src/window.cr:1766
 msgid "%{count} issue(s)"
 msgstr "%{count} probleem/problemen"
 
-#: src/window.cr:1724
+#: src/window.cr:1772
 msgid "%{count} backup(s)"
 msgstr "%{count} back-up(s)"
 
-#: src/window.cr:1776
+#: src/window.cr:1824
 msgid "Health Check"
 msgstr "Statuscontrole"
 
-#: src/window.cr:1777
+#: src/window.cr:1825
 msgid "Issues were detected with this installation."
 msgstr "Er zijn problemen gedetecteerd bij deze installatie."
 
-#: src/window.cr:1780
+#: src/window.cr:1828
 msgid "Repair Issues"
 msgstr "Problemen herstellen"
 
-#: src/window.cr:1788
+#: src/window.cr:1836
 msgid "Fix Launcher"
 msgstr "Starter herstellen"
 
-#: src/window.cr:1812
+#: src/window.cr:1860
 msgid "Overview"
 msgstr "Overzicht"
 
-#: src/window.cr:1815
+#: src/window.cr:1863
 msgid "Installation Folder"
 msgstr "Installatiemap"
 
-#: src/window.cr:1816
+#: src/window.cr:1864
 msgid "%{path} (removed externally)"
 msgstr "%{path} (extern verwijderd)"
 
-#: src/window.cr:1820
+#: src/window.cr:1868
 msgid "Open folder"
 msgstr "Map openen"
 
-#: src/window.cr:1830
+#: src/window.cr:1878
 msgid "Current Version"
 msgstr "Huidige versie"
 
-#: src/window.cr:1836
+#: src/window.cr:1884
 msgid "Last Installed Archive"
 msgstr "Laatst geïnstalleerde archief"
 
-#: src/window.cr:1837
+#: src/window.cr:1885
 msgid "Added manually"
 msgstr "Handmatig toegevoegd"
 
-#: src/window.cr:1841
+#: src/window.cr:1889
 msgid "Installed / Updated"
 msgstr "Geïnstalleerd / bijgewerkt"
 
-#: src/window.cr:1847
+#: src/window.cr:1895
 msgid "Disk Usage"
 msgstr "Schijfgebruik"
 
-#: src/window.cr:1851
+#: src/window.cr:1899
 msgid "Calculating…"
 msgstr "Berekenen…"
 
-#: src/window.cr:1857 src/post_install_dialog.cr:152
+#: src/window.cr:1905 src/post_install_dialog.cr:152
 msgid "Application Launcher"
 msgstr "Toepassingsstarter"
 
-#: src/window.cr:1859
+#: src/window.cr:1907
 msgid "Not configured"
 msgstr "Niet geconfigureerd"
 
-#: src/window.cr:1863
+#: src/window.cr:1911
 msgid "CLI Symlinks"
 msgstr "CLI-symlinks"
 
-#: src/window.cr:1864
+#: src/window.cr:1912
 msgid "None"
 msgstr "Geen"
 
-#: src/window.cr:1874
+#: src/window.cr:1922
 msgid "Actions"
 msgstr "Acties"
 
-#: src/window.cr:1878
+#: src/window.cr:1926
 msgid "Configure Launcher & Symlinks"
 msgstr "Starter & symlinks configureren"
 
-#: src/window.cr:1879
+#: src/window.cr:1927
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr ""
 "Bewerk de bureaubladsnelkoppeling of schakel opdrachtregel-symlinks in of "
 "uit."
 
-#: src/window.cr:1892 src/window.cr:2047
+#: src/window.cr:1940 src/window.cr:2095
 msgid "Backups"
 msgstr "Back-ups"
 
-#: src/window.cr:1895
+#: src/window.cr:1943
 msgid ""
 "Total backup size: %{size}. Backups older than 7 days are cleaned up "
 "automatically during installations."
@@ -645,17 +683,17 @@ msgstr ""
 "Totale back-upgrootte: %{size}. Back-ups ouder dan 7 dagen worden tijdens "
 "installaties automatisch opgeruimd."
 
-#: src/window.cr:1899
+#: src/window.cr:1947
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr ""
 "Back-ups ouder dan 7 dagen worden tijdens installaties automatisch opgeruimd."
 
-#: src/window.cr:1904
+#: src/window.cr:1952
 msgid "No backups stored"
 msgstr "Geen back-ups opgeslagen"
 
-#: src/window.cr:1905
+#: src/window.cr:1953
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -663,35 +701,35 @@ msgstr ""
 "De volgende keer dat dit programma wordt overschreven, wordt automatisch een "
 "back-up met tijdstempel aangemaakt."
 
-#: src/window.cr:1911
+#: src/window.cr:1959
 msgid "Older than 7 days"
 msgstr "Ouder dan 7 dagen"
 
-#: src/window.cr:1911
+#: src/window.cr:1959
 msgid "Created %{date}"
 msgstr "Aangemaakt op %{date}"
 
-#: src/window.cr:1920
+#: src/window.cr:1968
 msgid "Restore this backup (Rollback)"
 msgstr "Deze back-up terugzetten (herstel)"
 
-#: src/window.cr:1927
+#: src/window.cr:1975
 msgid "Delete backup"
 msgstr "Back-up verwijderen"
 
-#: src/window.cr:1941
+#: src/window.cr:1989
 msgid "Program History"
 msgstr "Programmageschiedenis"
 
-#: src/window.cr:1944
+#: src/window.cr:1992
 msgid "No history entries"
 msgstr "Geen geschiedenisvermeldingen"
 
-#: src/window.cr:1968 src/window.cr:2323
+#: src/window.cr:2016 src/window.cr:2371
 msgid "Remove"
 msgstr "Verwijderen"
 
-#: src/window.cr:1970
+#: src/window.cr:2018
 msgid ""
 "Stop tracking in Archive Installer without deleting program files, launcher, "
 "or symlinks."
@@ -699,19 +737,19 @@ msgstr ""
 "Stop met bijhouden in Archive Installer zonder programmabestanden, starter "
 "of symlinks te verwijderen."
 
-#: src/window.cr:1982 src/window.cr:2224
+#: src/window.cr:2030 src/window.cr:2272
 msgid "Uninstall"
 msgstr "Verwijderen"
 
-#: src/window.cr:1984
+#: src/window.cr:2032
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr "Installatiemap, back-ups, toepassingsstarter en symlinks verwijderen."
 
-#: src/window.cr:1993 src/window.cr:2294
+#: src/window.cr:2041 src/window.cr:2342
 msgid "Delete App"
 msgstr "App verwijderen"
 
-#: src/window.cr:1995
+#: src/window.cr:2043
 msgid ""
 "Delete this manually added program folder, detected launcher, and tracked "
 "symlinks."
@@ -719,66 +757,66 @@ msgstr ""
 "Deze handmatig toegevoegde programmamap, gevonden starter en bijgehouden "
 "symlinks verwijderen."
 
-#: src/window.cr:2006
+#: src/window.cr:2054
 msgid "Open"
 msgstr "Openen"
 
-#: src/window.cr:2008
+#: src/window.cr:2056
 msgid "Launch %{name}"
 msgstr "%{name} starten"
 
-#: src/window.cr:2037
+#: src/window.cr:2085
 msgid "Filter log by program, archive, or path…"
 msgstr "Filter logboek op programma, archief of pad…"
 
-#: src/window.cr:2042
+#: src/window.cr:2090
 msgid "All Events"
 msgstr "Alle gebeurtenissen"
 
-#: src/window.cr:2044 src/window.cr:2689
+#: src/window.cr:2092 src/window.cr:2737
 msgid "Overwritten"
 msgstr "Overschreven"
 
-#: src/window.cr:2045 src/window.cr:2690
+#: src/window.cr:2093 src/window.cr:2738
 msgid "Rolled Back"
 msgstr "Teruggezet"
 
-#: src/window.cr:2046 src/window.cr:2691
+#: src/window.cr:2094 src/window.cr:2739
 msgid "Uninstalled"
 msgstr "Verwijderd"
 
-#: src/window.cr:2048
+#: src/window.cr:2096
 msgid "Integration"
 msgstr "Integratie"
 
-#: src/window.cr:2100
+#: src/window.cr:2148
 msgid "No Log Entries"
 msgstr "Geen logboekvermeldingen"
 
-#: src/window.cr:2101
+#: src/window.cr:2149
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "Alle installaties, updates, terugzettingen en verwijderingen worden hier "
 "gelogd."
 
-#: src/window.cr:2101
+#: src/window.cr:2149
 msgid "No log entries match your filter."
 msgstr "Geen logboekvermeldingen komen overeen met uw filter."
 
-#: src/window.cr:2107
+#: src/window.cr:2155
 msgid "Activity Log"
 msgstr "Activiteitenlogboek"
 
-#: src/window.cr:2125 src/post_install_dialog.cr:694
+#: src/window.cr:2173 src/post_install_dialog.cr:695
 msgid "Authorization was cancelled."
 msgstr "Autorisatie is geannuleerd."
 
-#: src/window.cr:2158
+#: src/window.cr:2206
 msgid "Restore Backup?"
 msgstr "Back-up terugzetten?"
 
-#: src/window.cr:2159
+#: src/window.cr:2207
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -786,43 +824,43 @@ msgstr ""
 "%{bak} terugzetten naar %{target}? De huidige versie blijft bewaard als een "
 "nieuwe back-up."
 
-#: src/window.cr:2162
+#: src/window.cr:2210
 msgid "Restore Backup"
 msgstr "Back-up terugzetten"
 
-#: src/window.cr:2171
+#: src/window.cr:2219
 msgid "Rollback failed."
 msgstr "Terugzetten mislukt."
 
-#: src/window.cr:2174
+#: src/window.cr:2222
 msgid "Restored backup %{bak} for %{name}."
 msgstr "Back-up %{bak} voor %{name} teruggezet."
 
-#: src/window.cr:2187
+#: src/window.cr:2235
 msgid "Could not delete backup."
 msgstr "Kon back-up niet verwijderen."
 
-#: src/window.cr:2190
+#: src/window.cr:2238
 msgid "Deleted backup %{bak}."
 msgstr "Back-up %{bak} verwijderd."
 
-#: src/window.cr:2201
+#: src/window.cr:2249
 msgid "No backups older than 7 days found."
 msgstr "Geen back-ups ouder dan 7 dagen gevonden."
 
-#: src/window.cr:2208
+#: src/window.cr:2256
 msgid "Cleanup failed."
 msgstr "Opruimen mislukt."
 
-#: src/window.cr:2211
+#: src/window.cr:2259
 msgid "Removed %{count} expired backup(s)."
 msgstr "%{count} verlopen back-up(s) verwijderd."
 
-#: src/window.cr:2220
+#: src/window.cr:2268
 msgid "Uninstall %{name}?"
 msgstr "%{name} verwijderen?"
 
-#: src/window.cr:2221
+#: src/window.cr:2269
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -830,15 +868,15 @@ msgstr ""
 "Hiermee worden %{path}, alle bijbehorende back-ups, de toepassingsstarter en "
 "beheerde symlinks verwijderd."
 
-#: src/window.cr:2233 src/window.cr:2303
+#: src/window.cr:2281 src/window.cr:2351
 msgid "Uninstall failed."
 msgstr "Verwijderen mislukt."
 
-#: src/window.cr:2238
+#: src/window.cr:2286
 msgid "Uninstalled %{name}."
 msgstr "%{name} verwijderd."
 
-#: src/window.cr:2277
+#: src/window.cr:2325
 msgid ""
 "This program was added manually. Deleting it removes %{path}, tracked CLI "
 "symlinks, and user-writable desktop launchers. Files stored elsewhere (such "
@@ -849,7 +887,7 @@ msgstr ""
 "toepassingsstarters verwijderd. Bestanden die elders zijn opgeslagen (zoals "
 "configuratie-, cache- of systeembestanden) kunnen op de schijf achterblijven."
 
-#: src/window.cr:2282
+#: src/window.cr:2330
 msgid ""
 "Warning: This folder appears to be managed by your system package manager (%"
 "{pkg}). Removing it via your package manager is recommended instead."
@@ -858,19 +896,19 @@ msgstr ""
 "{pkg}). Het wordt aanbevolen om deze in plaats daarvan via je "
 "pakketbeheerder te verwijderen."
 
-#: src/window.cr:2290
+#: src/window.cr:2338
 msgid "Delete %{name} Manually?"
 msgstr "%{name} handmatig verwijderen?"
 
-#: src/window.cr:2308
+#: src/window.cr:2356
 msgid "Deleted %{name}."
 msgstr "%{name} verwijderd."
 
-#: src/window.cr:2319
+#: src/window.cr:2367
 msgid "Remove %{name} from List?"
 msgstr "%{name} uit lijst verwijderen?"
 
-#: src/window.cr:2320
+#: src/window.cr:2368
 msgid ""
 "This removes %{name} from Archive Installer only. Program files in %{path}, "
 "desktop launchers, and CLI symlinks will not be deleted."
@@ -879,27 +917,27 @@ msgstr ""
 "Programmabestanden in %{path}, bureaubladstarters en CLI-symlinks worden "
 "niet verwijderd."
 
-#: src/window.cr:2333
+#: src/window.cr:2381
 msgid "Removed %{name} from Installed Programs."
 msgstr "%{name} verwijderd uit Geïnstalleerde programma's."
 
-#: src/window.cr:2335
+#: src/window.cr:2383
 msgid "Could not remove program."
 msgstr "Kon programma niet verwijderen."
 
-#: src/window.cr:2347
+#: src/window.cr:2395
 msgid "Add Existing Program"
 msgstr "Bestaand programma toevoegen"
 
-#: src/window.cr:2363
+#: src/window.cr:2411
 msgid "Browse Folder…"
 msgstr "Bladeren naar map…"
 
-#: src/window.cr:2385
+#: src/window.cr:2433
 msgid "Found in %{root}"
 msgstr "Gevonden in %{root}"
 
-#: src/window.cr:2386
+#: src/window.cr:2434
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
@@ -908,19 +946,19 @@ msgstr ""
 "toe te voegen, uitvoerbare bestanden te koppelen of een bureaubladstarter te "
 "maken."
 
-#: src/window.cr:2389
+#: src/window.cr:2437
 msgid "Scanning %{root}…"
 msgstr "%{root} scannen…"
 
-#: src/window.cr:2398
+#: src/window.cr:2446
 msgid "Other Location"
 msgstr "Andere locatie"
 
-#: src/window.cr:2402
+#: src/window.cr:2450
 msgid "Choose Another Folder…"
 msgstr "Andere map kiezen…"
 
-#: src/window.cr:2403
+#: src/window.cr:2451
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
@@ -928,126 +966,126 @@ msgstr ""
 "Kies een willekeurige bestaande programmamap om bij te houden, CLI-binaries "
 "te koppelen of een bureaubladstarter te maken."
 
-#: src/window.cr:2470
+#: src/window.cr:2518
 msgid "No unmanaged folders found in %{root}"
 msgstr "Geen onbeheerde mappen gevonden in %{root}"
 
-#: src/window.cr:2471
+#: src/window.cr:2519
 msgid "Use Browse Folder to add a program from another directory."
 msgstr ""
 "Gebruik ‘Bladeren naar map’ om een programma uit een andere map toe te "
 "voegen."
 
-#: src/window.cr:2483
+#: src/window.cr:2531
 msgid "%{count} executable(s)"
 msgstr "%{count} uitvoerbare bestand(en)"
 
-#: src/window.cr:2486
+#: src/window.cr:2534
 msgid "Launcher found"
 msgstr "Starter gevonden"
 
-#: src/window.cr:2493
+#: src/window.cr:2541
 msgid "Add"
 msgstr "Toevoegen"
 
-#: src/window.cr:2513
+#: src/window.cr:2561
 msgid "Choose Installed Program Folder"
 msgstr "Map van geïnstalleerd programma kiezen"
 
-#: src/window.cr:2544
+#: src/window.cr:2592
 msgid "Could not add folder."
 msgstr "Kon map niet toevoegen."
 
-#: src/window.cr:2569
+#: src/window.cr:2617
 msgid "Added %{name} to Installed Programs."
 msgstr "%{name} toegevoegd aan Geïnstalleerde programma's."
 
-#: src/window.cr:2581
+#: src/window.cr:2629
 msgid "Launched %{name}."
 msgstr "%{name} gestart."
 
-#: src/window.cr:2583
+#: src/window.cr:2631
 msgid "No executable or launcher found for %{name}."
 msgstr "Geen uitvoerbaar bestand of starter gevonden voor %{name}."
 
-#: src/window.cr:2585
+#: src/window.cr:2633
 msgid "Could not launch %{name}: %{reason}"
 msgstr "Kan %{name} niet starten: %{reason}"
 
-#: src/window.cr:2596
+#: src/window.cr:2644
 msgid "Could not repair issues."
 msgstr "Kon problemen niet herstellen."
 
-#: src/window.cr:2600
+#: src/window.cr:2648
 msgid "Repaired issues for %{name}."
 msgstr "Problemen hersteld voor %{name}."
 
-#: src/window.cr:2602
+#: src/window.cr:2650
 msgid "No automatically repairable issues found."
 msgstr "Geen automatisch herstelbare problemen gevonden."
 
-#: src/window.cr:2612
+#: src/window.cr:2660
 msgid "Installation folder is missing"
 msgstr "Installatiemap ontbreekt"
 
-#: src/window.cr:2613
+#: src/window.cr:2661
 msgid "Broken CLI symlink"
 msgstr "Verbroken CLI-symlink"
 
-#: src/window.cr:2614
+#: src/window.cr:2662
 msgid "Desktop launcher file is missing"
 msgstr "Bureaubladstarterbestand ontbreekt"
 
-#: src/window.cr:2615
+#: src/window.cr:2663
 msgid "Desktop launcher target is missing"
 msgstr "Doel van bureaubladstarter ontbreekt"
 
-#: src/window.cr:2616
+#: src/window.cr:2664
 msgid "Installation issue"
 msgstr "Installatieprobleem"
 
-#: src/window.cr:2622
+#: src/window.cr:2670
 msgid "Choose Archive to Install"
 msgstr "Kies een archief om te installeren"
 
-#: src/window.cr:2624
+#: src/window.cr:2672
 msgid "Supported archives"
 msgstr "Ondersteunde archieven"
 
-#: src/window.cr:2652
+#: src/window.cr:2700
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr ""
 "Installeer, update en beheer Linux tar-archieven overzichtelijk in /opt."
 
-#: src/window.cr:2675
+#: src/window.cr:2723
 msgid "Backup: %{name}"
 msgstr "Back-up: %{name}"
 
-#: src/window.cr:2688
+#: src/window.cr:2736
 msgid "Added Existing"
 msgstr "Bestaand toegevoegd"
 
-#: src/window.cr:2692
+#: src/window.cr:2740
 msgid "Removed from List"
 msgstr "Uit lijst verwijderd"
 
-#: src/window.cr:2693
+#: src/window.cr:2741
 msgid "Backup Deleted"
 msgstr "Back-up verwijderd"
 
-#: src/window.cr:2694
+#: src/window.cr:2742
 msgid "Expired Backups Cleaned"
 msgstr "Verlopen back-ups opgeruimd"
 
-#: src/window.cr:2695
+#: src/window.cr:2743
 msgid "Launcher Updated"
 msgstr "Starter bijgewerkt"
 
-#: src/window.cr:2696
+#: src/window.cr:2744
 msgid "Symlinks Updated"
 msgstr "Symlinks bijgewerkt"
 
-#: src/window.cr:2780
+#: src/window.cr:2828
 msgid "Could not open folder %{path}."
 msgstr "Kon map %{path} niet openen."
 
@@ -1122,36 +1160,36 @@ msgstr "Weergavenaam"
 msgid "Executable"
 msgstr "Uitvoerbaar bestand"
 
-#: src/post_install_dialog.cr:283
+#: src/post_install_dialog.cr:284
 msgid "Executable Path"
 msgstr "Pad naar uitvoerbaar bestand"
 
-#: src/post_install_dialog.cr:304
+#: src/post_install_dialog.cr:305
 msgid "Window Class (StartupWMClass)"
 msgstr "Vensterklasse (StartupWMClass)"
 
-#: src/post_install_dialog.cr:305
+#: src/post_install_dialog.cr:306
 msgid "Matches running windows to this launcher icon in the taskbar and dock."
 msgstr ""
 "Koppelt actieve vensters aan dit starterpictogram in de taakbalk en het dock."
 
-#: src/post_install_dialog.cr:323
+#: src/post_install_dialog.cr:324
 msgid "Description (optional)"
 msgstr "Beschrijving (optioneel)"
 
-#: src/post_install_dialog.cr:329
+#: src/post_install_dialog.cr:330
 msgid "Run in Terminal"
 msgstr "Uitvoeren in terminal"
 
-#: src/post_install_dialog.cr:341
+#: src/post_install_dialog.cr:342
 msgid "Categories"
 msgstr "Categorieën"
 
-#: src/post_install_dialog.cr:420
+#: src/post_install_dialog.cr:421
 msgid "Icon"
 msgstr "Pictogram"
 
-#: src/post_install_dialog.cr:433
+#: src/post_install_dialog.cr:434
 msgid ""
 "Choose a detected icon below, browse, or drag & drop an image onto the "
 "preview."
@@ -1159,101 +1197,101 @@ msgstr ""
 "Kies hieronder een gedetecteerd pictogram, blader of sleep een afbeelding "
 "naar het voorbeeld."
 
-#: src/post_install_dialog.cr:443
+#: src/post_install_dialog.cr:444
 msgid "Browse…"
 msgstr "Bladeren…"
 
-#: src/post_install_dialog.cr:448
+#: src/post_install_dialog.cr:449
 msgid "Clear icon"
 msgstr "Pictogram wissen"
 
-#: src/post_install_dialog.cr:494
+#: src/post_install_dialog.cr:495
 msgid "Command-Line Symlinks"
 msgstr "Opdrachtregel-symlinks"
 
-#: src/post_install_dialog.cr:495
+#: src/post_install_dialog.cr:496
 msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
 msgstr ""
 "Maak symlinks in %{dir} aan voor uitvoerbare bestanden in de hoofdmap of "
 "bin/."
 
-#: src/post_install_dialog.cr:499
+#: src/post_install_dialog.cr:500
 msgid "No executables detected"
 msgstr "Geen uitvoerbare bestanden gedetecteerd"
 
-#: src/post_install_dialog.cr:500
+#: src/post_install_dialog.cr:501
 msgid ""
 "No executable files were found directly in the install directory or bin/."
 msgstr ""
 "Er zijn geen uitvoerbare bestanden rechtstreeks in de installatiemap of bin/ "
 "gevonden."
 
-#: src/post_install_dialog.cr:510
+#: src/post_install_dialog.cr:511
 msgid "Select all executables"
 msgstr "Alle uitvoerbare bestanden selecteren"
 
-#: src/post_install_dialog.cr:511
+#: src/post_install_dialog.cr:512
 msgid "Toggle all available command-line binaries at once."
 msgstr ""
 "Schakel alle beschikbare opdrachtregelprogramma's in één keer in of uit."
 
-#: src/post_install_dialog.cr:525
+#: src/post_install_dialog.cr:526
 msgid "%{rel} — blocked by an existing file at %{link}"
 msgstr "%{rel} — geblokkeerd door een bestaand bestand op %{link}"
 
-#: src/post_install_dialog.cr:600
+#: src/post_install_dialog.cr:601
 msgid "No icon selected"
 msgstr "Geen pictogram geselecteerd"
 
-#: src/post_install_dialog.cr:612
+#: src/post_install_dialog.cr:613
 msgid "Choose Icon Image"
 msgstr "Pictogramafbeelding kiezen"
 
-#: src/post_install_dialog.cr:614
+#: src/post_install_dialog.cr:615
 msgid "Image files"
 msgstr "Afbeeldingsbestanden"
 
-#: src/post_install_dialog.cr:780
+#: src/post_install_dialog.cr:781
 msgid "Integration settings applied for %{name}."
 msgstr "Integratie-instellingen toegepast voor %{name}."
 
-#: src/post_install_dialog.cr:809
+#: src/post_install_dialog.cr:810
 msgid "Utility"
 msgstr "Hulpmiddelen"
 
-#: src/post_install_dialog.cr:810
+#: src/post_install_dialog.cr:811
 msgid "Development"
 msgstr "Ontwikkeling"
 
-#: src/post_install_dialog.cr:811
+#: src/post_install_dialog.cr:812
 msgid "Graphics"
 msgstr "Grafisch"
 
-#: src/post_install_dialog.cr:812
+#: src/post_install_dialog.cr:813
 msgid "Network"
 msgstr "Netwerk"
 
-#: src/post_install_dialog.cr:813
+#: src/post_install_dialog.cr:814
 msgid "Audio & Video"
 msgstr "Geluid & video"
 
-#: src/post_install_dialog.cr:814
+#: src/post_install_dialog.cr:815
 msgid "Office"
 msgstr "Kantoor"
 
-#: src/post_install_dialog.cr:815
+#: src/post_install_dialog.cr:816
 msgid "System"
 msgstr "Systeem"
 
-#: src/post_install_dialog.cr:816
+#: src/post_install_dialog.cr:817
 msgid "Games"
 msgstr "Spellen"
 
-#: src/post_install_dialog.cr:817
+#: src/post_install_dialog.cr:818
 msgid "Education"
 msgstr "Onderwijs"
 
-#: src/post_install_dialog.cr:818
+#: src/post_install_dialog.cr:819
 msgid "Science"
 msgstr "Wetenschap"
 

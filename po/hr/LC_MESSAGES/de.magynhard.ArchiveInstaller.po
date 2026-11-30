@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
-"POT-Creation-Date: 2026-11-30 08:29+0100\n"
+"POT-Creation-Date: 2026-11-30 19:30+0100\n"
 "PO-Revision-Date: 2026-11-27 16:47+0100\n"
 "Last-Translator: Archive Installer Translators\n"
 "Language-Team: Croatian\n"
@@ -42,16 +42,16 @@ msgstr "Očisti istekle sigurnosne kopije"
 msgid "About Archive Installer"
 msgstr "O programu Archive Installer"
 
-#: src/window.cr:372 src/window.cr:985
+#: src/window.cr:372 src/window.cr:1033
 msgid "Close"
 msgstr "Zatvori"
 
-#: src/window.cr:394 src/window.cr:584 src/window.cr:894 src/window.cr:913
-#: src/window.cr:933
+#: src/window.cr:394 src/window.cr:584 src/window.cr:935 src/window.cr:961
+#: src/window.cr:981
 msgid "Install"
 msgstr "Instaliraj"
 
-#: src/window.cr:404 src/window.cr:1584 src/window.cr:2043 src/window.cr:2687
+#: src/window.cr:404 src/window.cr:1632 src/window.cr:2091 src/window.cr:2735
 msgid "Installed"
 msgstr "Instalirano"
 
@@ -83,8 +83,8 @@ msgstr "Analiziranje arhive…"
 msgid "Reading archive contents and checking safety…"
 msgstr "Čitanje sadržaja arhive i provjera sigurnosti…"
 
-#: src/window.cr:523 src/window.cr:1139 src/window.cr:2161 src/window.cr:2223
-#: src/window.cr:2293 src/window.cr:2322 src/window.cr:2359
+#: src/window.cr:523 src/window.cr:1187 src/window.cr:2209 src/window.cr:2271
+#: src/window.cr:2341 src/window.cr:2370 src/window.cr:2407
 msgid "Cancel"
 msgstr "Odustani"
 
@@ -132,11 +132,23 @@ msgstr ""
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "Ravna arhiva (%{count} datoteka) — izradit će se odredišni direktorij"
 
-#: src/window.cr:660
+#: src/window.cr:664
+msgid "Source Code Archive Without Automatic Build"
+msgstr "Arhiva izvornog koda bez automatske izgradnje"
+
+#: src/window.cr:671
+msgid ""
+"This archive appears to be a %{system} source-code repository with no ready-"
+"to-run Linux executables. Look for a prebuilt Linux release on the project's "
+"download page, or review the build instructions and enter custom build "
+"commands below."
+msgstr "Čini se da je ova arhiva repozitorij izvornog koda za %{system} bez izvršnih datoteka za Linux spremnih za pokretanje. Potražite unaprijed izgrađeno Linux izdanje na stranici za preuzimanje projekta ili pregledajte upute za izgradnju i unesite prilagođene naredbe za izgradnju u nastavku."
+
+#: src/window.cr:682
 msgid "Source Code Build"
 msgstr "Prevođenje iz izvornog koda"
 
-#: src/window.cr:662
+#: src/window.cr:684
 msgid ""
 "This archive appears to contain source code (%{system}) rather than prebuilt "
 "binaries."
@@ -144,7 +156,13 @@ msgstr ""
 "Čini se da ova arhiva sadrži izvorni kod (%{system}) umjesto već prevedenih "
 "izvršnih datoteka."
 
-#: src/window.cr:664
+#: src/window.cr:686
+msgid ""
+"Source code (%{system}) was detected, but this project type has no "
+"automatic /opt build recipe."
+msgstr "Otkriven je izvorni kod (%{system}), ali ova vrsta projekta nema automatski recept za izgradnju u /opt."
+
+#: src/window.cr:688
 msgid ""
 "Build files (%{system}) were detected alongside existing executables. You "
 "can extract as-is or build from source."
@@ -152,104 +170,118 @@ msgstr ""
 "Uz postojeće izvršne datoteke otkrivene su datoteke za prevođenje (%"
 "{system}). Možete raspakirati kako jest ili prevesti iz izvornog koda."
 
-#: src/window.cr:669
+#: src/window.cr:693
 msgid "Build from source before installing"
 msgstr "Prevedi iz izvornog koda prije instalacije"
 
-#: src/window.cr:681
+#: src/window.cr:705
 msgid "Build Tools"
 msgstr "Alati za prevođenje"
 
-#: src/window.cr:682 src/window.cr:725
+#: src/window.cr:706 src/window.cr:749
 msgid "Checking installed build tools…"
 msgstr "Provjera instaliranih alata za prevođenje…"
 
-#: src/window.cr:691
+#: src/window.cr:715
 msgid "Re-check build tools"
 msgstr "Ponovno provjeri alate za prevođenje"
 
-#: src/window.cr:702
+#: src/window.cr:726
 msgid "Required Build Tools Missing"
 msgstr "Nedostaju potrebni alati za prevođenje"
 
-#: src/window.cr:749
+#: src/window.cr:773
 msgid "Available: %{tools}"
 msgstr "Dostupno: %{tools}"
 
-#: src/window.cr:752
+#: src/window.cr:776
 msgid "Missing required tools: %{tools}"
 msgstr "Nedostaju potrebni alati: %{tools}"
 
-#: src/window.cr:754
+#: src/window.cr:778
 msgid ""
 "Install %{tools} using your system package manager and click Re-check, or "
 "disable source building to extract the archive as-is."
-msgstr "Instalirajte %{tools} pomoću upravitelja paketa sustava i kliknite Ponovno provjeri ili onemogućite prevođenje iz izvornog koda kako biste raspakirali arhivu kako jest."
+msgstr ""
+"Instalirajte %{tools} pomoću upravitelja paketa sustava i kliknite Ponovno "
+"provjeri ili onemogućite prevođenje iz izvornog koda kako biste raspakirali "
+"arhivu kako jest."
 
-#: src/window.cr:774
+#: src/window.cr:798
 msgid "View Build Instructions"
 msgstr "Prikaži upute za prevođenje"
 
-#: src/window.cr:785
+#: src/window.cr:809
 msgid "Customize Build Commands"
 msgstr "Prilagodi naredbe za prevođenje"
 
-#: src/window.cr:786
+#: src/window.cr:810
 msgid ""
 "Runs unprivileged with $PREFIX set to target folder and $STAGE for staging"
 msgstr ""
 "Izvršava se bez administratorskih ovlasti s $PREFIX postavljenim na "
 "odredišnu mapu i $STAGE za pripremu"
 
-#: src/window.cr:829
+#: src/window.cr:854
+msgid "No Linux Executables Detected"
+msgstr "Nisu otkrivene izvršne datoteke za Linux"
+
+#: src/window.cr:860
+msgid ""
+"No runnable Linux binaries were found in the root folder or bin/. This "
+"archive may contain source code, data files, or binaries for another "
+"operating system."
+msgstr "U korijenskoj mapi ili mapi bin/ nisu pronađene izvršne binarne datoteke za Linux. Ova arhiva može sadržavati izvorni kod, podatkovne datoteke ili binarne datoteke za drugi operacijski sustav."
+
+#: src/window.cr:870
 msgid "Installation Target"
 msgstr "Odredište instalacije"
 
-#: src/window.cr:831
+#: src/window.cr:872
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "Vraćen je vaš prethodno prilagođeni naziv mape za %{norm}."
 
-#: src/window.cr:836
+#: src/window.cr:877
 msgid "Folder Name"
 msgstr "Naziv mape"
 
-#: src/window.cr:842
+#: src/window.cr:883
 msgid "Target Directory"
 msgstr "Odredišni direktorij"
 
-#: src/window.cr:848
+#: src/window.cr:889
 msgid "Action"
 msgstr "Radnja"
 
-#: src/window.cr:856
+#: src/window.cr:897
 msgid "Archive Contents"
 msgstr "Sadržaj arhive"
 
-#: src/window.cr:857
+#: src/window.cr:898
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{files} datoteka u %{dirs} mapa"
 
-#: src/window.cr:861
+#: src/window.cr:902
 msgid "Included .desktop files"
 msgstr "Uključene .desktop datoteke"
 
-#: src/window.cr:868
+#: src/window.cr:909
 msgid "Detected executables"
 msgstr "Otkrivene izvršne datoteke"
 
-#: src/window.cr:880
+#: src/window.cr:921
 msgid "… and %{more} more entries"
 msgstr "… i još %{more} stavki"
 
-#: src/window.cr:890
+#: src/window.cr:931
 msgid "Back"
 msgstr "Natrag"
 
-#: src/window.cr:908
+#: src/window.cr:956
 msgid "Invalid folder name"
 msgstr "Neispravan naziv mape"
 
-#: src/window.cr:909
+#: src/window.cr:957
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
@@ -257,57 +289,63 @@ msgstr ""
 "Koristite slova, brojeve, crtice, donje crte ili točke (ne smije započinjati "
 "točkom)."
 
-#: src/window.cr:913 src/window.cr:933
+#: src/window.cr:961 src/window.cr:981
 msgid "Build & Install"
 msgstr "Prevedi i instaliraj"
 
-#: src/window.cr:920
-msgid "Install the missing build tools before building from source."
-msgstr "Instalirajte nedostajuće alate za prevođenje prije prevođenja iz izvornog koda."
+#: src/window.cr:961 src/window.cr:981
+msgid "Extract Anyway"
+msgstr "Svejedno raspakiraj"
 
-#: src/window.cr:926
+#: src/window.cr:968
+msgid "Install the missing build tools before building from source."
+msgstr ""
+"Instalirajte nedostajuće alate za prevođenje prije prevođenja iz izvornog "
+"koda."
+
+#: src/window.cr:974
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr ""
 "Prepiši postojeću instalaciju (prethodna verzija bit će spremljena u %{bak})"
 
-#: src/window.cr:927
+#: src/window.cr:975
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} već postoji — bit će premješteno u %{bak}"
 
-#: src/window.cr:929
+#: src/window.cr:977
 msgid "Build & Overwrite"
 msgstr "Prevedi i prepiši"
 
-#: src/window.cr:929
+#: src/window.cr:977
 msgid "Overwrite"
 msgstr "Prepiši"
 
-#: src/window.cr:931
+#: src/window.cr:979
 msgid "Fresh installation into %{path}"
 msgstr "Nova instalacija u %{path}"
 
-#: src/window.cr:973
+#: src/window.cr:1021
 msgid "Build Instructions"
 msgstr "Upute za prevođenje"
 
-#: src/window.cr:1002
+#: src/window.cr:1050
 msgid "Loading documentation…"
 msgstr "Učitavanje dokumentacije…"
 
-#: src/window.cr:1027
+#: src/window.cr:1075
 msgid "Could not read documentation files from archive."
 msgstr "Nije moguće pročitati dokumentacijske datoteke iz arhive."
 
-#: src/window.cr:1072
+#: src/window.cr:1120
 msgid "Building %{name}…"
 msgstr "Prevođenje %{name}…"
 
-#: src/window.cr:1077
+#: src/window.cr:1125
 msgid "Extracting source archive and compiling unprivileged…"
 msgstr ""
 "Raspakiravanje izvorne arhive i prevođenje bez administratorskih ovlasti…"
 
-#: src/window.cr:1093
+#: src/window.cr:1141
 msgid ""
 "The build failed. Required build tools, development libraries/headers, or "
 "custom flags may be missing — inspect the build log below for details."
@@ -316,67 +354,67 @@ msgstr ""
 "razvojne biblioteke/zaglavlja ili prilagođene zastavice — pojedinosti "
 "potražite u zapisniku prevođenja u nastavku."
 
-#: src/window.cr:1128
+#: src/window.cr:1176
 msgid "Copy Log"
 msgstr "Kopiraj zapisnik"
 
-#: src/window.cr:1134
+#: src/window.cr:1182
 msgid "Build log copied to clipboard."
 msgstr "Zapisnik prevođenja kopiran je u međuspremnik."
 
-#: src/window.cr:1145
+#: src/window.cr:1193
 msgid "Cancelling build…"
 msgstr "Otkazivanje prevođenja…"
 
-#: src/window.cr:1164
+#: src/window.cr:1212
 msgid "Building"
 msgstr "Prevođenje"
 
-#: src/window.cr:1248
+#: src/window.cr:1296
 msgid "Build Cancelled"
 msgstr "Prevođenje otkazano"
 
-#: src/window.cr:1249
+#: src/window.cr:1297
 msgid "The source build was cancelled before completion."
 msgstr "Prevođenje iz izvornog koda otkazano je prije dovršetka."
 
-#: src/window.cr:1252 src/window.cr:1415
+#: src/window.cr:1300 src/window.cr:1463
 msgid "Installation Cancelled"
 msgstr "Instalacija otkazana"
 
-#: src/window.cr:1252 src/window.cr:1415
+#: src/window.cr:1300 src/window.cr:1463
 msgid "Installation Failed"
 msgstr "Instalacija nije uspjela"
 
-#: src/window.cr:1253 src/window.cr:1413
+#: src/window.cr:1301 src/window.cr:1461
 msgid "Installation failed."
 msgstr "Instalacija nije uspjela."
 
-#: src/window.cr:1255
+#: src/window.cr:1303
 msgid "Build Failed"
 msgstr "Prevođenje nije uspjelo"
 
-#: src/window.cr:1256
+#: src/window.cr:1304
 msgid "Build exited with status %{code}."
 msgstr "Prevođenje je završilo sa statusom %{code}."
 
-#: src/window.cr:1264
+#: src/window.cr:1312
 msgid "Retry Build"
 msgstr "Pokušaj ponovno prevesti"
 
-#: src/window.cr:1272 src/window.cr:1541
+#: src/window.cr:1320 src/window.cr:1589
 msgid "Clean Up"
 msgstr "Očisti"
 
-#: src/window.cr:1279
+#: src/window.cr:1327
 msgid "Temporary build files cleaned up."
 msgstr "Privremene datoteke prevođenja su očišćene."
 
-#: src/window.cr:1286
+#: src/window.cr:1334
 msgid "Keep in %{root}"
 msgstr "Zadrži u %{root}"
 
-#: src/window.cr:1290
+#: src/window.cr:1338
 msgid ""
 "Copy the unpacked source directory into %{path} so you can fix and finish "
 "building manually."
@@ -384,19 +422,19 @@ msgstr ""
 "Kopirajte raspakiranu izvornu mapu u %{path} kako biste mogli ispraviti "
 "pogreške i ručno dovršiti prevođenje."
 
-#: src/window.cr:1300
+#: src/window.cr:1348
 msgid "Could not copy build directory."
 msgstr "Nije moguće kopirati mapu prevođenja."
 
-#: src/window.cr:1308
+#: src/window.cr:1356
 msgid "Saved source folder to %{path}."
 msgstr "Izvorna mapa spremljena je u %{path}."
 
-#: src/window.cr:1340
+#: src/window.cr:1388
 msgid "Kept in %{path}"
 msgstr "Zadržano u %{path}"
 
-#: src/window.cr:1341
+#: src/window.cr:1389
 msgid ""
 "The source files were placed in %{path} so you can inspect dependencies and "
 "finish building manually."
@@ -404,75 +442,75 @@ msgstr ""
 "Izvorne datoteke smještene su u %{path} kako biste mogli provjeriti "
 "ovisnosti i ručno dovršiti prevođenje."
 
-#: src/window.cr:1346 src/window.cr:1447
+#: src/window.cr:1394 src/window.cr:1495
 msgid "Open Folder"
 msgstr "Otvori mapu"
 
-#: src/window.cr:1352
+#: src/window.cr:1400
 msgid "Done"
 msgstr "Gotovo"
 
-#: src/window.cr:1366
+#: src/window.cr:1414
 msgid "Installing %{name}…"
 msgstr "Instaliranje %{name}…"
 
-#: src/window.cr:1367
+#: src/window.cr:1415
 msgid "Extracting archive safely and preparing target directory."
 msgstr "Sigurno raspakiravanje arhive i priprema odredišnog direktorija."
 
-#: src/window.cr:1381
+#: src/window.cr:1429
 msgid "Installing"
 msgstr "Instaliranje"
 
-#: src/window.cr:1417
+#: src/window.cr:1465
 msgid "Back to Archive Details"
 msgstr "Natrag na pojedinosti arhive"
 
-#: src/window.cr:1433
+#: src/window.cr:1481
 msgid "Updated %{name}"
 msgstr "Ažurirano: %{name}"
 
-#: src/window.cr:1433
+#: src/window.cr:1481
 msgid "Installed %{name}"
 msgstr "Instalirano: %{name}"
 
-#: src/window.cr:1435
+#: src/window.cr:1483
 msgid "Installed to %{path}"
 msgstr "Instalirano u %{path}"
 
-#: src/window.cr:1437
+#: src/window.cr:1485
 msgid "Previous version backed up to %{bak}"
 msgstr "Prethodna verzija spremljena je kao sigurnosna kopija u %{bak}"
 
-#: src/window.cr:1440
+#: src/window.cr:1488
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "Očišćeno je %{count} isteklih sigurnosnih kopija starijih od 7 dana."
 
-#: src/window.cr:1452
+#: src/window.cr:1500
 msgid "Launcher & Symlinks"
 msgstr "Pokretač i poveznice"
 
-#: src/window.cr:1461
+#: src/window.cr:1509
 msgid "Install Another"
 msgstr "Instaliraj drugu"
 
-#: src/window.cr:1504 src/post_install_dialog.cr:695
+#: src/window.cr:1552 src/post_install_dialog.cr:696
 msgid "Could not apply integration settings."
 msgstr "Nije moguće primijeniti postavke integracije."
 
-#: src/window.cr:1554
+#: src/window.cr:1602
 msgid "Search installed programs by name, folder, or version…"
 msgstr "Pretraži instalirane programe po nazivu, mapi ili verziji…"
 
-#: src/window.cr:1558 src/window.cr:1617
+#: src/window.cr:1606 src/window.cr:1665
 msgid "Add Existing…"
 msgstr "Dodaj postojeći…"
 
-#: src/window.cr:1560
+#: src/window.cr:1608
 msgid "Add an already installed program from disk"
 msgstr "Dodaj već instalirani program s diska"
 
-#: src/window.cr:1595
+#: src/window.cr:1643
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
@@ -480,11 +518,11 @@ msgstr ""
 "Sigurnosne kopije starije od 7 dana (%{count}) mogu se ukloniti radi "
 "oslobađanja prostora na disku."
 
-#: src/window.cr:1605
+#: src/window.cr:1653
 msgid "No Installed Programs Yet"
 msgstr "Još nema instaliranih programa"
 
-#: src/window.cr:1606
+#: src/window.cr:1654
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -492,38 +530,38 @@ msgstr ""
 "Programi koje instalirate pomoću Archive Installer pojavit će se ovdje sa "
 "svojom poviješću i sigurnosnim kopijama."
 
-#: src/window.cr:1611
+#: src/window.cr:1659
 msgid "Install an Archive"
 msgstr "Instaliraj arhivu"
 
-#: src/window.cr:1649
+#: src/window.cr:1697
 msgid "No Matching Programs"
 msgstr "Nema odgovarajućih programa"
 
-#: src/window.cr:1650
+#: src/window.cr:1698
 msgid "No installed programs match “%{query}”."
 msgstr "Nijedan instalirani program ne odgovara upitu „%{query}”."
 
-#: src/window.cr:1651
+#: src/window.cr:1699
 msgid "Clear Search"
 msgstr "Očisti pretragu"
 
-#: src/window.cr:1661
+#: src/window.cr:1709
 msgid "Installed Programs"
 msgstr "Instalirani programi"
 
-#: src/window.cr:1665
+#: src/window.cr:1713
 msgid ""
 "%{count} program(s) · %{apps_size} installed · %{backups_size} in backups"
 msgstr ""
 "Programi: %{count} · %{apps_size} instalirano · %{backups_size} u "
 "sigurnosnim kopijama"
 
-#: src/window.cr:1672
+#: src/window.cr:1720
 msgid "%{count} program(s) · %{apps_size} installed"
 msgstr "Programi: %{count} · %{apps_size} instalirano"
 
-#: src/window.cr:1678
+#: src/window.cr:1726
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -531,113 +569,113 @@ msgstr ""
 "Kliknite na program za pregled povijesti, upravljanje sigurnosnim kopijama "
 "ili podešavanje pokretača i simboličkih poveznica."
 
-#: src/window.cr:1703
+#: src/window.cr:1751
 msgid "Manual"
 msgstr "Ručno"
 
-#: src/window.cr:1712
+#: src/window.cr:1760
 msgid "Missing"
 msgstr "Nedostaje"
 
-#: src/window.cr:1718
+#: src/window.cr:1766
 msgid "%{count} issue(s)"
 msgstr "Problemi: %{count}"
 
-#: src/window.cr:1724
+#: src/window.cr:1772
 msgid "%{count} backup(s)"
 msgstr "Sigurnosnih kopija: %{count}"
 
-#: src/window.cr:1776
+#: src/window.cr:1824
 msgid "Health Check"
 msgstr "Provjera stanja"
 
-#: src/window.cr:1777
+#: src/window.cr:1825
 msgid "Issues were detected with this installation."
 msgstr "Otkriveni su problemi s ovom instalacijom."
 
-#: src/window.cr:1780
+#: src/window.cr:1828
 msgid "Repair Issues"
 msgstr "Popravi probleme"
 
-#: src/window.cr:1788
+#: src/window.cr:1836
 msgid "Fix Launcher"
 msgstr "Popravi pokretač"
 
-#: src/window.cr:1812
+#: src/window.cr:1860
 msgid "Overview"
 msgstr "Pregled"
 
-#: src/window.cr:1815
+#: src/window.cr:1863
 msgid "Installation Folder"
 msgstr "Mapa instalacije"
 
-#: src/window.cr:1816
+#: src/window.cr:1864
 msgid "%{path} (removed externally)"
 msgstr "%{path} (uklonjeno izvana)"
 
-#: src/window.cr:1820
+#: src/window.cr:1868
 msgid "Open folder"
 msgstr "Otvori mapu"
 
-#: src/window.cr:1830
+#: src/window.cr:1878
 msgid "Current Version"
 msgstr "Trenutačna verzija"
 
-#: src/window.cr:1836
+#: src/window.cr:1884
 msgid "Last Installed Archive"
 msgstr "Posljednja instalirana arhiva"
 
-#: src/window.cr:1837
+#: src/window.cr:1885
 msgid "Added manually"
 msgstr "Dodano ručno"
 
-#: src/window.cr:1841
+#: src/window.cr:1889
 msgid "Installed / Updated"
 msgstr "Instalirano / Ažurirano"
 
-#: src/window.cr:1847
+#: src/window.cr:1895
 msgid "Disk Usage"
 msgstr "Zauzeće diska"
 
-#: src/window.cr:1851
+#: src/window.cr:1899
 msgid "Calculating…"
 msgstr "Izračunavanje…"
 
-#: src/window.cr:1857 src/post_install_dialog.cr:152
+#: src/window.cr:1905 src/post_install_dialog.cr:152
 msgid "Application Launcher"
 msgstr "Pokretač aplikacije"
 
-#: src/window.cr:1859
+#: src/window.cr:1907
 msgid "Not configured"
 msgstr "Nije podešeno"
 
-#: src/window.cr:1863
+#: src/window.cr:1911
 msgid "CLI Symlinks"
 msgstr "CLI simboličke poveznice"
 
-#: src/window.cr:1864
+#: src/window.cr:1912
 msgid "None"
 msgstr "Nema"
 
-#: src/window.cr:1874
+#: src/window.cr:1922
 msgid "Actions"
 msgstr "Radnje"
 
-#: src/window.cr:1878
+#: src/window.cr:1926
 msgid "Configure Launcher & Symlinks"
 msgstr "Podesi pokretač i simboličke poveznice"
 
-#: src/window.cr:1879
+#: src/window.cr:1927
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr ""
 "Uredite prečac radne površine ili uključite/isključite simboličke poveznice "
 "naredbenog retka."
 
-#: src/window.cr:1892 src/window.cr:2047
+#: src/window.cr:1940 src/window.cr:2095
 msgid "Backups"
 msgstr "Sigurnosne kopije"
 
-#: src/window.cr:1895
+#: src/window.cr:1943
 msgid ""
 "Total backup size: %{size}. Backups older than 7 days are cleaned up "
 "automatically during installations."
@@ -645,17 +683,17 @@ msgstr ""
 "Ukupna veličina sigurnosnih kopija: %{size}. Sigurnosne kopije starije od 7 "
 "dana automatski se brišu tijekom instalacija."
 
-#: src/window.cr:1899
+#: src/window.cr:1947
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr ""
 "Sigurnosne kopije starije od 7 dana automatski se čiste tijekom instalacija."
 
-#: src/window.cr:1904
+#: src/window.cr:1952
 msgid "No backups stored"
 msgstr "Nema pohranjenih sigurnosnih kopija"
 
-#: src/window.cr:1905
+#: src/window.cr:1953
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -663,35 +701,35 @@ msgstr ""
 "Sigurnosna kopija s vremenskom oznakom izradit će se automatski sljedeći put "
 "kada se ovaj program prepiše."
 
-#: src/window.cr:1911
+#: src/window.cr:1959
 msgid "Older than 7 days"
 msgstr "Starije od 7 dana"
 
-#: src/window.cr:1911
+#: src/window.cr:1959
 msgid "Created %{date}"
 msgstr "Izrađeno %{date}"
 
-#: src/window.cr:1920
+#: src/window.cr:1968
 msgid "Restore this backup (Rollback)"
 msgstr "Vrati ovu sigurnosnu kopiju (povrat verzije)"
 
-#: src/window.cr:1927
+#: src/window.cr:1975
 msgid "Delete backup"
 msgstr "Izbriši sigurnosnu kopiju"
 
-#: src/window.cr:1941
+#: src/window.cr:1989
 msgid "Program History"
 msgstr "Povijest programa"
 
-#: src/window.cr:1944
+#: src/window.cr:1992
 msgid "No history entries"
 msgstr "Nema zapisa povijesti"
 
-#: src/window.cr:1968 src/window.cr:2323
+#: src/window.cr:2016 src/window.cr:2371
 msgid "Remove"
 msgstr "Ukloni"
 
-#: src/window.cr:1970
+#: src/window.cr:2018
 msgid ""
 "Stop tracking in Archive Installer without deleting program files, launcher, "
 "or symlinks."
@@ -699,21 +737,21 @@ msgstr ""
 "Prestani pratiti u Archive Installer bez brisanja datoteka programa, "
 "pokretača ili simboličkih poveznica."
 
-#: src/window.cr:1982 src/window.cr:2224
+#: src/window.cr:2030 src/window.cr:2272
 msgid "Uninstall"
 msgstr "Deinstaliraj"
 
-#: src/window.cr:1984
+#: src/window.cr:2032
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr ""
 "Uklonite mapu instalacije, sigurnosne kopije, pokretač aplikacije i "
 "simboličke poveznice."
 
-#: src/window.cr:1993 src/window.cr:2294
+#: src/window.cr:2041 src/window.cr:2342
 msgid "Delete App"
 msgstr "Izbriši aplikaciju"
 
-#: src/window.cr:1995
+#: src/window.cr:2043
 msgid ""
 "Delete this manually added program folder, detected launcher, and tracked "
 "symlinks."
@@ -721,66 +759,66 @@ msgstr ""
 "Izbriši ovu ručno dodanu mapu programa, otkriveni pokretač i praćene "
 "simboličke poveznice."
 
-#: src/window.cr:2006
+#: src/window.cr:2054
 msgid "Open"
 msgstr "Otvori"
 
-#: src/window.cr:2008
+#: src/window.cr:2056
 msgid "Launch %{name}"
 msgstr "Pokreni %{name}"
 
-#: src/window.cr:2037
+#: src/window.cr:2085
 msgid "Filter log by program, archive, or path…"
 msgstr "Filtriraj zapisnik po programu, arhivi ili putanji…"
 
-#: src/window.cr:2042
+#: src/window.cr:2090
 msgid "All Events"
 msgstr "Svi događaji"
 
-#: src/window.cr:2044 src/window.cr:2689
+#: src/window.cr:2092 src/window.cr:2737
 msgid "Overwritten"
 msgstr "Prepisano"
 
-#: src/window.cr:2045 src/window.cr:2690
+#: src/window.cr:2093 src/window.cr:2738
 msgid "Rolled Back"
 msgstr "Vraćeno na prethodnu verziju"
 
-#: src/window.cr:2046 src/window.cr:2691
+#: src/window.cr:2094 src/window.cr:2739
 msgid "Uninstalled"
 msgstr "Deinstalirano"
 
-#: src/window.cr:2048
+#: src/window.cr:2096
 msgid "Integration"
 msgstr "Integracija"
 
-#: src/window.cr:2100
+#: src/window.cr:2148
 msgid "No Log Entries"
 msgstr "Nema unosa u zapisniku"
 
-#: src/window.cr:2101
+#: src/window.cr:2149
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "Sve instalacije, ažuriranja, povrati verzija i uklanjanja bit će zabilježeni "
 "ovdje."
 
-#: src/window.cr:2101
+#: src/window.cr:2149
 msgid "No log entries match your filter."
 msgstr "Nijedan unos u zapisniku ne odgovara vašem filtru."
 
-#: src/window.cr:2107
+#: src/window.cr:2155
 msgid "Activity Log"
 msgstr "Zapisnik aktivnosti"
 
-#: src/window.cr:2125 src/post_install_dialog.cr:694
+#: src/window.cr:2173 src/post_install_dialog.cr:695
 msgid "Authorization was cancelled."
 msgstr "Autorizacija je otkazana."
 
-#: src/window.cr:2158
+#: src/window.cr:2206
 msgid "Restore Backup?"
 msgstr "Vratiti sigurnosnu kopiju?"
 
-#: src/window.cr:2159
+#: src/window.cr:2207
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -788,43 +826,43 @@ msgstr ""
 "Vratiti %{bak} u %{target}? Trenutačna verzija bit će sačuvana kao nova "
 "sigurnosna kopija."
 
-#: src/window.cr:2162
+#: src/window.cr:2210
 msgid "Restore Backup"
 msgstr "Vrati sigurnosnu kopiju"
 
-#: src/window.cr:2171
+#: src/window.cr:2219
 msgid "Rollback failed."
 msgstr "Povrat na prethodnu verziju nije uspio."
 
-#: src/window.cr:2174
+#: src/window.cr:2222
 msgid "Restored backup %{bak} for %{name}."
 msgstr "Vraćena je sigurnosna kopija %{bak} za %{name}."
 
-#: src/window.cr:2187
+#: src/window.cr:2235
 msgid "Could not delete backup."
 msgstr "Nije moguće izbrisati sigurnosnu kopiju."
 
-#: src/window.cr:2190
+#: src/window.cr:2238
 msgid "Deleted backup %{bak}."
 msgstr "Izbrisana je sigurnosna kopija %{bak}."
 
-#: src/window.cr:2201
+#: src/window.cr:2249
 msgid "No backups older than 7 days found."
 msgstr "Nisu pronađene sigurnosne kopije starije od 7 dana."
 
-#: src/window.cr:2208
+#: src/window.cr:2256
 msgid "Cleanup failed."
 msgstr "Čišćenje nije uspjelo."
 
-#: src/window.cr:2211
+#: src/window.cr:2259
 msgid "Removed %{count} expired backup(s)."
 msgstr "Uklonjeno je %{count} isteklih sigurnosnih kopija."
 
-#: src/window.cr:2220
+#: src/window.cr:2268
 msgid "Uninstall %{name}?"
 msgstr "Deinstalirati %{name}?"
 
-#: src/window.cr:2221
+#: src/window.cr:2269
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -832,15 +870,15 @@ msgstr ""
 "Ovo uklanja %{path}, sve povezane sigurnosne kopije, pokretač aplikacije i "
 "upravljane simboličke poveznice."
 
-#: src/window.cr:2233 src/window.cr:2303
+#: src/window.cr:2281 src/window.cr:2351
 msgid "Uninstall failed."
 msgstr "Deinstalacija nije uspjela."
 
-#: src/window.cr:2238
+#: src/window.cr:2286
 msgid "Uninstalled %{name}."
 msgstr "Program %{name} je deinstaliran."
 
-#: src/window.cr:2277
+#: src/window.cr:2325
 msgid ""
 "This program was added manually. Deleting it removes %{path}, tracked CLI "
 "symlinks, and user-writable desktop launchers. Files stored elsewhere (such "
@@ -851,7 +889,7 @@ msgstr ""
 "može pisati. Datoteke pohranjene drugdje (poput postavki, predmemorije ili "
 "sistemskih datoteka) mogu ostati na disku."
 
-#: src/window.cr:2282
+#: src/window.cr:2330
 msgid ""
 "Warning: This folder appears to be managed by your system package manager (%"
 "{pkg}). Removing it via your package manager is recommended instead."
@@ -859,19 +897,19 @@ msgstr ""
 "Upozorenje: Čini se da ovom mapom upravlja upravitelj paketa sustava (%"
 "{pkg}). Umjesto toga preporučuje se uklanjanje putem upravitelja paketa."
 
-#: src/window.cr:2290
+#: src/window.cr:2338
 msgid "Delete %{name} Manually?"
 msgstr "Izbrisati %{name} ručno?"
 
-#: src/window.cr:2308
+#: src/window.cr:2356
 msgid "Deleted %{name}."
 msgstr "Program %{name} je izbrisan."
 
-#: src/window.cr:2319
+#: src/window.cr:2367
 msgid "Remove %{name} from List?"
 msgstr "Ukloniti %{name} s popisa?"
 
-#: src/window.cr:2320
+#: src/window.cr:2368
 msgid ""
 "This removes %{name} from Archive Installer only. Program files in %{path}, "
 "desktop launchers, and CLI symlinks will not be deleted."
@@ -879,27 +917,27 @@ msgstr ""
 "Ovo uklanja %{name} samo iz Archive Installera. Datoteke programa u %{path}, "
 "pokretači radne površine i CLI simboličke poveznice neće biti izbrisani."
 
-#: src/window.cr:2333
+#: src/window.cr:2381
 msgid "Removed %{name} from Installed Programs."
 msgstr "%{name} je uklonjen iz Instaliranih programa."
 
-#: src/window.cr:2335
+#: src/window.cr:2383
 msgid "Could not remove program."
 msgstr "Nije moguće ukloniti program."
 
-#: src/window.cr:2347
+#: src/window.cr:2395
 msgid "Add Existing Program"
 msgstr "Dodaj postojeći program"
 
-#: src/window.cr:2363
+#: src/window.cr:2411
 msgid "Browse Folder…"
 msgstr "Pregledaj mapu…"
 
-#: src/window.cr:2385
+#: src/window.cr:2433
 msgid "Found in %{root}"
 msgstr "Pronađeno u %{root}"
 
-#: src/window.cr:2386
+#: src/window.cr:2434
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
@@ -907,19 +945,19 @@ msgstr ""
 "Odaberite prethodno instalirani program kako biste ga dodali u Archive "
 "Installer, povezali izvršne datoteke ili stvorili pokretač radne površine."
 
-#: src/window.cr:2389
+#: src/window.cr:2437
 msgid "Scanning %{root}…"
 msgstr "Skeniranje %{root}…"
 
-#: src/window.cr:2398
+#: src/window.cr:2446
 msgid "Other Location"
 msgstr "Druga lokacija"
 
-#: src/window.cr:2402
+#: src/window.cr:2450
 msgid "Choose Another Folder…"
 msgstr "Odaberi drugu mapu…"
 
-#: src/window.cr:2403
+#: src/window.cr:2451
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
@@ -927,124 +965,124 @@ msgstr ""
 "Odaberite bilo koji postojeći direktorij programa za praćenje, povezivanje "
 "CLI binarnih datoteka ili stvaranje pokretača."
 
-#: src/window.cr:2470
+#: src/window.cr:2518
 msgid "No unmanaged folders found in %{root}"
 msgstr "Nema neupravljanih mapa u %{root}"
 
-#: src/window.cr:2471
+#: src/window.cr:2519
 msgid "Use Browse Folder to add a program from another directory."
 msgstr "Koristite Pregledaj mapu za dodavanje programa iz drugog direktorija."
 
-#: src/window.cr:2483
+#: src/window.cr:2531
 msgid "%{count} executable(s)"
 msgstr "Izvršnih datoteka: %{count}"
 
-#: src/window.cr:2486
+#: src/window.cr:2534
 msgid "Launcher found"
 msgstr "Pokretač pronađen"
 
-#: src/window.cr:2493
+#: src/window.cr:2541
 msgid "Add"
 msgstr "Dodaj"
 
-#: src/window.cr:2513
+#: src/window.cr:2561
 msgid "Choose Installed Program Folder"
 msgstr "Odaberi mapu instaliranog programa"
 
-#: src/window.cr:2544
+#: src/window.cr:2592
 msgid "Could not add folder."
 msgstr "Nije moguće dodati mapu."
 
-#: src/window.cr:2569
+#: src/window.cr:2617
 msgid "Added %{name} to Installed Programs."
 msgstr "%{name} je dodan u Instalirane programe."
 
-#: src/window.cr:2581
+#: src/window.cr:2629
 msgid "Launched %{name}."
 msgstr "%{name} je pokrenut."
 
-#: src/window.cr:2583
+#: src/window.cr:2631
 msgid "No executable or launcher found for %{name}."
 msgstr "Nije pronađena izvršna datoteka niti pokretač za %{name}."
 
-#: src/window.cr:2585
+#: src/window.cr:2633
 msgid "Could not launch %{name}: %{reason}"
 msgstr "Nije moguće pokrenuti %{name}: %{reason}"
 
-#: src/window.cr:2596
+#: src/window.cr:2644
 msgid "Could not repair issues."
 msgstr "Nije moguće popraviti probleme."
 
-#: src/window.cr:2600
+#: src/window.cr:2648
 msgid "Repaired issues for %{name}."
 msgstr "Popravljeni su problemi za %{name}."
 
-#: src/window.cr:2602
+#: src/window.cr:2650
 msgid "No automatically repairable issues found."
 msgstr "Nisu pronađeni problemi koji se mogu automatski popraviti."
 
-#: src/window.cr:2612
+#: src/window.cr:2660
 msgid "Installation folder is missing"
 msgstr "Mapa instalacije nedostaje"
 
-#: src/window.cr:2613
+#: src/window.cr:2661
 msgid "Broken CLI symlink"
 msgstr "Neispravna CLI simbolička poveznica"
 
-#: src/window.cr:2614
+#: src/window.cr:2662
 msgid "Desktop launcher file is missing"
 msgstr "Datoteka pokretača radne površine nedostaje"
 
-#: src/window.cr:2615
+#: src/window.cr:2663
 msgid "Desktop launcher target is missing"
 msgstr "Odredište pokretača radne površine nedostaje"
 
-#: src/window.cr:2616
+#: src/window.cr:2664
 msgid "Installation issue"
 msgstr "Problem s instalacijom"
 
-#: src/window.cr:2622
+#: src/window.cr:2670
 msgid "Choose Archive to Install"
 msgstr "Odaberite arhivu za instalaciju"
 
-#: src/window.cr:2624
+#: src/window.cr:2672
 msgid "Supported archives"
 msgstr "Podržane arhive"
 
-#: src/window.cr:2652
+#: src/window.cr:2700
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr ""
 "Instalirajte, ažurirajte i uredno upravljajte Linux tar arhivama u /opt."
 
-#: src/window.cr:2675
+#: src/window.cr:2723
 msgid "Backup: %{name}"
 msgstr "Sigurnosna kopija: %{name}"
 
-#: src/window.cr:2688
+#: src/window.cr:2736
 msgid "Added Existing"
 msgstr "Dodan postojeći"
 
-#: src/window.cr:2692
+#: src/window.cr:2740
 msgid "Removed from List"
 msgstr "Uklonjeno s popisa"
 
-#: src/window.cr:2693
+#: src/window.cr:2741
 msgid "Backup Deleted"
 msgstr "Sigurnosna kopija izbrisana"
 
-#: src/window.cr:2694
+#: src/window.cr:2742
 msgid "Expired Backups Cleaned"
 msgstr "Istekle sigurnosne kopije očišćene"
 
-#: src/window.cr:2695
+#: src/window.cr:2743
 msgid "Launcher Updated"
 msgstr "Pokretač ažuriran"
 
-#: src/window.cr:2696
+#: src/window.cr:2744
 msgid "Symlinks Updated"
 msgstr "Simboličke poveznice ažurirane"
 
-#: src/window.cr:2780
+#: src/window.cr:2828
 msgid "Could not open folder %{path}."
 msgstr "Nije moguće otvoriti mapu %{path}."
 
@@ -1119,37 +1157,37 @@ msgstr "Prikazani naziv"
 msgid "Executable"
 msgstr "Izvršna datoteka"
 
-#: src/post_install_dialog.cr:283
+#: src/post_install_dialog.cr:284
 msgid "Executable Path"
 msgstr "Putanja izvršne datoteke"
 
-#: src/post_install_dialog.cr:304
+#: src/post_install_dialog.cr:305
 msgid "Window Class (StartupWMClass)"
 msgstr "Klasa prozora (StartupWMClass)"
 
-#: src/post_install_dialog.cr:305
+#: src/post_install_dialog.cr:306
 msgid "Matches running windows to this launcher icon in the taskbar and dock."
 msgstr ""
 "Povezuje pokrenute prozore s ikonom ovog pokretača na programskoj traci i "
 "doku."
 
-#: src/post_install_dialog.cr:323
+#: src/post_install_dialog.cr:324
 msgid "Description (optional)"
 msgstr "Opis (neobavezno)"
 
-#: src/post_install_dialog.cr:329
+#: src/post_install_dialog.cr:330
 msgid "Run in Terminal"
 msgstr "Pokreni u terminalu"
 
-#: src/post_install_dialog.cr:341
+#: src/post_install_dialog.cr:342
 msgid "Categories"
 msgstr "Kategorije"
 
-#: src/post_install_dialog.cr:420
+#: src/post_install_dialog.cr:421
 msgid "Icon"
 msgstr "Ikona"
 
-#: src/post_install_dialog.cr:433
+#: src/post_install_dialog.cr:434
 msgid ""
 "Choose a detected icon below, browse, or drag & drop an image onto the "
 "preview."
@@ -1157,100 +1195,100 @@ msgstr ""
 "Odaberite otkrivenu ikonu u nastavku, pregledajte datoteke ili povucite i "
 "ispustite sliku na pretpregled."
 
-#: src/post_install_dialog.cr:443
+#: src/post_install_dialog.cr:444
 msgid "Browse…"
 msgstr "Pregledaj…"
 
-#: src/post_install_dialog.cr:448
+#: src/post_install_dialog.cr:449
 msgid "Clear icon"
 msgstr "Ukloni ikonu"
 
-#: src/post_install_dialog.cr:494
+#: src/post_install_dialog.cr:495
 msgid "Command-Line Symlinks"
 msgstr "Simboličke poveznice naredbenog retka"
 
-#: src/post_install_dialog.cr:495
+#: src/post_install_dialog.cr:496
 msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
 msgstr ""
 "Izradite simboličke poveznice u %{dir} za izvršne datoteke u glavnoj mapi "
 "ili mapi bin/."
 
-#: src/post_install_dialog.cr:499
+#: src/post_install_dialog.cr:500
 msgid "No executables detected"
 msgstr "Nisu otkrivene izvršne datoteke"
 
-#: src/post_install_dialog.cr:500
+#: src/post_install_dialog.cr:501
 msgid ""
 "No executable files were found directly in the install directory or bin/."
 msgstr ""
 "Nisu pronađene izvršne datoteke izravno u instalacijskom direktoriju ili u "
 "bin/."
 
-#: src/post_install_dialog.cr:510
+#: src/post_install_dialog.cr:511
 msgid "Select all executables"
 msgstr "Odaberi sve izvršne datoteke"
 
-#: src/post_install_dialog.cr:511
+#: src/post_install_dialog.cr:512
 msgid "Toggle all available command-line binaries at once."
 msgstr "Uključi ili isključi sve dostupne binarne datoteke odjednom."
 
-#: src/post_install_dialog.cr:525
+#: src/post_install_dialog.cr:526
 msgid "%{rel} — blocked by an existing file at %{link}"
 msgstr "%{rel} — blokirano postojećom datotekom na %{link}"
 
-#: src/post_install_dialog.cr:600
+#: src/post_install_dialog.cr:601
 msgid "No icon selected"
 msgstr "Nije odabrana ikona"
 
-#: src/post_install_dialog.cr:612
+#: src/post_install_dialog.cr:613
 msgid "Choose Icon Image"
 msgstr "Odaberi sliku ikone"
 
-#: src/post_install_dialog.cr:614
+#: src/post_install_dialog.cr:615
 msgid "Image files"
 msgstr "Slikovne datoteke"
 
-#: src/post_install_dialog.cr:780
+#: src/post_install_dialog.cr:781
 msgid "Integration settings applied for %{name}."
 msgstr "Postavke integracije primijenjene su za %{name}."
 
-#: src/post_install_dialog.cr:809
+#: src/post_install_dialog.cr:810
 msgid "Utility"
 msgstr "Pomagala"
 
-#: src/post_install_dialog.cr:810
+#: src/post_install_dialog.cr:811
 msgid "Development"
 msgstr "Razvoj"
 
-#: src/post_install_dialog.cr:811
+#: src/post_install_dialog.cr:812
 msgid "Graphics"
 msgstr "Grafika"
 
-#: src/post_install_dialog.cr:812
+#: src/post_install_dialog.cr:813
 msgid "Network"
 msgstr "Mreža"
 
-#: src/post_install_dialog.cr:813
+#: src/post_install_dialog.cr:814
 msgid "Audio & Video"
 msgstr "Zvuk i video"
 
-#: src/post_install_dialog.cr:814
+#: src/post_install_dialog.cr:815
 msgid "Office"
 msgstr "Ured"
 
-#: src/post_install_dialog.cr:815
+#: src/post_install_dialog.cr:816
 msgid "System"
 msgstr "Sustav"
 
-#: src/post_install_dialog.cr:816
+#: src/post_install_dialog.cr:817
 msgid "Games"
 msgstr "Igre"
 
-#: src/post_install_dialog.cr:817
+#: src/post_install_dialog.cr:818
 msgid "Education"
 msgstr "Obrazovanje"
 
-#: src/post_install_dialog.cr:818
+#: src/post_install_dialog.cr:819
 msgid "Science"
 msgstr "Znanost"
 

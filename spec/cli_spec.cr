@@ -347,6 +347,33 @@ describe ArchiveInstaller::CLI do
       code.should eq(0)
       stdout.should contain("Deleted Nested Cli")
       Dir.exists?(nested_app).should be_false
+
+      # 8. Node.js monorepo source zip is flagged as non-auto-buildable and refused unless --no-build or --build-cmd is passed
+      node_pkg = File.join(dir, "nodepkg", "insomnia-core-1.0.0")
+      Dir.mkdir_p(File.join(node_pkg, "packages", "app"))
+      File.write(File.join(node_pkg, "package.json"), %({"name":"insomnia","private":true}))
+      File.write(File.join(node_pkg, "DEVELOPMENT.md"), "Run npm ci\n")
+      File.write(File.join(node_pkg, "packages", "app", "a.ts"), "export const a = 1;\n")
+      File.write(File.join(node_pkg, "packages", "app", "b.ts"), "export const b = 2;\n")
+      File.write(File.join(node_pkg, "packages", "app", "c.ts"), "export const c = 3;\n")
+      node_zip = File.join(dir, "insomnia-core-1.0.0.zip")
+      SpecHelpers.create_zip_archive(node_zip, File.join(dir, "nodepkg"))
+
+      code, stdout, err = run_cli_in(dir, ["inspect", node_zip, "--json"])
+      err.should be_empty
+      code.should eq(0)
+      inspected = JSON.parse(stdout)
+      inspected["source_project"]["build_system"].as_s.should eq("Node.js / npm")
+      inspected["source_project"]["auto_build_supported"].as_bool.should be_false
+
+      code, _, err = run_cli_in(dir, ["install", node_zip])
+      code.should eq(1)
+      err.should contain("no automatic build recipe")
+
+      code, stdout, err = run_cli_in(dir, ["install", node_zip, "--no-build"])
+      err.should be_empty
+      code.should eq(0)
+      stdout.should contain("Installed Insomnia Core")
     end
   end
 end

@@ -359,7 +359,7 @@ app.window_factory = -> do
           check(!install_btn.sensitive?, "Build & Install button is disabled when required build tools are missing")
           screenshot(window, "archive-installer-missing-tools")
           build_sw.active = false
-          check(install_btn.sensitive? && install_btn.label == "Install", "disabling source build re-enables direct Install")
+          check(install_btn.sensitive? && install_btn.label == "Extract Anyway", "disabling source build re-enables Extract Anyway")
           build_sw.active = true
           check(!install_btn.sensitive?, "re-enabling source build blocks Build & Install again while tools are missing")
           simulate_missing_tools = false

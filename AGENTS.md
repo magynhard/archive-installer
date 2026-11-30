@@ -99,8 +99,9 @@ outputs are ignored.
   tasks while GTK runs — Crystal's default scheduler is blocked inside
   `g_application_run`, so `spawn` fibers never execute. Use
   `Fiber::ExecutionContext::Isolated` with a `Channel` polled via
-  `GLib.timeout` on the GTK main thread, and use `Sync::Mutex` (never fiber
-  `Mutex`) for state shared between isolated contexts and the GTK thread.
+  `GLib.timeout` on the GTK main thread, and use `Thread::Mutex` (never fiber
+  `Mutex` or `Sync::Mutex`, which call `Fiber.suspend`) for state shared
+  between isolated contexts and the GTK thread.
 - **CLI parity & non-interactive automation:** Every capability and workflow
   added to the GUI must also be available through `src/cli.cr`. All CLI
   commands must support explicit flags/parameters to run fully non-interactively

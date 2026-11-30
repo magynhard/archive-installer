@@ -327,4 +327,45 @@ describe ArchiveInstaller::SourceBuilder do
       end
     end
   end
+
+  it "detects Node.js/Electron monorepo source archives (like Insomnia) without claiming auto-build support" do
+    entries = [
+      make_entry("insomnia-core-13.5.0", is_dir: true),
+      make_entry("insomnia-core-13.5.0/.github", is_dir: true),
+      make_entry("insomnia-core-13.5.0/.gitignore"),
+      make_entry("insomnia-core-13.5.0/package.json"),
+      make_entry("insomnia-core-13.5.0/package-lock.json"),
+      make_entry("insomnia-core-13.5.0/DEVELOPMENT.md"),
+      make_entry("insomnia-core-13.5.0/README.md"),
+      make_entry("insomnia-core-13.5.0/packages", is_dir: true),
+      make_entry("insomnia-core-13.5.0/packages/insomnia/src/main.ts"),
+      make_entry("insomnia-core-13.5.0/packages/insomnia/src/app.tsx"),
+      make_entry("insomnia-core-13.5.0/packages/insomnia/src/util.ts"),
+    ]
+
+    src = ArchiveInstaller::SourceBuilder.detect(entries, "insomnia-core-13.5.0", [] of String).not_nil!
+    src.confidence.should eq(ArchiveInstaller::SourceConfidence::High)
+    src.likely_source?.should be_true
+    src.build_system.should eq(ArchiveInstaller::BuildSystem::NodeJS)
+    src.auto_build_supported?.should be_false
+    src.readme_files.should eq(["DEVELOPMENT.md", "README.md"])
+  end
+
+  it "detects generic source repositories without a known build descriptor when zero executables exist" do
+    entries = [
+      make_entry("repo-1.0", is_dir: true),
+      make_entry("repo-1.0/.gitignore"),
+      make_entry("repo-1.0/src", is_dir: true),
+      make_entry("repo-1.0/src/a.ts"),
+      make_entry("repo-1.0/src/b.ts"),
+      make_entry("repo-1.0/src/c.ts"),
+      make_entry("repo-1.0/src/d.ts"),
+      make_entry("repo-1.0/src/e.ts"),
+    ]
+
+    src = ArchiveInstaller::SourceBuilder.detect(entries, "repo-1.0", [] of String).not_nil!
+    src.confidence.should eq(ArchiveInstaller::SourceConfidence::High)
+    src.build_system.should eq(ArchiveInstaller::BuildSystem::UnknownSource)
+    src.auto_build_supported?.should be_false
+  end
 end

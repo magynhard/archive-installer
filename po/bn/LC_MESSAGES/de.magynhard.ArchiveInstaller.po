@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
-"POT-Creation-Date: 2026-11-30 08:29+0100\n"
+"POT-Creation-Date: 2026-11-30 19:30+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Localization Team\n"
 "Language-Team: Bengali\n"
@@ -45,16 +45,16 @@ msgstr "মেয়াদোত্তীর্ণ ব্যাকআপ পর�
 msgid "About Archive Installer"
 msgstr "Archive Installer সম্পর্কে"
 
-#: src/window.cr:372 src/window.cr:985
+#: src/window.cr:372 src/window.cr:1033
 msgid "Close"
 msgstr "বন্ধ করুন"
 
-#: src/window.cr:394 src/window.cr:584 src/window.cr:894 src/window.cr:913
-#: src/window.cr:933
+#: src/window.cr:394 src/window.cr:584 src/window.cr:935 src/window.cr:961
+#: src/window.cr:981
 msgid "Install"
 msgstr "ইনস্টল করুন"
 
-#: src/window.cr:404 src/window.cr:1584 src/window.cr:2043 src/window.cr:2687
+#: src/window.cr:404 src/window.cr:1632 src/window.cr:2091 src/window.cr:2735
 msgid "Installed"
 msgstr "ইনস্টল করা"
 
@@ -86,8 +86,8 @@ msgstr "আর্কাইভ বিশ্লেষণ করা হচ্ছে
 msgid "Reading archive contents and checking safety…"
 msgstr "আর্কাইভের বিষয়বস্তু পড়া হচ্ছে এবং নিরাপত্তা যাচাই করা হচ্ছে…"
 
-#: src/window.cr:523 src/window.cr:1139 src/window.cr:2161 src/window.cr:2223
-#: src/window.cr:2293 src/window.cr:2322 src/window.cr:2359
+#: src/window.cr:523 src/window.cr:1187 src/window.cr:2209 src/window.cr:2271
+#: src/window.cr:2341 src/window.cr:2370 src/window.cr:2407
 msgid "Cancel"
 msgstr "বাতিল"
 
@@ -134,18 +134,36 @@ msgstr ""
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "ফ্ল্যাট আর্কাইভ (%{count}টি ফাইল) — লক্ষ্য ডিরেক্টরি তৈরি করা হবে"
 
-#: src/window.cr:660
+#: src/window.cr:664
+msgid "Source Code Archive Without Automatic Build"
+msgstr "স্বয়ংক্রিয় বিল্ড ছাড়া সোর্স কোড আর্কাইভ"
+
+#: src/window.cr:671
+msgid ""
+"This archive appears to be a %{system} source-code repository with no ready-"
+"to-run Linux executables. Look for a prebuilt Linux release on the project's "
+"download page, or review the build instructions and enter custom build "
+"commands below."
+msgstr "এই আর্কাইভটি একটি %{system} সোর্স-কোড রিপোজিটরি বলে মনে হচ্ছে, যেখানে চালানোর জন্য প্রস্তুত কোনো Linux এক্সিকিউটেবল নেই। প্রকল্পের ডাউনলোড পৃষ্ঠায় আগে থেকে তৈরি Linux রিলিজ খুঁজুন, অথবা বিল্ড নির্দেশাবলি দেখে নিচে কাস্টম বিল্ড কমান্ড লিখুন।"
+
+#: src/window.cr:682
 msgid "Source Code Build"
 msgstr "সোর্স কোড বিল্ড"
 
-#: src/window.cr:662
+#: src/window.cr:684
 msgid ""
 "This archive appears to contain source code (%{system}) rather than prebuilt "
 "binaries."
 msgstr ""
 "মনে হচ্ছে এই আর্কাইভটিতে প্রিবিল্ট বাইনারির পরিবর্তে সোর্স কোড (%{system}) রয়েছে।"
 
-#: src/window.cr:664
+#: src/window.cr:686
+msgid ""
+"Source code (%{system}) was detected, but this project type has no "
+"automatic /opt build recipe."
+msgstr "সোর্স কোড (%{system}) শনাক্ত হয়েছে, কিন্তু এই প্রকল্পের ধরনের জন্য কোনো স্বয়ংক্রিয় /opt বিল্ড রেসিপি নেই।"
+
+#: src/window.cr:688
 msgid ""
 "Build files (%{system}) were detected alongside existing executables. You "
 "can extract as-is or build from source."
@@ -153,159 +171,177 @@ msgstr ""
 "বিদ্যমান এক্সিকিউটেবলগুলোর পাশাপাশি বিল্ড ফাইল (%{system}) শনাক্ত হয়েছে। আপনি "
 "যেমন আছে তেমনই এক্সট্র্যাক্ট করতে পারেন অথবা সোর্স থেকে বিল্ড করতে পারেন।"
 
-#: src/window.cr:669
+#: src/window.cr:693
 msgid "Build from source before installing"
 msgstr "ইনস্টল করার আগে সোর্স থেকে বিল্ড করুন"
 
-#: src/window.cr:681
+#: src/window.cr:705
 msgid "Build Tools"
 msgstr "বিল্ড টুলস"
 
-#: src/window.cr:682 src/window.cr:725
+#: src/window.cr:706 src/window.cr:749
 msgid "Checking installed build tools…"
 msgstr "ইনস্টল করা বিল্ড টুলস যাচাই করা হচ্ছে…"
 
-#: src/window.cr:691
+#: src/window.cr:715
 msgid "Re-check build tools"
 msgstr "বিল্ড টুলস পুনরায় পরীক্ষা করুন"
 
-#: src/window.cr:702
+#: src/window.cr:726
 msgid "Required Build Tools Missing"
 msgstr "প্রয়োজনীয় বিল্ড টুলস অনুপস্থিত"
 
-#: src/window.cr:749
+#: src/window.cr:773
 msgid "Available: %{tools}"
 msgstr "উপলব্ধ: %{tools}"
 
-#: src/window.cr:752
+#: src/window.cr:776
 msgid "Missing required tools: %{tools}"
 msgstr "প্রয়োজনীয় টুলস অনুপস্থিত: %{tools}"
 
-#: src/window.cr:754
+#: src/window.cr:778
 msgid ""
 "Install %{tools} using your system package manager and click Re-check, or "
 "disable source building to extract the archive as-is."
-msgstr "আপনার সিস্টেম প্যাকেজ ম্যানেজার ব্যবহার করে %{tools} ইনস্টল করুন এবং «পুনরায় পরীক্ষা করুন»-এ ক্লিক করুন, অথবা আর্কাইভটি যেমন আছে তেমনভাবে এক্সট্র্যাক্ট করতে সোর্স থেকে বিল্ড করা নিষ্ক্রিয় করুন।"
+msgstr ""
+"আপনার সিস্টেম প্যাকেজ ম্যানেজার ব্যবহার করে %{tools} ইনস্টল করুন এবং «পুনরায় পরীক্ষা "
+"করুন»-এ ক্লিক করুন, অথবা আর্কাইভটি যেমন আছে তেমনভাবে এক্সট্র্যাক্ট করতে সোর্স থেকে "
+"বিল্ড করা নিষ্ক্রিয় করুন।"
 
-#: src/window.cr:774
+#: src/window.cr:798
 msgid "View Build Instructions"
 msgstr "বিল্ড নির্দেশাবলি দেখুন"
 
-#: src/window.cr:785
+#: src/window.cr:809
 msgid "Customize Build Commands"
 msgstr "বিল্ড কমান্ড কাস্টমাইজ করুন"
 
-#: src/window.cr:786
+#: src/window.cr:810
 msgid ""
 "Runs unprivileged with $PREFIX set to target folder and $STAGE for staging"
 msgstr ""
 "টার্গেট ফোল্ডারের জন্য $PREFIX এবং স্টেজিংয়ের জন্য $STAGE সেট করে বিশেষাধিকার "
 "ছাড়াই চালানো হয়"
 
-#: src/window.cr:829
+#: src/window.cr:854
+msgid "No Linux Executables Detected"
+msgstr "কোনো Linux এক্সিকিউটেবল শনাক্ত হয়নি"
+
+#: src/window.cr:860
+msgid ""
+"No runnable Linux binaries were found in the root folder or bin/. This "
+"archive may contain source code, data files, or binaries for another "
+"operating system."
+msgstr "রুট ফোল্ডার বা bin/-এ চালানো যায় এমন কোনো Linux বাইনারি পাওয়া যায়নি। এই আর্কাইভে সোর্স কোড, ডেটা ফাইল বা অন্য অপারেটিং সিস্টেমের জন্য বাইনারি থাকতে পারে।"
+
+#: src/window.cr:870
 msgid "Installation Target"
 msgstr "ইনস্টলেশন লক্ষ্যস্থল"
 
-#: src/window.cr:831
+#: src/window.cr:872
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "%{norm}-এর জন্য আপনার পূর্বে কাস্টমাইজ করা ফোল্ডারের নাম পুনরুদ্ধার করা হয়েছে।"
 
-#: src/window.cr:836
+#: src/window.cr:877
 msgid "Folder Name"
 msgstr "ফোল্ডারের নাম"
 
-#: src/window.cr:842
+#: src/window.cr:883
 msgid "Target Directory"
 msgstr "লক্ষ্য ডিরেক্টরি"
 
-#: src/window.cr:848
+#: src/window.cr:889
 msgid "Action"
 msgstr "কার্যক্রম"
 
-#: src/window.cr:856
+#: src/window.cr:897
 msgid "Archive Contents"
 msgstr "আর্কাইভের বিষয়বস্তু"
 
-#: src/window.cr:857
+#: src/window.cr:898
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{dirs}টি ফোল্ডারে %{files}টি ফাইল"
 
-#: src/window.cr:861
+#: src/window.cr:902
 msgid "Included .desktop files"
 msgstr "অন্তর্ভুক্ত .desktop ফাইল"
 
-#: src/window.cr:868
+#: src/window.cr:909
 msgid "Detected executables"
 msgstr "শনাক্তকৃত এক্সিকিউটেবল"
 
-#: src/window.cr:880
+#: src/window.cr:921
 msgid "… and %{more} more entries"
 msgstr "… এবং আরও %{more}টি এন্ট্রি"
 
-#: src/window.cr:890
+#: src/window.cr:931
 msgid "Back"
 msgstr "পিছনে"
 
-#: src/window.cr:908
+#: src/window.cr:956
 msgid "Invalid folder name"
 msgstr "অবৈধ ফোল্ডারের নাম"
 
-#: src/window.cr:909
+#: src/window.cr:957
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
 msgstr ""
 "অক্ষর, সংখ্যা, হাইফেন, আন্ডারস্কোর বা ডট ব্যবহার করুন (ডট দিয়ে শুরু হওয়া যাবে না)।"
 
-#: src/window.cr:913 src/window.cr:933
+#: src/window.cr:961 src/window.cr:981
 msgid "Build & Install"
 msgstr "বিল্ড ও ইনস্টল করুন"
 
-#: src/window.cr:920
+#: src/window.cr:961 src/window.cr:981
+msgid "Extract Anyway"
+msgstr "তবুও এক্সট্র্যাক্ট করুন"
+
+#: src/window.cr:968
 msgid "Install the missing build tools before building from source."
 msgstr "সোর্স থেকে বিল্ড করার আগে অনুপস্থিত বিল্ড টুলস ইনস্টল করুন।"
 
-#: src/window.cr:926
+#: src/window.cr:974
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr "বিদ্যমান ইনস্টলেশন প্রতিস্থাপন করুন (পূর্ববর্তী সংস্করণ %{bak}-এ ব্যাকআপ হবে)"
 
-#: src/window.cr:927
+#: src/window.cr:975
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} আগে থেকেই রয়েছে — এটি %{bak}-এ সরানো হবে"
 
-#: src/window.cr:929
+#: src/window.cr:977
 msgid "Build & Overwrite"
 msgstr "বিল্ড ও ওভাররাইট করুন"
 
-#: src/window.cr:929
+#: src/window.cr:977
 msgid "Overwrite"
 msgstr "প্রতিস্থাপন করুন"
 
-#: src/window.cr:931
+#: src/window.cr:979
 msgid "Fresh installation into %{path}"
 msgstr "%{path}-এ নতুন ইনস্টলেশন"
 
-#: src/window.cr:973
+#: src/window.cr:1021
 msgid "Build Instructions"
 msgstr "বিল্ড নির্দেশাবলি"
 
-#: src/window.cr:1002
+#: src/window.cr:1050
 msgid "Loading documentation…"
 msgstr "ডকুমেন্টেশন লোড হচ্ছে…"
 
-#: src/window.cr:1027
+#: src/window.cr:1075
 msgid "Could not read documentation files from archive."
 msgstr "আর্কাইভ থেকে ডকুমেন্টেশন ফাইলগুলো পড়া যায়নি।"
 
-#: src/window.cr:1072
+#: src/window.cr:1120
 msgid "Building %{name}…"
 msgstr "%{name} বিল্ড হচ্ছে…"
 
-#: src/window.cr:1077
+#: src/window.cr:1125
 msgid "Extracting source archive and compiling unprivileged…"
 msgstr "সোর্স আর্কাইভ এক্সট্র্যাক্ট করা হচ্ছে এবং বিশেষাধিকার ছাড়াই কম্পাইল করা হচ্ছে…"
 
-#: src/window.cr:1093
+#: src/window.cr:1141
 msgid ""
 "The build failed. Required build tools, development libraries/headers, or "
 "custom flags may be missing — inspect the build log below for details."
@@ -313,67 +349,67 @@ msgstr ""
 "বিল্ড ব্যর্থ হয়েছে। প্রয়োজনীয় বিল্ড টুলস, ডেভেলপমেন্ট লাইব্রেরি/হেডার বা কাস্টম ফ্ল্যাগ "
 "অনুপস্থিত থাকতে পারে — বিস্তারিত জানতে নিচের বিল্ড লগ দেখুন।"
 
-#: src/window.cr:1128
+#: src/window.cr:1176
 msgid "Copy Log"
 msgstr "লগ কপি করুন"
 
-#: src/window.cr:1134
+#: src/window.cr:1182
 msgid "Build log copied to clipboard."
 msgstr "বিল্ড লগ ক্লিপবোর্ডে কপি করা হয়েছে।"
 
-#: src/window.cr:1145
+#: src/window.cr:1193
 msgid "Cancelling build…"
 msgstr "বিল্ড বাতিল করা হচ্ছে…"
 
-#: src/window.cr:1164
+#: src/window.cr:1212
 msgid "Building"
 msgstr "বিল্ড হচ্ছে"
 
-#: src/window.cr:1248
+#: src/window.cr:1296
 msgid "Build Cancelled"
 msgstr "বিল্ড বাতিল হয়েছে"
 
-#: src/window.cr:1249
+#: src/window.cr:1297
 msgid "The source build was cancelled before completion."
 msgstr "সম্পন্ন হওয়ার আগেই সোর্স বিল্ড বাতিল করা হয়েছে।"
 
-#: src/window.cr:1252 src/window.cr:1415
+#: src/window.cr:1300 src/window.cr:1463
 msgid "Installation Cancelled"
 msgstr "ইনস্টলেশন বাতিল হয়েছে"
 
-#: src/window.cr:1252 src/window.cr:1415
+#: src/window.cr:1300 src/window.cr:1463
 msgid "Installation Failed"
 msgstr "ইনস্টলেশন ব্যর্থ হয়েছে"
 
-#: src/window.cr:1253 src/window.cr:1413
+#: src/window.cr:1301 src/window.cr:1461
 msgid "Installation failed."
 msgstr "ইনস্টলেশন ব্যর্থ হয়েছে।"
 
-#: src/window.cr:1255
+#: src/window.cr:1303
 msgid "Build Failed"
 msgstr "বিল্ড ব্যর্থ"
 
-#: src/window.cr:1256
+#: src/window.cr:1304
 msgid "Build exited with status %{code}."
 msgstr "বিল্ড %{code} স্ট্যাটাস সহ শেষ হয়েছে।"
 
-#: src/window.cr:1264
+#: src/window.cr:1312
 msgid "Retry Build"
 msgstr "পুনরায় বিল্ড করুন"
 
-#: src/window.cr:1272 src/window.cr:1541
+#: src/window.cr:1320 src/window.cr:1589
 msgid "Clean Up"
 msgstr "পরিষ্কার করুন"
 
-#: src/window.cr:1279
+#: src/window.cr:1327
 msgid "Temporary build files cleaned up."
 msgstr "অস্থায়ী বিল্ড ফাইল পরিষ্কার করা হয়েছে।"
 
-#: src/window.cr:1286
+#: src/window.cr:1334
 msgid "Keep in %{root}"
 msgstr "%{root}-এ রাখুন"
 
-#: src/window.cr:1290
+#: src/window.cr:1338
 msgid ""
 "Copy the unpacked source directory into %{path} so you can fix and finish "
 "building manually."
@@ -381,19 +417,19 @@ msgstr ""
 "আনপ্যাক করা সোর্স ডিরেক্টরিটি %{path}-এ কপি করুন যাতে আপনি ম্যানুয়ালি সমস্যা ঠিক "
 "করে বিল্ড সম্পন্ন করতে পারেন।"
 
-#: src/window.cr:1300
+#: src/window.cr:1348
 msgid "Could not copy build directory."
 msgstr "বিল্ড ডিরেক্টরি কপি করা যায়নি।"
 
-#: src/window.cr:1308
+#: src/window.cr:1356
 msgid "Saved source folder to %{path}."
 msgstr "সোর্স ফোল্ডার %{path}-এ সংরক্ষণ করা হয়েছে।"
 
-#: src/window.cr:1340
+#: src/window.cr:1388
 msgid "Kept in %{path}"
 msgstr "%{path}-এ রাখা হয়েছে"
 
-#: src/window.cr:1341
+#: src/window.cr:1389
 msgid ""
 "The source files were placed in %{path} so you can inspect dependencies and "
 "finish building manually."
@@ -401,75 +437,75 @@ msgstr ""
 "সোর্স ফাইলগুলো %{path}-এ রাখা হয়েছে যাতে আপনি ডিপেন্ডেন্সি পরীক্ষা করে ম্যানুয়ালি "
 "বিল্ড সম্পন্ন করতে পারেন।"
 
-#: src/window.cr:1346 src/window.cr:1447
+#: src/window.cr:1394 src/window.cr:1495
 msgid "Open Folder"
 msgstr "ফোল্ডার খুলুন"
 
-#: src/window.cr:1352
+#: src/window.cr:1400
 msgid "Done"
 msgstr "সম্পন্ন"
 
-#: src/window.cr:1366
+#: src/window.cr:1414
 msgid "Installing %{name}…"
 msgstr "%{name} ইনস্টল করা হচ্ছে…"
 
-#: src/window.cr:1367
+#: src/window.cr:1415
 msgid "Extracting archive safely and preparing target directory."
 msgstr "আর্কাইভ নিরাপদে এক্সট্র্যাক্ট করা হচ্ছে এবং লক্ষ্য ডিরেক্টরি প্রস্তুত করা হচ্ছে।"
 
-#: src/window.cr:1381
+#: src/window.cr:1429
 msgid "Installing"
 msgstr "ইনস্টল হচ্ছে"
 
-#: src/window.cr:1417
+#: src/window.cr:1465
 msgid "Back to Archive Details"
 msgstr "আর্কাইভের বিবরণে ফিরে যান"
 
-#: src/window.cr:1433
+#: src/window.cr:1481
 msgid "Updated %{name}"
 msgstr "%{name} আপডেট হয়েছে"
 
-#: src/window.cr:1433
+#: src/window.cr:1481
 msgid "Installed %{name}"
 msgstr "%{name} ইনস্টল হয়েছে"
 
-#: src/window.cr:1435
+#: src/window.cr:1483
 msgid "Installed to %{path}"
 msgstr "%{path}-এ ইনস্টল করা হয়েছে"
 
-#: src/window.cr:1437
+#: src/window.cr:1485
 msgid "Previous version backed up to %{bak}"
 msgstr "পূর্ববর্তী সংস্করণ %{bak}-এ ব্যাকআপ করা হয়েছে"
 
-#: src/window.cr:1440
+#: src/window.cr:1488
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "৭ দিনের বেশি পুরোনো %{count}টি মেয়াদোত্তীর্ণ ব্যাকআপ পরিষ্কার করা হয়েছে।"
 
-#: src/window.cr:1452
+#: src/window.cr:1500
 msgid "Launcher & Symlinks"
 msgstr "লঞ্চার ও সিমলিঙ্ক"
 
-#: src/window.cr:1461
+#: src/window.cr:1509
 msgid "Install Another"
 msgstr "আরেকটি ইনস্টল করুন"
 
-#: src/window.cr:1504 src/post_install_dialog.cr:695
+#: src/window.cr:1552 src/post_install_dialog.cr:696
 msgid "Could not apply integration settings."
 msgstr "ইন্টিগ্রেশন সেটিংস প্রয়োগ করা যায়নি।"
 
-#: src/window.cr:1554
+#: src/window.cr:1602
 msgid "Search installed programs by name, folder, or version…"
 msgstr "নাম, ফোল্ডার বা সংস্করণ দিয়ে ইনস্টল করা প্রোগ্রাম খুঁজুন…"
 
-#: src/window.cr:1558 src/window.cr:1617
+#: src/window.cr:1606 src/window.cr:1665
 msgid "Add Existing…"
 msgstr "বিদ্যমান প্রোগ্রাম যোগ করুন…"
 
-#: src/window.cr:1560
+#: src/window.cr:1608
 msgid "Add an already installed program from disk"
 msgstr "ডিস্ক থেকে ইতিমধ্যে ইনস্টল করা একটি প্রোগ্রাম যোগ করুন"
 
-#: src/window.cr:1595
+#: src/window.cr:1643
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
@@ -477,11 +513,11 @@ msgstr ""
 "%{count}টি ব্যাকআপ ৭ দিনের বেশি পুরোনো এবং ডিস্কের জায়গা খালি করতে এগুলো মুছে "
 "ফেলা যেতে পারে।"
 
-#: src/window.cr:1605
+#: src/window.cr:1653
 msgid "No Installed Programs Yet"
 msgstr "এখনো কোনো প্রোগ্রাম ইনস্টল করা হয়নি"
 
-#: src/window.cr:1606
+#: src/window.cr:1654
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -489,36 +525,36 @@ msgstr ""
 "Archive Installer দিয়ে আপনি যেসব প্রোগ্রাম ইনস্টল করবেন, সেগুলো তাদের ইতিহাস ও "
 "ব্যাকআপসহ এখানে দেখা যাবে।"
 
-#: src/window.cr:1611
+#: src/window.cr:1659
 msgid "Install an Archive"
 msgstr "একটি আর্কাইভ ইনস্টল করুন"
 
-#: src/window.cr:1649
+#: src/window.cr:1697
 msgid "No Matching Programs"
 msgstr "কোনো মিল পাওয়া যায়নি"
 
-#: src/window.cr:1650
+#: src/window.cr:1698
 msgid "No installed programs match “%{query}”."
 msgstr "“%{query}”-এর সাথে মিলে যাওয়া কোনো ইনস্টল করা প্রোগ্রাম নেই।"
 
-#: src/window.cr:1651
+#: src/window.cr:1699
 msgid "Clear Search"
 msgstr "অনুসন্ধান মুছুন"
 
-#: src/window.cr:1661
+#: src/window.cr:1709
 msgid "Installed Programs"
 msgstr "ইনস্টল করা প্রোগ্রামসমূহ"
 
-#: src/window.cr:1665
+#: src/window.cr:1713
 msgid ""
 "%{count} program(s) · %{apps_size} installed · %{backups_size} in backups"
 msgstr "%{count}টি প্রোগ্রাম · %{apps_size} ইনস্টল করা · %{backups_size} ব্যাকআপে"
 
-#: src/window.cr:1672
+#: src/window.cr:1720
 msgid "%{count} program(s) · %{apps_size} installed"
 msgstr "%{count}টি প্রোগ্রাম · %{apps_size} ইনস্টল করা"
 
-#: src/window.cr:1678
+#: src/window.cr:1726
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -526,111 +562,111 @@ msgstr ""
 "ইতিহাস দেখতে, ব্যাকআপ পরিচালনা করতে বা লঞ্চার ও সিমলিঙ্ক কনফিগার করতে কোনো "
 "প্রোগ্রামে ক্লিক করুন।"
 
-#: src/window.cr:1703
+#: src/window.cr:1751
 msgid "Manual"
 msgstr "ম্যানুয়াল"
 
-#: src/window.cr:1712
+#: src/window.cr:1760
 msgid "Missing"
 msgstr "অনুপস্থিত"
 
-#: src/window.cr:1718
+#: src/window.cr:1766
 msgid "%{count} issue(s)"
 msgstr "%{count}টি সমস্যা"
 
-#: src/window.cr:1724
+#: src/window.cr:1772
 msgid "%{count} backup(s)"
 msgstr "%{count}টি ব্যাকআপ"
 
-#: src/window.cr:1776
+#: src/window.cr:1824
 msgid "Health Check"
 msgstr "স্বাস্থ্য পরীক্ষা"
 
-#: src/window.cr:1777
+#: src/window.cr:1825
 msgid "Issues were detected with this installation."
 msgstr "এই ইনস্টলেশনে সমস্যা শনাক্ত হয়েছে।"
 
-#: src/window.cr:1780
+#: src/window.cr:1828
 msgid "Repair Issues"
 msgstr "সমস্যা মেরামত করুন"
 
-#: src/window.cr:1788
+#: src/window.cr:1836
 msgid "Fix Launcher"
 msgstr "লঞ্চার ঠিক করুন"
 
-#: src/window.cr:1812
+#: src/window.cr:1860
 msgid "Overview"
 msgstr "সংক্ষিপ্ত বিবরণ"
 
-#: src/window.cr:1815
+#: src/window.cr:1863
 msgid "Installation Folder"
 msgstr "ইনস্টলেশন ফোল্ডার"
 
-#: src/window.cr:1816
+#: src/window.cr:1864
 msgid "%{path} (removed externally)"
 msgstr "%{path} (বাইরে থেকে মুছে ফেলা হয়েছে)"
 
-#: src/window.cr:1820
+#: src/window.cr:1868
 msgid "Open folder"
 msgstr "ফোল্ডার খুলুন"
 
-#: src/window.cr:1830
+#: src/window.cr:1878
 msgid "Current Version"
 msgstr "বর্তমান সংস্করণ"
 
-#: src/window.cr:1836
+#: src/window.cr:1884
 msgid "Last Installed Archive"
 msgstr "সর্বশেষ ইনস্টল করা আর্কাইভ"
 
-#: src/window.cr:1837
+#: src/window.cr:1885
 msgid "Added manually"
 msgstr "ম্যানুয়ালি যোগ করা হয়েছে"
 
-#: src/window.cr:1841
+#: src/window.cr:1889
 msgid "Installed / Updated"
 msgstr "ইনস্টল / আপডেট হয়েছে"
 
-#: src/window.cr:1847
+#: src/window.cr:1895
 msgid "Disk Usage"
 msgstr "ডিস্ক ব্যবহার"
 
-#: src/window.cr:1851
+#: src/window.cr:1899
 msgid "Calculating…"
 msgstr "হিসাব করা হচ্ছে…"
 
-#: src/window.cr:1857 src/post_install_dialog.cr:152
+#: src/window.cr:1905 src/post_install_dialog.cr:152
 msgid "Application Launcher"
 msgstr "অ্যাপ্লিকেশন লঞ্চার"
 
-#: src/window.cr:1859
+#: src/window.cr:1907
 msgid "Not configured"
 msgstr "কনফিগার করা হয়নি"
 
-#: src/window.cr:1863
+#: src/window.cr:1911
 msgid "CLI Symlinks"
 msgstr "CLI সিমলিঙ্ক"
 
-#: src/window.cr:1864
+#: src/window.cr:1912
 msgid "None"
 msgstr "কিছুই না"
 
-#: src/window.cr:1874
+#: src/window.cr:1922
 msgid "Actions"
 msgstr "কার্যক্রম"
 
-#: src/window.cr:1878
+#: src/window.cr:1926
 msgid "Configure Launcher & Symlinks"
 msgstr "লঞ্চার ও সিমলিঙ্ক কনফিগার করুন"
 
-#: src/window.cr:1879
+#: src/window.cr:1927
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr "ডেস্কটপ শর্টকাট সম্পাদনা করুন বা কমান্ড-লাইন সিমলিঙ্ক চালু/বন্ধ করুন।"
 
-#: src/window.cr:1892 src/window.cr:2047
+#: src/window.cr:1940 src/window.cr:2095
 msgid "Backups"
 msgstr "ব্যাকআপসমূহ"
 
-#: src/window.cr:1895
+#: src/window.cr:1943
 msgid ""
 "Total backup size: %{size}. Backups older than 7 days are cleaned up "
 "automatically during installations."
@@ -638,17 +674,17 @@ msgstr ""
 "মোট ব্যাকআপের আকার: %{size}। ৭ দিনের বেশি পুরোনো ব্যাকআপ ইনস্টলেশনের সময় "
 "স্বয়ংক্রিয়ভাবে পরিষ্কার হয়ে যায়।"
 
-#: src/window.cr:1899
+#: src/window.cr:1947
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr ""
 "৭ দিনের বেশি পুরোনো ব্যাকআপগুলো ইনস্টলেশনের সময় স্বয়ংক্রিয়ভাবে পরিষ্কার হয়ে যায়।"
 
-#: src/window.cr:1904
+#: src/window.cr:1952
 msgid "No backups stored"
 msgstr "কোনো ব্যাকআপ সংরক্ষিত নেই"
 
-#: src/window.cr:1905
+#: src/window.cr:1953
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -656,54 +692,54 @@ msgstr ""
 "পরবর্তী বার এই প্রোগ্রামটি প্রতিস্থাপিত হলে স্বয়ংক্রিয়ভাবে একটি তারিখযুক্ত ব্যাকআপ "
 "তৈরি হবে।"
 
-#: src/window.cr:1911
+#: src/window.cr:1959
 msgid "Older than 7 days"
 msgstr "৭ দিনের বেশি পুরোনো"
 
-#: src/window.cr:1911
+#: src/window.cr:1959
 msgid "Created %{date}"
 msgstr "তৈরি হয়েছে %{date}"
 
-#: src/window.cr:1920
+#: src/window.cr:1968
 msgid "Restore this backup (Rollback)"
 msgstr "এই ব্যাকআপ পুনরুদ্ধার করুন (রোলব্যাক)"
 
-#: src/window.cr:1927
+#: src/window.cr:1975
 msgid "Delete backup"
 msgstr "ব্যাকআপ মুছুন"
 
-#: src/window.cr:1941
+#: src/window.cr:1989
 msgid "Program History"
 msgstr "প্রোগ্রামের ইতিহাস"
 
-#: src/window.cr:1944
+#: src/window.cr:1992
 msgid "No history entries"
 msgstr "ইতিহাসের কোনো এন্ট্রি নেই"
 
-#: src/window.cr:1968 src/window.cr:2323
+#: src/window.cr:2016 src/window.cr:2371
 msgid "Remove"
 msgstr "সরান"
 
-#: src/window.cr:1970
+#: src/window.cr:2018
 msgid ""
 "Stop tracking in Archive Installer without deleting program files, launcher, "
 "or symlinks."
 msgstr ""
 "প্রোগ্রাম ফাইল, লঞ্চার বা সিমলিংক না মুছে Archive Installer-এ ট্র্যাকিং বন্ধ করুন।"
 
-#: src/window.cr:1982 src/window.cr:2224
+#: src/window.cr:2030 src/window.cr:2272
 msgid "Uninstall"
 msgstr "আনইনস্টল করুন"
 
-#: src/window.cr:1984
+#: src/window.cr:2032
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr "ইনস্টলেশন ফোল্ডার, ব্যাকআপ, ডেস্কটপ লঞ্চার এবং সিমলিঙ্ক মুছে ফেলুন।"
 
-#: src/window.cr:1993 src/window.cr:2294
+#: src/window.cr:2041 src/window.cr:2342
 msgid "Delete App"
 msgstr "অ্যাপ মুছুন"
 
-#: src/window.cr:1995
+#: src/window.cr:2043
 msgid ""
 "Delete this manually added program folder, detected launcher, and tracked "
 "symlinks."
@@ -711,64 +747,64 @@ msgstr ""
 "ম্যানুয়ালি যোগ করা এই প্রোগ্রাম ফোল্ডার, শনাক্ত করা লঞ্চার এবং ট্র্যাক করা সিমলিঙ্কগুলো "
 "মুছে ফেলুন।"
 
-#: src/window.cr:2006
+#: src/window.cr:2054
 msgid "Open"
 msgstr "খুলুন"
 
-#: src/window.cr:2008
+#: src/window.cr:2056
 msgid "Launch %{name}"
 msgstr "%{name} চালু করুন"
 
-#: src/window.cr:2037
+#: src/window.cr:2085
 msgid "Filter log by program, archive, or path…"
 msgstr "প্রোগ্রাম, আর্কাইভ বা পাথ দিয়ে লগ ফিল্টার করুন…"
 
-#: src/window.cr:2042
+#: src/window.cr:2090
 msgid "All Events"
 msgstr "সকল ইভেন্ট"
 
-#: src/window.cr:2044 src/window.cr:2689
+#: src/window.cr:2092 src/window.cr:2737
 msgid "Overwritten"
 msgstr "প্রতিস্থাপিত"
 
-#: src/window.cr:2045 src/window.cr:2690
+#: src/window.cr:2093 src/window.cr:2738
 msgid "Rolled Back"
 msgstr "রোলব্যাক করা হয়েছে"
 
-#: src/window.cr:2046 src/window.cr:2691
+#: src/window.cr:2094 src/window.cr:2739
 msgid "Uninstalled"
 msgstr "আনইনস্টল করা হয়েছে"
 
-#: src/window.cr:2048
+#: src/window.cr:2096
 msgid "Integration"
 msgstr "ইন্টিগ্রেশন"
 
-#: src/window.cr:2100
+#: src/window.cr:2148
 msgid "No Log Entries"
 msgstr "কোনো লগ এন্ট্রি নেই"
 
-#: src/window.cr:2101
+#: src/window.cr:2149
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr "সকল ইনস্টলেশন, আপডেট, রোলব্যাক এবং অপসারণের বিবরণ এখানে লগ করা হবে।"
 
-#: src/window.cr:2101
+#: src/window.cr:2149
 msgid "No log entries match your filter."
 msgstr "আপনার ফিল্টারের সাথে কোনো লগ এন্ট্রি মেলেনি।"
 
-#: src/window.cr:2107
+#: src/window.cr:2155
 msgid "Activity Log"
 msgstr "কার্যক্রমের লগ"
 
-#: src/window.cr:2125 src/post_install_dialog.cr:694
+#: src/window.cr:2173 src/post_install_dialog.cr:695
 msgid "Authorization was cancelled."
 msgstr "অনুমোদন বাতিল করা হয়েছে।"
 
-#: src/window.cr:2158
+#: src/window.cr:2206
 msgid "Restore Backup?"
 msgstr "ব্যাকআপ পুনরুদ্ধার করবেন?"
 
-#: src/window.cr:2159
+#: src/window.cr:2207
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -776,43 +812,43 @@ msgstr ""
 "%{bak} কি %{target}-এ পুনরুদ্ধার করবেন? বর্তমান সংস্করণটি একটি নতুন ব্যাকআপ হিসেবে "
 "সংরক্ষিত থাকবে।"
 
-#: src/window.cr:2162
+#: src/window.cr:2210
 msgid "Restore Backup"
 msgstr "ব্যাকআপ পুনরুদ্ধার করুন"
 
-#: src/window.cr:2171
+#: src/window.cr:2219
 msgid "Rollback failed."
 msgstr "রোলব্যাক ব্যর্থ হয়েছে।"
 
-#: src/window.cr:2174
+#: src/window.cr:2222
 msgid "Restored backup %{bak} for %{name}."
 msgstr "%{name}-এর জন্য ব্যাকআপ %{bak} পুনরুদ্ধার করা হয়েছে।"
 
-#: src/window.cr:2187
+#: src/window.cr:2235
 msgid "Could not delete backup."
 msgstr "ব্যাকআপ মুছে ফেলা যায়নি।"
 
-#: src/window.cr:2190
+#: src/window.cr:2238
 msgid "Deleted backup %{bak}."
 msgstr "ব্যাকআপ %{bak} মুছে ফেলা হয়েছে।"
 
-#: src/window.cr:2201
+#: src/window.cr:2249
 msgid "No backups older than 7 days found."
 msgstr "৭ দিনের বেশি পুরোনো কোনো ব্যাকআপ পাওয়া যায়নি।"
 
-#: src/window.cr:2208
+#: src/window.cr:2256
 msgid "Cleanup failed."
 msgstr "পরিষ্কার করা ব্যর্থ হয়েছে।"
 
-#: src/window.cr:2211
+#: src/window.cr:2259
 msgid "Removed %{count} expired backup(s)."
 msgstr "%{count}টি মেয়াদোত্তীর্ণ ব্যাকআপ সরানো হয়েছে।"
 
-#: src/window.cr:2220
+#: src/window.cr:2268
 msgid "Uninstall %{name}?"
 msgstr "%{name} আনইনস্টল করবেন?"
 
-#: src/window.cr:2221
+#: src/window.cr:2269
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -820,15 +856,15 @@ msgstr ""
 "এটি %{path}, সংশ্লিষ্ট সকল ব্যাকআপ, ডেস্কটপ লঞ্চার এবং পরিচালিত সিমলিঙ্কগুলো মুছে "
 "ফেলবে।"
 
-#: src/window.cr:2233 src/window.cr:2303
+#: src/window.cr:2281 src/window.cr:2351
 msgid "Uninstall failed."
 msgstr "আনইনস্টল ব্যর্থ হয়েছে।"
 
-#: src/window.cr:2238
+#: src/window.cr:2286
 msgid "Uninstalled %{name}."
 msgstr "%{name} আনইনস্টল করা হয়েছে।"
 
-#: src/window.cr:2277
+#: src/window.cr:2325
 msgid ""
 "This program was added manually. Deleting it removes %{path}, tracked CLI "
 "symlinks, and user-writable desktop launchers. Files stored elsewhere (such "
@@ -838,7 +874,7 @@ msgstr ""
 "সিমলিঙ্ক এবং ব্যবহারকারীর লেখার যোগ্য ডেস্কটপ লঞ্চারগুলো অপসারিত হয়। অন্য কোথাও "
 "সংরক্ষিত ফাইল (যেমন কনফিগারেশন, ক্যাশে বা সিস্টেম ফাইল) ডিস্কে থেকে যেতে পারে।"
 
-#: src/window.cr:2282
+#: src/window.cr:2330
 msgid ""
 "Warning: This folder appears to be managed by your system package manager (%"
 "{pkg}). Removing it via your package manager is recommended instead."
@@ -847,19 +883,19 @@ msgstr ""
 "পরিচালিত হচ্ছে। এর পরিবর্তে আপনার প্যাকেজ ম্যানেজারের মাধ্যমে এটি অপসারণ করার "
 "পরামর্শ দেওয়া হচ্ছে।"
 
-#: src/window.cr:2290
+#: src/window.cr:2338
 msgid "Delete %{name} Manually?"
 msgstr "%{name} ম্যানুয়ালি মুছবেন?"
 
-#: src/window.cr:2308
+#: src/window.cr:2356
 msgid "Deleted %{name}."
 msgstr "%{name} মুছে ফেলা হয়েছে।"
 
-#: src/window.cr:2319
+#: src/window.cr:2367
 msgid "Remove %{name} from List?"
 msgstr "তালিকা থেকে %{name} সরাবেন?"
 
-#: src/window.cr:2320
+#: src/window.cr:2368
 msgid ""
 "This removes %{name} from Archive Installer only. Program files in %{path}, "
 "desktop launchers, and CLI symlinks will not be deleted."
@@ -867,27 +903,27 @@ msgstr ""
 "এটি শুধুমাত্র Archive Installer থেকে %{name} সরিয়ে দেয়। %{path}-এ থাকা প্রোগ্রাম "
 "ফাইল, ডেস্কটপ লঞ্চার এবং CLI সিমলিংক মুছে ফেলা হবে না।"
 
-#: src/window.cr:2333
+#: src/window.cr:2381
 msgid "Removed %{name} from Installed Programs."
 msgstr "ইনস্টল করা প্রোগ্রামসমূহ থেকে %{name} সরানো হয়েছে।"
 
-#: src/window.cr:2335
+#: src/window.cr:2383
 msgid "Could not remove program."
 msgstr "প্রোগ্রামটি সরানো যায়নি।"
 
-#: src/window.cr:2347
+#: src/window.cr:2395
 msgid "Add Existing Program"
 msgstr "বিদ্যমান প্রোগ্রাম যোগ করুন"
 
-#: src/window.cr:2363
+#: src/window.cr:2411
 msgid "Browse Folder…"
 msgstr "ফোল্ডার ব্রাউজ করুন…"
 
-#: src/window.cr:2385
+#: src/window.cr:2433
 msgid "Found in %{root}"
 msgstr "%{root}-এ পাওয়া গেছে"
 
-#: src/window.cr:2386
+#: src/window.cr:2434
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
@@ -895,19 +931,19 @@ msgstr ""
 "Archive Installer-এ যোগ করতে, এক্সিকিউটেবল লিঙ্ক করতে অথবা ডেস্কটপ লঞ্চার তৈরি "
 "করতে আগে ইনস্টল করা একটি প্রোগ্রাম নির্বাচন করুন।"
 
-#: src/window.cr:2389
+#: src/window.cr:2437
 msgid "Scanning %{root}…"
 msgstr "%{root} স্ক্যান করা হচ্ছে…"
 
-#: src/window.cr:2398
+#: src/window.cr:2446
 msgid "Other Location"
 msgstr "অন্যান্য অবস্থান"
 
-#: src/window.cr:2402
+#: src/window.cr:2450
 msgid "Choose Another Folder…"
 msgstr "অন্য ফোল্ডার বেছে নিন…"
 
-#: src/window.cr:2403
+#: src/window.cr:2451
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
@@ -915,123 +951,123 @@ msgstr ""
 "ট্র্যাক করতে, CLI বাইনারি লিঙ্ক করতে বা ডেস্কটপ লঞ্চার তৈরি করতে যেকোনো বিদ্যমান "
 "প্রোগ্রাম ডিরেক্টরি বেছে নিন।"
 
-#: src/window.cr:2470
+#: src/window.cr:2518
 msgid "No unmanaged folders found in %{root}"
 msgstr "%{root}-এ কোনো অপরিচালিত ফোল্ডার পাওয়া যায়নি"
 
-#: src/window.cr:2471
+#: src/window.cr:2519
 msgid "Use Browse Folder to add a program from another directory."
 msgstr "অন্য ডিরেক্টরি থেকে প্রোগ্রাম যোগ করতে ফোল্ডার ব্রাউজ করুন ব্যবহার করুন।"
 
-#: src/window.cr:2483
+#: src/window.cr:2531
 msgid "%{count} executable(s)"
 msgstr "%{count}টি এক্সিকিউটেবল"
 
-#: src/window.cr:2486
+#: src/window.cr:2534
 msgid "Launcher found"
 msgstr "লঞ্চার পাওয়া গেছে"
 
-#: src/window.cr:2493
+#: src/window.cr:2541
 msgid "Add"
 msgstr "যোগ করুন"
 
-#: src/window.cr:2513
+#: src/window.cr:2561
 msgid "Choose Installed Program Folder"
 msgstr "ইনস্টল করা প্রোগ্রামের ফোল্ডার বেছে নিন"
 
-#: src/window.cr:2544
+#: src/window.cr:2592
 msgid "Could not add folder."
 msgstr "ফোল্ডার যোগ করা যায়নি।"
 
-#: src/window.cr:2569
+#: src/window.cr:2617
 msgid "Added %{name} to Installed Programs."
 msgstr "ইনস্টল করা প্রোগ্রামসমূহে %{name} যোগ করা হয়েছে।"
 
-#: src/window.cr:2581
+#: src/window.cr:2629
 msgid "Launched %{name}."
 msgstr "%{name} চালু করা হয়েছে।"
 
-#: src/window.cr:2583
+#: src/window.cr:2631
 msgid "No executable or launcher found for %{name}."
 msgstr "%{name}-এর জন্য কোনো এক্সিকিউটেবল বা লঞ্চার পাওয়া যায়নি।"
 
-#: src/window.cr:2585
+#: src/window.cr:2633
 msgid "Could not launch %{name}: %{reason}"
 msgstr "%{name} চালু করা যায়নি: %{reason}"
 
-#: src/window.cr:2596
+#: src/window.cr:2644
 msgid "Could not repair issues."
 msgstr "সমস্যা মেরামত করা যায়নি।"
 
-#: src/window.cr:2600
+#: src/window.cr:2648
 msgid "Repaired issues for %{name}."
 msgstr "%{name}-এর সমস্যাগুলো মেরামত করা হয়েছে।"
 
-#: src/window.cr:2602
+#: src/window.cr:2650
 msgid "No automatically repairable issues found."
 msgstr "স্বয়ংক্রিয়ভাবে মেরামতযোগ্য কোনো সমস্যা পাওয়া যায়নি।"
 
-#: src/window.cr:2612
+#: src/window.cr:2660
 msgid "Installation folder is missing"
 msgstr "ইনস্টলেশন ফোল্ডার অনুপস্থিত"
 
-#: src/window.cr:2613
+#: src/window.cr:2661
 msgid "Broken CLI symlink"
 msgstr "অকার্যকর CLI সিমলিঙ্ক"
 
-#: src/window.cr:2614
+#: src/window.cr:2662
 msgid "Desktop launcher file is missing"
 msgstr "ডেস্কটপ লঞ্চার ফাইল অনুপস্থিত"
 
-#: src/window.cr:2615
+#: src/window.cr:2663
 msgid "Desktop launcher target is missing"
 msgstr "ডেস্কটপ লঞ্চারের লক্ষ্য অনুপস্থিত"
 
-#: src/window.cr:2616
+#: src/window.cr:2664
 msgid "Installation issue"
 msgstr "ইনস্টলেশন সমস্যা"
 
-#: src/window.cr:2622
+#: src/window.cr:2670
 msgid "Choose Archive to Install"
 msgstr "ইনস্টল করার জন্য আর্কাইভ বেছে নিন"
 
-#: src/window.cr:2624
+#: src/window.cr:2672
 msgid "Supported archives"
 msgstr "সমর্থিত আর্কাইভ"
 
-#: src/window.cr:2652
+#: src/window.cr:2700
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr "/opt-এ পরিচ্ছন্নভাবে Linux tar আর্কাইভ ইনস্টল, আপডেট ও পরিচালনা করুন।"
 
-#: src/window.cr:2675
+#: src/window.cr:2723
 msgid "Backup: %{name}"
 msgstr "ব্যাকআপ: %{name}"
 
-#: src/window.cr:2688
+#: src/window.cr:2736
 msgid "Added Existing"
 msgstr "বিদ্যমান যোগ হয়েছে"
 
-#: src/window.cr:2692
+#: src/window.cr:2740
 msgid "Removed from List"
 msgstr "তালিকা থেকে সরানো হয়েছে"
 
-#: src/window.cr:2693
+#: src/window.cr:2741
 msgid "Backup Deleted"
 msgstr "ব্যাকআপ মুছে ফেলা হয়েছে"
 
-#: src/window.cr:2694
+#: src/window.cr:2742
 msgid "Expired Backups Cleaned"
 msgstr "মেয়াদোত্তীর্ণ ব্যাকআপ পরিষ্কার হয়েছে"
 
-#: src/window.cr:2695
+#: src/window.cr:2743
 msgid "Launcher Updated"
 msgstr "লঞ্চার আপডেট হয়েছে"
 
-#: src/window.cr:2696
+#: src/window.cr:2744
 msgid "Symlinks Updated"
 msgstr "সিমলিঙ্ক আপডেট হয়েছে"
 
-#: src/window.cr:2780
+#: src/window.cr:2828
 msgid "Could not open folder %{path}."
 msgstr "%{path} ফোল্ডারটি খোলা যায়নি।"
 
@@ -1105,35 +1141,35 @@ msgstr "প্রদর্শিত নাম"
 msgid "Executable"
 msgstr "এক্সিকিউটেবল"
 
-#: src/post_install_dialog.cr:283
+#: src/post_install_dialog.cr:284
 msgid "Executable Path"
 msgstr "এক্সিকিউটেবলের পাথ"
 
-#: src/post_install_dialog.cr:304
+#: src/post_install_dialog.cr:305
 msgid "Window Class (StartupWMClass)"
 msgstr "উইন্ডো ক্লাস (StartupWMClass)"
 
-#: src/post_install_dialog.cr:305
+#: src/post_install_dialog.cr:306
 msgid "Matches running windows to this launcher icon in the taskbar and dock."
 msgstr "টাস্কবার ও ডকে চলমান উইন্ডোগুলোকে এই লঞ্চার আইকনের সাথে মেলায়।"
 
-#: src/post_install_dialog.cr:323
+#: src/post_install_dialog.cr:324
 msgid "Description (optional)"
 msgstr "বিবরণ (ঐচ্ছিক)"
 
-#: src/post_install_dialog.cr:329
+#: src/post_install_dialog.cr:330
 msgid "Run in Terminal"
 msgstr "টার্মিনালে চালান"
 
-#: src/post_install_dialog.cr:341
+#: src/post_install_dialog.cr:342
 msgid "Categories"
 msgstr "বিভাগসমূহ"
 
-#: src/post_install_dialog.cr:420
+#: src/post_install_dialog.cr:421
 msgid "Icon"
 msgstr "আইকন"
 
-#: src/post_install_dialog.cr:433
+#: src/post_install_dialog.cr:434
 msgid ""
 "Choose a detected icon below, browse, or drag & drop an image onto the "
 "preview."
@@ -1141,97 +1177,97 @@ msgstr ""
 "নিচে শনাক্ত করা কোনো আইকন বেছে নিন, ব্রাউজ করুন, অথবা প্রিভিউয়ের উপর একটি ছবি "
 "টেনে এনে ছাড়ুন।"
 
-#: src/post_install_dialog.cr:443
+#: src/post_install_dialog.cr:444
 msgid "Browse…"
 msgstr "ব্রাউজ করুন…"
 
-#: src/post_install_dialog.cr:448
+#: src/post_install_dialog.cr:449
 msgid "Clear icon"
 msgstr "আইকন মুছুন"
 
-#: src/post_install_dialog.cr:494
+#: src/post_install_dialog.cr:495
 msgid "Command-Line Symlinks"
 msgstr "কমান্ড-লাইন সিমলিঙ্ক"
 
-#: src/post_install_dialog.cr:495
+#: src/post_install_dialog.cr:496
 msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
 msgstr ""
 "মূল ফোল্ডার বা bin/-এ থাকা এক্সিকিউটেবলগুলোর জন্য %{dir}-এ সিমলিঙ্ক তৈরি করুন।"
 
-#: src/post_install_dialog.cr:499
+#: src/post_install_dialog.cr:500
 msgid "No executables detected"
 msgstr "কোনো এক্সিকিউটেবল পাওয়া যায়নি"
 
-#: src/post_install_dialog.cr:500
+#: src/post_install_dialog.cr:501
 msgid ""
 "No executable files were found directly in the install directory or bin/."
 msgstr "ইনস্টল ডিরেক্টরি বা bin/-এ সরাসরি কোনো এক্সিকিউটেবল ফাইল পাওয়া যায়নি।"
 
-#: src/post_install_dialog.cr:510
+#: src/post_install_dialog.cr:511
 msgid "Select all executables"
 msgstr "সকল এক্সিকিউটেবল নির্বাচন করুন"
 
-#: src/post_install_dialog.cr:511
+#: src/post_install_dialog.cr:512
 msgid "Toggle all available command-line binaries at once."
 msgstr "উপলব্ধ সকল কমান্ড-লাইন বাইনারি একসাথে চালু বা বন্ধ করুন।"
 
-#: src/post_install_dialog.cr:525
+#: src/post_install_dialog.cr:526
 msgid "%{rel} — blocked by an existing file at %{link}"
 msgstr "%{rel} — %{link}-এ থাকা একটি বিদ্যমান ফাইলের কারণে অবরুদ্ধ"
 
-#: src/post_install_dialog.cr:600
+#: src/post_install_dialog.cr:601
 msgid "No icon selected"
 msgstr "কোনো আইকন নির্বাচিত নয়"
 
-#: src/post_install_dialog.cr:612
+#: src/post_install_dialog.cr:613
 msgid "Choose Icon Image"
 msgstr "আইকনের ছবি বেছে নিন"
 
-#: src/post_install_dialog.cr:614
+#: src/post_install_dialog.cr:615
 msgid "Image files"
 msgstr "ছবির ফাইল"
 
-#: src/post_install_dialog.cr:780
+#: src/post_install_dialog.cr:781
 msgid "Integration settings applied for %{name}."
 msgstr "%{name}-এর জন্য ইন্টিগ্রেশন সেটিংস প্রয়োগ করা হয়েছে।"
 
-#: src/post_install_dialog.cr:809
+#: src/post_install_dialog.cr:810
 msgid "Utility"
 msgstr "ইউটিলিটি"
 
-#: src/post_install_dialog.cr:810
+#: src/post_install_dialog.cr:811
 msgid "Development"
 msgstr "ডেভেলপমেন্ট"
 
-#: src/post_install_dialog.cr:811
+#: src/post_install_dialog.cr:812
 msgid "Graphics"
 msgstr "গ্রাফিক্স"
 
-#: src/post_install_dialog.cr:812
+#: src/post_install_dialog.cr:813
 msgid "Network"
 msgstr "নেটওয়ার্ক"
 
-#: src/post_install_dialog.cr:813
+#: src/post_install_dialog.cr:814
 msgid "Audio & Video"
 msgstr "অডিও ও ভিডিও"
 
-#: src/post_install_dialog.cr:814
+#: src/post_install_dialog.cr:815
 msgid "Office"
 msgstr "অফিস"
 
-#: src/post_install_dialog.cr:815
+#: src/post_install_dialog.cr:816
 msgid "System"
 msgstr "সিস্টেম"
 
-#: src/post_install_dialog.cr:816
+#: src/post_install_dialog.cr:817
 msgid "Games"
 msgstr "গেমস"
 
-#: src/post_install_dialog.cr:817
+#: src/post_install_dialog.cr:818
 msgid "Education"
 msgstr "শিক্ষা"
 
-#: src/post_install_dialog.cr:818
+#: src/post_install_dialog.cr:819
 msgid "Science"
 msgstr "বিজ্ঞান"
 

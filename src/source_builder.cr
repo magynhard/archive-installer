@@ -25,18 +25,46 @@ module ArchiveInstaller
     Cargo
     Go
     Crystal
+    NodeJS
+    Python
+    Maven
+    Gradle
+    DotNet
+    Nix
+    UnknownSource
     Custom
 
     def display_name : String
       case self
-      when .c_make?    then "CMake"
-      when .meson?     then "Meson"
-      when .autotools? then "Autotools"
-      when .make?      then "Make"
-      when .cargo?     then "Cargo (Rust)"
-      when .go?        then "Go"
-      when .crystal?   then "Crystal (Shards)"
-      else                  "Custom"
+      when .c_make?         then "CMake"
+      when .meson?          then "Meson"
+      when .autotools?      then "Autotools"
+      when .make?           then "Make"
+      when .cargo?          then "Cargo (Rust)"
+      when .go?             then "Go"
+      when .crystal?        then "Crystal (Shards)"
+      when .node_js?        then "Node.js / npm"
+      when .python?         then "Python"
+      when .maven?          then "Maven (Java)"
+      when .gradle?         then "Gradle (Java)"
+      when .dot_net?        then ".NET"
+      when .nix?            then "Nix"
+      when .unknown_source? then "Source Code"
+      else                       "Custom"
+      end
+    end
+
+    # Returns true for ecosystems with a reliable, self-contained unprivileged
+    # build + `/opt` staging recipe. Ecosystems returning false (e.g. Node.js /
+    # Electron monorepos, Python, JVM, Nix, or unknown source repos) are still
+    # clearly flagged as source code so users do not mistakenly extract raw
+    # repository archives expecting prebuilt binaries.
+    def auto_build_supported? : Bool
+      case self
+      when .c_make?, .meson?, .autotools?, .make?, .cargo?, .go?, .crystal?
+        true
+      else
+        false
       end
     end
 
@@ -78,6 +106,27 @@ module ArchiveInstaller
                  ToolRequirement.new("Shards", ["shards"]),
                  ToolRequirement.new("Crystal", ["crystal"]),
                ]
+             when .node_js?
+               [
+                 ToolRequirement.new("Node.js", ["node"]),
+                 ToolRequirement.new("npm", ["npm", "pnpm", "yarn"]),
+               ]
+             when .python?
+               [ToolRequirement.new("Python 3", ["python3", "python"])]
+             when .maven?
+               [
+                 ToolRequirement.new("Apache Maven", ["mvn"]),
+                 ToolRequirement.new("Java JDK", ["javac"]),
+               ]
+             when .gradle?
+               [
+                 ToolRequirement.new("Gradle", ["gradle"]),
+                 ToolRequirement.new("Java JDK", ["javac"]),
+               ]
+             when .dot_net?
+               [ToolRequirement.new(".NET SDK", ["dotnet"])]
+             when .nix?
+               [ToolRequirement.new("Nix", ["nix"])]
              else
                [ToolRequirement.new("POSIX Shell", ["sh"])]
              end
@@ -140,9 +189,18 @@ module ArchiveInstaller
                mkdir -p "$STAGE$PREFIX/bin"
                cp -a bin/* "$STAGE$PREFIX/bin/"
                SH
+             when .node_js?
+               <<-SH
+               npm ci
+               npm run build
+               SH
+             when .python?
+               <<-SH
+               python3 -m pip install --prefix="$PREFIX" --root="$STAGE" .
+               SH
              else
                <<-SH
-               make -j"$(nproc)" PREFIX="$PREFIX"
+               # Enter custom build commands here (PREFIX=$PREFIX, STAGE=$STAGE)
                SH
              end
 
@@ -171,6 +229,10 @@ module ArchiveInstaller
 
     def buildable? : Bool
       !confidence.none?
+    end
+
+    def auto_build_supported? : Bool
+      build_system.auto_build_supported?
     end
   end
 
@@ -201,11 +263,17 @@ module ArchiveInstaller
     SOURCE_EXTENSIONS = Set{
       ".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx",
       ".rs", ".go", ".cr", ".zig", ".vala", ".f90", ".f95", ".s",
+      ".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs",
+      ".py", ".java", ".kt", ".kts", ".rb", ".php", ".cs", ".swift", ".dart", ".scala",
     }
 
     SOURCE_DIRS = Set{
       "src", "source", "sources", "include", "deps", "third_party",
-      "thirdparty", "test", "tests", "cmake", "libsrc",
+      "thirdparty", "test", "tests", "cmake", "libsrc", "packages", "crates", "cmd", "pkg",
+    }
+
+    REPO_METADATA_MARKERS = Set{
+      ".gitignore", ".gitattributes", ".github", "contributing.md", "development.md",
     }
 
     # Build/autotools helper scripts commonly marked +x in source tarballs.
@@ -213,7 +281,7 @@ module ArchiveInstaller
       "configure", "autogen.sh", "bootstrap", "bootstrap.sh", "build.sh",
       "compile", "depcomp", "install-sh", "missing", "mkinstalldirs",
       "config.guess", "config.sub", "ltmain.sh", "test-driver", "ylwrap",
-      "gradlew", "mvnw", "waf",
+      "gradlew", "mvnw", "waf", "build-secure-wrapper.sh",
     }
 
     PREBUILT_BUNDLE_MARKERS = Set{
@@ -236,6 +304,13 @@ module ArchiveInstaller
       {"shard.yml", BuildSystem::Crystal},
       {"gnumakefile", BuildSystem::Make},
       {"makefile", BuildSystem::Make},
+      {"package.json", BuildSystem::NodeJS},
+      {"pyproject.toml", BuildSystem::Python},
+      {"setup.py", BuildSystem::Python},
+      {"pom.xml", BuildSystem::Maven},
+      {"build.gradle", BuildSystem::Gradle},
+      {"build.gradle.kts", BuildSystem::Gradle},
+      {"flake.nix", BuildSystem::Nix},
     ]
 
     # Evaluates archive entries with pro/contra heuristics to determine whether
@@ -248,10 +323,12 @@ module ArchiveInstaller
       root_files = {} of String => String   # lower basename => relative path
       nested_files = {} of String => String # lower basename => relative path (depth 1)
       source_dirs_found = Set(String).new
+      repo_markers_found = Set(String).new
       source_file_count = 0
       shared_lib_count = 0
       prebuilt_markers = Set(String).new
       readme_candidates = [] of String
+      dotnet_file : String? = nil
 
       entries.each do |entry|
         rel = strip_root(entry.path, single_root)
@@ -264,17 +341,23 @@ module ArchiveInstaller
 
         if entry.is_dir
           source_dirs_found << parts.first if parts.size == 1 && SOURCE_DIRS.includes?(first_lower)
+          repo_markers_found << parts.first if parts.size == 1 && REPO_METADATA_MARKERS.includes?(first_lower)
           prebuilt_markers << "#{parts.first}/" if parts.size == 1 && PREBUILT_RUNTIME_DIRS.includes?(first_lower)
           next
         end
 
         if parts.size == 1
           root_files[base_lower] ||= rel
-          if base_lower.starts_with?("readme") || base_lower.starts_with?("install") || base_lower.starts_with?("building")
+          repo_markers_found << rel if REPO_METADATA_MARKERS.includes?(base_lower)
+          dotnet_file ||= rel if base_lower.ends_with?(".sln") || base_lower.ends_with?(".csproj")
+          if base_lower.starts_with?("readme") || base_lower.starts_with?("install") ||
+             base_lower.starts_with?("building") || base_lower.starts_with?("development") ||
+             base_lower.starts_with?("contributing")
             readme_candidates << rel
           end
         elsif parts.size == 2
           nested_files[base_lower] ||= rel
+          repo_markers_found << parts.first if REPO_METADATA_MARKERS.includes?(first_lower)
         end
 
         if parts.size >= 2 && SOURCE_DIRS.includes?(first_lower)
@@ -309,6 +392,11 @@ module ArchiveInstaller
         end
       end
 
+      if detected_system.nil? && dotnet_file
+        detected_system = BuildSystem::DotNet
+        detected_file = dotnet_file
+      end
+
       unless detected_system
         # Tolerant fallback: allow a build descriptor one folder deep (e.g. src/Makefile)
         # only when there are also source files.
@@ -323,24 +411,41 @@ module ArchiveInstaller
         end
       end
 
-      return nil unless detected_system && detected_file
-
       # Filter out build helper scripts from executable candidates so `./configure`
       # or `autogen.sh` don't count as prebuilt application binaries.
       prebuilt_execs = executable_candidates.reject do |cand|
         BUILD_HELPER_SCRIPTS.includes?(File.basename(cand).downcase)
       end
 
+      # Generic source-repo fallback when no known descriptor matched, yet the
+      # archive clearly looks like a source repository with zero prebuilt binaries.
+      if detected_system.nil?
+        if prebuilt_execs.empty? && shared_lib_count == 0 && prebuilt_markers.empty? &&
+           source_file_count >= 5 && (!source_dirs_found.empty? || !repo_markers_found.empty?)
+          detected_system = BuildSystem::UnknownSource
+          detected_file = repo_markers_found.first? || source_dirs_found.first? || "src"
+        else
+          return nil
+        end
+      end
+
+      return nil unless detected_system && detected_file
+
       score = 0
       pro = [] of String
       contra = [] of String
 
-      score += 40
+      score += detected_system.unknown_source? ? 25 : 40
       pro << detected_file
 
       unless source_dirs_found.empty?
         score += 20
         pro << source_dirs_found.to_a.sort.first(3).map { |d| "#{d}/" }.join(", ")
+      end
+
+      unless repo_markers_found.empty?
+        score += 10
+        pro << "repository metadata" if detected_system.unknown_source?
       end
 
       if source_file_count >= 3
@@ -377,8 +482,12 @@ module ArchiveInstaller
                      0
                    elsif lower.starts_with?("building")
                      1
-                   else
+                   elsif lower.starts_with?("development")
                      2
+                   elsif lower.starts_with?("readme")
+                     3
+                   else
+                     4
                    end
         {priority, lower}
       end
