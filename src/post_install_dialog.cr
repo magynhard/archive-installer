@@ -273,7 +273,8 @@ module ArchiveInstaller
         preferred_idx = (existing_exec_base ? @executables.index { |e| e.name.downcase == existing_exec_base } : nil) ||
                         @executables.index { |e| e.name.downcase == folder_lc } ||
                         (wm_lc ? @executables.index { |e| e.name.downcase == wm_lc } : nil) ||
-                        @executables.index { |e| folder_lc.starts_with?(e.name.downcase) } ||
+                        @executables.index { |e| e.name.downcase.starts_with?(folder_lc) || folder_lc.starts_with?(e.name.downcase) } ||
+                        @executables.index { |e| e.name.downcase.includes?(folder_lc) } ||
                         0
         exec_combo.selected = preferred_idx.to_u32
         @exec_combo = exec_combo

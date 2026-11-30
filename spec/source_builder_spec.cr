@@ -234,4 +234,97 @@ describe ArchiveInstaller::SourceBuilder do
       Dir.exists?(outcome.workspace_dir).should be_false
     end
   end
+
+  it "formats required and missing build tools with human-readable labels" do
+    all_present = ArchiveInstaller::SourceBuilder.check_tools(
+      ArchiveInstaller::BuildSystem::CMake,
+      "CMakeLists.txt",
+      ->(cmd : String) { {"cmake", "make", "g++"}.includes?(cmd) }
+    )
+    all_present.all_available?.should be_true
+    all_present.available.should eq(["CMake (cmake)", "GNU Make (make)", "C/C++ Compiler (g++)"])
+    all_present.missing.should be_empty
+
+    missing_cmake = ArchiveInstaller::SourceBuilder.check_tools(
+      ArchiveInstaller::BuildSystem::CMake,
+      "CMakeLists.txt",
+      ->(cmd : String) { cmd == "make" }
+    )
+    missing_cmake.all_available?.should be_false
+    missing_cmake.available.should eq(["GNU Make (make)"])
+    missing_cmake.missing.should eq(["CMake (cmake)", "C/C++ Compiler (g++ / clang++)"])
+  end
+
+  it "detects Meson, Cargo, Go, and Crystal source archives" do
+    meson_info = ArchiveInstaller::SourceBuilder.detect(
+      [make_entry("m-1.0/meson.build"), make_entry("m-1.0/src/main.c"), make_entry("m-1.0/src/a.c"), make_entry("m-1.0/src/b.h")],
+      "m-1.0",
+      [] of String
+    ).not_nil!
+    meson_info.build_system.should eq(ArchiveInstaller::BuildSystem::Meson)
+    meson_info.likely_source?.should be_true
+
+    cargo_info = ArchiveInstaller::SourceBuilder.detect(
+      [make_entry("r-1.0/Cargo.toml"), make_entry("r-1.0/src/main.rs"), make_entry("r-1.0/src/lib.rs"), make_entry("r-1.0/src/util.rs")],
+      "r-1.0",
+      [] of String
+    ).not_nil!
+    cargo_info.build_system.should eq(ArchiveInstaller::BuildSystem::Cargo)
+    cargo_info.likely_source?.should be_true
+
+    go_info = ArchiveInstaller::SourceBuilder.detect(
+      [make_entry("g-1.0/go.mod"), make_entry("g-1.0/main.go"), make_entry("g-1.0/pkg/a.go"), make_entry("g-1.0/pkg/b.go")],
+      "g-1.0",
+      [] of String
+    ).not_nil!
+    go_info.build_system.should eq(ArchiveInstaller::BuildSystem::Go)
+    go_info.likely_source?.should be_true
+
+    cr_info = ArchiveInstaller::SourceBuilder.detect(
+      [make_entry("c-1.0/shard.yml"), make_entry("c-1.0/src/app.cr"), make_entry("c-1.0/src/a.cr"), make_entry("c-1.0/src/b.cr")],
+      "c-1.0",
+      [] of String
+    ).not_nil!
+    cr_info.build_system.should eq(ArchiveInstaller::BuildSystem::Crystal)
+    cr_info.likely_source?.should be_true
+  end
+
+  it "falls back to installing the built project directory when Makefile has no install target" do
+    SpecHelpers.with_temp_dir do |tmp|
+      src_pkg = File.join(tmp, "pkg", "in-tree-1.0")
+      Dir.mkdir_p(File.join(src_pkg, "src"))
+      File.write(File.join(src_pkg, "src", "main.c"), "int main(void) { return 0; }\n")
+      File.write(File.join(src_pkg, "src", "a.c"), "int a = 1;\n")
+      File.write(File.join(src_pkg, "src", "a.h"), "extern int a;\n")
+      File.write(
+        File.join(src_pkg, "Makefile"),
+        [
+          "all:",
+          "\tprintf '#!/bin/sh\\necho in-tree\\n' > in-tree",
+          "\tchmod +x in-tree",
+        ].join("\n") + "\n"
+      )
+
+      archive = File.join(tmp, "in-tree-1.0.tar.gz")
+      Process.run("tar", ["-czf", archive, "-C", File.join(tmp, "pkg"), "in-tree-1.0"]).success?.should be_true
+
+      info = ArchiveInstaller::ArchiveInspector.inspect(archive)
+      outcome = ArchiveInstaller::SourceBuilder.build(
+        archive_path: info.archive_path,
+        single_root: info.single_root_dir,
+        folder_name: "in-tree",
+        target_path: File.join(tmp, "opt", "in-tree"),
+        commands: info.source_project.not_nil!.default_commands
+      ) { |_| }
+
+      begin
+        outcome.succeeded.should be_true
+        outcome.used_prefix_install.should be_false
+        outcome.install_source_dir.should eq(outcome.src_dir)
+        File.file?(File.join(outcome.src_dir, "in-tree")).should be_true
+      ensure
+        ArchiveInstaller::SourceBuilder.cleanup_workspace(outcome.workspace_dir)
+      end
+    end
+  end
 end

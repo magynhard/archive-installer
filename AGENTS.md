@@ -62,9 +62,17 @@ Application ID: `de.magynhard.ArchiveInstaller`.
 - `src/gtk_runtime.cr`: keeps the GTK loop and GC finalizers on the original
   application thread and passes `ARGV` to `LibGio.g_application_run`; use this
   entry point instead of the generated `app.run`.
-- `src/subprocess_output.cr`: GIO child-process I/O for background workers. Do
-  not use Crystal `Process.run`/`IO::Memory` pipes while GTK occupies the main
-  thread; their copy fibers depend on the blocked default Crystal scheduler.
+- `src/gtk_async.cr`: GC-safe wrappers for GTK4 `GAsyncReadyCallback` APIs
+  (`Gtk::FileDialog#select_folder`, `#open`, `Gtk::FileLauncher#launch`) that
+  register boxed callbacks with `GICrystal::ClosureDataManager`.
+- `src/source_builder.cr`: pro/contra source-archive detection (`CMake`,
+  `Meson`, `Autotools`, `Make`, `Cargo`, `Go`, `Crystal`), host-aware build
+  tool checks, unprivileged streaming builds with `DESTDIR` staging and
+  in-tree fallback, README/INSTALL extraction, and failure log diagnostics.
+- `src/subprocess_output.cr`: GIO child-process I/O (batch and streaming) for
+  background workers. Do not use Crystal `Process.run`/`IO::Memory` pipes while
+  GTK occupies the main thread; their copy fibers depend on the blocked default
+  Crystal scheduler.
 - `src/cli.cr`: headless command-line interface (`--version`, `--help`,
   `--list`/`list`, `info`, `install`, `add`, `remove`, `uninstall`, `backups`,
   `rollback`, `cleanup-backups`, `log`) dispatched before GTK initialization
@@ -91,7 +99,13 @@ outputs are ignored.
   tasks while GTK runs — Crystal's default scheduler is blocked inside
   `g_application_run`, so `spawn` fibers never execute. Use
   `Fiber::ExecutionContext::Isolated` with a `Channel` polled via
-  `GLib.timeout` on the GTK main thread.
+  `GLib.timeout` on the GTK main thread, and use `Sync::Mutex` (never fiber
+  `Mutex`) for state shared between isolated contexts and the GTK thread.
+- **CLI parity & non-interactive automation:** Every capability and workflow
+  added to the GUI must also be available through `src/cli.cr`. All CLI
+  commands must support explicit flags/parameters to run fully non-interactively
+  whenever all required options are supplied, so both scripts and AI agents can
+  operate the tool without interactive prompts.
 - **Pango markup safety:** Pass `use_markup: false` when constructing
   `Adw::ActionRow`, `Adw::EntryRow`, `Adw::ComboRow`, `Adw::ExpanderRow` and
   `Adw::SwitchRow` if titles or subtitles can contain `&`, `<` or `>` (including

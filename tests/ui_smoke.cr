@@ -144,6 +144,7 @@ app = ArchiveInstaller::App.new
 
 opened_folders = [] of String
 launched_apps = [] of String
+simulate_missing_tools = false
 
 app.window_factory = -> do
   store = ArchiveInstaller::StateStore.new(data_dir)
@@ -158,7 +159,8 @@ app.window_factory = -> do
     desktop_manager: desktop_mgr,
     symlink_manager: symlink_mgr,
     folder_opener: ->(path : String) { opened_folders << path; nil },
-    app_launcher: ->(rec : ArchiveInstaller::InstalledAppRecord) { launched_apps << rec.folder_name; nil }
+    app_launcher: ->(rec : ArchiveInstaller::InstalledAppRecord) { launched_apps << rec.folder_name; nil },
+    tool_checker: ->(cmd : String) { simulate_missing_tools ? false : ArchiveInstaller::SourceBuilder.tool_available?(cmd) }
   )
 
   phase = 0
@@ -343,35 +345,53 @@ app.window_factory = -> do
         check(store.all_events.any? { |e| e.action == "added" }, "chronological log captured added existing program")
         check(store.all_events.any? { |e| e.action == "removed" }, "chronological log captured removed-from-list event")
         check(store.all_events.size >= 6, "chronological log captured all actions")
+        simulate_missing_tools = true
         window.open_archive(src_ok_arc)
         phase = 18
       when 18
+        err_card = descendants(window).select(Gtk::Box).find { |b| b.name == "missing-build-tools-error" }
         build_sw = descendants(window).select(Adw::SwitchRow).find { |s| s.name == "build-from-source-switch" }
         install_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "confirm-install-button" }
-        if build_sw && install_btn
+        recheck_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "recheck-build-tools-button" }
+        if err_card && err_card.visible? && build_sw && install_btn && recheck_btn
           check(build_sw.active?, "source archive enables Build from source switch by default")
           check(install_btn.label == "Build & Install", "source archive preview shows Build & Install button")
-          check(descendants(window).select(Adw::ActionRow).any? { |r| r.name == "view-source-readme-row" }, "source archive preview offers View Build Instructions row")
-          screenshot(window, "archive-installer-source-preview")
-          install_btn.clicked_signal.emit
+          check(!install_btn.sensitive?, "Build & Install button is disabled when required build tools are missing")
+          screenshot(window, "archive-installer-missing-tools")
+          build_sw.active = false
+          check(install_btn.sensitive? && install_btn.label == "Install", "disabling source build re-enables direct Install")
+          build_sw.active = true
+          check(!install_btn.sensitive?, "re-enabling source build blocks Build & Install again while tools are missing")
+          simulate_missing_tools = false
+          recheck_btn.clicked_signal.emit
           phase = 19
         end
       when 19
+        err_card = descendants(window).select(Gtk::Box).find { |b| b.name == "missing-build-tools-error" }
+        install_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "confirm-install-button" }
+        if err_card && !err_card.visible? && install_btn && install_btn.sensitive?
+          check(true, "Re-check build tools unlocks Build & Install once tools are available")
+          check(descendants(window).select(Adw::ActionRow).any? { |r| r.name == "view-source-readme-row" }, "source archive preview offers View Build Instructions row")
+          screenshot(window, "archive-installer-source-preview")
+          install_btn.clicked_signal.emit
+          phase = 20
+        end
+      when 20
         skip_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "post-install-skip" }
         if skip_btn
           check(File.file?(File.join(opt_root, "srcdemo", "bin", "srcdemo")), "built source archive installed cleanly via DESTDIR into opt_root")
           skip_btn.clicked_signal.emit
           window.open_archive(src_fail_arc)
-          phase = 20
-        end
-      when 20
-        entry = descendants(window).select(Adw::EntryRow).find { |e| e.name == "target-folder-entry" }
-        install_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "confirm-install-button" }
-        if entry && install_btn && entry.text == "faildemo"
-          install_btn.clicked_signal.emit
           phase = 21
         end
       when 21
+        entry = descendants(window).select(Adw::EntryRow).find { |e| e.name == "target-folder-entry" }
+        install_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "confirm-install-button" }
+        if entry && install_btn && entry.text == "faildemo" && install_btn.sensitive?
+          install_btn.clicked_signal.emit
+          phase = 22
+        end
+      when 22
         cleanup_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "build-cleanup-button" }
         keep_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "build-keep-in-opt-button" }
         if cleanup_btn && keep_btn

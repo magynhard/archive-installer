@@ -74,6 +74,7 @@ module ArchiveInstaller
           end
           next unless is_exec
           next if skip_file?(entry)
+          next unless runnable_executable?(full)
           next if elf_only && !elf_binary?(full)
           next if seen_names.includes?(entry)
 
@@ -106,6 +107,21 @@ module ArchiveInstaller
           )
         end
       end
+    end
+
+    # Returns true only for files the Linux kernel can actually execute:
+    # ELF binaries (`\x7fELF`) or scripts with a `#!` shebang. This filters out
+    # plain text, config, backup, and Windows files that accidentally carry `+x`.
+    private def runnable_executable?(path : String) : Bool
+      File.open(path, "rb") do |io|
+        buf = Bytes.new(4)
+        n = io.read(buf)
+        return true if n >= 4 && buf[0] == 0x7f_u8 && buf[1] == 'E'.ord.to_u8 && buf[2] == 'L'.ord.to_u8 && buf[3] == 'F'.ord.to_u8
+        return true if n >= 2 && buf[0] == '#'.ord.to_u8 && buf[1] == '!'.ord.to_u8
+        false
+      end
+    rescue File::Error
+      false
     end
 
     private def elf_binary?(path : String) : Bool
@@ -150,6 +166,7 @@ module ArchiveInstaller
 
     private def skip_file?(filename : String) : Bool
       lower = filename.downcase
+      return true if lower.ends_with?("~")
       return true if INTERNAL_HELPER_BINARIES.includes?(lower)
       return true if lower.includes?(".so.") || lower.ends_with?(".so")
       ext = File.extname(lower)

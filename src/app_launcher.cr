@@ -66,6 +66,9 @@ module ArchiveInstaller
           base_no_ext == rec.folder_name.downcase ||
           lower == rec.normalized_name.downcase ||
           base_no_ext == rec.normalized_name.downcase
+      end || execs.find do |e|
+        lower = e.name.downcase
+        lower.starts_with?(rec.folder_name.downcase) || lower.starts_with?(rec.normalized_name.downcase)
       end || execs.first
 
       LaunchCommand.new(argv: [preferred.full_path], working_dir: rec.target_path, terminal: false)

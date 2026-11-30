@@ -1,9 +1,11 @@
 require "json"
+require "./app_launcher"
 require "./archive_inspector"
 require "./desktop_entry"
 require "./health_and_usage"
 require "./installer"
 require "./normalizer"
+require "./source_builder"
 require "./state_store"
 require "./symlink_manager"
 require "./version"
@@ -15,8 +17,12 @@ module ArchiveInstaller
       "version",
       "list",
       "info",
+      "inspect",
+      "discover",
       "install",
       "add",
+      "integrate",
+      "open",
       "remove",
       "uninstall",
       "repair",
@@ -53,6 +59,8 @@ module ArchiveInstaller
       desktop_manager : DesktopEntryManager? = nil,
       symlink_manager : SymlinkManager? = nil,
       interactive : Bool? = nil,
+      tool_checker : Proc(String, Bool)? = nil,
+      app_launcher : Proc(InstalledAppRecord, Nil)? = nil,
     ) : Int32?
       return nil unless cli_invocation?(args)
 
@@ -64,7 +72,9 @@ module ArchiveInstaller
         installer: installer,
         desktop_manager: desktop_manager,
         symlink_manager: symlink_manager,
-        interactive: interactive
+        interactive: interactive,
+        tool_checker: tool_checker,
+        app_launcher: app_launcher
       ).run(args)
     end
 
@@ -87,6 +97,8 @@ module ArchiveInstaller
       desktop_manager : DesktopEntryManager? = nil,
       symlink_manager : SymlinkManager? = nil,
       @interactive : Bool? = nil,
+      @tool_checker : Proc(String, Bool)? = nil,
+      @app_launcher : Proc(InstalledAppRecord, Nil)? = nil,
     )
       @store = store
       @installer = installer
@@ -112,10 +124,18 @@ module ArchiveInstaller
         cmd_list(rest)
       when "info"
         cmd_info(rest)
+      when "inspect"
+        cmd_inspect(rest)
+      when "discover"
+        cmd_discover(rest)
       when "install"
         cmd_install(rest)
       when "add"
         cmd_add(rest)
+      when "integrate"
+        cmd_integrate(rest)
+      when "open"
+        cmd_open(rest)
       when "remove"
         cmd_remove(rest)
       when "uninstall"
@@ -199,25 +219,76 @@ module ArchiveInstaller
           --json          Output machine-readable JSON
           -h, --help      Show this help message
         HELP
+      when "inspect"
+        @stdout.puts <<-HELP
+        Usage: archive-installer inspect <archive> [--json]
+
+        Inspect an archive without modifying disk, reporting structure, detected
+        version, executables, source-code build detection, and required build tool
+        availability.
+
+        Options:
+          --json          Output machine-readable JSON
+          -h, --help      Show this help message
+        HELP
+      when "discover"
+        @stdout.puts <<-HELP
+        Usage: archive-installer discover [--json]
+
+        Scan /opt (including vendor subdirectories) for existing unmanaged program
+        folders with executables that can be added with 'archive-installer add'.
+
+        Options:
+          --json          Output machine-readable JSON
+          -h, --help      Show this help message
+        HELP
       when "install"
         @stdout.puts <<-HELP
         Usage: archive-installer install <archive> [options]
 
         Inspect, validate, and install or update a supported Linux tar or zip
-        archive into /opt. Existing installations are automatically backed up.
+        archive into /opt. Source-code archives are automatically detected and can
+        be compiled unprivileged before installing.
 
         Arguments:
-          <archive>       Path to a supported archive (.tar.gz, .tgz, .tar.xz,
-                          .txz, .tar.zst, .tzst, .tar.bz2, .tbz2, .tbz, .tar, .zip)
+          <archive>             Path to a supported archive (.tar.gz, .tgz, .tar.xz,
+                                .txz, .tar.zst, .tzst, .tar.bz2, .tbz2, .tbz, .tar, .zip)
 
         Options:
           -n, --name <folder>   Override the normalized target folder name in /opt
+          --build               Build from source before installing (auto for source archives)
+          --no-build            Extract the archive directly without building from source
+          --build-cmd <script>  Custom POSIX shell build commands (implies --build)
+          --build-cmd-file <p>  Read custom build commands from a file (implies --build)
+          --keep-on-fail        On build failure, copy unpacked sources into /opt/<folder>
           --desktop             Install/create a .desktop launcher if none exists
           --replace-desktop     Install/overwrite the .desktop launcher even if one exists
           --link-all            Create CLI symlinks in /usr/local/bin for all executables
           --link <exe>          Create a CLI symlink for a specific executable (repeatable)
           --dry-run             Inspect and validate the archive without installing
           -h, --help            Show this help message
+        HELP
+      when "integrate"
+        @stdout.puts <<-HELP
+        Usage: archive-installer integrate <name> [options]
+
+        Configure or update the desktop launcher and CLI symlinks for an already
+        tracked program without reinstalling it.
+
+        Options:
+          --desktop             Create/install a .desktop launcher if none exists
+          --replace-desktop     Create/overwrite the .desktop launcher even if one exists
+          --link-all            Create CLI symlinks in /usr/local/bin for all executables
+          --link <exe>          Create a CLI symlink for a specific executable (repeatable)
+          --unlink-all          Remove all managed CLI symlinks for this program
+          -h, --help            Show this help message
+        HELP
+      when "open"
+        @stdout.puts <<-HELP
+        Usage: archive-installer open <name>
+
+        Launch an installed program using its configured desktop launcher or
+        detected primary executable.
         HELP
       when "repair"
         @stdout.puts <<-HELP
@@ -257,13 +328,15 @@ module ArchiveInstaller
         @stdout.puts <<-HELP
         Usage: archive-installer uninstall <name> [options]
 
-        Completely uninstall an /opt-managed program, removing its installation
-        folder, desktop launcher, managed CLI symlinks, and backups.
+        Completely uninstall an /opt-managed program (or a manually added program
+        with --allow-manual), removing its installation folder, user-writable
+        desktop launcher, managed CLI symlinks, and backups.
 
         Arguments:
           <name>          Folder name, display name, or install path
 
         Options:
+          --allow-manual  Allow deleting a manually added program (under /opt or safe $HOME path)
           --keep-backups  Keep timestamped backup folders in /opt
           -y, --yes       Skip confirmation prompt (required when non-interactive)
           -h, --help      Show this help message
@@ -318,8 +391,12 @@ module ArchiveInstaller
         Commands:
           list, --list, -l            List installed programs (with size and health)
           info <name>                 Show details, disk usage, and health for a program
-          install <archive> [opts]    Install or update a tar or zip archive into /opt
+          inspect <archive> [--json]  Inspect an archive, source build system, and tools
+          discover [--json]           Scan /opt for unmanaged existing programs
+          install <archive> [opts]    Install, update, or build a tar/zip archive into /opt
           add <directory> [opts]      Add an existing program folder to the list
+          integrate <name> [opts]     Configure desktop launcher and CLI symlinks
+          open <name>                 Launch an installed program
           remove <name>               Remove from list without deleting program files
           uninstall <name> [opts]     Uninstall a program and remove its files
           repair <name>               Repair broken symlinks and stale launcher entries
@@ -333,10 +410,15 @@ module ArchiveInstaller
         Examples:
           archive-installer --version
           archive-installer --list
+          archive-installer inspect ~/Downloads/blobby2-linux-1.1.1.tar.gz --json
           archive-installer install ~/Downloads/tool-1.2.0-linux-x86_64.tar.gz --desktop --link-all
+          archive-installer install ~/Downloads/blobby2-linux-1.1.1.tar.gz --build --desktop --link-all
+          archive-installer discover --json
           archive-installer add /opt/my-tool --desktop
+          archive-installer integrate my-tool --link-all
+          archive-installer open my-tool
           archive-installer remove my-tool
-          archive-installer uninstall my-tool --yes
+          archive-installer uninstall my-tool --allow-manual --yes
 
         Run 'archive-installer help <command>' for detailed command options.
         HELP
@@ -375,6 +457,8 @@ module ArchiveInstaller
                 json.field "target_path", app.target_path
                 json.field "current_version", app.current_version
                 json.field "last_archive", app.last_archive
+                json.field "manual", app.last_archive.empty?
+                json.field "can_delete_manually", installer.can_delete_manually?(app.target_path)
                 json.field "desktop_file_path", desktop_manager.existing_desktop_file(app.folder_name, app.desktop_file_path)
                 json.field "symlinks", app.symlinks
                 json.field "size_bytes", storage.app_size(app.folder_name) || 0_u64
@@ -488,6 +572,8 @@ module ArchiveInstaller
             end
             json.field "current_version", rec.current_version
             json.field "last_archive", rec.last_archive
+            json.field "manual", rec.last_archive.empty?
+            json.field "can_delete_manually", installer.can_delete_manually?(rec.target_path)
             json.field "desktop_file_path", existing_desktop
             json.field "icon_path", rec.icon_path
             json.field "symlinks", rec.symlinks
@@ -535,6 +621,150 @@ module ArchiveInstaller
       0
     end
 
+    private def cmd_inspect(args : Array(String)) : Int32
+      json_mode = false
+      archive_path : String? = nil
+
+      args.each do |arg|
+        case arg
+        when "-h", "--help"
+          return print_help("inspect")
+        when "--json"
+          json_mode = true
+        else
+          if arg.starts_with?("-")
+            return usage_error("Unknown option for inspect: #{arg}")
+          elsif archive_path.nil?
+            archive_path = arg
+          else
+            return usage_error("Unexpected argument for inspect: #{arg}")
+          end
+        end
+      end
+
+      return usage_error("Missing archive path for inspect.") unless archive_path
+      expanded = File.expand_path(archive_path)
+      info = ArchiveInspector.inspect(expanded)
+      src = info.source_project
+      tools = src ? SourceBuilder.check_tools(src.build_system, src.build_file, @tool_checker) : nil
+
+      if json_mode
+        payload = JSON.build(indent: 2) do |json|
+          json.object do
+            json.field "archive_path", info.archive_path
+            json.field "archive_name", info.archive_name
+            json.field "format", info.format_label
+            json.field "compressed_size", info.compressed_size
+            json.field "uncompressed_size", info.uncompressed_size
+            json.field "file_count", info.file_count
+            json.field "dir_count", info.dir_count
+            json.field "single_root_dir", info.single_root_dir
+            json.field "normalized_name", info.normalized_name
+            json.field "display_name", info.display_name
+            json.field "detected_version", info.detected_version
+            json.field "desktop_files", info.desktop_files
+            json.field "executable_candidates", info.executable_candidates
+            json.field "icon_candidates", info.icon_candidates
+            if src
+              json.field "source_project" do
+                json.object do
+                  json.field "confidence", src.confidence.to_s.downcase
+                  json.field "likely_source", src.likely_source?
+                  json.field "build_system", src.build_system.display_name
+                  json.field "build_file", src.build_file
+                  json.field "score", src.score
+                  json.field "pro_reasons", src.pro_reasons
+                  json.field "contra_reasons", src.contra_reasons
+                  json.field "readme_files", src.readme_files
+                  json.field "default_commands", src.default_commands
+                  if t = tools
+                    json.field "tools_all_available", t.all_available?
+                    json.field "available_tools", t.available
+                    json.field "missing_tools", t.missing
+                    json.field "available_commands", t.available_commands
+                    json.field "missing_commands", t.missing_commands
+                  end
+                end
+              end
+            else
+              json.field "source_project", nil
+            end
+          end
+        end
+        @stdout.puts payload
+        return 0
+      end
+
+      @stdout.puts "Archive:      #{info.archive_name}"
+      @stdout.puts "Format:       #{info.format_label} (#{info.file_count} files, #{ArchiveInspector.format_bytes(info.compressed_size)} -> #{ArchiveInspector.format_bytes(info.uncompressed_size)})"
+      @stdout.puts "Name:         #{info.display_name} (folder: #{info.normalized_name})"
+      @stdout.puts "Version:      #{info.detected_version || "Unknown"}"
+      @stdout.puts "Single root:  #{info.single_root_dir || "No (flat archive)"}"
+      @stdout.puts "Executables:  #{info.executable_candidates.empty? ? "None detected" : info.executable_candidates.join(", ")}"
+      if src
+        @stdout.puts "Source Build: #{src.build_system.display_name} (#{src.confidence.to_s.downcase} confidence, #{src.build_file})"
+        @stdout.puts "  Pro:        #{src.pro_reasons.join(", ")}" unless src.pro_reasons.empty?
+        @stdout.puts "  Contra:     #{src.contra_reasons.join(", ")}" unless src.contra_reasons.empty?
+        if t = tools
+          @stdout.puts "  Tools OK:   #{t.available.empty? ? "None" : t.available.join(", ")}"
+          @stdout.puts "  Missing:    #{t.missing.join(", ")}" unless t.all_available?
+        end
+        @stdout.puts "  Docs:       #{src.readme_files.join(", ")}" unless src.readme_files.empty?
+      end
+      0
+    end
+
+    private def cmd_discover(args : Array(String)) : Int32
+      json_mode = false
+      args.each do |arg|
+        case arg
+        when "-h", "--help"
+          return print_help("discover")
+        when "--json"
+          json_mode = true
+        else
+          return usage_error("Unknown option for discover: #{arg}")
+        end
+      end
+
+      unmanaged = installer.discover_unmanaged_folders(symlink_manager)
+      launcher_map = desktop_manager.find_existing_launchers(
+        unmanaged.map { |f| {f.target_path, f.folder_name} }
+      )
+
+      if json_mode
+        payload = JSON.build(indent: 2) do |json|
+          json.array do
+            unmanaged.each do |f|
+              launcher = launcher_map[f.target_path]?
+              json.object do
+                json.field "folder_name", f.folder_name
+                json.field "display_name", f.display_name
+                json.field "target_path", f.target_path
+                json.field "detected_version", f.detected_version
+                json.field "executable_count", f.executable_count
+                json.field "launcher_path", launcher
+              end
+            end
+          end
+        end
+        @stdout.puts payload
+        return 0
+      end
+
+      if unmanaged.empty?
+        @stdout.puts "No unmanaged program folders found in #{installer.opt_root}."
+        return 0
+      end
+
+      rows = unmanaged.map do |f|
+        launcher = launcher_map[f.target_path]? ? "yes" : "no"
+        [f.folder_name, f.display_name, f.executable_count.to_s, launcher, f.target_path]
+      end
+      print_table(["FOLDER", "NAME", "EXECS", "LAUNCHER", "PATH"], rows)
+      0
+    end
+
     private def cmd_install(args : Array(String)) : Int32
       archive_path : String? = nil
       custom_name : String? = nil
@@ -543,6 +773,10 @@ module ArchiveInstaller
       link_all = false
       link_names = [] of String
       dry_run = false
+      force_build = false
+      no_build = false
+      custom_build_cmd : String? = nil
+      keep_on_fail = false
 
       i = 0
       while i < args.size
@@ -554,6 +788,24 @@ module ArchiveInstaller
           i += 1
           return usage_error("Missing value for #{arg}.") if i >= args.size
           custom_name = args[i]
+        when "--build"
+          force_build = true
+        when "--no-build"
+          no_build = true
+        when "--build-cmd"
+          i += 1
+          return usage_error("Missing script for --build-cmd.") if i >= args.size
+          custom_build_cmd = args[i]
+          force_build = true
+        when "--build-cmd-file"
+          i += 1
+          return usage_error("Missing file path for --build-cmd-file.") if i >= args.size
+          cmd_file = File.expand_path(args[i])
+          raise ArchiveError.new("Build command file does not exist: #{args[i]}") unless File.file?(cmd_file)
+          custom_build_cmd = File.read(cmd_file)
+          force_build = true
+        when "--keep-on-fail"
+          keep_on_fail = true
         when "--desktop"
           want_desktop = true
         when "--replace-desktop"
@@ -570,6 +822,14 @@ module ArchiveInstaller
         else
           if arg.starts_with?("--name=")
             custom_name = arg.split("=", 2)[1]
+          elsif arg.starts_with?("--build-cmd=")
+            custom_build_cmd = arg.split("=", 2)[1]
+            force_build = true
+          elsif arg.starts_with?("--build-cmd-file=")
+            cmd_file = File.expand_path(arg.split("=", 2)[1])
+            raise ArchiveError.new("Build command file does not exist: #{cmd_file}") unless File.file?(cmd_file)
+            custom_build_cmd = File.read(cmd_file)
+            force_build = true
           elsif arg.starts_with?("--link=")
             link_names << arg.split("=", 2)[1]
           elsif arg.starts_with?("-")
@@ -583,6 +843,7 @@ module ArchiveInstaller
         i += 1
       end
 
+      return usage_error("Cannot combine --build and --no-build.") if force_build && no_build
       return usage_error("Missing archive path for install.") unless archive_path
       expanded = File.expand_path(archive_path)
       info = ArchiveInspector.inspect(expanded)
@@ -597,21 +858,90 @@ module ArchiveInstaller
         return usage_error("Invalid target folder name: #{folder_name}")
       end
 
+      src = info.source_project
+      do_build = if no_build
+                   false
+                 elsif force_build
+                   true
+                 else
+                   src.try(&.likely_source?) == true
+                 end
+
+      if do_build && custom_build_cmd.nil? && src.nil?
+        return usage_error("No supported build system was detected in this archive. Provide --build-cmd <script> to build manually or omit --build.")
+      end
+
       target_path = installer.target_path_for(folder_name)
       overwriting = installer.target_exists?(folder_name)
+
+      tools_check = if do_build && src && custom_build_cmd.nil?
+                      SourceBuilder.check_tools(src.build_system, src.build_file, @tool_checker)
+                    end
 
       if dry_run
         @stdout.puts "Archive:      #{info.archive_name}"
         @stdout.puts "Format:       #{info.format_label} (#{info.file_count} files, #{info.uncompressed_size} bytes uncompressed)"
         @stdout.puts "Version:      #{info.detected_version || "Unknown"}"
         @stdout.puts "Target:       #{target_path} (#{overwriting ? "overwrite with backup" : "fresh install"})"
+        @stdout.puts "Mode:         #{do_build ? "Build from source (#{src ? src.build_system.display_name : "Custom"})" : "Extract archive directly"}"
         @stdout.puts "Single root:  #{info.single_root_dir || "No (flat archive)"}"
         @stdout.puts "Executables:  #{info.executable_candidates.empty? ? "None detected" : info.executable_candidates.join(", ")}"
+        if tc = tools_check
+          @stdout.puts "Build Tools:  Available: #{tc.available.empty? ? "None" : tc.available.join(", ")}"
+          @stdout.puts "Missing Tools: #{tc.missing.join(", ")}" unless tc.all_available?
+        end
         @stdout.puts "Dry run complete; no changes were made."
         return 0
       end
 
-      result = installer.install(info, folder_name)
+      result = if do_build
+                 if tc = tools_check
+                   unless tc.all_available?
+                     @stderr.puts "Error: Required build tools are missing: #{tc.missing.join(", ")}."
+                     @stderr.puts "Install the missing tools via your system package manager, or pass --no-build to extract as-is."
+                     return 1
+                   end
+                 end
+
+                 commands = custom_build_cmd || src.not_nil!.default_commands
+                 outcome = SourceBuilder.build(
+                   archive_path: info.archive_path,
+                   single_root: info.single_root_dir,
+                   folder_name: folder_name,
+                   target_path: target_path,
+                   commands: commands
+                 ) do |chunk|
+                   @stdout.print chunk
+                   @stdout.flush
+                 end
+
+                 unless outcome.succeeded
+                   @stderr.puts "Error: Source build failed (exit code #{outcome.exit_status})."
+                   @stderr.puts "Required build tools, development libraries/headers, or custom flags may be missing."
+                   unless outcome.hints.empty?
+                     @stderr.puts "Detected hints:"
+                     outcome.hints.each { |h| @stderr.puts "  - #{h}" }
+                   end
+                   if keep_on_fail && !outcome.src_dir.empty? && Dir.exists?(outcome.src_dir)
+                     kept = installer.install_built_directory(info, folder_name, outcome.src_dir)
+                     SourceBuilder.cleanup_workspace(outcome.workspace_dir)
+                     @stdout.puts "Kept unpacked source directory in #{kept.target_path} for manual fixing."
+                   else
+                     SourceBuilder.cleanup_workspace(outcome.workspace_dir)
+                     @stderr.puts "Temporary build files were cleaned up (pass --keep-on-fail to keep sources in #{target_path})."
+                   end
+                   return 1
+                 end
+
+                 begin
+                   installer.install_built_directory(info, folder_name, outcome.install_source_dir.not_nil!)
+                 ensure
+                   SourceBuilder.cleanup_workspace(outcome.workspace_dir)
+                 end
+               else
+                 installer.install(info, folder_name)
+               end
+
       verb = result.overwritten ? "Updated" : "Installed"
       @stdout.puts "#{verb} #{result.app_record.display_name} -> #{result.target_path}"
       if bak = result.backup_path
@@ -690,6 +1020,98 @@ module ArchiveInstaller
       0
     end
 
+    private def cmd_integrate(args : Array(String)) : Int32
+      target : String? = nil
+      want_desktop = false
+      replace_desktop = false
+      link_all = false
+      unlink_all = false
+      link_names = [] of String
+
+      i = 0
+      while i < args.size
+        arg = args[i]
+        case arg
+        when "-h", "--help"
+          return print_help("integrate")
+        when "--desktop"
+          want_desktop = true
+        when "--replace-desktop"
+          want_desktop = true
+          replace_desktop = true
+        when "--link-all"
+          link_all = true
+        when "--unlink-all"
+          unlink_all = true
+        when "--link"
+          i += 1
+          return usage_error("Missing executable name for --link.") if i >= args.size
+          link_names << args[i]
+        else
+          if arg.starts_with?("--link=")
+            link_names << arg.split("=", 2)[1]
+          elsif arg.starts_with?("-")
+            return usage_error("Unknown option for integrate: #{arg}")
+          elsif target.nil?
+            target = arg
+          else
+            return usage_error("Unexpected argument for integrate: #{arg}")
+          end
+        end
+        i += 1
+      end
+
+      return usage_error("Missing program name for integrate.") unless target
+      if !want_desktop && !link_all && !unlink_all && link_names.empty?
+        return usage_error("Specify at least one integration option (--desktop, --replace-desktop, --link-all, --link, or --unlink-all).")
+      end
+
+      rec = resolve_app!(target)
+      if unlink_all
+        linked = symlink_manager.sync([] of ExecutableCandidate, rec.symlinks)
+        store.update_integration(rec.folder_name, symlinks: linked)
+        @stdout.puts "Removed managed CLI symlinks for #{rec.display_name}."
+        rec = store.app(rec.folder_name) || rec
+      end
+
+      apply_cli_integration(
+        rec,
+        want_desktop: want_desktop,
+        replace_desktop: replace_desktop,
+        link_all: link_all,
+        link_names: link_names
+      )
+      0
+    end
+
+    private def cmd_open(args : Array(String)) : Int32
+      target : String? = nil
+      args.each do |arg|
+        case arg
+        when "-h", "--help"
+          return print_help("open")
+        else
+          if arg.starts_with?("-")
+            return usage_error("Unknown option for open: #{arg}")
+          elsif target.nil?
+            target = arg
+          else
+            return usage_error("Unexpected argument for open: #{arg}")
+          end
+        end
+      end
+
+      return usage_error("Missing program name for open.") unless target
+      rec = resolve_app!(target)
+      if launcher = @app_launcher
+        launcher.call(rec)
+      else
+        AppLauncher.launch(rec, desktop_manager, symlink_manager)
+      end
+      @stdout.puts "Launched #{rec.display_name}."
+      0
+    end
+
     private def cmd_remove(args : Array(String)) : Int32
       target : String? = nil
       args.each do |arg|
@@ -718,11 +1140,14 @@ module ArchiveInstaller
       target : String? = nil
       keep_backups = false
       assume_yes = false
+      allow_manual = false
 
       args.each do |arg|
         case arg
         when "-h", "--help"
           return print_help("uninstall")
+        when "--allow-manual"
+          allow_manual = true
         when "--keep-backups"
           keep_backups = true
         when "-y", "--yes"
@@ -741,7 +1166,23 @@ module ArchiveInstaller
       return usage_error("Missing program name for uninstall.") unless target
       rec = resolve_app!(target)
 
-      unless installer.managed_in_opt_root?(rec.target_path)
+      is_manual = rec.last_archive.empty?
+      if is_manual && !allow_manual && !installer.managed_in_opt_root?(rec.target_path)
+        @stderr.puts "Error: #{rec.display_name} is located outside #{installer.opt_root} (#{rec.target_path}) and was added manually."
+        @stderr.puts "Pass --allow-manual to delete it, or use 'archive-installer remove #{rec.folder_name}' to untrack it without deleting files."
+        return 1
+      end
+
+      if allow_manual
+        unless installer.can_delete_manually?(rec.target_path)
+          @stderr.puts "Error: Refusing to delete protected or unsafe path: #{rec.target_path}."
+          @stderr.puts "Use 'archive-installer remove #{rec.folder_name}' to remove it from the list without deleting files."
+          return 1
+        end
+        if pkg_owner = installer.package_manager_owner(rec.target_path)
+          @stderr.puts "Warning: #{rec.target_path} appears to be managed by your system package manager (#{pkg_owner})."
+        end
+      elsif !installer.managed_in_opt_root?(rec.target_path)
         @stderr.puts "Error: #{rec.display_name} is located outside #{installer.opt_root} (#{rec.target_path})."
         @stderr.puts "Use 'archive-installer remove #{rec.folder_name}' to remove it from the list without deleting files."
         return 1
@@ -751,7 +1192,12 @@ module ArchiveInstaller
         unless interactive?
           return usage_error("Refusing to uninstall without --yes in non-interactive mode.")
         end
-        @stdout.print "Uninstall #{rec.display_name} and delete #{rec.target_path}? [y/N] "
+        prompt = if allow_manual && is_manual
+                   "Delete manually added #{rec.display_name} (#{rec.target_path}), tracked symlinks, and user-writable launcher? [y/N] "
+                 else
+                   "Uninstall #{rec.display_name} and delete #{rec.target_path}? [y/N] "
+                 end
+        @stdout.print prompt
         @stdout.flush
         answer = @stdin.gets.try(&.strip.downcase) || ""
         unless answer == "y" || answer == "yes"
@@ -760,8 +1206,13 @@ module ArchiveInstaller
         end
       end
 
-      installer.uninstall(rec.folder_name, remove_backups: !keep_backups)
-      @stdout.puts "Uninstalled #{rec.display_name}."
+      installer.uninstall(
+        rec.folder_name,
+        remove_backups: !keep_backups,
+        remove_files: true,
+        allow_manual_delete: allow_manual
+      )
+      @stdout.puts(allow_manual && is_manual ? "Deleted #{rec.display_name}." : "Uninstalled #{rec.display_name}.")
       0
     end
 

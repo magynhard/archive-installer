@@ -5,6 +5,8 @@ private def run_cli_in(
   args : Array(String),
   stdin_data : String = "",
   interactive : Bool = false,
+  tool_checker : Proc(String, Bool)? = nil,
+  app_launcher : Proc(ArchiveInstaller::InstalledAppRecord, Nil)? = nil,
 ) : {Int32?, String, String}
   opt_root = File.join(dir, "opt")
   bin_dir = File.join(dir, "bin")
@@ -31,7 +33,9 @@ private def run_cli_in(
     installer: installer,
     desktop_manager: desktop_mgr,
     symlink_manager: symlink_mgr,
-    interactive: interactive
+    interactive: interactive,
+    tool_checker: tool_checker,
+    app_launcher: app_launcher
   )
   {code, stdout.to_s, stderr.to_s}
 end
@@ -230,6 +234,119 @@ describe ArchiveInstaller::CLI do
       code, stdout, _ = run_cli_in(dir, ["log", "--limit", "5", "--json"])
       code.should eq(0)
       JSON.parse(stdout).as_a.size.should eq(5)
+    end
+  end
+
+  it "supports non-interactive source inspection, tool gating, source builds, keep-on-fail, discover, integrate, open, and manual delete" do
+    SpecHelpers.with_temp_dir do |dir|
+      opt_root = File.join(dir, "opt")
+      bin_dir = File.join(dir, "bin")
+      apps_dir = File.join(dir, "applications")
+
+      # Build a working Make source tarball
+      pkg_dir = File.join(dir, "pkg", "clitool-1.0.0")
+      Dir.mkdir_p(File.join(pkg_dir, "src"))
+      File.write(File.join(pkg_dir, "src", "main.c"), "int main(void) { return 0; }\n")
+      File.write(File.join(pkg_dir, "src", "a.c"), "int a = 1;\n")
+      File.write(File.join(pkg_dir, "src", "a.h"), "extern int a;\n")
+      File.write(File.join(pkg_dir, "README.md"), "# CLI Tool\n")
+      File.write(
+        File.join(pkg_dir, "Makefile"),
+        [
+          "PREFIX ?= /usr/local",
+          "all:",
+          "\tprintf '#!/bin/sh\\necho clitool\\n' > clitool",
+          "\tchmod +x clitool",
+          "install: all",
+          "\tmkdir -p \"$(DESTDIR)$(PREFIX)/bin\"",
+          "\tcp clitool \"$(DESTDIR)$(PREFIX)/bin/clitool\"",
+          "\tchmod +x \"$(DESTDIR)$(PREFIX)/bin/clitool\"",
+        ].join("\n") + "\n"
+      )
+      src_arc = File.join(dir, "clitool-1.0.0.tar.gz")
+      SpecHelpers.create_tar_archive(src_arc, File.join(dir, "pkg"))
+
+      # 1. inspect --json reports source project and readable tool labels
+      code, stdout, err = run_cli_in(dir, ["inspect", src_arc, "--json"], tool_checker: ->(c : String) { c == "make" })
+      err.should be_empty
+      code.should eq(0)
+      parsed = JSON.parse(stdout)
+      parsed["source_project"]["build_system"].as_s.should eq("Make")
+      parsed["source_project"]["tools_all_available"].as_bool.should be_false
+      parsed["source_project"]["missing_tools"].as_a.map(&.as_s).should contain("C/C++ Compiler (g++ / clang++)")
+
+      # 2. install refuses to build when required build tools are missing
+      code, _, err = run_cli_in(dir, ["install", src_arc], tool_checker: ->(_c : String) { false })
+      code.should eq(1)
+      err.should contain("Required build tools are missing")
+      err.should contain("GNU Make (make)")
+
+      # 3. install builds from source cleanly when tools are present
+      code, stdout, err = run_cli_in(dir, ["install", src_arc, "--build"], tool_checker: ->(_c : String) { true })
+      err.should be_empty
+      code.should eq(0)
+      stdout.should contain("Installed Clitool")
+      File.file?(File.join(opt_root, "clitool", "bin", "clitool")).should be_true
+
+      # 4. integrate links executables & creates launcher non-interactively, then unlinks
+      code, stdout, err = run_cli_in(dir, ["integrate", "clitool", "--desktop", "--link-all"])
+      err.should be_empty
+      code.should eq(0)
+      stdout.should contain("Desktop launcher installed")
+      File.file?(File.join(apps_dir, "archive-installer-clitool.desktop")).should be_true
+      File.symlink?(File.join(bin_dir, "clitool")).should be_true
+
+      # 5. open launches the installed program
+      launched = [] of String
+      code, stdout, err = run_cli_in(dir, ["open", "clitool"], app_launcher: ->(r : ArchiveInstaller::InstalledAppRecord) { launched << r.folder_name; nil })
+      err.should be_empty
+      code.should eq(0)
+      launched.should eq(["clitool"])
+
+      code, _, _ = run_cli_in(dir, ["integrate", "clitool", "--unlink-all"])
+      code.should eq(0)
+      File.symlink?(File.join(bin_dir, "clitool")).should be_false
+
+      # 6. failing build with --keep-on-fail preserves unpacked sources in opt_root
+      fail_pkg = File.join(dir, "failpkg", "failtool-1.0")
+      Dir.mkdir_p(File.join(fail_pkg, "src"))
+      File.write(File.join(fail_pkg, "src", "main.cpp"), "#include <SDL2/SDL.h>\n")
+      File.write(File.join(fail_pkg, "src", "a.cpp"), "int x;\n")
+      File.write(File.join(fail_pkg, "src", "a.h"), "extern int x;\n")
+      File.write(
+        File.join(fail_pkg, "Makefile"),
+        "all:\n\t@echo 'src/main.cpp:1:10: fatal error: SDL2/SDL.h: No such file or directory' >&2\n\t@exit 2\n"
+      )
+      fail_arc = File.join(dir, "failtool-1.0.tar.gz")
+      SpecHelpers.create_tar_archive(fail_arc, File.join(dir, "failpkg"))
+
+      code, stdout, err = run_cli_in(dir, ["install", fail_arc, "--keep-on-fail"], tool_checker: ->(_c : String) { true })
+      code.should eq(1)
+      err.should contain("Missing development header: SDL2/SDL.h")
+      stdout.should contain("Kept unpacked source directory")
+      File.file?(File.join(opt_root, "failtool", "Makefile")).should be_true
+
+      # 7. discover finds unmanaged nested vendor app + uninstall --allow-manual --yes deletes it
+      nested_app = File.join(opt_root, "vendor", "nested-cli")
+      Dir.mkdir_p(File.join(nested_app, "bin"))
+      exe = File.join(nested_app, "bin", "nested-cli")
+      File.write(exe, "#!/bin/sh\necho nested\n")
+      File.chmod(exe, 0o755)
+
+      code, stdout, err = run_cli_in(dir, ["discover", "--json"])
+      err.should be_empty
+      code.should eq(0)
+      discovered = JSON.parse(stdout).as_a
+      discovered.any? { |entry| entry["folder_name"].as_s == "nested-cli" }.should be_true
+
+      code, _, _ = run_cli_in(dir, ["add", nested_app])
+      code.should eq(0)
+
+      code, stdout, err = run_cli_in(dir, ["uninstall", "nested-cli", "--allow-manual", "--yes"])
+      err.should be_empty
+      code.should eq(0)
+      stdout.should contain("Deleted Nested Cli")
+      Dir.exists?(nested_app).should be_false
     end
   end
 end

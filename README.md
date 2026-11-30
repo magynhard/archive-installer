@@ -65,10 +65,14 @@ Depending on how you installed Archive Installer, invoke it as:
 | `--help`, `-h`, `help [command]` | Show general help or detailed options for a single command |
 | `--list`, `-l`, `list [--json]` | List all tracked programs with version, disk usage, health status, launcher, symlinks, and path |
 | `info <name> [--json]` | Show detailed metadata, disk usage, health check, launcher, symlinks, backups, and recent history |
-| `install <archive> [options]` | Inspect and install/update a tar or zip archive in `/opt` (`--name`, `--desktop`, `--replace-desktop`, `--link-all`, `--link <exe>`, `--dry-run`) |
+| `inspect <archive> [--json]` | Inspect an archive, detected source build system, and required build tool availability |
+| `discover [--json]` | Scan `/opt` (including vendor folders) for existing unmanaged programs |
+| `install <archive> [options]` | Inspect, build (for source archives), or install/update a tar or zip archive in `/opt` (`--name`, `--build`, `--no-build`, `--build-cmd`, `--build-cmd-file`, `--keep-on-fail`, `--desktop`, `--replace-desktop`, `--link-all`, `--link <exe>`, `--dry-run`) |
 | `add <directory> [options]` | Add a previously manually installed folder to Archive Installer (`--desktop`, `--replace-desktop`, `--link-all`, `--link <exe>`) |
+| `integrate <name> [options]` | Configure desktop launcher and CLI symlinks for a tracked program (`--desktop`, `--replace-desktop`, `--link-all`, `--link <exe>`, `--unlink-all`) |
+| `open <name>` | Launch an installed program via its desktop launcher or primary executable |
 | `remove <name>` | Remove a program from the Installed list without deleting its files, launcher, or symlinks |
-| `uninstall <name> [options]` | Uninstall an `/opt` program and remove its files, launcher, symlinks, and backups (`--keep-backups`, `-y`/`--yes`) |
+| `uninstall <name> [options]` | Uninstall a program and remove its files, launcher, symlinks, and backups (`--allow-manual`, `--keep-backups`, `-y`/`--yes`) |
 | `repair <name>` | Detect and repair broken CLI symlinks and stale missing desktop launcher entries |
 | `backups [name] [--json]` | List stored timestamped backups and their disk usage in `/opt` |
 | `rollback <name> [backup]` | Restore the latest or a specific backup for a program |
@@ -86,23 +90,31 @@ archive-installer --help
 archive-installer --list
 archive-installer list --json
 
-# Preview an archive without making changes, then install with launcher & CLI symlinks
-archive-installer install ~/Downloads/tool-1.2.0-linux-x86_64.tar.gz --dry-run
-archive-installer install ~/Downloads/tool-1.2.0-linux-x86_64.tar.gz --desktop --link-all
+# Inspect an archive (including source build system & tool check)
+archive-installer inspect ~/Downloads/blobby2-linux-1.1.1.tar.gz --json
 
-# Adopt an already manually installed directory
+# Install a prebuilt release or build a source archive non-interactively
+archive-installer install ~/Downloads/tool-1.2.0-linux-x86_64.tar.gz --desktop --link-all
+archive-installer install ~/Downloads/blobby2-linux-1.1.1.tar.gz --build --desktop --link-all
+
+# Discover and adopt an existing program folder, then configure integration or launch it
+archive-installer discover --json
 archive-installer add /opt/my-tool --desktop --link my-tool
+archive-installer integrate my-tool --link-all
+archive-installer open my-tool
 
 # Stop tracking in Archive Installer without deleting any files
 archive-installer remove my-tool
 
-# Completely uninstall an /opt program (non-interactive / scripted)
+# Completely uninstall an /opt or manually added program (non-interactive / scripted)
 archive-installer uninstall tool --yes
+archive-installer uninstall my-tool --allow-manual --yes
 ```
 
 ## Features
 
-- **GUI & headless CLI:** Use the native GTK4/libadwaita desktop app or automate every operation (`--list`, `install`, `add`, `remove`, `uninstall`, `rollback`, `log`, `--json`) from the terminal.
+- **GUI & full headless CLI parity:** Use the native GTK4/libadwaita desktop app or automate every workflow non-interactively from scripts or AI agents (`inspect`, `discover`, `install`, `add`, `integrate`, `open`, `remove`, `uninstall`, `repair`, `rollback`, `log`, `--json`).
+- **Source-code archive detection & unprivileged building:** Automatically identifies source archives (`CMake`, `Meson`, `Autotools`, `Make`, `Cargo`, `Go`, `Crystal`) using pro/contra heuristics, verifies required build tools up front with readable names, shows `README`/`INSTALL` instructions, streams live build output unprivileged with clean `DESTDIR` staging and in-tree fallback, diagnoses missing libraries/headers, and offers **Clean Up**, **Retry**, or **Keep in `/opt`** recovery on failure.
 - **Supported archive formats:** `.tar.gz`, `.tgz`, `.tar.xz`, `.txz`, `.tar.zst`, `.tzst`, `.tar.bz2`, `.tbz2`, `.tbz`, `.tar`, and `.zip`.
 - **Three effortless entry points:** Drag and drop an archive into the window, click the drop zone to browse, or right-click an archive in your file manager and select **Open With Archive Installer**.
 - **Smart normalization & remembered custom paths:** Automatically strips version numbers, architecture tags, and OS suffixes (for both single-root and flat archives) to derive a clean `/opt/<name>` folder name. If you customize the target folder name, the mapping is saved and pre-filled automatically on future updates.

@@ -362,6 +362,7 @@ module ArchiveInstaller
       lines = [] of String
       in_entry = false
       wrote_exec = false
+      wrote_path = false
       wrote_icon = false
       wrote_wm_class = false
 
@@ -370,6 +371,7 @@ module ArchiveInstaller
         if stripped.starts_with?("[")
           if in_entry
             lines << "Exec=#{rewritten_exec}" if !wrote_exec && !rewritten_exec.empty?
+            lines << "Path=#{sanitize_desktop_value(install_dir)}" unless wrote_path
             lines << "Icon=#{rewritten_icon}" if !wrote_icon && rewritten_icon && !rewritten_icon.empty?
             lines << "StartupWMClass=#{sanitize_desktop_value(wm_class)}" if !wrote_wm_class && wm_class && !wm_class.empty?
           end
@@ -383,6 +385,15 @@ module ArchiveInstaller
           if key == "Exec"
             lines << "Exec=#{rewritten_exec}"
             wrote_exec = true
+            next
+          elsif key == "Path"
+            val = pair[1].strip
+            if val.starts_with?("/") && Dir.exists?(val)
+              lines << raw_line
+            else
+              lines << "Path=#{sanitize_desktop_value(install_dir)}"
+            end
+            wrote_path = true
             next
           elsif key == "Icon"
             if rewritten_icon && !rewritten_icon.empty?
@@ -402,6 +413,7 @@ module ArchiveInstaller
 
       if in_entry
         lines << "Exec=#{rewritten_exec}" if !wrote_exec && !rewritten_exec.empty?
+        lines << "Path=#{sanitize_desktop_value(install_dir)}" unless wrote_path
         lines << "Icon=#{rewritten_icon}" if !wrote_icon && rewritten_icon && !rewritten_icon.empty?
         lines << "StartupWMClass=#{sanitize_desktop_value(wm_class)}" if !wrote_wm_class && wm_class && !wm_class.empty?
       end
@@ -425,6 +437,7 @@ module ArchiveInstaller
           io << "Comment=" << sanitize_desktop_value(config.comment) << "\n"
         end
         io << "Exec=" << exec_value << "\n"
+        io << "Path=" << sanitize_desktop_value(install_dir) << "\n"
         if icon_value && !icon_value.empty?
           io << "Icon=" << sanitize_desktop_value(icon_value) << "\n"
         end

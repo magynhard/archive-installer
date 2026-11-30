@@ -343,4 +343,56 @@ describe "DesktopEntryManager and SymlinkManager" do
       cmd2.terminal.should be_true
     end
   end
+
+  it "filters out +x text/config/backup files (like Blockstein) and emits Path= on created and included launchers" do
+    SpecHelpers.with_temp_dir do |dir|
+      opt_root = File.join(dir, "opt")
+      bin_dir = File.join(dir, "bin")
+      apps_dir = File.join(dir, "applications")
+      icons_dir = File.join(dir, "icons")
+      app_dir = File.join(opt_root, "blockstein")
+      [app_dir, bin_dir, apps_dir, icons_dir].each { |d| Dir.mkdir_p(d) }
+
+      # Simulate an archive where every file carries +x permissions (e.g. FAT/Windows packed)
+      elf_exe = File.join(app_dir, "blockstein_linux")
+      File.write(elf_exe, Bytes[0x7f, 'E'.ord.to_u8, 'L'.ord.to_u8, 'F'.ord.to_u8, 2, 1, 1, 0])
+      File.chmod(elf_exe, 0o755)
+
+      {
+        "blockstein.dll~"      => "old backup stub\n",
+        "blockstein.dll"       => "MZdummy\n",
+        "einstellungen.konfig" => "vollbild=0\n",
+        "stg.konfig"           => "keys=wasd\n",
+        "liesmich.txt"         => "readme\n",
+        "unknown_no_ext"       => "plain text without shebang\n",
+      }.each do |fname, content|
+        p = File.join(app_dir, fname)
+        File.write(p, content)
+        File.chmod(p, 0o755)
+      end
+
+      runner = ArchiveInstaller::PrivilegedRunner.new(opt_root, bin_dir)
+      sm = ArchiveInstaller::SymlinkManager.new(runner)
+      candidates = sm.discover_executables(app_dir)
+      candidates.map(&.name).should eq(["blockstein_linux"])
+
+      dm = ArchiveInstaller::DesktopEntryManager.new(apps_dir, icons_dir)
+      cfg = ArchiveInstaller::DesktopEntryConfig.new(
+        display_name: "Blockstein",
+        exec_path: elf_exe,
+        icon_path: nil,
+        categories: ["Game"]
+      )
+      desktop = dm.create_desktop_entry("blockstein", app_dir, cfg)
+      content = File.read(desktop)
+      content.should contain("Exec=#{elf_exe}")
+      content.should contain("Path=#{app_dir}")
+
+      # Included .desktop without Path= also receives Path=<install_dir>
+      src_desktop = File.join(app_dir, "included.desktop")
+      File.write(src_desktop, "[Desktop Entry]\nType=Application\nName=Blockstein\nExec=blockstein_linux\n")
+      installed_desktop = dm.install_included_desktop("blockstein-inc", app_dir, src_desktop, fallback_exec: elf_exe)
+      File.read(installed_desktop).should contain("Path=#{app_dir}")
+    end
+  end
 end

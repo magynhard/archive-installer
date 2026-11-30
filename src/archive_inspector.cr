@@ -41,7 +41,16 @@ module ArchiveInstaller
     extend self
 
     ICON_EXTENSIONS = Set{".svg", ".png", ".xpm", ".ico"}
-    SKIP_EXEC_EXTS  = Set{".so", ".a", ".la", ".dll", ".dylib", ".txt", ".md", ".json", ".xml", ".yml", ".yaml", ".toml", ".ini", ".cfg", ".conf", ".png", ".svg", ".jpg", ".jpeg", ".gif", ".ico", ".xpm", ".desktop", ".css", ".html", ".js", ".py", ".rb", ".h", ".c", ".cpp", ".o", ".jar", ".zip", ".gz", ".xz", ".bz2", ".zst", ".pak", ".dat", ".bin"}
+    SKIP_EXEC_EXTS  = Set{
+      ".so", ".a", ".la", ".dll", ".dylib", ".exe", ".bat", ".cmd", ".ps1", ".msi",
+      ".txt", ".md", ".json", ".xml", ".yml", ".yaml", ".toml", ".ini", ".cfg", ".conf",
+      ".konfig", ".config", ".properties", ".rc", ".log", ".lock", ".csv",
+      ".png", ".svg", ".jpg", ".jpeg", ".gif", ".bmp", ".ico", ".xpm",
+      ".wav", ".ogg", ".mp3", ".xm", ".ttf", ".otf", ".woff", ".woff2",
+      ".desktop", ".css", ".html", ".js", ".py", ".rb", ".h", ".c", ".cpp", ".o",
+      ".jar", ".zip", ".gz", ".xz", ".bz2", ".zst", ".pak", ".dat", ".bin",
+      ".pdf", ".doc", ".docx", ".bak", ".old", ".orig", ".swp", ".tmp",
+    }
 
     def inspect(archive_path : String, cancellable : Gio::Cancellable? = nil) : ArchiveInfo
       raise ArchiveError.new("Archive does not exist: #{archive_path}") unless File.file?(archive_path)
@@ -374,7 +383,7 @@ module ArchiveInstaller
       in_bin = parts.size == 2 && parts[0] == "bin"
       return false unless in_root || in_bin
       base = parts.last.downcase
-      return false if base.starts_with?(".")
+      return false if base.starts_with?(".") || base.ends_with?("~")
       ext = File.extname(base)
       return false if !ext.empty? && SKIP_EXEC_EXTS.includes?(ext)
       return false if base.includes?(".so.")

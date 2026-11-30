@@ -5,6 +5,18 @@ require "./privileged_runner"
 require "./subprocess_output"
 
 module ArchiveInstaller
+  record ToolRequirement,
+    label : String,
+    commands : Array(String) do
+    def missing_label : String
+      "#{label} (#{commands.first(2).join(" / ")})"
+    end
+
+    def available_label(found_command : String) : String
+      "#{label} (#{found_command})"
+    end
+  end
+
   enum BuildSystem
     CMake
     Meson
@@ -35,18 +47,50 @@ module ArchiveInstaller
       end
     end
 
-    def required_tools(build_file : String = "") : Array(String)
+    def tool_requirements(build_file : String = "") : Array(ToolRequirement)
       base = File.basename(build_file).downcase
-      case self
-      when .c_make?    then ["cmake", "make"]
-      when .meson?     then ["meson", "ninja"]
-      when .autotools? then base.starts_with?("configure.") ? ["autoreconf", "make"] : ["make"]
-      when .make?      then ["make"]
-      when .cargo?     then ["cargo"]
-      when .go?        then ["go"]
-      when .crystal?   then ["shards", "crystal"]
-      else                  ["sh"]
+      reqs = case self
+             when .c_make?
+               [
+                 ToolRequirement.new("CMake", ["cmake"]),
+                 ToolRequirement.new("GNU Make", ["make"]),
+               ]
+             when .meson?
+               [
+                 ToolRequirement.new("Meson", ["meson"]),
+                 ToolRequirement.new("Ninja", ["ninja"]),
+               ]
+             when .autotools?
+               list = [] of ToolRequirement
+               if base.starts_with?("configure.")
+                 list << ToolRequirement.new("GNU Autoconf", ["autoreconf"])
+               end
+               list << ToolRequirement.new("GNU Make", ["make"])
+               list
+             when .make?
+               [ToolRequirement.new("GNU Make", ["make"])]
+             when .cargo?
+               [ToolRequirement.new("Rust Cargo", ["cargo"])]
+             when .go?
+               [ToolRequirement.new("Go Compiler", ["go"])]
+             when .crystal?
+               [
+                 ToolRequirement.new("Shards", ["shards"]),
+                 ToolRequirement.new("Crystal", ["crystal"]),
+               ]
+             else
+               [ToolRequirement.new("POSIX Shell", ["sh"])]
+             end
+
+      if needs_c_compiler?
+        reqs << ToolRequirement.new("C/C++ Compiler", ["g++", "clang++", "c++", "gcc", "clang", "cc"])
       end
+
+      reqs
+    end
+
+    def required_tools(build_file : String = "") : Array(String)
+      tool_requirements(build_file).map(&.commands.first)
     end
 
     def default_commands(build_file : String = "") : String
@@ -132,7 +176,9 @@ module ArchiveInstaller
 
   record ToolCheckResult,
     available : Array(String),
-    missing : Array(String) do
+    missing : Array(String),
+    available_commands : Array(String) = [] of String,
+    missing_commands : Array(String) = [] of String do
     def all_available? : Bool
       missing.empty?
     end
@@ -349,28 +395,35 @@ module ArchiveInstaller
       )
     end
 
-    def check_tools(build_system : BuildSystem, build_file : String = "") : ToolCheckResult
+    def check_tools(
+      build_system : BuildSystem,
+      build_file : String = "",
+      checker : Proc(String, Bool)? = nil,
+    ) : ToolCheckResult
       available = [] of String
       missing = [] of String
+      available_cmds = [] of String
+      missing_cmds = [] of String
 
-      build_system.required_tools(build_file).each do |tool|
-        if tool_available?(tool)
-          available << tool
+      probe = checker || ->(tool : String) { tool_available?(tool) }
+
+      build_system.tool_requirements(build_file).each do |req|
+        found = req.commands.find { |cmd| probe.call(cmd) }
+        if found
+          available << req.available_label(found)
+          available_cmds << found
         else
-          missing << tool
+          missing << req.missing_label
+          missing_cmds << req.commands.first
         end
       end
 
-      if build_system.needs_c_compiler?
-        compiler = {"c++", "g++", "clang++", "cc", "gcc", "clang"}.find { |c| tool_available?(c) }
-        if compiler
-          available << compiler
-        else
-          missing << "g++ / clang++"
-        end
-      end
-
-      ToolCheckResult.new(available: available.uniq, missing: missing.uniq)
+      ToolCheckResult.new(
+        available: available.uniq,
+        missing: missing.uniq,
+        available_commands: available_cmds.uniq,
+        missing_commands: missing_cmds.uniq
+      )
     end
 
     def tool_available?(tool : String) : Bool

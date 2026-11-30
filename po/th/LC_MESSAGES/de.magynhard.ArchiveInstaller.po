@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
-"POT-Creation-Date: 2026-11-29 21:56+0100\n"
+"POT-Creation-Date: 2026-11-30 08:29+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Translators\n"
 "Language-Team: Thai\n"
@@ -17,80 +17,80 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/window.cr:213
+#: src/window.cr:221
 msgid "Unsafe archive rejected: %{reason}"
 msgstr "ปฏิเสธไฟล์บีบอัดที่ไม่ปลอดภัย: %{reason}"
 
-#: src/window.cr:215 src/window.cr:217
+#: src/window.cr:223 src/window.cr:225
 msgid "Could not open archive: %{reason}"
 msgstr "ไม่สามารถเปิดไฟล์บีบอัดได้: %{reason}"
 
-#: src/window.cr:297
+#: src/window.cr:305
 msgid "%{app_size} (plus %{backup_size} in backups)"
 msgstr "%{app_size} (และข้อมูลสำรอง %{backup_size})"
 
-#: src/window.cr:358
+#: src/window.cr:366
 msgid "Main menu"
 msgstr "เมนูหลัก"
 
-#: src/window.cr:361
+#: src/window.cr:369
 msgid "Refresh"
 msgstr "รีเฟรช"
 
-#: src/window.cr:362
+#: src/window.cr:370
 msgid "Clean Up Expired Backups"
 msgstr "ล้างข้อมูลสำรองที่หมดอายุ"
 
-#: src/window.cr:363
+#: src/window.cr:371
 msgid "About Archive Installer"
 msgstr "เกี่ยวกับ Archive Installer"
 
-#: src/window.cr:364 src/window.cr:900
+#: src/window.cr:372 src/window.cr:985
 msgid "Close"
 msgstr "ปิด"
 
-#: src/window.cr:386 src/window.cr:576 src/window.cr:820 src/window.cr:837
-#: src/window.cr:852
+#: src/window.cr:394 src/window.cr:584 src/window.cr:894 src/window.cr:913
+#: src/window.cr:933
 msgid "Install"
 msgstr "ติดตั้ง"
 
-#: src/window.cr:396 src/window.cr:1498 src/window.cr:1957 src/window.cr:2601
+#: src/window.cr:404 src/window.cr:1584 src/window.cr:2043 src/window.cr:2687
 msgid "Installed"
 msgstr "ติดตั้งแล้ว"
 
-#: src/window.cr:399
+#: src/window.cr:407
 msgid "Log"
 msgstr "บันทึกกิจกรรม"
 
-#: src/window.cr:464
+#: src/window.cr:472
 msgid "Drop a Linux archive here"
 msgstr "วางไฟล์บีบอัดสำหรับ Linux ที่นี่"
 
-#: src/window.cr:470
+#: src/window.cr:478
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
 msgstr ""
 "คลิกที่ใดก็ได้ในบริเวณนี้เพื่อเลือกไฟล์ หรือคลิกขวาที่ไฟล์บีบอัดแล้วเลือก เปิดด้วย Archive Installer"
 
-#: src/window.cr:481
+#: src/window.cr:489
 msgid "Choose Archive…"
 msgstr "เลือกไฟล์บีบอัด…"
 
-#: src/window.cr:498
+#: src/window.cr:506
 msgid "Analyzing Archive…"
 msgstr "กำลังวิเคราะห์ไฟล์เก็บถาวร…"
 
-#: src/window.cr:509
+#: src/window.cr:517
 msgid "Reading archive contents and checking safety…"
 msgstr "กำลังอ่านเนื้อหาในไฟล์เก็บถาวรและตรวจสอบความปลอดภัย…"
 
-#: src/window.cr:515 src/window.cr:1054 src/window.cr:2075 src/window.cr:2137
-#: src/window.cr:2207 src/window.cr:2236 src/window.cr:2273
+#: src/window.cr:523 src/window.cr:1139 src/window.cr:2161 src/window.cr:2223
+#: src/window.cr:2293 src/window.cr:2322 src/window.cr:2359
 msgid "Cancel"
 msgstr "ยกเลิก"
 
-#: src/window.cr:563
+#: src/window.cr:571
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
@@ -98,31 +98,31 @@ msgstr ""
 "ไฟล์บีบอัดจะถูกแตกไฟล์อย่างปลอดภัยไปยัง %{root} "
 "พร้อมสำรองข้อมูลแบบระบุเวลาโดยอัตโนมัติเมื่อเขียนทับ"
 
-#: src/window.cr:605
+#: src/window.cr:613
 msgid "Archive Information"
 msgstr "ข้อมูลไฟล์บีบอัด"
 
-#: src/window.cr:608
+#: src/window.cr:616
 msgid "Archive"
 msgstr "ไฟล์บีบอัด"
 
-#: src/window.cr:614
+#: src/window.cr:622
 msgid "Format & Size"
 msgstr "รูปแบบและขนาด"
 
-#: src/window.cr:617
+#: src/window.cr:625
 msgid "%{free} free"
 msgstr "ว่าง %{free}"
 
-#: src/window.cr:624
+#: src/window.cr:632
 msgid "Detected Version"
 msgstr "เวอร์ชันที่ตรวจพบ"
 
-#: src/window.cr:630
+#: src/window.cr:638
 msgid "Archive Structure"
 msgstr "โครงสร้างไฟล์บีบอัด"
 
-#: src/window.cr:632
+#: src/window.cr:640
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
@@ -130,471 +130,496 @@ msgstr ""
 "โฟลเดอร์ระดับบนสุดเพียงโฟลเดอร์เดียว (%{dir}) — "
 "เนื้อหาจะถูกแตกไฟล์ไปยังปลายทางอย่างเป็นระเบียบ"
 
-#: src/window.cr:634
+#: src/window.cr:642
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "ไฟล์บีบอัดแบบแบน (%{count} ไฟล์) — จะสร้างไดเรกทอรีปลายทางให้"
 
-#: src/window.cr:642
-msgid "Installation Target"
-msgstr "ปลายทางการติดตั้ง"
-
-#: src/window.cr:644
-msgid "Restored your previously customized folder name for %{norm}."
-msgstr "กู้คืนชื่อโฟลเดอร์ที่คุณเคยกำหนดเองสำหรับ %{norm} แล้ว"
-
-#: src/window.cr:649
-msgid "Folder Name"
-msgstr "ชื่อโฟลเดอร์"
-
-#: src/window.cr:655
-msgid "Target Directory"
-msgstr "ไดเรกทอรีปลายทาง"
-
-#: src/window.cr:661
-msgid "Action"
-msgstr "การดำเนินการ"
-
-#: src/window.cr:671
+#: src/window.cr:660
 msgid "Source Code Build"
 msgstr "บิลด์ซอร์สโค้ด"
 
-#: src/window.cr:673
+#: src/window.cr:662
 msgid ""
 "This archive appears to contain source code (%{system}) rather than prebuilt "
 "binaries."
 msgstr "ไฟล์เก็บถาวรนี้ดูเหมือนจะมีซอร์สโค้ด (%{system}) แทนที่จะเป็นไบนารีที่สร้างไว้แล้ว"
 
-#: src/window.cr:675
+#: src/window.cr:664
 msgid ""
 "Build files (%{system}) were detected alongside existing executables. You "
 "can extract as-is or build from source."
-msgstr "ตรวจพบไฟล์บิลด์ (%{system}) ร่วมกับไฟล์ที่เรียกใช้งานได้ที่มีอยู่ คุณสามารถแตกไฟล์ตามเดิมหรือบิลด์จากซอร์สโค้ดได้"
+msgstr ""
+"ตรวจพบไฟล์บิลด์ (%{system}) ร่วมกับไฟล์ที่เรียกใช้งานได้ที่มีอยู่ "
+"คุณสามารถแตกไฟล์ตามเดิมหรือบิลด์จากซอร์สโค้ดได้"
 
-#: src/window.cr:680
+#: src/window.cr:669
 msgid "Build from source before installing"
 msgstr "บิลด์จากซอร์สโค้ดก่อนติดตั้ง"
 
-#: src/window.cr:692
+#: src/window.cr:681
 msgid "Build Tools"
 msgstr "เครื่องมือบิลด์"
 
-#: src/window.cr:693
+#: src/window.cr:682 src/window.cr:725
 msgid "Checking installed build tools…"
 msgstr "กำลังตรวจสอบเครื่องมือบิลด์ที่ติดตั้งไว้…"
 
-#: src/window.cr:714
+#: src/window.cr:691
+msgid "Re-check build tools"
+msgstr "ตรวจสอบเครื่องมือบิลด์อีกครั้ง"
+
+#: src/window.cr:702
+msgid "Required Build Tools Missing"
+msgstr "ขาดเครื่องมือบิลด์ที่จำเป็น"
+
+#: src/window.cr:749
 msgid "Available: %{tools}"
 msgstr "ที่มีอยู่: %{tools}"
 
-#: src/window.cr:717
+#: src/window.cr:752
 msgid "Missing required tools: %{tools}"
 msgstr "ขาดเครื่องมือที่จำเป็น: %{tools}"
 
-#: src/window.cr:728
+#: src/window.cr:754
+msgid ""
+"Install %{tools} using your system package manager and click Re-check, or "
+"disable source building to extract the archive as-is."
+msgstr "ติดตั้ง %{tools} โดยใช้ตัวจัดการแพ็กเกจของระบบแล้วคลิก «ตรวจสอบอีกครั้ง» หรือปิดการบิลด์จากซอร์สโค้ดเพื่อแตกไฟล์เก็บถาวรตามเดิม"
+
+#: src/window.cr:774
 msgid "View Build Instructions"
 msgstr "ดูคำแนะนำการบิลด์"
 
-#: src/window.cr:739
+#: src/window.cr:785
 msgid "Customize Build Commands"
 msgstr "ปรับแต่งคำสั่งบิลด์"
 
-#: src/window.cr:740
+#: src/window.cr:786
 msgid ""
 "Runs unprivileged with $PREFIX set to target folder and $STAGE for staging"
-msgstr "ทำงานโดยไม่ใช้สิทธิ์พิเศษ โดยตั้งค่า $PREFIX เป็นโฟลเดอร์เป้าหมาย และ $STAGE สำหรับการพักไฟล์"
+msgstr ""
+"ทำงานโดยไม่ใช้สิทธิ์พิเศษ โดยตั้งค่า $PREFIX เป็นโฟลเดอร์เป้าหมาย และ $STAGE "
+"สำหรับการพักไฟล์"
 
-#: src/window.cr:782
+#: src/window.cr:829
+msgid "Installation Target"
+msgstr "ปลายทางการติดตั้ง"
+
+#: src/window.cr:831
+msgid "Restored your previously customized folder name for %{norm}."
+msgstr "กู้คืนชื่อโฟลเดอร์ที่คุณเคยกำหนดเองสำหรับ %{norm} แล้ว"
+
+#: src/window.cr:836
+msgid "Folder Name"
+msgstr "ชื่อโฟลเดอร์"
+
+#: src/window.cr:842
+msgid "Target Directory"
+msgstr "ไดเรกทอรีปลายทาง"
+
+#: src/window.cr:848
+msgid "Action"
+msgstr "การดำเนินการ"
+
+#: src/window.cr:856
 msgid "Archive Contents"
 msgstr "เนื้อหาในไฟล์บีบอัด"
 
-#: src/window.cr:783
+#: src/window.cr:857
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{files} ไฟล์ใน %{dirs} โฟลเดอร์"
 
-#: src/window.cr:787
+#: src/window.cr:861
 msgid "Included .desktop files"
 msgstr "ไฟล์ .desktop ที่รวมมาด้วย"
 
-#: src/window.cr:794
+#: src/window.cr:868
 msgid "Detected executables"
 msgstr "ไฟล์ปฏิบัติการที่ตรวจพบ"
 
-#: src/window.cr:806
+#: src/window.cr:880
 msgid "… and %{more} more entries"
 msgstr "… และอีก %{more} รายการ"
 
-#: src/window.cr:816
+#: src/window.cr:890
 msgid "Back"
 msgstr "ย้อนกลับ"
 
-#: src/window.cr:833
+#: src/window.cr:908
 msgid "Invalid folder name"
 msgstr "ชื่อโฟลเดอร์ไม่ถูกต้อง"
 
-#: src/window.cr:834
+#: src/window.cr:909
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
 msgstr "ใช้ตัวอักษร ตัวเลข ยัติภังค์ ขีดล่าง หรือจุด (ห้ามขึ้นต้นด้วยจุด)"
 
-#: src/window.cr:837 src/window.cr:852
+#: src/window.cr:913 src/window.cr:933
 msgid "Build & Install"
 msgstr "บิลด์และติดตั้ง"
 
-#: src/window.cr:845
+#: src/window.cr:920
+msgid "Install the missing build tools before building from source."
+msgstr "ติดตั้งเครื่องมือบิลด์ที่ขาดหายไปก่อนบิลด์จากซอร์สโค้ด"
+
+#: src/window.cr:926
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr "เขียนทับการติดตั้งเดิม (เวอร์ชันก่อนหน้าจะถูกสำรองไว้ที่ %{bak})"
 
-#: src/window.cr:846
+#: src/window.cr:927
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "มี %{path} อยู่แล้ว — จะถูกย้ายไปยัง %{bak}"
 
-#: src/window.cr:848
+#: src/window.cr:929
 msgid "Build & Overwrite"
 msgstr "บิลด์และเขียนทับ"
 
-#: src/window.cr:848
+#: src/window.cr:929
 msgid "Overwrite"
 msgstr "เขียนทับ"
 
-#: src/window.cr:850
+#: src/window.cr:931
 msgid "Fresh installation into %{path}"
 msgstr "ติดตั้งใหม่ไปยัง %{path}"
 
-#: src/window.cr:888
+#: src/window.cr:973
 msgid "Build Instructions"
 msgstr "คำแนะนำการบิลด์"
 
-#: src/window.cr:917
+#: src/window.cr:1002
 msgid "Loading documentation…"
 msgstr "กำลังโหลดเอกสาร…"
 
-#: src/window.cr:942
+#: src/window.cr:1027
 msgid "Could not read documentation files from archive."
 msgstr "ไม่สามารถอ่านไฟล์เอกสารจากไฟล์เก็บถาวรได้"
 
-#: src/window.cr:987
+#: src/window.cr:1072
 msgid "Building %{name}…"
 msgstr "กำลังบิลด์ %{name}…"
 
-#: src/window.cr:992
+#: src/window.cr:1077
 msgid "Extracting source archive and compiling unprivileged…"
 msgstr "กำลังแตกไฟล์เก็บถาวรซอร์สโค้ดและคอมไพล์โดยไม่ใช้สิทธิ์พิเศษ…"
 
-#: src/window.cr:1008
+#: src/window.cr:1093
 msgid ""
 "The build failed. Required build tools, development libraries/headers, or "
 "custom flags may be missing — inspect the build log below for details."
-msgstr "การบิลด์ล้มเหลว อาจขาดเครื่องมือบิลด์ที่จำเป็น ไลบรารี/เฮดเดอร์สำหรับการพัฒนา หรือแฟล็กที่กำหนดเอง — โปรดตรวจสอบบันทึกการบิลด์ด้านล่างเพื่อดูรายละเอียด"
+msgstr ""
+"การบิลด์ล้มเหลว อาจขาดเครื่องมือบิลด์ที่จำเป็น ไลบรารี/เฮดเดอร์สำหรับการพัฒนา "
+"หรือแฟล็กที่กำหนดเอง — โปรดตรวจสอบบันทึกการบิลด์ด้านล่างเพื่อดูรายละเอียด"
 
-#: src/window.cr:1043
+#: src/window.cr:1128
 msgid "Copy Log"
 msgstr "คัดลอกบันทึก"
 
-#: src/window.cr:1049
+#: src/window.cr:1134
 msgid "Build log copied to clipboard."
 msgstr "คัดลอกบันทึกการบิลด์ไปยังคลิปบอร์ดแล้ว"
 
-#: src/window.cr:1060
+#: src/window.cr:1145
 msgid "Cancelling build…"
 msgstr "กำลังยกเลิกการบิลด์…"
 
-#: src/window.cr:1079
+#: src/window.cr:1164
 msgid "Building"
 msgstr "กำลังบิลด์"
 
-#: src/window.cr:1163
+#: src/window.cr:1248
 msgid "Build Cancelled"
 msgstr "ยกเลิกการบิลด์แล้ว"
 
-#: src/window.cr:1164
+#: src/window.cr:1249
 msgid "The source build was cancelled before completion."
 msgstr "การบิลด์ซอร์สโค้ดถูกยกเลิกก่อนที่จะเสร็จสมบูรณ์"
 
-#: src/window.cr:1167 src/window.cr:1329
+#: src/window.cr:1252 src/window.cr:1415
 msgid "Installation Cancelled"
 msgstr "ยกเลิกการติดตั้งแล้ว"
 
-#: src/window.cr:1167 src/window.cr:1329
+#: src/window.cr:1252 src/window.cr:1415
 msgid "Installation Failed"
 msgstr "การติดตั้งล้มเหลว"
 
-#: src/window.cr:1168 src/window.cr:1327
+#: src/window.cr:1253 src/window.cr:1413
 msgid "Installation failed."
 msgstr "การติดตั้งล้มเหลว"
 
-#: src/window.cr:1170
+#: src/window.cr:1255
 msgid "Build Failed"
 msgstr "การบิลด์ล้มเหลว"
 
-#: src/window.cr:1171
+#: src/window.cr:1256
 msgid "Build exited with status %{code}."
 msgstr "การบิลด์สิ้นสุดด้วยสถานะ %{code}"
 
-#: src/window.cr:1179
+#: src/window.cr:1264
 msgid "Retry Build"
 msgstr "ลองบิลด์ใหม่"
 
-#: src/window.cr:1187 src/window.cr:1455
+#: src/window.cr:1272 src/window.cr:1541
 msgid "Clean Up"
 msgstr "ล้างข้อมูล"
 
-#: src/window.cr:1194
+#: src/window.cr:1279
 msgid "Temporary build files cleaned up."
 msgstr "ล้างไฟล์บิลด์ชั่วคราวแล้ว"
 
-#: src/window.cr:1200
+#: src/window.cr:1286
 msgid "Keep in %{root}"
 msgstr "เก็บไว้ใน %{root}"
 
-#: src/window.cr:1204
+#: src/window.cr:1290
 msgid ""
 "Copy the unpacked source directory into %{path} so you can fix and finish "
 "building manually."
-msgstr "คัดลอกไดเรกทอรีซอร์สโค้ดที่แตกไฟล์แล้วไปยัง %{path} เพื่อให้คุณแก้ไขและบิลด์ต่อด้วยตนเองได้"
+msgstr ""
+"คัดลอกไดเรกทอรีซอร์สโค้ดที่แตกไฟล์แล้วไปยัง %{path} เพื่อให้คุณแก้ไขและบิลด์ต่อด้วยตนเองได้"
 
-#: src/window.cr:1214
+#: src/window.cr:1300
 msgid "Could not copy build directory."
 msgstr "ไม่สามารถคัดลอกไดเรกทอรีบิลด์ได้"
 
-#: src/window.cr:1222
+#: src/window.cr:1308
 msgid "Saved source folder to %{path}."
 msgstr "บันทึกโฟลเดอร์ซอร์สโค้ดไปยัง %{path} แล้ว"
 
-#: src/window.cr:1254
+#: src/window.cr:1340
 msgid "Kept in %{path}"
 msgstr "เก็บไว้ใน %{path}"
 
-#: src/window.cr:1255
+#: src/window.cr:1341
 msgid ""
 "The source files were placed in %{path} so you can inspect dependencies and "
 "finish building manually."
 msgstr "วางไฟล์ซอร์สโค้ดไว้ที่ %{path} เพื่อให้คุณตรวจสอบไลบรารีที่ต้องใช้และบิลด์ต่อด้วยตนเองได้"
 
-#: src/window.cr:1260 src/window.cr:1361
+#: src/window.cr:1346 src/window.cr:1447
 msgid "Open Folder"
 msgstr "เปิดโฟลเดอร์"
 
-#: src/window.cr:1266
+#: src/window.cr:1352
 msgid "Done"
 msgstr "เสร็จสิ้น"
 
-#: src/window.cr:1280
+#: src/window.cr:1366
 msgid "Installing %{name}…"
 msgstr "กำลังติดตั้ง %{name}…"
 
-#: src/window.cr:1281
+#: src/window.cr:1367
 msgid "Extracting archive safely and preparing target directory."
 msgstr "กำลังแตกไฟล์บีบอัดอย่างปลอดภัยและเตรียมไดเรกทอรีปลายทาง"
 
-#: src/window.cr:1295
+#: src/window.cr:1381
 msgid "Installing"
 msgstr "กำลังติดตั้ง"
 
-#: src/window.cr:1331
+#: src/window.cr:1417
 msgid "Back to Archive Details"
 msgstr "กลับไปยังรายละเอียดไฟล์บีบอัด"
 
-#: src/window.cr:1347
+#: src/window.cr:1433
 msgid "Updated %{name}"
 msgstr "อัปเดต %{name} แล้ว"
 
-#: src/window.cr:1347
+#: src/window.cr:1433
 msgid "Installed %{name}"
 msgstr "ติดตั้ง %{name} แล้ว"
 
-#: src/window.cr:1349
+#: src/window.cr:1435
 msgid "Installed to %{path}"
 msgstr "ติดตั้งไว้ที่ %{path}"
 
-#: src/window.cr:1351
+#: src/window.cr:1437
 msgid "Previous version backed up to %{bak}"
 msgstr "สำรองเวอร์ชันก่อนหน้าไว้ที่ %{bak} แล้ว"
 
-#: src/window.cr:1354
+#: src/window.cr:1440
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "ล้างข้อมูลสำรองที่หมดอายุเกิน 7 วันแล้ว %{count} รายการ"
 
-#: src/window.cr:1366
+#: src/window.cr:1452
 msgid "Launcher & Symlinks"
 msgstr "ตัวเรียกใช้และลิงก์สัญลักษณ์"
 
-#: src/window.cr:1375
+#: src/window.cr:1461
 msgid "Install Another"
 msgstr "ติดตั้งไฟล์อื่น"
 
-#: src/window.cr:1418 src/post_install_dialog.cr:695
+#: src/window.cr:1504 src/post_install_dialog.cr:695
 msgid "Could not apply integration settings."
 msgstr "ไม่สามารถนำการตั้งค่าการผสานรวมไปใช้ได้"
 
-#: src/window.cr:1468
+#: src/window.cr:1554
 msgid "Search installed programs by name, folder, or version…"
 msgstr "ค้นหาโปรแกรมที่ติดตั้งแล้วตามชื่อ โฟลเดอร์ หรือเวอร์ชัน…"
 
-#: src/window.cr:1472 src/window.cr:1531
+#: src/window.cr:1558 src/window.cr:1617
 msgid "Add Existing…"
 msgstr "เพิ่มที่มีอยู่…"
 
-#: src/window.cr:1474
+#: src/window.cr:1560
 msgid "Add an already installed program from disk"
 msgstr "เพิ่มโปรแกรมที่ติดตั้งไว้แล้วจากดิสก์"
 
-#: src/window.cr:1509
+#: src/window.cr:1595
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
 msgstr "มีข้อมูลสำรอง %{count} รายการที่เก่ากว่า 7 วัน และสามารถลบออกเพื่อเพิ่มพื้นที่ดิสก์ได้"
 
-#: src/window.cr:1519
+#: src/window.cr:1605
 msgid "No Installed Programs Yet"
 msgstr "ยังไม่มีโปรแกรมที่ติดตั้ง"
 
-#: src/window.cr:1520
+#: src/window.cr:1606
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
 msgstr "โปรแกรมที่คุณติดตั้งด้วย Archive Installer จะปรากฏที่นี่พร้อมประวัติและข้อมูลสำรอง"
 
-#: src/window.cr:1525
+#: src/window.cr:1611
 msgid "Install an Archive"
 msgstr "ติดตั้งไฟล์บีบอัด"
 
-#: src/window.cr:1563
+#: src/window.cr:1649
 msgid "No Matching Programs"
 msgstr "ไม่พบโปรแกรมที่ตรงกัน"
 
-#: src/window.cr:1564
+#: src/window.cr:1650
 msgid "No installed programs match “%{query}”."
 msgstr "ไม่มีโปรแกรมที่ติดตั้งแล้วตรงกับ “%{query}”"
 
-#: src/window.cr:1565
+#: src/window.cr:1651
 msgid "Clear Search"
 msgstr "ล้างการค้นหา"
 
-#: src/window.cr:1575
+#: src/window.cr:1661
 msgid "Installed Programs"
 msgstr "โปรแกรมที่ติดตั้งแล้ว"
 
-#: src/window.cr:1579
+#: src/window.cr:1665
 msgid ""
 "%{count} program(s) · %{apps_size} installed · %{backups_size} in backups"
 msgstr "%{count} โปรแกรม · ติดตั้งแล้ว %{apps_size} · ข้อมูลสำรอง %{backups_size}"
 
-#: src/window.cr:1586
+#: src/window.cr:1672
 msgid "%{count} program(s) · %{apps_size} installed"
 msgstr "%{count} โปรแกรม · ติดตั้งแล้ว %{apps_size}"
 
-#: src/window.cr:1592
+#: src/window.cr:1678
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
 msgstr "คลิกที่โปรแกรมเพื่อดูประวัติ จัดการข้อมูลสำรอง หรือตั้งค่าตัวเรียกใช้และลิงก์สัญลักษณ์"
 
-#: src/window.cr:1617
+#: src/window.cr:1703
 msgid "Manual"
 msgstr "ด้วยตนเอง"
 
-#: src/window.cr:1626
+#: src/window.cr:1712
 msgid "Missing"
 msgstr "ไม่พบไฟล์"
 
-#: src/window.cr:1632
+#: src/window.cr:1718
 msgid "%{count} issue(s)"
 msgstr "%{count} ปัญหา"
 
-#: src/window.cr:1638
+#: src/window.cr:1724
 msgid "%{count} backup(s)"
 msgstr "ข้อมูลสำรอง %{count} รายการ"
 
-#: src/window.cr:1690
+#: src/window.cr:1776
 msgid "Health Check"
 msgstr "ตรวจสอบสถานะ"
 
-#: src/window.cr:1691
+#: src/window.cr:1777
 msgid "Issues were detected with this installation."
 msgstr "พบปัญหาในการติดตั้งนี้"
 
-#: src/window.cr:1694
+#: src/window.cr:1780
 msgid "Repair Issues"
 msgstr "ซ่อมแซมปัญหา"
 
-#: src/window.cr:1702
+#: src/window.cr:1788
 msgid "Fix Launcher"
 msgstr "แก้ไขตัวเรียกใช้"
 
-#: src/window.cr:1726
+#: src/window.cr:1812
 msgid "Overview"
 msgstr "ภาพรวม"
 
-#: src/window.cr:1729
+#: src/window.cr:1815
 msgid "Installation Folder"
 msgstr "โฟลเดอร์การติดตั้ง"
 
-#: src/window.cr:1730
+#: src/window.cr:1816
 msgid "%{path} (removed externally)"
 msgstr "%{path} (ถูกลบจากภายนอก)"
 
-#: src/window.cr:1734
+#: src/window.cr:1820
 msgid "Open folder"
 msgstr "เปิดโฟลเดอร์"
 
-#: src/window.cr:1744
+#: src/window.cr:1830
 msgid "Current Version"
 msgstr "เวอร์ชันปัจจุบัน"
 
-#: src/window.cr:1750
+#: src/window.cr:1836
 msgid "Last Installed Archive"
 msgstr "ไฟล์บีบอัดที่ติดตั้งล่าสุด"
 
-#: src/window.cr:1751
+#: src/window.cr:1837
 msgid "Added manually"
 msgstr "เพิ่มด้วยตนเอง"
 
-#: src/window.cr:1755
+#: src/window.cr:1841
 msgid "Installed / Updated"
 msgstr "ติดตั้ง / อัปเดตเมื่อ"
 
-#: src/window.cr:1761
+#: src/window.cr:1847
 msgid "Disk Usage"
 msgstr "การใช้พื้นที่ดิสก์"
 
-#: src/window.cr:1765
+#: src/window.cr:1851
 msgid "Calculating…"
 msgstr "กำลังคำนวณ…"
 
-#: src/window.cr:1771 src/post_install_dialog.cr:152
+#: src/window.cr:1857 src/post_install_dialog.cr:152
 msgid "Application Launcher"
 msgstr "ตัวเรียกใช้แอปพลิเคชัน"
 
-#: src/window.cr:1773
+#: src/window.cr:1859
 msgid "Not configured"
 msgstr "ยังไม่ได้ตั้งค่า"
 
-#: src/window.cr:1777
+#: src/window.cr:1863
 msgid "CLI Symlinks"
 msgstr "ลิงก์สัญลักษณ์ CLI"
 
-#: src/window.cr:1778
+#: src/window.cr:1864
 msgid "None"
 msgstr "ไม่มี"
 
-#: src/window.cr:1788
+#: src/window.cr:1874
 msgid "Actions"
 msgstr "การดำเนินการ"
 
-#: src/window.cr:1792
+#: src/window.cr:1878
 msgid "Configure Launcher & Symlinks"
 msgstr "ตั้งค่าตัวเรียกใช้และลิงก์สัญลักษณ์"
 
-#: src/window.cr:1793
+#: src/window.cr:1879
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr "แก้ไขทางลัดบนเดสก์ท็อปหรือเปิด/ปิดลิงก์สัญลักษณ์สำหรับบรรทัดคำสั่ง"
 
-#: src/window.cr:1806 src/window.cr:1961
+#: src/window.cr:1892 src/window.cr:2047
 msgid "Backups"
 msgstr "ข้อมูลสำรอง"
 
-#: src/window.cr:1809
+#: src/window.cr:1895
 msgid ""
 "Total backup size: %{size}. Backups older than 7 days are cleaned up "
 "automatically during installations."
@@ -602,174 +627,174 @@ msgstr ""
 "ขนาดข้อมูลสำรองทั้งหมด: %{size} ข้อมูลสำรองที่เก่ากว่า 7 "
 "วันจะถูกล้างออกโดยอัตโนมัติระหว่างการติดตั้ง"
 
-#: src/window.cr:1813
+#: src/window.cr:1899
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr "ข้อมูลสำรองที่เก่ากว่า 7 วันจะถูกล้างโดยอัตโนมัติระหว่างการติดตั้ง"
 
-#: src/window.cr:1818
+#: src/window.cr:1904
 msgid "No backups stored"
 msgstr "ไม่มีข้อมูลสำรองที่เก็บไว้"
 
-#: src/window.cr:1819
+#: src/window.cr:1905
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
 msgstr "ระบบจะสร้างข้อมูลสำรองแบบระบุเวลาโดยอัตโนมัติในครั้งถัดไปที่มีการเขียนทับโปรแกรมนี้"
 
-#: src/window.cr:1825
+#: src/window.cr:1911
 msgid "Older than 7 days"
 msgstr "เก่ากว่า 7 วัน"
 
-#: src/window.cr:1825
+#: src/window.cr:1911
 msgid "Created %{date}"
 msgstr "สร้างเมื่อ %{date}"
 
-#: src/window.cr:1834
+#: src/window.cr:1920
 msgid "Restore this backup (Rollback)"
 msgstr "กู้คืนข้อมูลสำรองนี้ (ย้อนกลับ)"
 
-#: src/window.cr:1841
+#: src/window.cr:1927
 msgid "Delete backup"
 msgstr "ลบข้อมูลสำรอง"
 
-#: src/window.cr:1855
+#: src/window.cr:1941
 msgid "Program History"
 msgstr "ประวัติโปรแกรม"
 
-#: src/window.cr:1858
+#: src/window.cr:1944
 msgid "No history entries"
 msgstr "ไม่มีรายการประวัติ"
 
-#: src/window.cr:1882 src/window.cr:2237
+#: src/window.cr:1968 src/window.cr:2323
 msgid "Remove"
 msgstr "นำออก"
 
-#: src/window.cr:1884
+#: src/window.cr:1970
 msgid ""
 "Stop tracking in Archive Installer without deleting program files, launcher, "
 "or symlinks."
 msgstr ""
 "หยุดติดตามใน Archive Installer โดยไม่ลบไฟล์โปรแกรม ตัวเรียกใช้งาน หรือสัญลักษณ์เชื่อมโยง"
 
-#: src/window.cr:1896 src/window.cr:2138
+#: src/window.cr:1982 src/window.cr:2224
 msgid "Uninstall"
 msgstr "ถอนการติดตั้ง"
 
-#: src/window.cr:1898
+#: src/window.cr:1984
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr "ลบโฟลเดอร์การติดตั้ง ข้อมูลสำรอง ตัวเรียกใช้บนเดสก์ท็อป และลิงก์สัญลักษณ์"
 
-#: src/window.cr:1907 src/window.cr:2208
+#: src/window.cr:1993 src/window.cr:2294
 msgid "Delete App"
 msgstr "ลบแอป"
 
-#: src/window.cr:1909
+#: src/window.cr:1995
 msgid ""
 "Delete this manually added program folder, detected launcher, and tracked "
 "symlinks."
 msgstr "ลบโฟลเดอร์โปรแกรมที่เพิ่มด้วยตนเองนี้ ตัวเรียกใช้ที่ตรวจพบ และลิงก์สัญลักษณ์ที่ติดตามอยู่"
 
-#: src/window.cr:1920
+#: src/window.cr:2006
 msgid "Open"
 msgstr "เปิด"
 
-#: src/window.cr:1922
+#: src/window.cr:2008
 msgid "Launch %{name}"
 msgstr "เปิดใช้งาน %{name}"
 
-#: src/window.cr:1951
+#: src/window.cr:2037
 msgid "Filter log by program, archive, or path…"
 msgstr "กรองบันทึกตามโปรแกรม ไฟล์บีบอัด หรือพาธ…"
 
-#: src/window.cr:1956
+#: src/window.cr:2042
 msgid "All Events"
 msgstr "เหตุการณ์ทั้งหมด"
 
-#: src/window.cr:1958 src/window.cr:2603
+#: src/window.cr:2044 src/window.cr:2689
 msgid "Overwritten"
 msgstr "เขียนทับแล้ว"
 
-#: src/window.cr:1959 src/window.cr:2604
+#: src/window.cr:2045 src/window.cr:2690
 msgid "Rolled Back"
 msgstr "ย้อนกลับแล้ว"
 
-#: src/window.cr:1960 src/window.cr:2605
+#: src/window.cr:2046 src/window.cr:2691
 msgid "Uninstalled"
 msgstr "ถอนการติดตั้งแล้ว"
 
-#: src/window.cr:1962
+#: src/window.cr:2048
 msgid "Integration"
 msgstr "การผสานรวมระบบ"
 
-#: src/window.cr:2014
+#: src/window.cr:2100
 msgid "No Log Entries"
 msgstr "ไม่มีรายการบันทึก"
 
-#: src/window.cr:2015
+#: src/window.cr:2101
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr "การติดตั้ง การอัปเดต การย้อนกลับ และการลบทั้งหมดจะถูกบันทึกไว้ที่นี่"
 
-#: src/window.cr:2015
+#: src/window.cr:2101
 msgid "No log entries match your filter."
 msgstr "ไม่มีรายการบันทึกที่ตรงกับตัวกรองของคุณ"
 
-#: src/window.cr:2021
+#: src/window.cr:2107
 msgid "Activity Log"
 msgstr "บันทึกกิจกรรม"
 
-#: src/window.cr:2039 src/post_install_dialog.cr:694
+#: src/window.cr:2125 src/post_install_dialog.cr:694
 msgid "Authorization was cancelled."
 msgstr "ยกเลิกการยืนยันสิทธิ์แล้ว"
 
-#: src/window.cr:2072
+#: src/window.cr:2158
 msgid "Restore Backup?"
 msgstr "กู้คืนข้อมูลสำรองหรือไม่?"
 
-#: src/window.cr:2073
+#: src/window.cr:2159
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
 msgstr "กู้คืน %{bak} ไปยัง %{target} หรือไม่? เวอร์ชันปัจจุบันจะถูกเก็บไว้เป็นข้อมูลสำรองใหม่"
 
-#: src/window.cr:2076
+#: src/window.cr:2162
 msgid "Restore Backup"
 msgstr "กู้คืนข้อมูลสำรอง"
 
-#: src/window.cr:2085
+#: src/window.cr:2171
 msgid "Rollback failed."
 msgstr "การย้อนกลับล้มเหลว"
 
-#: src/window.cr:2088
+#: src/window.cr:2174
 msgid "Restored backup %{bak} for %{name}."
 msgstr "กู้คืนข้อมูลสำรอง %{bak} สำหรับ %{name} แล้ว"
 
-#: src/window.cr:2101
+#: src/window.cr:2187
 msgid "Could not delete backup."
 msgstr "ไม่สามารถลบข้อมูลสำรองได้"
 
-#: src/window.cr:2104
+#: src/window.cr:2190
 msgid "Deleted backup %{bak}."
 msgstr "ลบข้อมูลสำรอง %{bak} แล้ว"
 
-#: src/window.cr:2115
+#: src/window.cr:2201
 msgid "No backups older than 7 days found."
 msgstr "ไม่พบข้อมูลสำรองที่เก่ากว่า 7 วัน"
 
-#: src/window.cr:2122
+#: src/window.cr:2208
 msgid "Cleanup failed."
 msgstr "การล้างข้อมูลล้มเหลว"
 
-#: src/window.cr:2125
+#: src/window.cr:2211
 msgid "Removed %{count} expired backup(s)."
 msgstr "ลบข้อมูลสำรองที่หมดอายุแล้ว %{count} รายการ"
 
-#: src/window.cr:2134
+#: src/window.cr:2220
 msgid "Uninstall %{name}?"
 msgstr "ถอนการติดตั้ง %{name} หรือไม่?"
 
-#: src/window.cr:2135
+#: src/window.cr:2221
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -777,15 +802,15 @@ msgstr ""
 "การดำเนินการนี้จะลบ %{path} ข้อมูลสำรองที่เกี่ยวข้องทั้งหมด ตัวเรียกใช้บนเดสก์ท็อป "
 "และลิงก์สัญลักษณ์ที่จัดการไว้"
 
-#: src/window.cr:2147 src/window.cr:2217
+#: src/window.cr:2233 src/window.cr:2303
 msgid "Uninstall failed."
 msgstr "การถอนการติดตั้งล้มเหลว"
 
-#: src/window.cr:2152
+#: src/window.cr:2238
 msgid "Uninstalled %{name}."
 msgstr "ถอนการติดตั้ง %{name} แล้ว"
 
-#: src/window.cr:2191
+#: src/window.cr:2277
 msgid ""
 "This program was added manually. Deleting it removes %{path}, tracked CLI "
 "symlinks, and user-writable desktop launchers. Files stored elsewhere (such "
@@ -795,7 +820,7 @@ msgstr ""
 "และตัวเรียกใช้เดสก์ท็อปที่ผู้ใช้มีสิทธิ์เขียนออก ไฟล์ที่เก็บไว้ที่อื่น (เช่น การตั้งค่า แคช หรือไฟล์ระบบ) "
 "อาจยังคงอยู่ในดิสก์"
 
-#: src/window.cr:2196
+#: src/window.cr:2282
 msgid ""
 "Warning: This folder appears to be managed by your system package manager (%"
 "{pkg}). Removing it via your package manager is recommended instead."
@@ -803,19 +828,19 @@ msgstr ""
 "คำเตือน: โฟลเดอร์นี้ดูเหมือนจะได้รับการจัดการโดยตัวจัดการแพ็กเกจของระบบ (%{pkg}) "
 "ขอแนะนำให้ลบผ่านตัวจัดการแพ็กเกจของคุณแทน"
 
-#: src/window.cr:2204
+#: src/window.cr:2290
 msgid "Delete %{name} Manually?"
 msgstr "ลบ %{name} ด้วยตนเองหรือไม่?"
 
-#: src/window.cr:2222
+#: src/window.cr:2308
 msgid "Deleted %{name}."
 msgstr "ลบ %{name} แล้ว"
 
-#: src/window.cr:2233
+#: src/window.cr:2319
 msgid "Remove %{name} from List?"
 msgstr "นำ %{name} ออกจากรายการหรือไม่?"
 
-#: src/window.cr:2234
+#: src/window.cr:2320
 msgid ""
 "This removes %{name} from Archive Installer only. Program files in %{path}, "
 "desktop launchers, and CLI symlinks will not be deleted."
@@ -823,27 +848,27 @@ msgstr ""
 "การดำเนินการนี้จะนำ %{name} ออกจาก Archive Installer เท่านั้น ไฟล์โปรแกรมใน %{path} "
 "ตัวเรียกใช้งานเดสก์ท็อป และสัญลักษณ์เชื่อมโยง CLI จะไม่ถูกลบ"
 
-#: src/window.cr:2247
+#: src/window.cr:2333
 msgid "Removed %{name} from Installed Programs."
 msgstr "นำ %{name} ออกจากโปรแกรมที่ติดตั้งแล้ว"
 
-#: src/window.cr:2249
+#: src/window.cr:2335
 msgid "Could not remove program."
 msgstr "ไม่สามารถนำโปรแกรมออกได้"
 
-#: src/window.cr:2261
+#: src/window.cr:2347
 msgid "Add Existing Program"
 msgstr "เพิ่มโปรแกรมที่มีอยู่"
 
-#: src/window.cr:2277
+#: src/window.cr:2363
 msgid "Browse Folder…"
 msgstr "เรียกดูโฟลเดอร์…"
 
-#: src/window.cr:2299
+#: src/window.cr:2385
 msgid "Found in %{root}"
 msgstr "พบใน %{root}"
 
-#: src/window.cr:2300
+#: src/window.cr:2386
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
@@ -851,142 +876,142 @@ msgstr ""
 "เลือกโปรแกรมที่ติดตั้งไว้ก่อนหน้าเพื่อเพิ่มลงใน Archive Installer เชื่อมโยงไฟล์ปฏิบัติการ "
 "หรือสร้างตัวเรียกใช้บนเดสก์ท็อป"
 
-#: src/window.cr:2303
+#: src/window.cr:2389
 msgid "Scanning %{root}…"
 msgstr "กำลังสแกน %{root}…"
 
-#: src/window.cr:2312
+#: src/window.cr:2398
 msgid "Other Location"
 msgstr "ตำแหน่งอื่น"
 
-#: src/window.cr:2316
+#: src/window.cr:2402
 msgid "Choose Another Folder…"
 msgstr "เลือกโฟลเดอร์อื่น…"
 
-#: src/window.cr:2317
+#: src/window.cr:2403
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
 msgstr ""
 "เลือกไดเรกทอรีโปรแกรมที่มีอยู่เพื่อติดตาม เชื่อมโยงไบนารี CLI หรือสร้างตัวเรียกใช้บนเดสก์ท็อป"
 
-#: src/window.cr:2384
+#: src/window.cr:2470
 msgid "No unmanaged folders found in %{root}"
 msgstr "ไม่พบโฟลเดอร์ที่ไม่ได้จัดการใน %{root}"
 
-#: src/window.cr:2385
+#: src/window.cr:2471
 msgid "Use Browse Folder to add a program from another directory."
 msgstr "ใช้ เรียกดูโฟลเดอร์ เพื่อเพิ่มโปรแกรมจากไดเรกทอรีอื่น"
 
-#: src/window.cr:2397
+#: src/window.cr:2483
 msgid "%{count} executable(s)"
 msgstr "ไฟล์ปฏิบัติการ %{count} รายการ"
 
-#: src/window.cr:2400
+#: src/window.cr:2486
 msgid "Launcher found"
 msgstr "พบตัวเรียกใช้"
 
-#: src/window.cr:2407
+#: src/window.cr:2493
 msgid "Add"
 msgstr "เพิ่ม"
 
-#: src/window.cr:2427
+#: src/window.cr:2513
 msgid "Choose Installed Program Folder"
 msgstr "เลือกโฟลเดอร์โปรแกรมที่ติดตั้งแล้ว"
 
-#: src/window.cr:2458
+#: src/window.cr:2544
 msgid "Could not add folder."
 msgstr "ไม่สามารถเพิ่มโฟลเดอร์ได้"
 
-#: src/window.cr:2483
+#: src/window.cr:2569
 msgid "Added %{name} to Installed Programs."
 msgstr "เพิ่ม %{name} ลงในโปรแกรมที่ติดตั้งแล้ว"
 
-#: src/window.cr:2495
+#: src/window.cr:2581
 msgid "Launched %{name}."
 msgstr "เปิดใช้งาน %{name} แล้ว"
 
-#: src/window.cr:2497
+#: src/window.cr:2583
 msgid "No executable or launcher found for %{name}."
 msgstr "ไม่พบไฟล์ปฏิบัติการหรือตัวเรียกใช้งานสำหรับ %{name}"
 
-#: src/window.cr:2499
+#: src/window.cr:2585
 msgid "Could not launch %{name}: %{reason}"
 msgstr "ไม่สามารถเปิดใช้งาน %{name} ได้: %{reason}"
 
-#: src/window.cr:2510
+#: src/window.cr:2596
 msgid "Could not repair issues."
 msgstr "ไม่สามารถซ่อมแซมปัญหาได้"
 
-#: src/window.cr:2514
+#: src/window.cr:2600
 msgid "Repaired issues for %{name}."
 msgstr "ซ่อมแซมปัญหาสำหรับ %{name} แล้ว"
 
-#: src/window.cr:2516
+#: src/window.cr:2602
 msgid "No automatically repairable issues found."
 msgstr "ไม่พบปัญหาที่สามารถซ่อมแซมได้โดยอัตโนมัติ"
 
-#: src/window.cr:2526
+#: src/window.cr:2612
 msgid "Installation folder is missing"
 msgstr "ไม่พบโฟลเดอร์การติดตั้ง"
 
-#: src/window.cr:2527
+#: src/window.cr:2613
 msgid "Broken CLI symlink"
 msgstr "ลิงก์สัญลักษณ์ CLI เสียหาย"
 
-#: src/window.cr:2528
+#: src/window.cr:2614
 msgid "Desktop launcher file is missing"
 msgstr "ไม่พบไฟล์ตัวเรียกใช้บนเดสก์ท็อป"
 
-#: src/window.cr:2529
+#: src/window.cr:2615
 msgid "Desktop launcher target is missing"
 msgstr "ไม่พบปลายทางของตัวเรียกใช้บนเดสก์ท็อป"
 
-#: src/window.cr:2530
+#: src/window.cr:2616
 msgid "Installation issue"
 msgstr "ปัญหาการติดตั้ง"
 
-#: src/window.cr:2536
+#: src/window.cr:2622
 msgid "Choose Archive to Install"
 msgstr "เลือกไฟล์บีบอัดเพื่อติดตั้ง"
 
-#: src/window.cr:2538
+#: src/window.cr:2624
 msgid "Supported archives"
 msgstr "ไฟล์บีบอัดที่รองรับ"
 
-#: src/window.cr:2566
+#: src/window.cr:2652
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr "ติดตั้ง อัปเดต และจัดการไฟล์บีบอัด tar บน Linux ใน /opt อย่างเป็นระเบียบ"
 
-#: src/window.cr:2589
+#: src/window.cr:2675
 msgid "Backup: %{name}"
 msgstr "ข้อมูลสำรอง: %{name}"
 
-#: src/window.cr:2602
+#: src/window.cr:2688
 msgid "Added Existing"
 msgstr "เพิ่มที่มีอยู่แล้ว"
 
-#: src/window.cr:2606
+#: src/window.cr:2692
 msgid "Removed from List"
 msgstr "นำออกจากรายการแล้ว"
 
-#: src/window.cr:2607
+#: src/window.cr:2693
 msgid "Backup Deleted"
 msgstr "ลบข้อมูลสำรองแล้ว"
 
-#: src/window.cr:2608
+#: src/window.cr:2694
 msgid "Expired Backups Cleaned"
 msgstr "ล้างข้อมูลสำรองที่หมดอายุแล้ว"
 
-#: src/window.cr:2609
+#: src/window.cr:2695
 msgid "Launcher Updated"
 msgstr "อัปเดตตัวเรียกใช้แล้ว"
 
-#: src/window.cr:2610
+#: src/window.cr:2696
 msgid "Symlinks Updated"
 msgstr "อัปเดตลิงก์สัญลักษณ์แล้ว"
 
-#: src/window.cr:2694
+#: src/window.cr:2780
 msgid "Could not open folder %{path}."
 msgstr "ไม่สามารถเปิดโฟลเดอร์ %{path} ได้"
 

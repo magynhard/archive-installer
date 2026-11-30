@@ -83,6 +83,12 @@ module ArchiveInstaller
         background-color: alpha(@warning_bg_color, 0.16);
         border: 1px solid alpha(@warning_color, 0.35);
       }
+      .build-error-card {
+        padding: 12px 14px;
+        border-radius: 10px;
+        background-color: alpha(@error_bg_color, 0.16);
+        border: 1px solid alpha(@error_color, 0.4);
+      }
     CSS
 
     @toast_overlay = Adw::ToastOverlay.new
@@ -112,6 +118,7 @@ module ArchiveInstaller
     @symlink_manager : SymlinkManager
     @folder_opener : Proc(String, Nil)
     @app_launcher : Proc(InstalledAppRecord, Nil)
+    @tool_checker : Proc(String, Bool)? = nil
 
     private record UnmanagedFolderPreview,
       folder : UnmanagedFolderInfo,
@@ -145,6 +152,7 @@ module ArchiveInstaller
       symlink_manager : SymlinkManager? = nil,
       folder_opener : Proc(String, Nil)? = nil,
       app_launcher : Proc(InstalledAppRecord, Nil)? = nil,
+      @tool_checker : Proc(String, Bool)? = nil,
     )
       super(application: app, title: APP_NAME, default_width: 900, default_height: 700)
       set_size_request(380, 480)
@@ -640,7 +648,14 @@ module ArchiveInstaller
       # Optional source-code build section when build files are detected
       build_switch : Adw::SwitchRow? = nil
       build_commands_view : Gtk::TextView? = nil
+      tools_checked = true
+      missing_build_tools = [] of String
+      missing_tools_card : Gtk::Box? = nil
+      run_tool_check : Proc(Nil)? = nil
+      update_target_state_ref : Proc(Nil)? = nil
+
       if (src = info.source_project) && src.buildable?
+        tools_checked = false
         build_group = Adw::PreferencesGroup.new
         build_group.title = translate("Source Code Build")
         build_group.description = if src.likely_source?
@@ -666,35 +681,92 @@ module ArchiveInstaller
         tools_row.title = translate("Build Tools")
         tools_row.subtitle = translate("Checking installed build tools…")
         tools_row.visible = sw.active?
+
+        tools_warn_icon = Gtk::Image.new_from_icon_name("archive-installer-warning-symbolic")
+        tools_warn_icon.visible = false
+        tools_row.add_prefix(tools_warn_icon)
+
+        recheck_btn = Gtk::Button.new(icon_name: "archive-installer-refresh-symbolic")
+        recheck_btn.name = "recheck-build-tools-button"
+        recheck_btn.tooltip_text = translate("Re-check build tools")
+        recheck_btn.valign = :center
+        recheck_btn.add_css_class("flat")
+        tools_row.add_suffix(recheck_btn)
         build_group.add(tools_row)
 
-        tool_ch = Channel(ToolCheckResult).new(1)
+        err_card = Gtk::Box.new(:vertical, 4)
+        err_card.name = "missing-build-tools-error"
+        err_card.add_css_class("build-error-card")
+        err_card.visible = false
+
+        err_title = Gtk::Label.new(translate("Required Build Tools Missing"))
+        err_title.halign = :start
+        err_title.add_css_class("heading")
+        err_card.append(err_title)
+
+        err_lbl = Gtk::Label.new("")
+        err_lbl.halign = :start
+        err_lbl.wrap = true
+        err_card.append(err_lbl)
+        missing_tools_card = err_card
+
         build_sys = src.build_system
         build_file = src.build_file
-        Fiber::ExecutionContext::Isolated.new("check-build-tools") do
-          res = begin
-            SourceBuilder.check_tools(build_sys, build_file)
-          rescue
-            ToolCheckResult.new([] of String, [] of String)
+        checker = @tool_checker
+        check_gen = 0_i64
+
+        do_tool_check = -> do
+          check_gen += 1
+          my_gen = check_gen
+          tools_checked = false
+          missing_build_tools = [] of String
+          tools_warn_icon.visible = false
+          err_card.visible = false
+          tools_row.subtitle = translate("Checking installed build tools…")
+          recheck_btn.sensitive = false
+          update_target_state_ref.try(&.call)
+
+          tool_ch = Channel(ToolCheckResult).new(1)
+          Fiber::ExecutionContext::Isolated.new("check-build-tools-#{my_gen}") do
+            res = begin
+              SourceBuilder.check_tools(build_sys, build_file, checker)
+            rescue
+              ToolCheckResult.new([] of String, [] of String)
+            end
+            tool_ch.send(res)
           end
-          tool_ch.send(res)
+
+          GLib.timeout(40.milliseconds) do
+            next false if @closed || my_gen != check_gen
+            select
+            when res = tool_ch.receive
+              tools_checked = true
+              missing_build_tools = res.missing
+              recheck_btn.sensitive = true
+              if res.all_available?
+                tools_warn_icon.visible = false
+                err_card.visible = false
+                tools_row.subtitle = translate("Available: %{tools}", tools: res.available.join(", "))
+              else
+                tools_warn_icon.visible = true
+                tools_row.subtitle = translate("Missing required tools: %{tools}", tools: res.missing.join(", "))
+                err_lbl.text = translate(
+                  "Install %{tools} using your system package manager and click Re-check, or disable source building to extract the archive as-is.",
+                  tools: res.missing.join(", ")
+                )
+                err_card.visible = sw.active?
+              end
+              update_target_state_ref.try(&.call)
+              false
+            else
+              true
+            end
+          end
+          nil
         end
 
-        GLib.timeout(40.milliseconds) do
-          next false if @closed
-          select
-          when res = tool_ch.receive
-            if res.all_available?
-              tools_row.subtitle = translate("Available: %{tools}", tools: res.available.join(", "))
-            else
-              tools_row.add_prefix(Gtk::Image.new_from_icon_name("archive-installer-warning-symbolic"))
-              tools_row.subtitle = translate("Missing required tools: %{tools}", tools: res.missing.join(", "))
-            end
-            false
-          else
-            true
-          end
-        end
+        run_tool_check = do_tool_check
+        recheck_btn.clicked_signal.connect { do_tool_check.call }
 
         unless src.readme_files.empty?
           readme_row = Adw::ActionRow.new(use_markup: false)
@@ -745,9 +817,11 @@ module ArchiveInstaller
           active = sw.active?
           tools_row.visible = active
           cmd_expander.visible = active
+          err_card.visible = active && tools_checked && !missing_build_tools.empty?
         end
 
         body.append(build_group)
+        body.append(err_card)
       end
 
       # Target installation group
@@ -829,17 +903,24 @@ module ArchiveInstaller
         raw_name = folder_entry.text.strip
         valid = Normalizer.valid_folder_name?(raw_name)
         build_mode = build_switch.try(&.active?) == true
+        tools_blocked = build_mode && (!tools_checked || !missing_build_tools.empty?)
         if !valid
           path_row.subtitle = translate("Invalid folder name")
           status_row.subtitle = translate("Use letters, numbers, hyphens, underscores, or dots (not starting with a dot).")
           conflict_banner.revealed = false
           install_btn.sensitive = false
+          install_btn.tooltip_text = nil
           install_btn.label = build_mode ? translate("Build & Install") : translate("Install")
         else
           target_path = installer.target_path_for(raw_name)
           path_row.subtitle = target_path
           exists = installer.target_exists?(raw_name)
-          install_btn.sensitive = !@current_install_busy
+          install_btn.sensitive = !@current_install_busy && !tools_blocked
+          install_btn.tooltip_text = if build_mode && tools_checked && !missing_build_tools.empty?
+                                       translate("Install the missing build tools before building from source.")
+                                     else
+                                       nil
+                                     end
           if exists
             bak_name = File.basename(installer.backup_path_for(raw_name))
             status_row.subtitle = translate("Overwrite existing installation (previous version backed up to %{bak})", bak: bak_name)
@@ -852,16 +933,20 @@ module ArchiveInstaller
             install_btn.label = build_mode ? translate("Build & Install") : translate("Install")
           end
         end
+        nil
       end
 
+      update_target_state_ref = update_target_state
       folder_entry.notify_signal["text"].connect { update_target_state.call }
       build_switch.try(&.notify_signal["active"].connect { update_target_state.call })
       update_target_state.call
+      run_tool_check.try(&.call)
 
       install_btn.clicked_signal.connect do
         chosen = folder_entry.text.strip
         next unless Normalizer.valid_folder_name?(chosen)
         if build_switch.try(&.active?) == true
+          next if !tools_checked || !missing_build_tools.empty?
           commands_text = build_commands_view.try(&.buffer.text.strip) || ""
           start_source_build(info, chosen, commands_text)
         else
