@@ -342,6 +342,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.1.4" date="2026-11-30">
+      <description>
+        <p>Add .zip archive support, a full headless CLI mode, source-code archive detection and unprivileged live builds (CMake, Meson, Autotools, Make, Cargo, Go, and Crystal with automatic gi-crystal and Makefile handling), build-tool availability checks, existing /opt program discovery and adoption, one-click health checks and repair, disk usage reporting, a primary Open button, non-blocking async archive inspection, smarter ELF/shebang executable filtering, and working-directory Path= entries in generated desktop launchers.</p>
+        <p xml:lang="de">Unterstützung für .zip-Archive, vollständiger Headless-CLI-Modus, Quellcode-Erkennung und unprivilegierte Live-Builds (CMake, Meson, Autotools, Make, Cargo, Go sowie Crystal mit automatischer gi-crystal- und Makefile-Unterstützung), Prüfung benötigter Build-Tools, Erkennung und Übernahme vorhandener /opt-Programme, Gesundheitsprüfung mit Ein-Klick-Reparatur, Speicherplatzanzeige, direkter Öffnen-Button, asynchrone Archiv-Analyse ohne UI-Hänger, präzisere ELF-/Shebang-Erkennung sowie Path=-Arbeitsverzeichnis in erzeugten Desktop-Startern hinzugefügt.</p>
+      </description>
+    </release>
     <release version="0.1.3" date="2026-11-28">
       <description>
         <p>Fix a crash when opening or dropping archives in the Flatpak build caused by an Adw::BreakpointCondition double-free, and add application screenshots for GNOME Software.</p>

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.4 - 2026-11-30
+
+- Add `.zip` archive support across inspection, installation, and source builds.
+- Add a headless command-line interface (`list`, `info`, `inspect`, `discover`, `install`, `add`, `integrate`, `open`, `remove`, `uninstall`, `repair`, `backups`, `rollback`, `cleanup-backups`, `log`) with full non-interactive flag parity.
+- Add source-code archive detection and unprivileged live building (`CMake`, `Meson`, `Autotools`, `Make`, `Cargo`, `Go`, and `Crystal` with automatic `./bin/gi-crystal` execution and companion `Makefile` support), readable build-tool availability checks, live streaming build output, diagnostic failure hints, and recovery options (Clean Up or Keep in `/opt`).
+- Detect non-auto-buildable source repositories (Node.js, Python, Maven, Gradle, .NET, Nix, and generic repos) and zero-executable archives with clear warnings in both GUI and CLI.
+- Add "Add Existing" with async `/opt` discovery (expanding vendor containers and ignoring PWAs), "Remove from List" without deleting files, manual app deletion, a primary "Open" button, health checks with one-click repair, and disk/backup usage breakdowns.
+- Move archive inspection and background work off the GTK main thread with a drop-zone loader, add GC-safe GTK4 async wrappers, replace `StateStore` fiber locking with `AtomicLock`, filter executable candidates by ELF/shebang headers, and emit `Path=` in generated `.desktop` launchers.
+
 ## 0.1.3 - 2026-11-28
 
 - Fix a crash (`SIGABRT` in `g_hash_table_remove_node`) when opening or dragging archives in the Flatpak build caused by a boxed `Adw::BreakpointCondition` double-free in `Adw::Breakpoint.new(condition)`.

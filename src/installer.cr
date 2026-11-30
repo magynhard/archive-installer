@@ -116,11 +116,11 @@ module ArchiveInstaller
     # system package manager (pacman, dpkg, or rpm).
     def package_manager_owner(target_path : String) : String?
       return nil unless Dir.exists?(target_path) || File.exists?(target_path)
-      sandboxed = PrivilegedRunner.sandboxed?
-      spawn_prefix = sandboxed && Process.find_executable("flatpak-spawn") ? ["flatpak-spawn", "--host"] : [] of String
+      host_spawn = PrivilegedRunner.host_spawn_available?
+      spawn_prefix = host_spawn ? ["flatpak-spawn", "--host"] : [] of String
       env = {"LC_ALL" => "C", "LANG" => "C"}
 
-      if sandboxed || Process.find_executable("pacman")
+      if host_spawn || Process.find_executable("pacman")
         res = SubprocessOutput.run(spawn_prefix + ["pacman", "-Qoq", target_path], env)
         if res.success?
           pkg = res.stdout.lines.map(&.strip).reject(&.empty?).first?
@@ -128,7 +128,7 @@ module ArchiveInstaller
         end
       end
 
-      if sandboxed || Process.find_executable("dpkg")
+      if host_spawn || Process.find_executable("dpkg")
         res = SubprocessOutput.run(spawn_prefix + ["dpkg", "-S", target_path], env)
         if res.success?
           line = res.stdout.lines.map(&.strip).reject(&.empty?).first?
@@ -138,7 +138,7 @@ module ArchiveInstaller
         end
       end
 
-      if sandboxed || Process.find_executable("rpm")
+      if host_spawn || Process.find_executable("rpm")
         res = SubprocessOutput.run(spawn_prefix + ["rpm", "-qf", "--qf", "%{NAME}\n", target_path], env)
         if res.success?
           pkg = res.stdout.lines.map(&.strip).reject(&.empty?).first?

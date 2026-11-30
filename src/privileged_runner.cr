@@ -71,25 +71,25 @@ module ArchiveInstaller
                 bsdtar --no-same-owner -xf "$archive" -C "$staging"
               elif command -v python3 >/dev/null 2>&1; then
                 python3 -c '
-      import os, stat, sys, zipfile
-      src, dst = sys.argv[1], sys.argv[2]
-      with zipfile.ZipFile(src, "r") as zf:
-        for info in zf.infolist():
-          out = os.path.join(dst, info.filename)
-          full_mode = (info.external_attr >> 16) & 0xFFFF
-          mode = full_mode & 0o7777
-          if stat.S_ISLNK(full_mode):
-            os.makedirs(os.path.dirname(out), exist_ok=True)
-            if os.path.lexists(out): os.unlink(out)
-            os.symlink(zf.read(info).decode("utf-8", "replace"), out)
-          elif info.is_dir():
-            os.makedirs(out, exist_ok=True)
-          else:
-            os.makedirs(os.path.dirname(out), exist_ok=True)
-            with zf.open(info, "r") as r, open(out, "wb") as w:
-              w.write(r.read())
-            if mode: os.chmod(out, mode)
-      ' "$archive" "$staging"
+    import os, stat, sys, zipfile
+    src, dst = sys.argv[1], sys.argv[2]
+    with zipfile.ZipFile(src, "r") as zf:
+      for info in zf.infolist():
+        out = os.path.join(dst, info.filename)
+        full_mode = (info.external_attr >> 16) & 0xFFFF
+        mode = full_mode & 0o7777
+        if stat.S_ISLNK(full_mode):
+          os.makedirs(os.path.dirname(out), exist_ok=True)
+          if os.path.lexists(out): os.unlink(out)
+          os.symlink(zf.read(info).decode("utf-8", "replace"), out)
+        elif info.is_dir():
+          os.makedirs(out, exist_ok=True)
+        else:
+          os.makedirs(os.path.dirname(out), exist_ok=True)
+          with zf.open(info, "r") as r, open(out, "wb") as w:
+            w.write(r.read())
+          if mode: os.chmod(out, mode)
+    ' "$archive" "$staging"
               else
                 echo "Extracting .zip archives requires unzip, bsdtar, or python3." >&2
                 exit 6
@@ -257,6 +257,20 @@ module ArchiveInstaller
 
     def self.sandboxed? : Bool
       File.file?("/.flatpak-info")
+    end
+
+    # Returns true only inside a live Flatpak runtime that actually grants
+    # host-spawning over D-Bus (`--talk-name=org.freedesktop.Flatpak`), and
+    # false during `flatpak-builder` builds where `/.flatpak-info` exists
+    # without host bus access.
+    def self.host_spawn_available? : Bool
+      return false unless sandboxed?
+      return false if Process.find_executable("flatpak-spawn").nil?
+      return false if ENV["FLATPAK_BUILDER_BUILDDIR"]?
+      info = File.read("/.flatpak-info")
+      info.matches?(/^org\.freedesktop\.Flatpak=(?!none\b)/m)
+    rescue
+      false
     end
 
     def self.pkexec_path(sandboxed : Bool = sandboxed?) : String?
@@ -481,6 +495,27 @@ module ArchiveInstaller
       end
     end
 
+    ZIP_EXTRACT_PYTHON = <<-PY
+    import os, stat, sys, zipfile
+    src, dst = sys.argv[1], sys.argv[2]
+    with zipfile.ZipFile(src, "r") as zf:
+      for info in zf.infolist():
+        out = os.path.join(dst, info.filename)
+        full_mode = (info.external_attr >> 16) & 0xFFFF
+        mode = full_mode & 0o7777
+        if stat.S_ISLNK(full_mode):
+          os.makedirs(os.path.dirname(out), exist_ok=True)
+          if os.path.lexists(out): os.unlink(out)
+          os.symlink(zf.read(info).decode("utf-8", "replace"), out)
+        elif info.is_dir():
+          os.makedirs(out, exist_ok=True)
+        else:
+          os.makedirs(os.path.dirname(out), exist_ok=True)
+          with zf.open(info, "r") as r, open(out, "wb") as w:
+            w.write(r.read())
+          if mode: os.chmod(out, mode)
+    PY
+
     private def extract_archive_directly(archive_path : String, staging_path : String) : Nil
       if archive_path.downcase.ends_with?(".zip")
         if unzip = Process.find_executable("unzip")
@@ -492,6 +527,13 @@ module ArchiveInstaller
           return
         elsif bsdtar = Process.find_executable("bsdtar")
           result = SubprocessOutput.run([bsdtar, "--no-same-owner", "-xf", archive_path, "-C", staging_path], {"LC_ALL" => "C", "LANG" => "C"})
+          unless result.success?
+            detail = result.stderr.strip
+            raise PrivilegedError.new(detail.empty? ? "Zip extraction failed." : detail)
+          end
+          return
+        elsif python3 = Process.find_executable("python3")
+          result = SubprocessOutput.run([python3, "-c", ZIP_EXTRACT_PYTHON, archive_path, staging_path], {"LC_ALL" => "C", "LANG" => "C"})
           unless result.success?
             detail = result.stderr.strip
             raise PrivilegedError.new(detail.empty? ? "Zip extraction failed." : detail)

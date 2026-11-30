@@ -584,7 +584,7 @@ module ArchiveInstaller
     end
 
     def tool_available?(tool : String) : Bool
-      if PrivilegedRunner.sandboxed? && (spawn = Process.find_executable("flatpak-spawn"))
+      if PrivilegedRunner.host_spawn_available? && (spawn = Process.find_executable("flatpak-spawn"))
         res = SubprocessOutput.run([spawn, "--host", "/bin/sh", "-c", "command -v \"$1\" >/dev/null 2>&1", "--", tool], {"LC_ALL" => "C", "LANG" => "C"})
         return res.success?
       end
@@ -686,7 +686,14 @@ module ArchiveInstaller
     ) : SourceBuildOutcome
       safe_slug = Normalizer.sanitize_slug(folder_name)
       safe_slug = "source" if safe_slug.empty?
-      workspace = File.join(Dir.tempdir, "archive-installer-build-#{safe_slug}-#{Process.pid}-#{Random.rand(100_000)}")
+      use_host_spawn = PrivilegedRunner.host_spawn_available?
+      base_tmp = if use_host_spawn
+                   cache_dir = ENV["XDG_CACHE_HOME"]?
+                   cache_dir && !cache_dir.empty? ? cache_dir : Dir.tempdir
+                 else
+                   Dir.tempdir
+                 end
+      workspace = File.join(base_tmp, "archive-installer-build-#{safe_slug}-#{Process.pid}-#{Random.rand(100_000)}")
       extract_dir = File.join(workspace, "extract")
       src_dir = File.join(workspace, "src")
       stage_dir = File.join(workspace, "stage")
@@ -725,8 +732,8 @@ module ArchiveInstaller
         "LANG"   => "C",
       }
 
-      cmd = if PrivilegedRunner.sandboxed? && (spawn = Process.find_executable("flatpak-spawn"))
-              [spawn, "--host", "--watch-bus", "--env=PREFIX=#{target_path}", "--env=STAGE=#{stage_dir}", "--env=LC_ALL=C", "--env=LANG=C", "/bin/sh", "-c", script]
+      cmd = if use_host_spawn && (spawn = Process.find_executable("flatpak-spawn"))
+              [spawn, "--host", "--watch-bus", "--directory=#{src_dir}", "--env=PREFIX=#{target_path}", "--env=STAGE=#{stage_dir}", "--env=LC_ALL=C", "--env=LANG=C", "/bin/sh", "-c", script]
             else
               ["/bin/sh", "-c", script]
             end
@@ -866,6 +873,12 @@ module ArchiveInstaller
           end
         elsif bsdtar = Process.find_executable("bsdtar")
           res = SubprocessOutput.run([bsdtar, "--no-same-owner", "-xf", archive_path, "-C", dest], {"LC_ALL" => "C", "LANG" => "C"}, cancellable: cancellable)
+          unless res.success?
+            detail = res.stderr.strip
+            raise ArchiveError.new(detail.empty? ? "Zip extraction failed." : detail)
+          end
+        elsif python3 = Process.find_executable("python3")
+          res = SubprocessOutput.run([python3, "-c", PrivilegedRunner::ZIP_EXTRACT_PYTHON, archive_path, dest], {"LC_ALL" => "C", "LANG" => "C"}, cancellable: cancellable)
           unless res.success?
             detail = res.stderr.strip
             raise ArchiveError.new(detail.empty? ? "Zip extraction failed." : detail)

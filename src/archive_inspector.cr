@@ -135,26 +135,26 @@ module ArchiveInstaller
     end
 
     ZIP_INSPECT_SCRIPT = <<-PY
-      import json, stat, sys, zipfile
-      entries = []
-      with zipfile.ZipFile(sys.argv[1], "r") as zf:
-        for info in zf.infolist():
-          mode = (info.external_attr >> 16) & 0xFFFF
-          is_symlink = stat.S_ISLNK(mode)
-          is_dir = info.is_dir() or stat.S_ISDIR(mode)
-          is_special = stat.S_ISCHR(mode) or stat.S_ISBLK(mode) or stat.S_ISFIFO(mode) or stat.S_ISSOCK(mode)
-          is_exec = (not is_dir) and (not is_symlink) and ((mode & 0o111) != 0)
-          target = zf.read(info).decode("utf-8", "replace") if is_symlink else None
-          entries.append({
-            "path": info.filename,
-            "size": info.file_size,
-            "is_dir": is_dir,
-            "is_executable": is_exec,
-            "is_symlink": is_symlink,
-            "is_special": is_special,
-            "link_target": target,
-          })
-      print(json.dumps(entries))
+    import json, stat, sys, zipfile
+    entries = []
+    with zipfile.ZipFile(sys.argv[1], "r") as zf:
+      for info in zf.infolist():
+        mode = (info.external_attr >> 16) & 0xFFFF
+        is_symlink = stat.S_ISLNK(mode)
+        is_dir = info.is_dir() or stat.S_ISDIR(mode)
+        is_special = stat.S_ISCHR(mode) or stat.S_ISBLK(mode) or stat.S_ISFIFO(mode) or stat.S_ISSOCK(mode)
+        is_exec = (not is_dir) and (not is_symlink) and ((mode & 0o111) != 0)
+        target = zf.read(info).decode("utf-8", "replace") if is_symlink else None
+        entries.append({
+          "path": info.filename,
+          "size": info.file_size,
+          "is_dir": is_dir,
+          "is_executable": is_exec,
+          "is_symlink": is_symlink,
+          "is_special": is_special,
+          "link_target": target,
+        })
+    print(json.dumps(entries))
     PY
 
     def list_entries(archive_path : String, cancellable : Gio::Cancellable? = nil) : Array(ArchiveEntry)

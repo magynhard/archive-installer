@@ -153,7 +153,7 @@ module ArchiveInstaller
         end
       end
 
-      if PrivilegedRunner.sandboxed? && Process.find_executable("flatpak-spawn")
+      if PrivilegedRunner.host_spawn_available?
         spawn_argv = ["flatpak-spawn", "--host"]
         spawn_argv << "--directory=#{cmd.working_dir}" unless cmd.working_dir.empty?
         spawn_argv.concat(argv)

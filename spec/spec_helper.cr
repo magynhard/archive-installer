@@ -50,26 +50,26 @@ module SpecHelpers
   def create_zip_archive(archive_path : String, staging_root : String) : String
     python3 = Process.find_executable("python3") || "/usr/bin/python3"
     script = <<-PY
-      import os, stat, sys, zipfile
-      out_zip, root = sys.argv[1], sys.argv[2]
-      with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for dirpath, dirnames, filenames in os.walk(root):
-          rel_dir = os.path.relpath(dirpath, root)
-          if rel_dir != ".":
-            zi = zipfile.ZipInfo(rel_dir.rstrip("/") + "/")
-            zi.external_attr = (os.lstat(dirpath).st_mode & 0xFFFF) << 16
-            zf.writestr(zi, b"")
-          for name in sorted(filenames):
-            full = os.path.join(dirpath, name)
-            rel = os.path.relpath(full, root)
-            st = os.lstat(full)
-            zi = zipfile.ZipInfo(rel)
-            zi.external_attr = (st.st_mode & 0xFFFF) << 16
-            if stat.S_ISLNK(st.st_mode):
-              zf.writestr(zi, os.readlink(full).encode("utf-8"))
-            else:
-              with open(full, "rb") as f:
-                zf.writestr(zi, f.read())
+    import os, stat, sys, zipfile
+    out_zip, root = sys.argv[1], sys.argv[2]
+    with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+      for dirpath, dirnames, filenames in os.walk(root):
+        rel_dir = os.path.relpath(dirpath, root)
+        if rel_dir != ".":
+          zi = zipfile.ZipInfo(rel_dir.rstrip("/") + "/")
+          zi.external_attr = (os.lstat(dirpath).st_mode & 0xFFFF) << 16
+          zf.writestr(zi, b"")
+        for name in sorted(filenames):
+          full = os.path.join(dirpath, name)
+          rel = os.path.relpath(full, root)
+          st = os.lstat(full)
+          zi = zipfile.ZipInfo(rel)
+          zi.external_attr = (st.st_mode & 0xFFFF) << 16
+          if stat.S_ISLNK(st.st_mode):
+            zf.writestr(zi, os.readlink(full).encode("utf-8"))
+          else:
+            with open(full, "rb") as f:
+              zf.writestr(zi, f.read())
     PY
     err = IO::Memory.new
     status = Process.run(python3, ["-c", script, archive_path, staging_root], output: Process::Redirect::Close, error: err)

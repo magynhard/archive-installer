@@ -1,7 +1,43 @@
+require "c/sched"
 require "json"
 require "uuid"
 
 module ArchiveInstaller
+  # Lightweight atomic lock that never calls `Fiber.suspend` (safe on the GTK
+  # main thread while `g_application_run` blocks Crystal's default scheduler)
+  # and imposes no OS-thread ownership restriction (safe if Crystal migrates a
+  # fiber across OS threads while performing file I/O).
+  class AtomicLock
+    @state = Atomic(Int32).new(0)
+
+    def synchronize(&)
+      lock
+      begin
+        yield
+      ensure
+        unlock
+      end
+    end
+
+    def lock : Nil
+      spins = 0
+      while @state.swap(1, :acquire) != 0
+        while @state.get(:relaxed) != 0
+          spins += 1
+          if spins < 64
+            Intrinsics.pause
+          else
+            LibC.sched_yield
+          end
+        end
+      end
+    end
+
+    def unlock : Nil
+      @state.set(0, :release)
+    end
+  end
+
   class InstalledAppRecord
     include JSON::Serializable
 
@@ -78,7 +114,7 @@ module ArchiveInstaller
     getter data_dir : String
     getter state_path : String
     getter state : StateData
-    @mutex = Thread::Mutex.new
+    @mutex = AtomicLock.new
 
     def self.default_data_dir : String
       base = ENV["XDG_DATA_HOME"]?
