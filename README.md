@@ -78,6 +78,8 @@ Depending on how you installed Archive Installer, invoke it as:
 | `rollback <name> [backup]` | Restore the latest or a specific backup for a program |
 | `cleanup-backups` | Delete all backups older than 7 days |
 | `log [options]` | Show the chronological activity log (`--limit <n>`, `--action <type>`, `--json`) |
+| `check-update [--json]` | Check GitHub Releases for a newer version of Archive Installer |
+| `self-update [--yes] [--json]` | Download, SHA-256 verify, and atomically update the running AppImage in place |
 
 ### Examples
 
@@ -113,7 +115,8 @@ archive-installer uninstall my-tool --allow-manual --yes
 
 ## Features
 
-- **GUI & full headless CLI parity:** Use the native GTK4/libadwaita desktop app or automate every workflow non-interactively from scripts or AI agents (`inspect`, `discover`, `install`, `add`, `integrate`, `open`, `remove`, `uninstall`, `repair`, `rollback`, `log`, `--json`).
+- **GUI & full headless CLI parity:** Use the native GTK4/libadwaita desktop app or automate every workflow non-interactively from scripts or AI agents (`inspect`, `discover`, `install`, `add`, `integrate`, `open`, `remove`, `uninstall`, `repair`, `rollback`, `log`, `check-update`, `self-update`, `--json`).
+- **Built-in AppImage updater & software-center integration:** AppImage builds silently check GitHub Releases once per day on startup, show an unobtrusive update banner with release notes, verify SHA-256 checksums, replace the running AppImage atomically (using `pkexec` if placed in a root-owned folder), and restart cleanly. A **Check for Updates** menu item is also available anytime (opening GNOME Software or Discover directly on the app's page for Flatpak builds).
 - **Source-code archive detection & unprivileged building:** Automatically identifies source archives (`CMake`, `Meson`, `Autotools`, `Make`, `Cargo`, `Go`, `Crystal`) using pro/contra heuristics, verifies required build tools up front with readable names, shows `README`/`INSTALL` instructions, streams live build output unprivileged with clean `DESTDIR` staging and in-tree fallback, diagnoses missing libraries/headers, and offers **Clean Up**, **Retry**, or **Keep in `/opt`** recovery on failure.
 - **Supported archive formats:** `.tar.gz`, `.tgz`, `.tar.xz`, `.txz`, `.tar.zst`, `.tzst`, `.tar.bz2`, `.tbz2`, `.tbz`, `.tar`, and `.zip`.
 - **Three effortless entry points:** Drag and drop an archive into the window, click the drop zone to browse, or right-click an archive in your file manager and select **Open With Archive Installer**.

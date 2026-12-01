@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
-"POT-Creation-Date: 2026-11-30 19:30+0100\n"
+"POT-Creation-Date: 2026-12-01 08:29+0100\n"
 "PO-Revision-Date: 2026-11-27 17:00+0100\n"
 "Last-Translator: Archive Installer Translators\n"
 "Language-Team: Estonian\n"
@@ -17,56 +17,60 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/window.cr:221
+#: src/window.cr:265
 msgid "Unsafe archive rejected: %{reason}"
 msgstr "Ebaturvaline arhiiv lükati tagasi: %{reason}"
 
-#: src/window.cr:223 src/window.cr:225
+#: src/window.cr:267 src/window.cr:269
 msgid "Could not open archive: %{reason}"
 msgstr "Arhiivi ei õnnestunud avada: %{reason}"
 
-#: src/window.cr:305
+#: src/window.cr:349
 msgid "%{app_size} (plus %{backup_size} in backups)"
 msgstr "%{app_size} (lisaks %{backup_size} varukoopiates)"
 
-#: src/window.cr:366
+#: src/window.cr:414
 msgid "Main menu"
 msgstr "Peamenüü"
 
-#: src/window.cr:369
+#: src/window.cr:417
 msgid "Refresh"
 msgstr "Värskenda"
 
-#: src/window.cr:370
+#: src/window.cr:418
 msgid "Clean Up Expired Backups"
 msgstr "Kustuta aegunud varukoopiad"
 
-#: src/window.cr:371
+#: src/window.cr:420
+msgid "Check for Updates"
+msgstr "Kontrolli uuendusi"
+
+#: src/window.cr:422
 msgid "About Archive Installer"
 msgstr "Rakendusest Archive Installer"
 
-#: src/window.cr:372 src/window.cr:1033
+#: src/window.cr:423 src/window.cr:1092 src/window.cr:3186
 msgid "Close"
 msgstr "Sulge"
 
-#: src/window.cr:394 src/window.cr:584 src/window.cr:935 src/window.cr:961
-#: src/window.cr:981
+#: src/window.cr:445 src/window.cr:644 src/window.cr:994 src/window.cr:1020
+#: src/window.cr:1040
 msgid "Install"
 msgstr "Paigalda"
 
-#: src/window.cr:404 src/window.cr:1632 src/window.cr:2091 src/window.cr:2735
+#: src/window.cr:455 src/window.cr:1691 src/window.cr:2150 src/window.cr:2794
 msgid "Installed"
 msgstr "Paigaldatud"
 
-#: src/window.cr:407
+#: src/window.cr:458
 msgid "Log"
 msgstr "Logi"
 
-#: src/window.cr:472
+#: src/window.cr:532
 msgid "Drop a Linux archive here"
 msgstr "Lohista Linuxi arhiiv siia"
 
-#: src/window.cr:478
+#: src/window.cr:538
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
@@ -74,24 +78,24 @@ msgstr ""
 "Faili valimiseks klõpsa ükskõik kus selles alas või tee arhiivil paremklõps "
 "ja vali „Ava rakendusega Archive Installer“."
 
-#: src/window.cr:489
+#: src/window.cr:549
 msgid "Choose Archive…"
 msgstr "Vali arhiiv…"
 
-#: src/window.cr:506
+#: src/window.cr:566
 msgid "Analyzing Archive…"
 msgstr "Arhiivi analüüsimine…"
 
-#: src/window.cr:517
+#: src/window.cr:577
 msgid "Reading archive contents and checking safety…"
 msgstr "Arhiivi sisu lugemine ja turvalisuse kontrollimine…"
 
-#: src/window.cr:523 src/window.cr:1187 src/window.cr:2209 src/window.cr:2271
-#: src/window.cr:2341 src/window.cr:2370 src/window.cr:2407
+#: src/window.cr:583 src/window.cr:1246 src/window.cr:2268 src/window.cr:2330
+#: src/window.cr:2400 src/window.cr:2429 src/window.cr:2466 src/window.cr:3099
 msgid "Cancel"
 msgstr "Loobu"
 
-#: src/window.cr:571
+#: src/window.cr:631
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
@@ -99,57 +103,61 @@ msgstr ""
 "Arhiivid pakitakse turvaliselt lahti asukohta %{root}, luues ülekirjutamisel "
 "automaatselt ajatempliga varukoopia."
 
-#: src/window.cr:613
+#: src/window.cr:673
 msgid "Archive Information"
 msgstr "Arhiivi teave"
 
-#: src/window.cr:616
+#: src/window.cr:676
 msgid "Archive"
 msgstr "Arhiiv"
 
-#: src/window.cr:622
+#: src/window.cr:682
 msgid "Format & Size"
 msgstr "Vorming ja suurus"
 
-#: src/window.cr:625
+#: src/window.cr:685
 msgid "%{free} free"
 msgstr "%{free} vaba"
 
-#: src/window.cr:632
+#: src/window.cr:692
 msgid "Detected Version"
 msgstr "Tuvastatud versioon"
 
-#: src/window.cr:638
+#: src/window.cr:698
 msgid "Archive Structure"
 msgstr "Arhiivi struktuur"
 
-#: src/window.cr:640
+#: src/window.cr:700
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
 msgstr "Üks juurkaust (%{dir}) — sisu pakitakse puhtalt sihtkataloogi"
 
-#: src/window.cr:642
+#: src/window.cr:702
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "Lame arhiiv (%{count} faili) — sihtkataloog luuakse"
 
-#: src/window.cr:664
+#: src/window.cr:724
 msgid "Source Code Archive Without Automatic Build"
 msgstr "Lähtekoodiarhiiv ilma automaatse kompileerimiseta"
 
-#: src/window.cr:671
+#: src/window.cr:731
 msgid ""
 "This archive appears to be a %{system} source-code repository with no ready-"
 "to-run Linux executables. Look for a prebuilt Linux release on the project's "
 "download page, or review the build instructions and enter custom build "
 "commands below."
-msgstr "See arhiiv näib olevat %{system} lähtekoodihoidla ilma kasutusvalmis Linuxi käivitatavate failideta. Otsige projekti allalaadimislehelt eelkompileeritud Linuxi väljalaset või tutvuge ehitusjuhistega ja sisestage allpool kohandatud ehituskäsud."
+msgstr ""
+"See arhiiv näib olevat %{system} lähtekoodihoidla ilma kasutusvalmis Linuxi "
+"käivitatavate failideta. Otsige projekti allalaadimislehelt eelkompileeritud "
+"Linuxi väljalaset või tutvuge ehitusjuhistega ja sisestage allpool "
+"kohandatud ehituskäsud."
 
-#: src/window.cr:682
+#: src/window.cr:742
 msgid "Source Code Build"
 msgstr "Lähtekoodist ehitamine"
 
-#: src/window.cr:684
+#: src/window.cr:744
 msgid ""
 "This archive appears to contain source code (%{system}) rather than prebuilt "
 "binaries."
@@ -157,13 +165,15 @@ msgstr ""
 "Tundub, et see arhiiv sisaldab eeltöödeldud binaarfailide asemel lähtekoodi "
 "(%{system})."
 
-#: src/window.cr:686
+#: src/window.cr:746
 msgid ""
 "Source code (%{system}) was detected, but this project type has no "
 "automatic /opt build recipe."
-msgstr "Tuvastati lähtekood (%{system}), kuid sellel projektitüübil puudub automaatne /opt ehitusretsept."
+msgstr ""
+"Tuvastati lähtekood (%{system}), kuid sellel projektitüübil puudub "
+"automaatne /opt ehitusretsept."
 
-#: src/window.cr:688
+#: src/window.cr:748
 msgid ""
 "Build files (%{system}) were detected alongside existing executables. You "
 "can extract as-is or build from source."
@@ -172,35 +182,35 @@ msgstr ""
 "{system}). Võid arhiivi olemasoleval kujul lahti pakkida või lähtekoodist "
 "ehitada."
 
-#: src/window.cr:693
+#: src/window.cr:753
 msgid "Build from source before installing"
 msgstr "Ehita enne paigaldamist lähtekoodist"
 
-#: src/window.cr:705
+#: src/window.cr:765
 msgid "Build Tools"
 msgstr "Ehitustööriistad"
 
-#: src/window.cr:706 src/window.cr:749
+#: src/window.cr:766 src/window.cr:808
 msgid "Checking installed build tools…"
 msgstr "Paigaldatud ehitustööriistade kontrollimine…"
 
-#: src/window.cr:715
+#: src/window.cr:775
 msgid "Re-check build tools"
 msgstr "Kontrolli ehitustööriistu uuesti"
 
-#: src/window.cr:726
+#: src/window.cr:786
 msgid "Required Build Tools Missing"
 msgstr "Vajalikud ehitustööriistad puuduvad"
 
-#: src/window.cr:773
+#: src/window.cr:832
 msgid "Available: %{tools}"
 msgstr "Saadaval: %{tools}"
 
-#: src/window.cr:776
+#: src/window.cr:835
 msgid "Missing required tools: %{tools}"
 msgstr "Puuduvad vajalikud tööriistad: %{tools}"
 
-#: src/window.cr:778
+#: src/window.cr:837
 msgid ""
 "Install %{tools} using your system package manager and click Re-check, or "
 "disable source building to extract the archive as-is."
@@ -208,80 +218,83 @@ msgstr ""
 "Paigalda %{tools} süsteemi paketihalduri abil ja klõpsa Kontrolli uuesti või "
 "keela lähtekoodist ehitamine, et arhiiv olemasoleval kujul lahti pakkida."
 
-#: src/window.cr:798
+#: src/window.cr:857
 msgid "View Build Instructions"
 msgstr "Vaata ehitusjuhiseid"
 
-#: src/window.cr:809
+#: src/window.cr:868
 msgid "Customize Build Commands"
 msgstr "Kohanda ehituskäske"
 
-#: src/window.cr:810
+#: src/window.cr:869
 msgid ""
 "Runs unprivileged with $PREFIX set to target folder and $STAGE for staging"
 msgstr ""
 "Käivitub tavaõigustes, kus $PREFIX viitab sihtkaustale ja $STAGE on vahekaust"
 
-#: src/window.cr:854
+#: src/window.cr:913
 msgid "No Linux Executables Detected"
 msgstr "Linuxi käivitatavaid faile ei tuvastatud"
 
-#: src/window.cr:860
+#: src/window.cr:919
 msgid ""
 "No runnable Linux binaries were found in the root folder or bin/. This "
 "archive may contain source code, data files, or binaries for another "
 "operating system."
-msgstr "Juurkaustast ega kaustast bin/ ei leitud käivitatavaid Linuxi binaarfaile. See arhiiv võib sisaldada lähtekoodi, andmefaile või teise operatsioonisüsteemi binaarfaile."
+msgstr ""
+"Juurkaustast ega kaustast bin/ ei leitud käivitatavaid Linuxi binaarfaile. "
+"See arhiiv võib sisaldada lähtekoodi, andmefaile või teise "
+"operatsioonisüsteemi binaarfaile."
 
-#: src/window.cr:870
+#: src/window.cr:929
 msgid "Installation Target"
 msgstr "Paigalduse sihtkoht"
 
-#: src/window.cr:872
+#: src/window.cr:931
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "Taastati varem kohandatud kaustanimi rakendusele %{norm}."
 
-#: src/window.cr:877
+#: src/window.cr:936
 msgid "Folder Name"
 msgstr "Kausta nimi"
 
-#: src/window.cr:883
+#: src/window.cr:942
 msgid "Target Directory"
 msgstr "Sihtkataloog"
 
-#: src/window.cr:889
+#: src/window.cr:948
 msgid "Action"
 msgstr "Toiming"
 
-#: src/window.cr:897
+#: src/window.cr:956
 msgid "Archive Contents"
 msgstr "Arhiivi sisu"
 
-#: src/window.cr:898
+#: src/window.cr:957
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{files} faili %{dirs} kaustas"
 
-#: src/window.cr:902
+#: src/window.cr:961
 msgid "Included .desktop files"
 msgstr "Kaasatud .desktop-failid"
 
-#: src/window.cr:909
+#: src/window.cr:968
 msgid "Detected executables"
 msgstr "Tuvastatud käivitatavad failid"
 
-#: src/window.cr:921
+#: src/window.cr:980
 msgid "… and %{more} more entries"
 msgstr "… ja veel %{more} kirjet"
 
-#: src/window.cr:931
+#: src/window.cr:990
 msgid "Back"
 msgstr "Tagasi"
 
-#: src/window.cr:956
+#: src/window.cr:1015
 msgid "Invalid folder name"
 msgstr "Vigane kaustanimi"
 
-#: src/window.cr:957
+#: src/window.cr:1016
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
@@ -289,61 +302,61 @@ msgstr ""
 "Kasuta tähti, numbreid, sidekriipse, alakriipse või punkte (ei tohi alata "
 "punktiga)."
 
-#: src/window.cr:961 src/window.cr:981
+#: src/window.cr:1020 src/window.cr:1040
 msgid "Build & Install"
 msgstr "Ehita ja paigalda"
 
-#: src/window.cr:961 src/window.cr:981
+#: src/window.cr:1020 src/window.cr:1040
 msgid "Extract Anyway"
 msgstr "Paki siiski lahti"
 
-#: src/window.cr:968
+#: src/window.cr:1027
 msgid "Install the missing build tools before building from source."
 msgstr "Paigalda puuduvad ehitustööriistad enne lähtekoodist ehitamist."
 
-#: src/window.cr:974
+#: src/window.cr:1033
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr ""
 "Kirjuta olemasolev paigaldus üle (eelmine versioon varundatakse asukohta %"
 "{bak})"
 
-#: src/window.cr:975
+#: src/window.cr:1034
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} on juba olemas — teisaldatakse asukohta %{bak}"
 
-#: src/window.cr:977
+#: src/window.cr:1036
 msgid "Build & Overwrite"
 msgstr "Ehita ja kirjuta üle"
 
-#: src/window.cr:977
+#: src/window.cr:1036
 msgid "Overwrite"
 msgstr "Kirjuta üle"
 
-#: src/window.cr:979
+#: src/window.cr:1038
 msgid "Fresh installation into %{path}"
 msgstr "Uus paigaldus asukohta %{path}"
 
-#: src/window.cr:1021
+#: src/window.cr:1080
 msgid "Build Instructions"
 msgstr "Ehitusjuhised"
 
-#: src/window.cr:1050
+#: src/window.cr:1109
 msgid "Loading documentation…"
 msgstr "Dokumentatsiooni laadimine…"
 
-#: src/window.cr:1075
+#: src/window.cr:1134
 msgid "Could not read documentation files from archive."
 msgstr "Dokumentatsioonifaile ei õnnestunud arhiivist lugeda."
 
-#: src/window.cr:1120
+#: src/window.cr:1179
 msgid "Building %{name}…"
 msgstr "Ehitamine: %{name}…"
 
-#: src/window.cr:1125
+#: src/window.cr:1184
 msgid "Extracting source archive and compiling unprivileged…"
 msgstr "Lähtekoodiarhiivi lahtipakkimine ja kompileerimine tavaõigustes…"
 
-#: src/window.cr:1141
+#: src/window.cr:1200
 msgid ""
 "The build failed. Required build tools, development libraries/headers, or "
 "custom flags may be missing — inspect the build log below for details."
@@ -352,67 +365,67 @@ msgstr ""
 "arendusteegid/päisefailid või kohandatud lipud — üksikasju vaata allolevast "
 "ehituslogist."
 
-#: src/window.cr:1176
+#: src/window.cr:1235
 msgid "Copy Log"
 msgstr "Kopeeri logi"
 
-#: src/window.cr:1182
+#: src/window.cr:1241
 msgid "Build log copied to clipboard."
 msgstr "Ehituslogi kopeeriti lõikelauale."
 
-#: src/window.cr:1193
+#: src/window.cr:1252
 msgid "Cancelling build…"
 msgstr "Ehitamise katkestamine…"
 
-#: src/window.cr:1212
+#: src/window.cr:1271
 msgid "Building"
 msgstr "Ehitamine"
 
-#: src/window.cr:1296
+#: src/window.cr:1355
 msgid "Build Cancelled"
 msgstr "Ehitamine katkestati"
 
-#: src/window.cr:1297
+#: src/window.cr:1356
 msgid "The source build was cancelled before completion."
 msgstr "Lähtekoodist ehitamine katkestati enne lõpuleviimist."
 
-#: src/window.cr:1300 src/window.cr:1463
+#: src/window.cr:1359 src/window.cr:1522
 msgid "Installation Cancelled"
 msgstr "Paigaldamine tühistati"
 
-#: src/window.cr:1300 src/window.cr:1463
+#: src/window.cr:1359 src/window.cr:1522
 msgid "Installation Failed"
 msgstr "Paigaldamine nurjus"
 
-#: src/window.cr:1301 src/window.cr:1461
+#: src/window.cr:1360 src/window.cr:1520
 msgid "Installation failed."
 msgstr "Paigaldamine nurjus."
 
-#: src/window.cr:1303
+#: src/window.cr:1362
 msgid "Build Failed"
 msgstr "Ehitamine ebaõnnestus"
 
-#: src/window.cr:1304
+#: src/window.cr:1363
 msgid "Build exited with status %{code}."
 msgstr "Ehitamine lõppes olekukoodiga %{code}."
 
-#: src/window.cr:1312
+#: src/window.cr:1371
 msgid "Retry Build"
 msgstr "Proovi uuesti ehitada"
 
-#: src/window.cr:1320 src/window.cr:1589
+#: src/window.cr:1379 src/window.cr:1648
 msgid "Clean Up"
 msgstr "Puhasta"
 
-#: src/window.cr:1327
+#: src/window.cr:1386
 msgid "Temporary build files cleaned up."
 msgstr "Ajutised ehitusfailid kustutati."
 
-#: src/window.cr:1334
+#: src/window.cr:1393
 msgid "Keep in %{root}"
 msgstr "Säilita asukohas %{root}"
 
-#: src/window.cr:1338
+#: src/window.cr:1397
 msgid ""
 "Copy the unpacked source directory into %{path} so you can fix and finish "
 "building manually."
@@ -420,19 +433,19 @@ msgstr ""
 "Kopeeri lahtipakitud lähtekoodikaust asukohta %{path}, et saaksid vead "
 "parandada ja ehitamise käsitsi lõpule viia."
 
-#: src/window.cr:1348
+#: src/window.cr:1407
 msgid "Could not copy build directory."
 msgstr "Ehituskausta ei õnnestunud kopeerida."
 
-#: src/window.cr:1356
+#: src/window.cr:1415
 msgid "Saved source folder to %{path}."
 msgstr "Lähtekoodikaust salvestati asukohta %{path}."
 
-#: src/window.cr:1388
+#: src/window.cr:1447
 msgid "Kept in %{path}"
 msgstr "Säilitatud asukohas %{path}"
 
-#: src/window.cr:1389
+#: src/window.cr:1448
 msgid ""
 "The source files were placed in %{path} so you can inspect dependencies and "
 "finish building manually."
@@ -440,76 +453,76 @@ msgstr ""
 "Lähtekoodifailid paigutati asukohta %{path}, et saaksid sõltuvusi "
 "kontrollida ja ehitamise käsitsi lõpule viia."
 
-#: src/window.cr:1394 src/window.cr:1495
+#: src/window.cr:1453 src/window.cr:1554
 msgid "Open Folder"
 msgstr "Ava kaust"
 
-#: src/window.cr:1400
+#: src/window.cr:1459
 msgid "Done"
 msgstr "Valmis"
 
-#: src/window.cr:1414
+#: src/window.cr:1473
 msgid "Installing %{name}…"
 msgstr "Paigaldatakse %{name}…"
 
-#: src/window.cr:1415
+#: src/window.cr:1474
 msgid "Extracting archive safely and preparing target directory."
 msgstr "Arhiivi turvaline lahtipakkimine ja sihtkataloogi ettevalmistamine."
 
-#: src/window.cr:1429
+#: src/window.cr:1488
 msgid "Installing"
 msgstr "Paigaldamine"
 
-#: src/window.cr:1465
+#: src/window.cr:1524
 msgid "Back to Archive Details"
 msgstr "Tagasi arhiivi üksikasjade juurde"
 
-#: src/window.cr:1481
+#: src/window.cr:1540
 msgid "Updated %{name}"
 msgstr "Uuendatud: %{name}"
 
-#: src/window.cr:1481
+#: src/window.cr:1540
 msgid "Installed %{name}"
 msgstr "Paigaldatud: %{name}"
 
-#: src/window.cr:1483
+#: src/window.cr:1542
 msgid "Installed to %{path}"
 msgstr "Paigaldatud asukohta %{path}"
 
-#: src/window.cr:1485
+#: src/window.cr:1544
 msgid "Previous version backed up to %{bak}"
 msgstr "Eelmine versioon varundati asukohta %{bak}"
 
-#: src/window.cr:1488
+#: src/window.cr:1547
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr ""
 "Kustutati %{count} aegunud varukoopia(t), mis olid vanemad kui 7 päeva."
 
-#: src/window.cr:1500
+#: src/window.cr:1559
 msgid "Launcher & Symlinks"
 msgstr "Käiviti ja nimeviidad"
 
-#: src/window.cr:1509
+#: src/window.cr:1568
 msgid "Install Another"
 msgstr "Paigalda järgmine"
 
-#: src/window.cr:1552 src/post_install_dialog.cr:696
+#: src/window.cr:1611 src/post_install_dialog.cr:696
 msgid "Could not apply integration settings."
 msgstr "Lõimimise sätteid ei õnnestunud rakendada."
 
-#: src/window.cr:1602
+#: src/window.cr:1661
 msgid "Search installed programs by name, folder, or version…"
 msgstr "Otsi paigaldatud programme nime, kausta või versiooni järgi…"
 
-#: src/window.cr:1606 src/window.cr:1665
+#: src/window.cr:1665 src/window.cr:1724
 msgid "Add Existing…"
 msgstr "Lisa olemasolev…"
 
-#: src/window.cr:1608
+#: src/window.cr:1667
 msgid "Add an already installed program from disk"
 msgstr "Lisa kettalt juba paigaldatud programm"
 
-#: src/window.cr:1643
+#: src/window.cr:1702
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
@@ -517,11 +530,11 @@ msgstr ""
 "%{count} varukoopia(t) on vanemad kui 7 päeva ja need võib kettaruumi "
 "vabastamiseks eemaldada."
 
-#: src/window.cr:1653
+#: src/window.cr:1712
 msgid "No Installed Programs Yet"
 msgstr "Paigaldatud programme veel pole"
 
-#: src/window.cr:1654
+#: src/window.cr:1713
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -529,38 +542,38 @@ msgstr ""
 "Archive Installeriga paigaldatud programmid ilmuvad siia koos nende ajaloo "
 "ja varukoopiatega."
 
-#: src/window.cr:1659
+#: src/window.cr:1718
 msgid "Install an Archive"
 msgstr "Paigalda arhiiv"
 
-#: src/window.cr:1697
+#: src/window.cr:1756
 msgid "No Matching Programs"
 msgstr "Sobivaid programme ei leitud"
 
-#: src/window.cr:1698
+#: src/window.cr:1757
 msgid "No installed programs match “%{query}”."
 msgstr "Ükski paigaldatud programm ei vasta otsingule „%{query}“."
 
-#: src/window.cr:1699
+#: src/window.cr:1758
 msgid "Clear Search"
 msgstr "Tühjenda otsing"
 
-#: src/window.cr:1709
+#: src/window.cr:1768
 msgid "Installed Programs"
 msgstr "Paigaldatud programmid"
 
-#: src/window.cr:1713
+#: src/window.cr:1772
 msgid ""
 "%{count} program(s) · %{apps_size} installed · %{backups_size} in backups"
 msgstr ""
 "%{count} programm(i) · %{apps_size} paigaldatud · %{backups_size} "
 "varukoopiates"
 
-#: src/window.cr:1720
+#: src/window.cr:1779
 msgid "%{count} program(s) · %{apps_size} installed"
 msgstr "%{count} programm(i) · %{apps_size} paigaldatud"
 
-#: src/window.cr:1726
+#: src/window.cr:1785
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -568,111 +581,111 @@ msgstr ""
 "Klõpsa programmil, et vaadata selle ajalugu, hallata varukoopiaid või "
 "seadistada käiviteid ja nimeviitu."
 
-#: src/window.cr:1751
+#: src/window.cr:1810
 msgid "Manual"
 msgstr "Käsitsi"
 
-#: src/window.cr:1760
+#: src/window.cr:1819
 msgid "Missing"
 msgstr "Puudub"
 
-#: src/window.cr:1766
+#: src/window.cr:1825
 msgid "%{count} issue(s)"
 msgstr "%{count} probleem(i)"
 
-#: src/window.cr:1772
+#: src/window.cr:1831
 msgid "%{count} backup(s)"
 msgstr "%{count} varukoopia(t)"
 
-#: src/window.cr:1824
+#: src/window.cr:1883
 msgid "Health Check"
 msgstr "Seisundi kontroll"
 
-#: src/window.cr:1825
+#: src/window.cr:1884
 msgid "Issues were detected with this installation."
 msgstr "Selle paigaldusega tuvastati probleeme."
 
-#: src/window.cr:1828
+#: src/window.cr:1887
 msgid "Repair Issues"
 msgstr "Paranda probleemid"
 
-#: src/window.cr:1836
+#: src/window.cr:1895
 msgid "Fix Launcher"
 msgstr "Paranda käiviti"
 
-#: src/window.cr:1860
+#: src/window.cr:1919
 msgid "Overview"
 msgstr "Ülevaade"
 
-#: src/window.cr:1863
+#: src/window.cr:1922
 msgid "Installation Folder"
 msgstr "Paigalduskaust"
 
-#: src/window.cr:1864
+#: src/window.cr:1923
 msgid "%{path} (removed externally)"
 msgstr "%{path} (eemaldatud väliselt)"
 
-#: src/window.cr:1868
+#: src/window.cr:1927
 msgid "Open folder"
 msgstr "Ava kaust"
 
-#: src/window.cr:1878
+#: src/window.cr:1937
 msgid "Current Version"
 msgstr "Praegune versioon"
 
-#: src/window.cr:1884
+#: src/window.cr:1943
 msgid "Last Installed Archive"
 msgstr "Viimati paigaldatud arhiiv"
 
-#: src/window.cr:1885
+#: src/window.cr:1944
 msgid "Added manually"
 msgstr "Lisatud käsitsi"
 
-#: src/window.cr:1889
+#: src/window.cr:1948
 msgid "Installed / Updated"
 msgstr "Paigaldatud / uuendatud"
 
-#: src/window.cr:1895
+#: src/window.cr:1954
 msgid "Disk Usage"
 msgstr "Kettakasutus"
 
-#: src/window.cr:1899
+#: src/window.cr:1958
 msgid "Calculating…"
 msgstr "Arvutamine…"
 
-#: src/window.cr:1905 src/post_install_dialog.cr:152
+#: src/window.cr:1964 src/post_install_dialog.cr:152
 msgid "Application Launcher"
 msgstr "Rakenduse käiviti"
 
-#: src/window.cr:1907
+#: src/window.cr:1966
 msgid "Not configured"
 msgstr "Seadistamata"
 
-#: src/window.cr:1911
+#: src/window.cr:1970
 msgid "CLI Symlinks"
 msgstr "CLI nimeviidad"
 
-#: src/window.cr:1912
+#: src/window.cr:1971
 msgid "None"
 msgstr "Puudub"
 
-#: src/window.cr:1922
+#: src/window.cr:1981
 msgid "Actions"
 msgstr "Toimingud"
 
-#: src/window.cr:1926
+#: src/window.cr:1985
 msgid "Configure Launcher & Symlinks"
 msgstr "Seadista käiviti ja nimeviidad"
 
-#: src/window.cr:1927
+#: src/window.cr:1986
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr "Muuda töölaua otseteed või lülita käsurea nimeviitu."
 
-#: src/window.cr:1940 src/window.cr:2095
+#: src/window.cr:1999 src/window.cr:2154
 msgid "Backups"
 msgstr "Varukoopiad"
 
-#: src/window.cr:1943
+#: src/window.cr:2002
 msgid ""
 "Total backup size: %{size}. Backups older than 7 days are cleaned up "
 "automatically during installations."
@@ -680,17 +693,17 @@ msgstr ""
 "Varukoopiate kogumaht: %{size}. Üle 7 päeva vanused varukoopiad kustutatakse "
 "paigaldamisel automaatselt."
 
-#: src/window.cr:1947
+#: src/window.cr:2006
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr ""
 "Üle 7 päeva vanused varukoopiad kustutatakse paigalduste käigus automaatselt."
 
-#: src/window.cr:1952
+#: src/window.cr:2011
 msgid "No backups stored"
 msgstr "Varukoopiaid pole salvestatud"
 
-#: src/window.cr:1953
+#: src/window.cr:2012
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -698,35 +711,35 @@ msgstr ""
 "Järgmisel korral, kui see programm üle kirjutatakse, luuakse automaatselt "
 "ajatempliga varukoopia."
 
-#: src/window.cr:1959
+#: src/window.cr:2018
 msgid "Older than 7 days"
 msgstr "Vanem kui 7 päeva"
 
-#: src/window.cr:1959
+#: src/window.cr:2018
 msgid "Created %{date}"
 msgstr "Loodud %{date}"
 
-#: src/window.cr:1968
+#: src/window.cr:2027
 msgid "Restore this backup (Rollback)"
 msgstr "Taasta see varukoopia (tagasipööramine)"
 
-#: src/window.cr:1975
+#: src/window.cr:2034
 msgid "Delete backup"
 msgstr "Kustuta varukoopia"
 
-#: src/window.cr:1989
+#: src/window.cr:2048
 msgid "Program History"
 msgstr "Programmi ajalugu"
 
-#: src/window.cr:1992
+#: src/window.cr:2051
 msgid "No history entries"
 msgstr "Ajalookirjed puuduvad"
 
-#: src/window.cr:2016 src/window.cr:2371
+#: src/window.cr:2075 src/window.cr:2430
 msgid "Remove"
 msgstr "Eemalda"
 
-#: src/window.cr:2018
+#: src/window.cr:2077
 msgid ""
 "Stop tracking in Archive Installer without deleting program files, launcher, "
 "or symlinks."
@@ -734,19 +747,19 @@ msgstr ""
 "Lõpeta jälgimine Archive Installeris ilma programmifaile, käivitajat või "
 "nimeviiteid kustutamata."
 
-#: src/window.cr:2030 src/window.cr:2272
+#: src/window.cr:2089 src/window.cr:2331
 msgid "Uninstall"
 msgstr "Eemalda"
 
-#: src/window.cr:2032
+#: src/window.cr:2091
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr "Eemalda paigalduskaust, varukoopiad, töölaua käiviti ja nimeviidad."
 
-#: src/window.cr:2041 src/window.cr:2342
+#: src/window.cr:2100 src/window.cr:2401
 msgid "Delete App"
 msgstr "Kustuta rakendus"
 
-#: src/window.cr:2043
+#: src/window.cr:2102
 msgid ""
 "Delete this manually added program folder, detected launcher, and tracked "
 "symlinks."
@@ -754,65 +767,65 @@ msgstr ""
 "Kustuta see käsitsi lisatud programmikaust, tuvastatud käiviti ja jälgitavad "
 "nimeviidad."
 
-#: src/window.cr:2054
+#: src/window.cr:2113
 msgid "Open"
 msgstr "Ava"
 
-#: src/window.cr:2056
+#: src/window.cr:2115
 msgid "Launch %{name}"
 msgstr "Käivita %{name}"
 
-#: src/window.cr:2085
+#: src/window.cr:2144
 msgid "Filter log by program, archive, or path…"
 msgstr "Filtreeri logi programmi, arhiivi või asukoha järgi…"
 
-#: src/window.cr:2090
+#: src/window.cr:2149
 msgid "All Events"
 msgstr "Kõik sündmused"
 
-#: src/window.cr:2092 src/window.cr:2737
+#: src/window.cr:2151 src/window.cr:2796
 msgid "Overwritten"
 msgstr "Üle kirjutatud"
 
-#: src/window.cr:2093 src/window.cr:2738
+#: src/window.cr:2152 src/window.cr:2797
 msgid "Rolled Back"
 msgstr "Tagasi pööratud"
 
-#: src/window.cr:2094 src/window.cr:2739
+#: src/window.cr:2153 src/window.cr:2798
 msgid "Uninstalled"
 msgstr "Eemaldatud"
 
-#: src/window.cr:2096
+#: src/window.cr:2155
 msgid "Integration"
 msgstr "Lõimimine"
 
-#: src/window.cr:2148
+#: src/window.cr:2207
 msgid "No Log Entries"
 msgstr "Logikirjed puuduvad"
 
-#: src/window.cr:2149
+#: src/window.cr:2208
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "Kõik paigaldused, uuendused, tagasipööramised ja eemaldamised logitakse siia."
 
-#: src/window.cr:2149
+#: src/window.cr:2208
 msgid "No log entries match your filter."
 msgstr "Ükski logikirje ei vasta sinu filtrile."
 
-#: src/window.cr:2155
+#: src/window.cr:2214
 msgid "Activity Log"
 msgstr "Tegevuslogi"
 
-#: src/window.cr:2173 src/post_install_dialog.cr:695
+#: src/window.cr:2232 src/post_install_dialog.cr:695
 msgid "Authorization was cancelled."
 msgstr "Autoriseerimine tühistati."
 
-#: src/window.cr:2206
+#: src/window.cr:2265
 msgid "Restore Backup?"
 msgstr "Taastada varukoopia?"
 
-#: src/window.cr:2207
+#: src/window.cr:2266
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -820,43 +833,43 @@ msgstr ""
 "Taastada %{bak} asukohta %{target}? Praegune versioon säilitatakse uue "
 "varukoopiana."
 
-#: src/window.cr:2210
+#: src/window.cr:2269
 msgid "Restore Backup"
 msgstr "Taasta varukoopia"
 
-#: src/window.cr:2219
+#: src/window.cr:2278
 msgid "Rollback failed."
 msgstr "Tagasipööramine nurjus."
 
-#: src/window.cr:2222
+#: src/window.cr:2281
 msgid "Restored backup %{bak} for %{name}."
 msgstr "Taastati varukoopia %{bak} rakendusele %{name}."
 
-#: src/window.cr:2235
+#: src/window.cr:2294
 msgid "Could not delete backup."
 msgstr "Varukoopiat ei õnnestunud kustutada."
 
-#: src/window.cr:2238
+#: src/window.cr:2297
 msgid "Deleted backup %{bak}."
 msgstr "Varukoopia %{bak} kustutati."
 
-#: src/window.cr:2249
+#: src/window.cr:2308
 msgid "No backups older than 7 days found."
 msgstr "Üle 7 päeva vanuseid varukoopiaid ei leitud."
 
-#: src/window.cr:2256
+#: src/window.cr:2315
 msgid "Cleanup failed."
 msgstr "Puhastamine nurjus."
 
-#: src/window.cr:2259
+#: src/window.cr:2318
 msgid "Removed %{count} expired backup(s)."
 msgstr "Eemaldati %{count} aegunud varukoopia(t)."
 
-#: src/window.cr:2268
+#: src/window.cr:2327
 msgid "Uninstall %{name}?"
 msgstr "Eemaldada %{name}?"
 
-#: src/window.cr:2269
+#: src/window.cr:2328
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -864,15 +877,15 @@ msgstr ""
 "See eemaldab asukoha %{path}, kõik seotud varukoopiad, töölaua käiviti ja "
 "hallatavad nimeviidad."
 
-#: src/window.cr:2281 src/window.cr:2351
+#: src/window.cr:2340 src/window.cr:2410
 msgid "Uninstall failed."
 msgstr "Eemaldamine nurjus."
 
-#: src/window.cr:2286
+#: src/window.cr:2345
 msgid "Uninstalled %{name}."
 msgstr "%{name} eemaldati."
 
-#: src/window.cr:2325
+#: src/window.cr:2384
 msgid ""
 "This program was added manually. Deleting it removes %{path}, tracked CLI "
 "symlinks, and user-writable desktop launchers. Files stored elsewhere (such "
@@ -883,7 +896,7 @@ msgstr ""
 "salvestatud failid (nt seadistused, vahemälu või süsteemifailid) võivad "
 "kettale alles jääda."
 
-#: src/window.cr:2330
+#: src/window.cr:2389
 msgid ""
 "Warning: This folder appears to be managed by your system package manager (%"
 "{pkg}). Removing it via your package manager is recommended instead."
@@ -891,19 +904,19 @@ msgstr ""
 "Hoiatus: see kaust näib olevat süsteemi paketihalduri (%{pkg}) hallata. "
 "Selle asemel on soovitatav eemaldada see paketihalduri kaudu."
 
-#: src/window.cr:2338
+#: src/window.cr:2397
 msgid "Delete %{name} Manually?"
 msgstr "Kas kustutada %{name} käsitsi?"
 
-#: src/window.cr:2356
+#: src/window.cr:2415
 msgid "Deleted %{name}."
 msgstr "%{name} kustutati."
 
-#: src/window.cr:2367
+#: src/window.cr:2426
 msgid "Remove %{name} from List?"
 msgstr "Kas eemaldada %{name} loendist?"
 
-#: src/window.cr:2368
+#: src/window.cr:2427
 msgid ""
 "This removes %{name} from Archive Installer only. Program files in %{path}, "
 "desktop launchers, and CLI symlinks will not be deleted."
@@ -911,27 +924,27 @@ msgstr ""
 "See eemaldab %{name} ainult Archive Installerist. Programmifailid kaustas %"
 "{path}, töölaua käivitajad ja käsurea nimeviited jäävad alles."
 
-#: src/window.cr:2381
+#: src/window.cr:2440
 msgid "Removed %{name} from Installed Programs."
 msgstr "%{name} eemaldati paigaldatud programmide hulgast."
 
-#: src/window.cr:2383
+#: src/window.cr:2442
 msgid "Could not remove program."
 msgstr "Programmi ei õnnestunud eemaldada."
 
-#: src/window.cr:2395
+#: src/window.cr:2454
 msgid "Add Existing Program"
 msgstr "Lisa olemasolev programm"
 
-#: src/window.cr:2411
+#: src/window.cr:2470
 msgid "Browse Folder…"
 msgstr "Sirvi kausta…"
 
-#: src/window.cr:2433
+#: src/window.cr:2492
 msgid "Found in %{root}"
 msgstr "Leitud kaustas %{root}"
 
-#: src/window.cr:2434
+#: src/window.cr:2493
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
@@ -939,19 +952,19 @@ msgstr ""
 "Vali varem paigaldatud programm, et lisada see rakendusse Archive Installer, "
 "siduda käivitatavad failid või luua töölaua käiviti."
 
-#: src/window.cr:2437
+#: src/window.cr:2496
 msgid "Scanning %{root}…"
 msgstr "Kausta %{root} skannimine…"
 
-#: src/window.cr:2446
+#: src/window.cr:2505
 msgid "Other Location"
 msgstr "Muu asukoht"
 
-#: src/window.cr:2450
+#: src/window.cr:2509
 msgid "Choose Another Folder…"
 msgstr "Vali muu kaust…"
 
-#: src/window.cr:2451
+#: src/window.cr:2510
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
@@ -959,125 +972,213 @@ msgstr ""
 "Vali mis tahes olemasolev programmikataloog, et seda jälgida, siduda CLI-"
 "binaarfaile või luua töölaua käiviti."
 
-#: src/window.cr:2518
+#: src/window.cr:2577
 msgid "No unmanaged folders found in %{root}"
 msgstr "Asukohast %{root} ei leitud haldamata kaustu"
 
-#: src/window.cr:2519
+#: src/window.cr:2578
 msgid "Use Browse Folder to add a program from another directory."
 msgstr "Teisest kataloogist programmi lisamiseks kasuta nuppu Sirvi kausta."
 
-#: src/window.cr:2531
+#: src/window.cr:2590
 msgid "%{count} executable(s)"
 msgstr "%{count} käivitatav(at) fail(i)"
 
-#: src/window.cr:2534
+#: src/window.cr:2593
 msgid "Launcher found"
 msgstr "Käiviti leiti"
 
-#: src/window.cr:2541
+#: src/window.cr:2600
 msgid "Add"
 msgstr "Lisa"
 
-#: src/window.cr:2561
+#: src/window.cr:2620
 msgid "Choose Installed Program Folder"
 msgstr "Vali paigaldatud programmi kaust"
 
-#: src/window.cr:2592
+#: src/window.cr:2651
 msgid "Could not add folder."
 msgstr "Kausta ei õnnestunud lisada."
 
-#: src/window.cr:2617
+#: src/window.cr:2676
 msgid "Added %{name} to Installed Programs."
 msgstr "%{name} lisati paigaldatud programmide hulka."
 
-#: src/window.cr:2629
+#: src/window.cr:2688
 msgid "Launched %{name}."
 msgstr "%{name} käivitati."
 
-#: src/window.cr:2631
+#: src/window.cr:2690
 msgid "No executable or launcher found for %{name}."
 msgstr "Rakendusele %{name} ei leitud käivitusfaili ega käivitajat."
 
-#: src/window.cr:2633
+#: src/window.cr:2692
 msgid "Could not launch %{name}: %{reason}"
 msgstr "Rakendust %{name} ei õnnestunud käivitada: %{reason}"
 
-#: src/window.cr:2644
+#: src/window.cr:2703
 msgid "Could not repair issues."
 msgstr "Probleeme ei õnnestunud parandada."
 
-#: src/window.cr:2648
+#: src/window.cr:2707
 msgid "Repaired issues for %{name}."
 msgstr "Rakenduse %{name} probleemid parandati."
 
-#: src/window.cr:2650
+#: src/window.cr:2709
 msgid "No automatically repairable issues found."
 msgstr "Automaatselt parandatavaid probleeme ei leitud."
 
-#: src/window.cr:2660
+#: src/window.cr:2719
 msgid "Installation folder is missing"
 msgstr "Paigalduskaust puudub"
 
-#: src/window.cr:2661
+#: src/window.cr:2720
 msgid "Broken CLI symlink"
 msgstr "Katkine CLI nimeviit"
 
-#: src/window.cr:2662
+#: src/window.cr:2721
 msgid "Desktop launcher file is missing"
 msgstr "Töölaua käivitifail puudub"
 
-#: src/window.cr:2663
+#: src/window.cr:2722
 msgid "Desktop launcher target is missing"
 msgstr "Töölaua käiviti sihtmärk puudub"
 
-#: src/window.cr:2664
+#: src/window.cr:2723
 msgid "Installation issue"
 msgstr "Paigaldusprobleem"
 
-#: src/window.cr:2670
+#: src/window.cr:2729
 msgid "Choose Archive to Install"
 msgstr "Vali paigaldatav arhiiv"
 
-#: src/window.cr:2672
+#: src/window.cr:2731
 msgid "Supported archives"
 msgstr "Toetatud arhiivid"
 
-#: src/window.cr:2700
+#: src/window.cr:2759
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr "Paigalda, uuenda ja halda Linuxi tar-arhiive puhtalt kataloogis /opt."
 
-#: src/window.cr:2723
+#: src/window.cr:2782
 msgid "Backup: %{name}"
 msgstr "Varukoopia: %{name}"
 
-#: src/window.cr:2736
+#: src/window.cr:2795
 msgid "Added Existing"
 msgstr "Lisatud olemasolev"
 
-#: src/window.cr:2740
+#: src/window.cr:2799
 msgid "Removed from List"
 msgstr "Loendist eemaldatud"
 
-#: src/window.cr:2741
+#: src/window.cr:2800
 msgid "Backup Deleted"
 msgstr "Varukoopia kustutati"
 
-#: src/window.cr:2742
+#: src/window.cr:2801
 msgid "Expired Backups Cleaned"
 msgstr "Aegunud varukoopiad puhastati"
 
-#: src/window.cr:2743
+#: src/window.cr:2802
 msgid "Launcher Updated"
 msgstr "Käiviti uuendati"
 
-#: src/window.cr:2744
+#: src/window.cr:2803
 msgid "Symlinks Updated"
 msgstr "Nimeviidad uuendati"
 
-#: src/window.cr:2828
+#: src/window.cr:2887
 msgid "Could not open folder %{path}."
 msgstr "Kausta %{path} ei õnnestunud avada."
+
+#: src/window.cr:2902
+msgid "Could not open %{app}."
+msgstr "Rakendust %{app} ei õnnestunud avada."
+
+#: src/window.cr:2913 src/window.cr:2921
+msgid "Checking for updates…"
+msgstr "Uuenduste kontrollimine…"
+
+#: src/window.cr:2945
+msgid "Version %{version} is available"
+msgstr "Versioon %{version} on saadaval"
+
+#: src/window.cr:2946
+msgid "Update…"
+msgstr "Uuenda…"
+
+#: src/window.cr:2953
+msgid "Archive Installer is up to date (%{version})."
+msgstr "Archive Installer on ajakohane (%{version})."
+
+#: src/window.cr:2958
+msgid "Could not check for updates: %{reason}"
+msgstr "Uuendusi ei õnnestunud kontrollida: %{reason}"
+
+#: src/window.cr:2973
+msgid "Update Available"
+msgstr "Uuendus on saadaval"
+
+#: src/window.cr:2989
+msgid "New Version"
+msgstr "Uus versioon"
+
+#: src/window.cr:2995
+msgid "Package"
+msgstr "Pakett"
+
+#: src/window.cr:3002
+msgid "What's New"
+msgstr "Mis on uut"
+
+#: src/window.cr:3057 src/window.cr:3146
+msgid "Later"
+msgstr "Hiljem"
+
+#: src/window.cr:3061
+msgid "Download & Install"
+msgstr "Laadi alla ja paigalda"
+
+#: src/window.cr:3066
+msgid "Restart Now"
+msgstr "Taaskäivita kohe"
+
+#: src/window.cr:3075
+msgid "Cancelling update…"
+msgstr "Uuenduse katkestamine…"
+
+#: src/window.cr:3097 src/window.cr:3130
+msgid "Downloading update…"
+msgstr "Uuenduse allalaadimine…"
+
+#: src/window.cr:3131
+msgid "Verifying SHA-256 checksum…"
+msgstr "SHA-256 kontrollsumma kontrollimine…"
+
+#: src/window.cr:3132
+msgid "Installing update…"
+msgstr "Uuenduse paigaldamine…"
+
+#: src/window.cr:3155
+msgid "Update installed. Restart Archive Installer to use version %{version}."
+msgstr "Uuendus on paigaldatud. Versiooni %{version} kasutamiseks taaskäivita Archive Installer."
+
+#: src/window.cr:3164
+msgid "Update failed."
+msgstr "Uuendamine nurjus."
+
+#: src/window.cr:3180
+msgid "In-app updates are only available for the AppImage package."
+msgstr "Rakendusesisesed uuendused on saadaval ainult AppImage-paketi jaoks."
+
+#: src/window.cr:3190
+msgid "Open Release Page"
+msgstr "Ava väljalaske leht"
+
+#: src/window.cr:3215
+msgid "Could not open release page."
+msgstr "Väljalaske lehte ei õnnestunud avada."
 
 #: src/post_install_dialog.cr:82
 msgid "Desktop & CLI Integration"

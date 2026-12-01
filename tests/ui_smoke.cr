@@ -144,7 +144,22 @@ app = ArchiveInstaller::App.new
 
 opened_folders = [] of String
 launched_apps = [] of String
+relaunched_paths = [] of String
 simulate_missing_tools = false
+fake_appimage_path = File.join(temp_root, "Archive_Installer-0.1.4-x86_64.AppImage")
+File.write(fake_appimage_path, "old-appimage")
+File.chmod(fake_appimage_path, 0o755)
+
+fake_update_release = ArchiveInstaller::UpdateReleaseInfo.new(
+  version: "9.9.9",
+  tag_name: "9.9.9",
+  release_url: "https://github.com/magynhard/archive-installer.cr/releases/tag/9.9.9",
+  notes: "- Added in-app AppImage updater\n- Improved build recipes",
+  asset_name: "Archive_Installer-9.9.9-x86_64.AppImage",
+  asset_url: "https://github.com/magynhard/archive-installer.cr/releases/download/9.9.9/Archive_Installer-9.9.9-x86_64.AppImage",
+  sha256_url: "https://github.com/magynhard/archive-installer.cr/releases/download/9.9.9/Archive_Installer-9.9.9-x86_64.AppImage.sha256",
+  asset_size: 36_000_000_u64
+)
 
 app.window_factory = -> do
   store = ArchiveInstaller::StateStore.new(data_dir)
@@ -160,7 +175,25 @@ app.window_factory = -> do
     symlink_manager: symlink_mgr,
     folder_opener: ->(path : String) { opened_folders << path; nil },
     app_launcher: ->(rec : ArchiveInstaller::InstalledAppRecord) { launched_apps << rec.folder_name; nil },
-    tool_checker: ->(cmd : String) { simulate_missing_tools ? false : ArchiveInstaller::SourceBuilder.tool_available?(cmd) }
+    tool_checker: ->(cmd : String) { simulate_missing_tools ? false : ArchiveInstaller::SourceBuilder.tool_available?(cmd) },
+    update_runtime: ArchiveInstaller::RuntimeKind::AppImage,
+    update_checker: ->(_c : Gio::Cancellable?) {
+      ArchiveInstaller::UpdateCheckResult.new(
+        current_version: ArchiveInstaller::VERSION,
+        update_available: true,
+        release: fake_update_release,
+        runtime: ArchiveInstaller::RuntimeKind::AppImage,
+        appimage_path: fake_appimage_path
+      )
+    },
+    update_installer: ->(_rel : ArchiveInstaller::UpdateReleaseInfo, target : String, _c : Gio::Cancellable?, on_progress : Proc(ArchiveInstaller::UpdateProgress, Nil)) {
+      on_progress.call(ArchiveInstaller::UpdateProgress.new("downloading", 0.5, "50%"))
+      on_progress.call(ArchiveInstaller::UpdateProgress.new("verifying", 0.9, "Verifying"))
+      File.write(target, "updated-appimage-9.9.9")
+      on_progress.call(ArchiveInstaller::UpdateProgress.new("done", 1.0, "Done"))
+      target
+    },
+    app_relauncher: ->(path : String) { relaunched_paths << path; true }
   )
 
   phase = 0
@@ -399,7 +432,31 @@ app.window_factory = -> do
           check(!hints_box.nil? && hints_box.visible?, "failed source build shows failure diagnostic hints")
           screenshot(window, "archive-installer-build-failed")
           cleanup_btn.clicked_signal.emit
-          window.close
+          phase = 23
+        end
+      when 23
+        banner = descendants(window).select(Adw::Banner).find { |b| b.name == "update-available-banner" }
+        if banner && banner.revealed?
+          check(banner.title.includes?("9.9.9"), "daily startup update check revealed update banner with version")
+          banner.button_clicked_signal.emit
+          phase = 24
+        end
+      when 24
+        install_upd_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "update-install-button" }
+        if install_upd_btn
+          check(true, "update dialog opened from banner with Download & Install button")
+          screenshot(window, "archive-installer-update-dialog")
+          install_upd_btn.clicked_signal.emit
+          phase = 25
+        end
+      when 25
+        restart_btn = descendants(window).select(Gtk::Button).find { |b| b.name == "update-restart-button" && b.visible? }
+        if restart_btn
+          check(File.read(fake_appimage_path) == "updated-appimage-9.9.9", "in-app updater replaced AppImage file cleanly")
+          banner = descendants(window).select(Adw::Banner).find { |b| b.name == "update-available-banner" }
+          check(!banner.nil? && !banner.revealed?, "update banner hidden after update completes")
+          restart_btn.clicked_signal.emit
+          check(relaunched_paths == [fake_appimage_path], "Restart Now relaunched updated AppImage")
           next false
         end
       end

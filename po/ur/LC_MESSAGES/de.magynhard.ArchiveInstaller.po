@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
-"POT-Creation-Date: 2026-11-30 19:30+0100\n"
+"POT-Creation-Date: 2026-12-01 08:29+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Localization Team\n"
 "Language-Team: Urdu\n"
@@ -17,56 +17,60 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/window.cr:221
+#: src/window.cr:265
 msgid "Unsafe archive rejected: %{reason}"
 msgstr "غیر محفوظ آرکائیو مسترد کر دیا گیا: %{reason}"
 
-#: src/window.cr:223 src/window.cr:225
+#: src/window.cr:267 src/window.cr:269
 msgid "Could not open archive: %{reason}"
 msgstr "آرکائیو کھولا نہیں جا سکا: %{reason}"
 
-#: src/window.cr:305
+#: src/window.cr:349
 msgid "%{app_size} (plus %{backup_size} in backups)"
 msgstr "%{app_size} (اور بیک اپس میں %{backup_size})"
 
-#: src/window.cr:366
+#: src/window.cr:414
 msgid "Main menu"
 msgstr "مرکزی مینو"
 
-#: src/window.cr:369
+#: src/window.cr:417
 msgid "Refresh"
 msgstr "تازہ کریں"
 
-#: src/window.cr:370
+#: src/window.cr:418
 msgid "Clean Up Expired Backups"
 msgstr "میعاد ختم شدہ بیک اپ صاف کریں"
 
-#: src/window.cr:371
+#: src/window.cr:420
+msgid "Check for Updates"
+msgstr "اپ ڈیٹس کی جانچ کریں"
+
+#: src/window.cr:422
 msgid "About Archive Installer"
 msgstr "Archive Installer کے بارے میں"
 
-#: src/window.cr:372 src/window.cr:1033
+#: src/window.cr:423 src/window.cr:1092 src/window.cr:3186
 msgid "Close"
 msgstr "بند کریں"
 
-#: src/window.cr:394 src/window.cr:584 src/window.cr:935 src/window.cr:961
-#: src/window.cr:981
+#: src/window.cr:445 src/window.cr:644 src/window.cr:994 src/window.cr:1020
+#: src/window.cr:1040
 msgid "Install"
 msgstr "انسٹال کریں"
 
-#: src/window.cr:404 src/window.cr:1632 src/window.cr:2091 src/window.cr:2735
+#: src/window.cr:455 src/window.cr:1691 src/window.cr:2150 src/window.cr:2794
 msgid "Installed"
 msgstr "انسٹال شدہ"
 
-#: src/window.cr:407
+#: src/window.cr:458
 msgid "Log"
 msgstr "لاگ"
 
-#: src/window.cr:472
+#: src/window.cr:532
 msgid "Drop a Linux archive here"
 msgstr "لینکس آرکائیو یہاں ڈراپ کریں"
 
-#: src/window.cr:478
+#: src/window.cr:538
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
@@ -74,24 +78,24 @@ msgstr ""
 "فائل منتخب کرنے کے لیے اس حصے میں کہیں بھی کلک کریں، یا کسی آرکائیو پر دائیں "
 "کلک کر کے \"Archive Installer کے ساتھ کھولیں\" منتخب کریں۔"
 
-#: src/window.cr:489
+#: src/window.cr:549
 msgid "Choose Archive…"
 msgstr "آرکائیو منتخب کریں…"
 
-#: src/window.cr:506
+#: src/window.cr:566
 msgid "Analyzing Archive…"
 msgstr "آرکائیو کا تجزیہ کیا جا رہا ہے…"
 
-#: src/window.cr:517
+#: src/window.cr:577
 msgid "Reading archive contents and checking safety…"
 msgstr "آرکائیو کے مندرجات پڑھے جا رہے ہیں اور حفاظت کی جانچ ہو رہی ہے…"
 
-#: src/window.cr:523 src/window.cr:1187 src/window.cr:2209 src/window.cr:2271
-#: src/window.cr:2341 src/window.cr:2370 src/window.cr:2407
+#: src/window.cr:583 src/window.cr:1246 src/window.cr:2268 src/window.cr:2330
+#: src/window.cr:2400 src/window.cr:2429 src/window.cr:2466 src/window.cr:3099
 msgid "Cancel"
 msgstr "منسوخ کریں"
 
-#: src/window.cr:571
+#: src/window.cr:631
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
@@ -99,58 +103,62 @@ msgstr ""
 "آرکائیوز محفوظ طریقے سے %{root} میں کھولے جاتے ہیں اور اوور رائٹ ہونے پر "
 "تاریخ کے ساتھ خودکار بیک اپ بنایا جاتا ہے۔"
 
-#: src/window.cr:613
+#: src/window.cr:673
 msgid "Archive Information"
 msgstr "آرکائیو کی معلومات"
 
-#: src/window.cr:616
+#: src/window.cr:676
 msgid "Archive"
 msgstr "آرکائیو"
 
-#: src/window.cr:622
+#: src/window.cr:682
 msgid "Format & Size"
 msgstr "فارمیٹ اور سائز"
 
-#: src/window.cr:625
+#: src/window.cr:685
 msgid "%{free} free"
 msgstr "%{free} خالی"
 
-#: src/window.cr:632
+#: src/window.cr:692
 msgid "Detected Version"
 msgstr "پتہ چلا ورژن"
 
-#: src/window.cr:638
+#: src/window.cr:698
 msgid "Archive Structure"
 msgstr "آرکائیو کی ساخت"
 
-#: src/window.cr:640
+#: src/window.cr:700
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
 msgstr ""
 "واحد اعلیٰ سطحی فولڈر (%{dir}) — مواد صاف طریقے سے ہدف میں نکالا جائے گا"
 
-#: src/window.cr:642
+#: src/window.cr:702
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "سادہ آرکائیو (%{count} فائلیں) — ہدف ڈائریکٹری بنائی جائے گی"
 
-#: src/window.cr:664
+#: src/window.cr:724
 msgid "Source Code Archive Without Automatic Build"
 msgstr "خودکار بلڈ کے بغیر سورس کوڈ آرکائیو"
 
-#: src/window.cr:671
+#: src/window.cr:731
 msgid ""
 "This archive appears to be a %{system} source-code repository with no ready-"
 "to-run Linux executables. Look for a prebuilt Linux release on the project's "
 "download page, or review the build instructions and enter custom build "
 "commands below."
-msgstr "یہ آرکائیو %{system} کی سورس کوڈ ریپوزٹری معلوم ہوتا ہے جس میں چلانے کے لیے تیار Linux ایگزیکیوٹیبل فائلیں موجود نہیں ہیں۔ پروجیکٹ کے ڈاؤن لوڈ صفحے پر پہلے سے بلڈ شدہ Linux ریلیز تلاش کریں، یا بلڈ ہدایات کا جائزہ لے کر نیچے حسبِ منشا بلڈ کمانڈز درج کریں۔"
+msgstr ""
+"یہ آرکائیو %{system} کی سورس کوڈ ریپوزٹری معلوم ہوتا ہے جس میں چلانے کے لیے "
+"تیار Linux ایگزیکیوٹیبل فائلیں موجود نہیں ہیں۔ پروجیکٹ کے ڈاؤن لوڈ صفحے پر "
+"پہلے سے بلڈ شدہ Linux ریلیز تلاش کریں، یا بلڈ ہدایات کا جائزہ لے کر نیچے حسبِ "
+"منشا بلڈ کمانڈز درج کریں۔"
 
-#: src/window.cr:682
+#: src/window.cr:742
 msgid "Source Code Build"
 msgstr "سورس کوڈ بلڈ"
 
-#: src/window.cr:684
+#: src/window.cr:744
 msgid ""
 "This archive appears to contain source code (%{system}) rather than prebuilt "
 "binaries."
@@ -158,13 +166,15 @@ msgstr ""
 "معلوم ہوتا ہے کہ اس آرکائیو میں پہلے سے تیار بائنری فائلوں کے بجائے سورس کوڈ "
 "(%{system}) موجود ہے۔"
 
-#: src/window.cr:686
+#: src/window.cr:746
 msgid ""
 "Source code (%{system}) was detected, but this project type has no "
 "automatic /opt build recipe."
-msgstr "سورس کوڈ (%{system}) کا پتہ چلا، لیکن اس پروجیکٹ کی قسم کے لیے کوئی خودکار /opt بلڈ طریقہ کار موجود نہیں ہے۔"
+msgstr ""
+"سورس کوڈ (%{system}) کا پتہ چلا، لیکن اس پروجیکٹ کی قسم کے لیے کوئی خودکار /"
+"opt بلڈ طریقہ کار موجود نہیں ہے۔"
 
-#: src/window.cr:688
+#: src/window.cr:748
 msgid ""
 "Build files (%{system}) were detected alongside existing executables. You "
 "can extract as-is or build from source."
@@ -172,35 +182,35 @@ msgstr ""
 "موجود ایگزیکیوٹ ایبل فائلوں کے ساتھ بلڈ فائلیں (%{system}) ملی ہیں۔ آپ اسے "
 "جوں کا توں نکال سکتے ہیں یا سورس سے بلڈ کر سکتے ہیں۔"
 
-#: src/window.cr:693
+#: src/window.cr:753
 msgid "Build from source before installing"
 msgstr "انسٹال کرنے سے پہلے سورس سے بلڈ کریں"
 
-#: src/window.cr:705
+#: src/window.cr:765
 msgid "Build Tools"
 msgstr "بلڈ ٹولز"
 
-#: src/window.cr:706 src/window.cr:749
+#: src/window.cr:766 src/window.cr:808
 msgid "Checking installed build tools…"
 msgstr "انسٹال شدہ بلڈ ٹولز کی جانچ ہو رہی ہے…"
 
-#: src/window.cr:715
+#: src/window.cr:775
 msgid "Re-check build tools"
 msgstr "بلڈ ٹولز دوبارہ چیک کریں"
 
-#: src/window.cr:726
+#: src/window.cr:786
 msgid "Required Build Tools Missing"
 msgstr "مطلوبہ بلڈ ٹولز موجود نہیں ہیں"
 
-#: src/window.cr:773
+#: src/window.cr:832
 msgid "Available: %{tools}"
 msgstr "دستیاب: %{tools}"
 
-#: src/window.cr:776
+#: src/window.cr:835
 msgid "Missing required tools: %{tools}"
 msgstr "مطلوبہ ٹولز غائب ہیں: %{tools}"
 
-#: src/window.cr:778
+#: src/window.cr:837
 msgid ""
 "Install %{tools} using your system package manager and click Re-check, or "
 "disable source building to extract the archive as-is."
@@ -209,142 +219,145 @@ msgstr ""
 "پر کلک کریں، یا آرکائیو کو جوں کا توں نکالنے کے لیے سورس سے بلڈ کرنا غیر "
 "فعال کریں۔"
 
-#: src/window.cr:798
+#: src/window.cr:857
 msgid "View Build Instructions"
 msgstr "بلڈ ہدایات دیکھیں"
 
-#: src/window.cr:809
+#: src/window.cr:868
 msgid "Customize Build Commands"
 msgstr "بلڈ کمانڈز حسبِ ضرورت بنائیں"
 
-#: src/window.cr:810
+#: src/window.cr:869
 msgid ""
 "Runs unprivileged with $PREFIX set to target folder and $STAGE for staging"
 msgstr ""
 "بغیر ایڈمن اختیارات کے چلتا ہے جہاں $PREFIX ہدف فولڈر اور $STAGE اسٹیجنگ کے "
 "لیے مقرر ہوتا ہے"
 
-#: src/window.cr:854
+#: src/window.cr:913
 msgid "No Linux Executables Detected"
 msgstr "کوئی Linux ایگزیکیوٹیبل فائلیں نہیں ملیں"
 
-#: src/window.cr:860
+#: src/window.cr:919
 msgid ""
 "No runnable Linux binaries were found in the root folder or bin/. This "
 "archive may contain source code, data files, or binaries for another "
 "operating system."
-msgstr "روٹ فولڈر یا bin/ میں چلنے کے قابل کوئی Linux بائنری فائلیں نہیں ملیں۔ اس آرکائیو میں سورس کوڈ، ڈیٹا فائلیں، یا کسی دوسرے آپریٹنگ سسٹم کے لیے بائنری فائلیں ہو سکتی ہیں۔"
+msgstr ""
+"روٹ فولڈر یا bin/ میں چلنے کے قابل کوئی Linux بائنری فائلیں نہیں ملیں۔ اس "
+"آرکائیو میں سورس کوڈ، ڈیٹا فائلیں، یا کسی دوسرے آپریٹنگ سسٹم کے لیے بائنری "
+"فائلیں ہو سکتی ہیں۔"
 
-#: src/window.cr:870
+#: src/window.cr:929
 msgid "Installation Target"
 msgstr "انسٹالیشن کا ہدف"
 
-#: src/window.cr:872
+#: src/window.cr:931
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "%{norm} کے لیے آپ کا پہلے سے تخصیص کردہ فولڈر نام بحال کر دیا گیا۔"
 
-#: src/window.cr:877
+#: src/window.cr:936
 msgid "Folder Name"
 msgstr "فولڈر کا نام"
 
-#: src/window.cr:883
+#: src/window.cr:942
 msgid "Target Directory"
 msgstr "ہدف ڈائریکٹری"
 
-#: src/window.cr:889
+#: src/window.cr:948
 msgid "Action"
 msgstr "عمل"
 
-#: src/window.cr:897
+#: src/window.cr:956
 msgid "Archive Contents"
 msgstr "آرکائیو کے مندرجات"
 
-#: src/window.cr:898
+#: src/window.cr:957
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{dirs} فولڈرز میں %{files} فائلیں"
 
-#: src/window.cr:902
+#: src/window.cr:961
 msgid "Included .desktop files"
 msgstr "شامل .desktop فائلیں"
 
-#: src/window.cr:909
+#: src/window.cr:968
 msgid "Detected executables"
 msgstr "دریافت شدہ قابلِ عمل فائلیں"
 
-#: src/window.cr:921
+#: src/window.cr:980
 msgid "… and %{more} more entries"
 msgstr "… اور %{more} مزید اندراجات"
 
-#: src/window.cr:931
+#: src/window.cr:990
 msgid "Back"
 msgstr "واپس"
 
-#: src/window.cr:956
+#: src/window.cr:1015
 msgid "Invalid folder name"
 msgstr "فولڈر کا نام غلط ہے"
 
-#: src/window.cr:957
+#: src/window.cr:1016
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
 msgstr ""
 "حروف، اعداد، ہائفن، انڈرسکور یا نقطے استعمال کریں (نقطے سے شروع نہ ہو)۔"
 
-#: src/window.cr:961 src/window.cr:981
+#: src/window.cr:1020 src/window.cr:1040
 msgid "Build & Install"
 msgstr "بلڈ اور انسٹال کریں"
 
-#: src/window.cr:961 src/window.cr:981
+#: src/window.cr:1020 src/window.cr:1040
 msgid "Extract Anyway"
 msgstr "بہر حال نکالیں"
 
-#: src/window.cr:968
+#: src/window.cr:1027
 msgid "Install the missing build tools before building from source."
 msgstr "سورس سے بلڈ کرنے سے پہلے غائب بلڈ ٹولز انسٹال کریں۔"
 
-#: src/window.cr:974
+#: src/window.cr:1033
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr ""
 "موجودہ انسٹالیشن کو اوور رائٹ کریں (پچھلا ورژن %{bak} میں محفوظ ہو جائے گا)"
 
-#: src/window.cr:975
+#: src/window.cr:1034
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} پہلے سے موجود ہے — %{bak} میں منتقل کر دیا جائے گا"
 
-#: src/window.cr:977
+#: src/window.cr:1036
 msgid "Build & Overwrite"
 msgstr "بلڈ اور اوور رائٹ کریں"
 
-#: src/window.cr:977
+#: src/window.cr:1036
 msgid "Overwrite"
 msgstr "اوور رائٹ کریں"
 
-#: src/window.cr:979
+#: src/window.cr:1038
 msgid "Fresh installation into %{path}"
 msgstr "%{path} میں نئی انسٹالیشن"
 
-#: src/window.cr:1021
+#: src/window.cr:1080
 msgid "Build Instructions"
 msgstr "بلڈ ہدایات"
 
-#: src/window.cr:1050
+#: src/window.cr:1109
 msgid "Loading documentation…"
 msgstr "دستاویزات لوڈ ہو رہی ہیں…"
 
-#: src/window.cr:1075
+#: src/window.cr:1134
 msgid "Could not read documentation files from archive."
 msgstr "آرکائیو سے دستاویزی فائلیں پڑھی نہیں جا سکیں۔"
 
-#: src/window.cr:1120
+#: src/window.cr:1179
 msgid "Building %{name}…"
 msgstr "%{name} بلڈ ہو رہا ہے…"
 
-#: src/window.cr:1125
+#: src/window.cr:1184
 msgid "Extracting source archive and compiling unprivileged…"
 msgstr ""
 "سورس آرکائیو نکالا جا رہا ہے اور بغیر ایڈمن اختیارات کے کمپائل ہو رہا ہے…"
 
-#: src/window.cr:1141
+#: src/window.cr:1200
 msgid ""
 "The build failed. Required build tools, development libraries/headers, or "
 "custom flags may be missing — inspect the build log below for details."
@@ -352,67 +365,67 @@ msgstr ""
 "بلڈ ناکام ہو گیا۔ ممکن ہے مطلوبہ بلڈ ٹولز، ڈیولپمنٹ لائبریریاں/ہیڈرز یا "
 "مخصوص فلیگز غائب ہوں — تفصیلات کے لیے نیچے بلڈ لاگ دیکھیں۔"
 
-#: src/window.cr:1176
+#: src/window.cr:1235
 msgid "Copy Log"
 msgstr "لاگ کاپی کریں"
 
-#: src/window.cr:1182
+#: src/window.cr:1241
 msgid "Build log copied to clipboard."
 msgstr "بلڈ لاگ کلپ بورڈ پر کاپی ہو گیا۔"
 
-#: src/window.cr:1193
+#: src/window.cr:1252
 msgid "Cancelling build…"
 msgstr "بلڈ منسوخ کیا جا رہا ہے…"
 
-#: src/window.cr:1212
+#: src/window.cr:1271
 msgid "Building"
 msgstr "بلڈ ہو رہا ہے"
 
-#: src/window.cr:1296
+#: src/window.cr:1355
 msgid "Build Cancelled"
 msgstr "بلڈ منسوخ کر دیا گیا"
 
-#: src/window.cr:1297
+#: src/window.cr:1356
 msgid "The source build was cancelled before completion."
 msgstr "سورس بلڈ مکمل ہونے سے پہلے منسوخ کر دیا گیا۔"
 
-#: src/window.cr:1300 src/window.cr:1463
+#: src/window.cr:1359 src/window.cr:1522
 msgid "Installation Cancelled"
 msgstr "انسٹالیشن منسوخ کر دی گئی"
 
-#: src/window.cr:1300 src/window.cr:1463
+#: src/window.cr:1359 src/window.cr:1522
 msgid "Installation Failed"
 msgstr "انسٹالیشن ناکام"
 
-#: src/window.cr:1301 src/window.cr:1461
+#: src/window.cr:1360 src/window.cr:1520
 msgid "Installation failed."
 msgstr "انسٹالیشن ناکام ہو گئی۔"
 
-#: src/window.cr:1303
+#: src/window.cr:1362
 msgid "Build Failed"
 msgstr "بلڈ ناکام"
 
-#: src/window.cr:1304
+#: src/window.cr:1363
 msgid "Build exited with status %{code}."
 msgstr "بلڈ اسٹیٹس %{code} کے ساتھ بند ہوا۔"
 
-#: src/window.cr:1312
+#: src/window.cr:1371
 msgid "Retry Build"
 msgstr "بلڈ دوبارہ کوشش کریں"
 
-#: src/window.cr:1320 src/window.cr:1589
+#: src/window.cr:1379 src/window.cr:1648
 msgid "Clean Up"
 msgstr "صاف کریں"
 
-#: src/window.cr:1327
+#: src/window.cr:1386
 msgid "Temporary build files cleaned up."
 msgstr "عارضی بلڈ فائلیں صاف کر دی گئیں۔"
 
-#: src/window.cr:1334
+#: src/window.cr:1393
 msgid "Keep in %{root}"
 msgstr "%{root} میں رکھیں"
 
-#: src/window.cr:1338
+#: src/window.cr:1397
 msgid ""
 "Copy the unpacked source directory into %{path} so you can fix and finish "
 "building manually."
@@ -420,19 +433,19 @@ msgstr ""
 "نکالی گئی سورس ڈائریکٹری کو %{path} میں کاپی کریں تاکہ آپ مسائل درست کر کے "
 "بلڈ دستی طور پر مکمل کر سکیں۔"
 
-#: src/window.cr:1348
+#: src/window.cr:1407
 msgid "Could not copy build directory."
 msgstr "بلڈ ڈائریکٹری کاپی نہیں کی جا سکی۔"
 
-#: src/window.cr:1356
+#: src/window.cr:1415
 msgid "Saved source folder to %{path}."
 msgstr "سورس فولڈر %{path} میں محفوظ کر دیا گیا۔"
 
-#: src/window.cr:1388
+#: src/window.cr:1447
 msgid "Kept in %{path}"
 msgstr "%{path} میں رکھا گیا"
 
-#: src/window.cr:1389
+#: src/window.cr:1448
 msgid ""
 "The source files were placed in %{path} so you can inspect dependencies and "
 "finish building manually."
@@ -440,76 +453,76 @@ msgstr ""
 "سورس فائلیں %{path} میں رکھ دی گئی ہیں تاکہ آپ انحصارات کی جانچ کر کے بلڈ "
 "دستی طور پر مکمل کر سکیں۔"
 
-#: src/window.cr:1394 src/window.cr:1495
+#: src/window.cr:1453 src/window.cr:1554
 msgid "Open Folder"
 msgstr "فولڈر کھولیں"
 
-#: src/window.cr:1400
+#: src/window.cr:1459
 msgid "Done"
 msgstr "مکمل"
 
-#: src/window.cr:1414
+#: src/window.cr:1473
 msgid "Installing %{name}…"
 msgstr "%{name} انسٹال ہو رہا ہے…"
 
-#: src/window.cr:1415
+#: src/window.cr:1474
 msgid "Extracting archive safely and preparing target directory."
 msgstr ""
 "آرکائیو محفوظ طریقے سے نکالا جا رہا ہے اور ہدف ڈائریکٹری تیار کی جا رہی ہے۔"
 
-#: src/window.cr:1429
+#: src/window.cr:1488
 msgid "Installing"
 msgstr "انسٹال ہو رہا ہے"
 
-#: src/window.cr:1465
+#: src/window.cr:1524
 msgid "Back to Archive Details"
 msgstr "آرکائیو کی تفصیلات پر واپس جائیں"
 
-#: src/window.cr:1481
+#: src/window.cr:1540
 msgid "Updated %{name}"
 msgstr "%{name} اپ ڈیٹ ہو گیا"
 
-#: src/window.cr:1481
+#: src/window.cr:1540
 msgid "Installed %{name}"
 msgstr "%{name} انسٹال ہو گیا"
 
-#: src/window.cr:1483
+#: src/window.cr:1542
 msgid "Installed to %{path}"
 msgstr "%{path} میں انسٹال کیا گیا"
 
-#: src/window.cr:1485
+#: src/window.cr:1544
 msgid "Previous version backed up to %{bak}"
 msgstr "پچھلا ورژن %{bak} میں بیک اپ کیا گیا"
 
-#: src/window.cr:1488
+#: src/window.cr:1547
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "7 دن سے پرانے %{count} میعاد ختم شدہ بیک اپ صاف کر دیے گئے۔"
 
-#: src/window.cr:1500
+#: src/window.cr:1559
 msgid "Launcher & Symlinks"
 msgstr "لانچر اور سملنکس"
 
-#: src/window.cr:1509
+#: src/window.cr:1568
 msgid "Install Another"
 msgstr "ایک اور انسٹال کریں"
 
-#: src/window.cr:1552 src/post_install_dialog.cr:696
+#: src/window.cr:1611 src/post_install_dialog.cr:696
 msgid "Could not apply integration settings."
 msgstr "انضمام کی ترتیبات لاگو نہیں کی جا سکیں۔"
 
-#: src/window.cr:1602
+#: src/window.cr:1661
 msgid "Search installed programs by name, folder, or version…"
 msgstr "انسٹال شدہ پروگرام نام، فولڈر یا ورژن سے تلاش کریں…"
 
-#: src/window.cr:1606 src/window.cr:1665
+#: src/window.cr:1665 src/window.cr:1724
 msgid "Add Existing…"
 msgstr "موجودہ شامل کریں…"
 
-#: src/window.cr:1608
+#: src/window.cr:1667
 msgid "Add an already installed program from disk"
 msgstr "ڈسک سے پہلے سے انسٹال شدہ پروگرام شامل کریں"
 
-#: src/window.cr:1643
+#: src/window.cr:1702
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
@@ -517,11 +530,11 @@ msgstr ""
 "%{count} بیک اپ 7 دن سے پرانے ہیں اور ڈسک کی جگہ خالی کرنے کے لیے ہٹائے جا "
 "سکتے ہیں۔"
 
-#: src/window.cr:1653
+#: src/window.cr:1712
 msgid "No Installed Programs Yet"
 msgstr "ابھی تک کوئی پروگرام انسٹال نہیں ہے"
 
-#: src/window.cr:1654
+#: src/window.cr:1713
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -529,37 +542,37 @@ msgstr ""
 "جو پروگرام آپ Archive Installer سے انسٹال کریں گے وہ اپنی تاریخ اور بیک اپ "
 "کے ساتھ یہاں ظاہر ہوں گے۔"
 
-#: src/window.cr:1659
+#: src/window.cr:1718
 msgid "Install an Archive"
 msgstr "آرکائیو انسٹال کریں"
 
-#: src/window.cr:1697
+#: src/window.cr:1756
 msgid "No Matching Programs"
 msgstr "کوئی مماثل پروگرام نہیں ملا"
 
-#: src/window.cr:1698
+#: src/window.cr:1757
 msgid "No installed programs match “%{query}”."
 msgstr "کوئی بھی انسٹال شدہ پروگرام \"%{query}\" سے میل نہیں کھاتا۔"
 
-#: src/window.cr:1699
+#: src/window.cr:1758
 msgid "Clear Search"
 msgstr "تلاش صاف کریں"
 
-#: src/window.cr:1709
+#: src/window.cr:1768
 msgid "Installed Programs"
 msgstr "انسٹال شدہ پروگرام"
 
-#: src/window.cr:1713
+#: src/window.cr:1772
 msgid ""
 "%{count} program(s) · %{apps_size} installed · %{backups_size} in backups"
 msgstr ""
 "%{count} پروگرام · %{apps_size} انسٹال شدہ · %{backups_size} بیک اپس میں"
 
-#: src/window.cr:1720
+#: src/window.cr:1779
 msgid "%{count} program(s) · %{apps_size} installed"
 msgstr "%{count} پروگرام · %{apps_size} انسٹال شدہ"
 
-#: src/window.cr:1726
+#: src/window.cr:1785
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -567,112 +580,112 @@ msgstr ""
 "کسی پروگرام کی تاریخ دیکھنے، بیک اپ منظم کرنے یا لانچر اور سملنکس ترتیب دینے "
 "کے لیے اس پر کلک کریں۔"
 
-#: src/window.cr:1751
+#: src/window.cr:1810
 msgid "Manual"
 msgstr "دستی"
 
-#: src/window.cr:1760
+#: src/window.cr:1819
 msgid "Missing"
 msgstr "غائب"
 
-#: src/window.cr:1766
+#: src/window.cr:1825
 msgid "%{count} issue(s)"
 msgstr "%{count} مسائل"
 
-#: src/window.cr:1772
+#: src/window.cr:1831
 msgid "%{count} backup(s)"
 msgstr "%{count} بیک اپ"
 
-#: src/window.cr:1824
+#: src/window.cr:1883
 msgid "Health Check"
 msgstr "صحت کی جانچ"
 
-#: src/window.cr:1825
+#: src/window.cr:1884
 msgid "Issues were detected with this installation."
 msgstr "اس انسٹالیشن میں مسائل پائے گئے ہیں۔"
 
-#: src/window.cr:1828
+#: src/window.cr:1887
 msgid "Repair Issues"
 msgstr "مسائل درست کریں"
 
-#: src/window.cr:1836
+#: src/window.cr:1895
 msgid "Fix Launcher"
 msgstr "لانچر درست کریں"
 
-#: src/window.cr:1860
+#: src/window.cr:1919
 msgid "Overview"
 msgstr "جائزہ"
 
-#: src/window.cr:1863
+#: src/window.cr:1922
 msgid "Installation Folder"
 msgstr "انسٹالیشن فولڈر"
 
-#: src/window.cr:1864
+#: src/window.cr:1923
 msgid "%{path} (removed externally)"
 msgstr "%{path} (بیرونی طور پر ہٹا دیا گیا)"
 
-#: src/window.cr:1868
+#: src/window.cr:1927
 msgid "Open folder"
 msgstr "فولڈر کھولیں"
 
-#: src/window.cr:1878
+#: src/window.cr:1937
 msgid "Current Version"
 msgstr "موجودہ ورژن"
 
-#: src/window.cr:1884
+#: src/window.cr:1943
 msgid "Last Installed Archive"
 msgstr "آخری انسٹال شدہ آرکائیو"
 
-#: src/window.cr:1885
+#: src/window.cr:1944
 msgid "Added manually"
 msgstr "دستی طور پر شامل کیا گیا"
 
-#: src/window.cr:1889
+#: src/window.cr:1948
 msgid "Installed / Updated"
 msgstr "انسٹال / اپ ڈیٹ شدہ"
 
-#: src/window.cr:1895
+#: src/window.cr:1954
 msgid "Disk Usage"
 msgstr "ڈسک کا استعمال"
 
-#: src/window.cr:1899
+#: src/window.cr:1958
 msgid "Calculating…"
 msgstr "حساب لگایا جا رہا ہے…"
 
-#: src/window.cr:1905 src/post_install_dialog.cr:152
+#: src/window.cr:1964 src/post_install_dialog.cr:152
 msgid "Application Launcher"
 msgstr "ایپلیکیشن لانچر"
 
-#: src/window.cr:1907
+#: src/window.cr:1966
 msgid "Not configured"
 msgstr "ترتیب نہیں دی گئی"
 
-#: src/window.cr:1911
+#: src/window.cr:1970
 msgid "CLI Symlinks"
 msgstr "CLI سملنکس"
 
-#: src/window.cr:1912
+#: src/window.cr:1971
 msgid "None"
 msgstr "کوئی نہیں"
 
-#: src/window.cr:1922
+#: src/window.cr:1981
 msgid "Actions"
 msgstr "اعمال"
 
-#: src/window.cr:1926
+#: src/window.cr:1985
 msgid "Configure Launcher & Symlinks"
 msgstr "لانچر اور سملنکس ترتیب دیں"
 
-#: src/window.cr:1927
+#: src/window.cr:1986
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr ""
 "ڈیسک ٹاپ شارٹ کٹ میں ترمیم کریں یا کمانڈ لائن سملنکس کو فعال/غیر فعال کریں۔"
 
-#: src/window.cr:1940 src/window.cr:2095
+#: src/window.cr:1999 src/window.cr:2154
 msgid "Backups"
 msgstr "بیک اپس"
 
-#: src/window.cr:1943
+#: src/window.cr:2002
 msgid ""
 "Total backup size: %{size}. Backups older than 7 days are cleaned up "
 "automatically during installations."
@@ -680,16 +693,16 @@ msgstr ""
 "بیک اپس کا کل حجم: %{size}۔ 7 دن سے پرانے بیک اپس انسٹالیشن کے دوران خودکار "
 "طور پر صاف ہو جاتے ہیں۔"
 
-#: src/window.cr:1947
+#: src/window.cr:2006
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr "7 دن سے پرانے بیک اپ انسٹالیشن کے دوران خودکار طور پر صاف ہو جاتے ہیں۔"
 
-#: src/window.cr:1952
+#: src/window.cr:2011
 msgid "No backups stored"
 msgstr "کوئی بیک اپ محفوظ نہیں"
 
-#: src/window.cr:1953
+#: src/window.cr:2012
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -697,35 +710,35 @@ msgstr ""
 "اگلی بار جب یہ پروگرام اوور رائٹ ہو گا تو تاریخ کے ساتھ خودکار بیک اپ بنایا "
 "جائے گا۔"
 
-#: src/window.cr:1959
+#: src/window.cr:2018
 msgid "Older than 7 days"
 msgstr "7 دن سے پرانا"
 
-#: src/window.cr:1959
+#: src/window.cr:2018
 msgid "Created %{date}"
 msgstr "%{date} کو بنایا گیا"
 
-#: src/window.cr:1968
+#: src/window.cr:2027
 msgid "Restore this backup (Rollback)"
 msgstr "اس بیک اپ کو بحال کریں (رول بیک)"
 
-#: src/window.cr:1975
+#: src/window.cr:2034
 msgid "Delete backup"
 msgstr "بیک اپ حذف کریں"
 
-#: src/window.cr:1989
+#: src/window.cr:2048
 msgid "Program History"
 msgstr "پروگرام کی تاریخ"
 
-#: src/window.cr:1992
+#: src/window.cr:2051
 msgid "No history entries"
 msgstr "تاریخ کا کوئی اندراج نہیں"
 
-#: src/window.cr:2016 src/window.cr:2371
+#: src/window.cr:2075 src/window.cr:2430
 msgid "Remove"
 msgstr "ہٹائیں"
 
-#: src/window.cr:2018
+#: src/window.cr:2077
 msgid ""
 "Stop tracking in Archive Installer without deleting program files, launcher, "
 "or symlinks."
@@ -733,19 +746,19 @@ msgstr ""
 "پروگرام فائلوں، لانچر یا سم لنکس کو حذف کیے بغیر Archive Installer میں "
 "ٹریکنگ بند کریں۔"
 
-#: src/window.cr:2030 src/window.cr:2272
+#: src/window.cr:2089 src/window.cr:2331
 msgid "Uninstall"
 msgstr "ان انسٹال کریں"
 
-#: src/window.cr:2032
+#: src/window.cr:2091
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr "انسٹالیشن فولڈر، بیک اپ، ڈیسک ٹاپ لانچر اور سملنکس ہٹائیں۔"
 
-#: src/window.cr:2041 src/window.cr:2342
+#: src/window.cr:2100 src/window.cr:2401
 msgid "Delete App"
 msgstr "ایپ حذف کریں"
 
-#: src/window.cr:2043
+#: src/window.cr:2102
 msgid ""
 "Delete this manually added program folder, detected launcher, and tracked "
 "symlinks."
@@ -753,65 +766,65 @@ msgstr ""
 "دستی طور پر شامل کیا گیا یہ پروگرام فولڈر، دریافت شدہ لانچر، اور ٹریک کردہ "
 "سملنکس حذف کریں۔"
 
-#: src/window.cr:2054
+#: src/window.cr:2113
 msgid "Open"
 msgstr "کھولیں"
 
-#: src/window.cr:2056
+#: src/window.cr:2115
 msgid "Launch %{name}"
 msgstr "%{name} چلائیں"
 
-#: src/window.cr:2085
+#: src/window.cr:2144
 msgid "Filter log by program, archive, or path…"
 msgstr "پروگرام، آرکائیو یا راستے کے لحاظ سے لاگ فلٹر کریں…"
 
-#: src/window.cr:2090
+#: src/window.cr:2149
 msgid "All Events"
 msgstr "تمام واقعات"
 
-#: src/window.cr:2092 src/window.cr:2737
+#: src/window.cr:2151 src/window.cr:2796
 msgid "Overwritten"
 msgstr "اوور رائٹ شدہ"
 
-#: src/window.cr:2093 src/window.cr:2738
+#: src/window.cr:2152 src/window.cr:2797
 msgid "Rolled Back"
 msgstr "رول بیک کیا گیا"
 
-#: src/window.cr:2094 src/window.cr:2739
+#: src/window.cr:2153 src/window.cr:2798
 msgid "Uninstalled"
 msgstr "ان انسٹال شدہ"
 
-#: src/window.cr:2096
+#: src/window.cr:2155
 msgid "Integration"
 msgstr "انضمام"
 
-#: src/window.cr:2148
+#: src/window.cr:2207
 msgid "No Log Entries"
 msgstr "کوئی لاگ اندراج نہیں"
 
-#: src/window.cr:2149
+#: src/window.cr:2208
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "تمام انسٹالیشنز، اپ ڈیٹس، رول بیکس اور حذف کرنے کے اعمال یہاں درج ہوں گے۔"
 
-#: src/window.cr:2149
+#: src/window.cr:2208
 msgid "No log entries match your filter."
 msgstr "آپ کے فلٹر سے کوئی لاگ اندراج میل نہیں کھاتا۔"
 
-#: src/window.cr:2155
+#: src/window.cr:2214
 msgid "Activity Log"
 msgstr "سرگرمی کا لاگ"
 
-#: src/window.cr:2173 src/post_install_dialog.cr:695
+#: src/window.cr:2232 src/post_install_dialog.cr:695
 msgid "Authorization was cancelled."
 msgstr "اجازت منسوخ کر دی گئی۔"
 
-#: src/window.cr:2206
+#: src/window.cr:2265
 msgid "Restore Backup?"
 msgstr "بیک اپ بحال کریں؟"
 
-#: src/window.cr:2207
+#: src/window.cr:2266
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -819,43 +832,43 @@ msgstr ""
 "کیا %{bak} کو %{target} میں بحال کیا جائے؟ موجودہ ورژن نئے بیک اپ کے طور پر "
 "محفوظ رکھا جائے گا۔"
 
-#: src/window.cr:2210
+#: src/window.cr:2269
 msgid "Restore Backup"
 msgstr "بیک اپ بحال کریں"
 
-#: src/window.cr:2219
+#: src/window.cr:2278
 msgid "Rollback failed."
 msgstr "رول بیک ناکام ہو گیا۔"
 
-#: src/window.cr:2222
+#: src/window.cr:2281
 msgid "Restored backup %{bak} for %{name}."
 msgstr "%{name} کے لیے بیک اپ %{bak} بحال کر دیا گیا۔"
 
-#: src/window.cr:2235
+#: src/window.cr:2294
 msgid "Could not delete backup."
 msgstr "بیک اپ حذف نہیں کیا جا سکا۔"
 
-#: src/window.cr:2238
+#: src/window.cr:2297
 msgid "Deleted backup %{bak}."
 msgstr "بیک اپ %{bak} حذف کر دیا گیا۔"
 
-#: src/window.cr:2249
+#: src/window.cr:2308
 msgid "No backups older than 7 days found."
 msgstr "7 دن سے پرانا کوئی بیک اپ نہیں ملا۔"
 
-#: src/window.cr:2256
+#: src/window.cr:2315
 msgid "Cleanup failed."
 msgstr "صفائی ناکام ہو گئی۔"
 
-#: src/window.cr:2259
+#: src/window.cr:2318
 msgid "Removed %{count} expired backup(s)."
 msgstr "%{count} میعاد ختم شدہ بیک اپ ہٹا دیے گئے۔"
 
-#: src/window.cr:2268
+#: src/window.cr:2327
 msgid "Uninstall %{name}?"
 msgstr "کیا %{name} ان انسٹال کریں؟"
 
-#: src/window.cr:2269
+#: src/window.cr:2328
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -863,15 +876,15 @@ msgstr ""
 "اس سے %{path}، تمام متعلقہ بیک اپ، ڈیسک ٹاپ لانچر اور منظم سملنکس ہٹا دیے "
 "جائیں گے۔"
 
-#: src/window.cr:2281 src/window.cr:2351
+#: src/window.cr:2340 src/window.cr:2410
 msgid "Uninstall failed."
 msgstr "ان انسٹالیشن ناکام ہو گئی۔"
 
-#: src/window.cr:2286
+#: src/window.cr:2345
 msgid "Uninstalled %{name}."
 msgstr "%{name} ان انسٹال کر دیا گیا۔"
 
-#: src/window.cr:2325
+#: src/window.cr:2384
 msgid ""
 "This program was added manually. Deleting it removes %{path}, tracked CLI "
 "symlinks, and user-writable desktop launchers. Files stored elsewhere (such "
@@ -881,7 +894,7 @@ msgstr ""
 "CLI سملنکس، اور صارف کے قابل تحریر ڈیسک ٹاپ لانچرز ہٹ جاتے ہیں۔ کسی اور جگہ "
 "محفوظ فائلیں (جیسے کنفیگریشن، کیشے، یا سسٹم فائلیں) ڈسک پر باقی رہ سکتی ہیں۔"
 
-#: src/window.cr:2330
+#: src/window.cr:2389
 msgid ""
 "Warning: This folder appears to be managed by your system package manager (%"
 "{pkg}). Removing it via your package manager is recommended instead."
@@ -890,19 +903,19 @@ msgstr ""
 "انتظام ہے۔ اس کے بجائے اسے اپنے پیکج مینیجر کے ذریعے ہٹانے کی سفارش کی جاتی "
 "ہے۔"
 
-#: src/window.cr:2338
+#: src/window.cr:2397
 msgid "Delete %{name} Manually?"
 msgstr "کیا %{name} کو دستی طور پر حذف کریں؟"
 
-#: src/window.cr:2356
+#: src/window.cr:2415
 msgid "Deleted %{name}."
 msgstr "%{name} حذف کر دیا گیا۔"
 
-#: src/window.cr:2367
+#: src/window.cr:2426
 msgid "Remove %{name} from List?"
 msgstr "فہرست سے %{name} ہٹائیں؟"
 
-#: src/window.cr:2368
+#: src/window.cr:2427
 msgid ""
 "This removes %{name} from Archive Installer only. Program files in %{path}, "
 "desktop launchers, and CLI symlinks will not be deleted."
@@ -910,27 +923,27 @@ msgstr ""
 "یہ %{name} کو صرف Archive Installer سے ہٹاتا ہے۔ %{path} میں موجود پروگرام "
 "فائلیں، ڈیسک ٹاپ لانچرز اور CLI سم لنکس حذف نہیں کیے جائیں گے۔"
 
-#: src/window.cr:2381
+#: src/window.cr:2440
 msgid "Removed %{name} from Installed Programs."
 msgstr "%{name} کو انسٹال شدہ پروگرام سے ہٹا دیا گیا۔"
 
-#: src/window.cr:2383
+#: src/window.cr:2442
 msgid "Could not remove program."
 msgstr "پروگرام ہٹایا نہیں جا سکا۔"
 
-#: src/window.cr:2395
+#: src/window.cr:2454
 msgid "Add Existing Program"
 msgstr "موجودہ پروگرام شامل کریں"
 
-#: src/window.cr:2411
+#: src/window.cr:2470
 msgid "Browse Folder…"
 msgstr "فولڈر براؤز کریں…"
 
-#: src/window.cr:2433
+#: src/window.cr:2492
 msgid "Found in %{root}"
 msgstr "%{root} میں ملا"
 
-#: src/window.cr:2434
+#: src/window.cr:2493
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
@@ -938,19 +951,19 @@ msgstr ""
 "Archive Installer میں شامل کرنے، قابلِ عمل فائلوں کو لنک کرنے، یا ڈیسک ٹاپ "
 "لانچر بنانے کے لیے پہلے سے انسٹال شدہ پروگرام منتخب کریں۔"
 
-#: src/window.cr:2437
+#: src/window.cr:2496
 msgid "Scanning %{root}…"
 msgstr "%{root} اسکین کیا جا رہا ہے…"
 
-#: src/window.cr:2446
+#: src/window.cr:2505
 msgid "Other Location"
 msgstr "دیگر مقام"
 
-#: src/window.cr:2450
+#: src/window.cr:2509
 msgid "Choose Another Folder…"
 msgstr "دوسرا فولڈر منتخب کریں…"
 
-#: src/window.cr:2451
+#: src/window.cr:2510
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
@@ -958,128 +971,216 @@ msgstr ""
 "ٹریک کرنے، CLI بائنریز لنک کرنے، یا ڈیسک ٹاپ لانچر بنانے کے لیے کوئی بھی "
 "موجودہ پروگرام ڈائریکٹری منتخب کریں۔"
 
-#: src/window.cr:2518
+#: src/window.cr:2577
 msgid "No unmanaged folders found in %{root}"
 msgstr "%{root} میں کوئی غیر منظم فولڈر نہیں ملا"
 
-#: src/window.cr:2519
+#: src/window.cr:2578
 msgid "Use Browse Folder to add a program from another directory."
 msgstr ""
 "کسی دوسری ڈائریکٹری سے پروگرام شامل کرنے کے لیے فولڈر براؤز کریں استعمال "
 "کریں۔"
 
-#: src/window.cr:2531
+#: src/window.cr:2590
 msgid "%{count} executable(s)"
 msgstr "%{count} قابلِ عمل فائل(یں)"
 
-#: src/window.cr:2534
+#: src/window.cr:2593
 msgid "Launcher found"
 msgstr "لانچر مل گیا"
 
-#: src/window.cr:2541
+#: src/window.cr:2600
 msgid "Add"
 msgstr "شامل کریں"
 
-#: src/window.cr:2561
+#: src/window.cr:2620
 msgid "Choose Installed Program Folder"
 msgstr "انسٹال شدہ پروگرام کا فولڈر منتخب کریں"
 
-#: src/window.cr:2592
+#: src/window.cr:2651
 msgid "Could not add folder."
 msgstr "فولڈر شامل نہیں کیا جا سکا۔"
 
-#: src/window.cr:2617
+#: src/window.cr:2676
 msgid "Added %{name} to Installed Programs."
 msgstr "%{name} کو انسٹال شدہ پروگرام میں شامل کر دیا گیا۔"
 
-#: src/window.cr:2629
+#: src/window.cr:2688
 msgid "Launched %{name}."
 msgstr "%{name} چلا دیا گیا۔"
 
-#: src/window.cr:2631
+#: src/window.cr:2690
 msgid "No executable or launcher found for %{name}."
 msgstr "%{name} کے لیے کوئی ایگزیکیوٹیبل یا لانچر نہیں ملا۔"
 
-#: src/window.cr:2633
+#: src/window.cr:2692
 msgid "Could not launch %{name}: %{reason}"
 msgstr "%{name} نہیں چلایا جا سکا: %{reason}"
 
-#: src/window.cr:2644
+#: src/window.cr:2703
 msgid "Could not repair issues."
 msgstr "مسائل درست نہیں کیے جا سکے۔"
 
-#: src/window.cr:2648
+#: src/window.cr:2707
 msgid "Repaired issues for %{name}."
 msgstr "%{name} کے مسائل درست کر دیے گئے۔"
 
-#: src/window.cr:2650
+#: src/window.cr:2709
 msgid "No automatically repairable issues found."
 msgstr "خودکار طور پر درست ہونے والے کوئی مسائل نہیں ملے۔"
 
-#: src/window.cr:2660
+#: src/window.cr:2719
 msgid "Installation folder is missing"
 msgstr "انسٹالیشن فولڈر موجود نہیں ہے"
 
-#: src/window.cr:2661
+#: src/window.cr:2720
 msgid "Broken CLI symlink"
 msgstr "خراب CLI سملنک"
 
-#: src/window.cr:2662
+#: src/window.cr:2721
 msgid "Desktop launcher file is missing"
 msgstr "ڈیسک ٹاپ لانچر فائل موجود نہیں ہے"
 
-#: src/window.cr:2663
+#: src/window.cr:2722
 msgid "Desktop launcher target is missing"
 msgstr "ڈیسک ٹاپ لانچر کا ہدف موجود نہیں ہے"
 
-#: src/window.cr:2664
+#: src/window.cr:2723
 msgid "Installation issue"
 msgstr "انسٹالیشن کا مسئلہ"
 
-#: src/window.cr:2670
+#: src/window.cr:2729
 msgid "Choose Archive to Install"
 msgstr "انسٹال کرنے کے لیے آرکائیو منتخب کریں"
 
-#: src/window.cr:2672
+#: src/window.cr:2731
 msgid "Supported archives"
 msgstr "معاون آرکائیوز"
 
-#: src/window.cr:2700
+#: src/window.cr:2759
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr ""
 "لینکس tar آرکائیوز کو صاف طریقے سے /opt میں انسٹال، اپ ڈیٹ اور منظم کریں۔"
 
-#: src/window.cr:2723
+#: src/window.cr:2782
 msgid "Backup: %{name}"
 msgstr "بیک اپ: %{name}"
 
-#: src/window.cr:2736
+#: src/window.cr:2795
 msgid "Added Existing"
 msgstr "موجودہ شامل کیا گیا"
 
-#: src/window.cr:2740
+#: src/window.cr:2799
 msgid "Removed from List"
 msgstr "فہرست سے ہٹا دیا گیا"
 
-#: src/window.cr:2741
+#: src/window.cr:2800
 msgid "Backup Deleted"
 msgstr "بیک اپ حذف ہوا"
 
-#: src/window.cr:2742
+#: src/window.cr:2801
 msgid "Expired Backups Cleaned"
 msgstr "میعاد ختم شدہ بیک اپ صاف ہوئے"
 
-#: src/window.cr:2743
+#: src/window.cr:2802
 msgid "Launcher Updated"
 msgstr "لانچر اپ ڈیٹ ہوا"
 
-#: src/window.cr:2744
+#: src/window.cr:2803
 msgid "Symlinks Updated"
 msgstr "سملنکس اپ ڈیٹ ہوئے"
 
-#: src/window.cr:2828
+#: src/window.cr:2887
 msgid "Could not open folder %{path}."
 msgstr "فولڈر %{path} کھولا نہیں جا سکا۔"
+
+#: src/window.cr:2902
+msgid "Could not open %{app}."
+msgstr "%{app} کھولا نہیں جا سکا۔"
+
+#: src/window.cr:2913 src/window.cr:2921
+msgid "Checking for updates…"
+msgstr "اپ ڈیٹس کی جانچ ہو رہی ہے…"
+
+#: src/window.cr:2945
+msgid "Version %{version} is available"
+msgstr "ورژن %{version} دستیاب ہے"
+
+#: src/window.cr:2946
+msgid "Update…"
+msgstr "اپ ڈیٹ کریں…"
+
+#: src/window.cr:2953
+msgid "Archive Installer is up to date (%{version})."
+msgstr "Archive Installer اپ ٹو ڈیٹ ہے (%{version})۔"
+
+#: src/window.cr:2958
+msgid "Could not check for updates: %{reason}"
+msgstr "اپ ڈیٹس کی جانچ نہیں کی جا سکی: %{reason}"
+
+#: src/window.cr:2973
+msgid "Update Available"
+msgstr "اپ ڈیٹ دستیاب ہے"
+
+#: src/window.cr:2989
+msgid "New Version"
+msgstr "نیا ورژن"
+
+#: src/window.cr:2995
+msgid "Package"
+msgstr "پیکیج"
+
+#: src/window.cr:3002
+msgid "What's New"
+msgstr "نیا کیا ہے"
+
+#: src/window.cr:3057 src/window.cr:3146
+msgid "Later"
+msgstr "بعد میں"
+
+#: src/window.cr:3061
+msgid "Download & Install"
+msgstr "ڈاؤن لوڈ اور انسٹال کریں"
+
+#: src/window.cr:3066
+msgid "Restart Now"
+msgstr "ابھی دوبارہ شروع کریں"
+
+#: src/window.cr:3075
+msgid "Cancelling update…"
+msgstr "اپ ڈیٹ منسوخ کی جا رہی ہے…"
+
+#: src/window.cr:3097 src/window.cr:3130
+msgid "Downloading update…"
+msgstr "اپ ڈیٹ ڈاؤن لوڈ ہو رہی ہے…"
+
+#: src/window.cr:3131
+msgid "Verifying SHA-256 checksum…"
+msgstr "SHA-256 چیک سم کی تصدیق ہو رہی ہے…"
+
+#: src/window.cr:3132
+msgid "Installing update…"
+msgstr "اپ ڈیٹ انسٹال ہو رہی ہے…"
+
+#: src/window.cr:3155
+msgid "Update installed. Restart Archive Installer to use version %{version}."
+msgstr "اپ ڈیٹ انسٹال ہو گئی۔ ورژن %{version} استعمال کرنے کے لیے Archive Installer کو دوبارہ شروع کریں۔"
+
+#: src/window.cr:3164
+msgid "Update failed."
+msgstr "اپ ڈیٹ ناکام ہو گئی۔"
+
+#: src/window.cr:3180
+msgid "In-app updates are only available for the AppImage package."
+msgstr "ان ایپ اپ ڈیٹس صرف AppImage پیکیج کے لیے دستیاب ہیں۔"
+
+#: src/window.cr:3190
+msgid "Open Release Page"
+msgstr "ریلیز صفحہ کھولیں"
+
+#: src/window.cr:3215
+msgid "Could not open release page."
+msgstr "ریلیز صفحہ کھولا نہیں جا سکا۔"
 
 #: src/post_install_dialog.cr:82
 msgid "Desktop & CLI Integration"

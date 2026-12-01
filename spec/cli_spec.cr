@@ -7,6 +7,8 @@ private def run_cli_in(
   interactive : Bool = false,
   tool_checker : Proc(String, Bool)? = nil,
   app_launcher : Proc(ArchiveInstaller::InstalledAppRecord, Nil)? = nil,
+  update_checker : Proc(ArchiveInstaller::UpdateCheckResult)? = nil,
+  update_installer : Proc(ArchiveInstaller::UpdateReleaseInfo, String, Proc(ArchiveInstaller::UpdateProgress, Nil), String)? = nil,
 ) : {Int32?, String, String}
   opt_root = File.join(dir, "opt")
   bin_dir = File.join(dir, "bin")
@@ -35,7 +37,9 @@ private def run_cli_in(
     symlink_manager: symlink_mgr,
     interactive: interactive,
     tool_checker: tool_checker,
-    app_launcher: app_launcher
+    app_launcher: app_launcher,
+    update_checker: update_checker,
+    update_installer: update_installer
   )
   {code, stdout.to_s, stderr.to_s}
 end
@@ -374,6 +378,75 @@ describe ArchiveInstaller::CLI do
       err.should be_empty
       code.should eq(0)
       stdout.should contain("Installed Insomnia Core")
+    end
+  end
+
+  it "supports non-interactive check-update and self-update CLI commands" do
+    SpecHelpers.with_temp_dir do |dir|
+      fake_appimage = File.join(dir, "Archive_Installer-0.1.4-x86_64.AppImage")
+      File.write(fake_appimage, "old-appimage")
+
+      rel = ArchiveInstaller::UpdateReleaseInfo.new(
+        version: "0.1.5",
+        tag_name: "0.1.5",
+        release_url: "https://github.com/magynhard/archive-installer.cr/releases/tag/0.1.5",
+        notes: "- New in-app updater",
+        asset_name: "Archive_Installer-0.1.5-x86_64.AppImage",
+        asset_url: "https://github.com/magynhard/archive-installer.cr/releases/download/0.1.5/Archive_Installer-0.1.5-x86_64.AppImage",
+        sha256_url: "https://github.com/magynhard/archive-installer.cr/releases/download/0.1.5/Archive_Installer-0.1.5-x86_64.AppImage.sha256",
+        asset_size: 12_345_u64
+      )
+
+      appimage_result = ArchiveInstaller::UpdateCheckResult.new(
+        current_version: "0.1.4",
+        update_available: true,
+        release: rel,
+        runtime: ArchiveInstaller::RuntimeKind::AppImage,
+        appimage_path: fake_appimage
+      )
+
+      code, stdout, err = run_cli_in(dir, ["check-update", "--json"], update_checker: -> { appimage_result })
+      err.should be_empty
+      code.should eq(0)
+      parsed = JSON.parse(stdout)
+      parsed["update_available"].as_bool.should be_true
+      parsed["latest_version"].as_s.should eq("0.1.5")
+      parsed["can_self_update"].as_bool.should be_true
+
+      # Non-interactive self-update requires --yes
+      code, _, err = run_cli_in(dir, ["self-update"], update_checker: -> { appimage_result })
+      code.should eq(2)
+      err.should contain("--yes")
+
+      # Non-interactive self-update with --yes succeeds
+      installed_called = false
+      code, stdout, err = run_cli_in(
+        dir,
+        ["self-update", "--yes", "--json"],
+        update_checker: -> { appimage_result },
+        update_installer: ->(_r : ArchiveInstaller::UpdateReleaseInfo, target : String, _p : Proc(ArchiveInstaller::UpdateProgress, Nil)) {
+          installed_called = true
+          File.write(target, "new-appimage")
+          target
+        }
+      )
+      err.should be_empty
+      code.should eq(0)
+      installed_called.should be_true
+      JSON.parse(stdout)["updated"].as_bool.should be_true
+      File.read(fake_appimage).should eq("new-appimage")
+
+      # Native runtime refuses self-update cleanly
+      native_result = ArchiveInstaller::UpdateCheckResult.new(
+        current_version: "0.1.4",
+        update_available: true,
+        release: rel,
+        runtime: ArchiveInstaller::RuntimeKind::Native,
+        appimage_path: nil
+      )
+      code, _, err = run_cli_in(dir, ["self-update", "--yes"], update_checker: -> { native_result })
+      code.should eq(1)
+      err.should contain("only available for AppImage")
     end
   end
 end

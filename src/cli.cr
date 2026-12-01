@@ -8,6 +8,7 @@ require "./normalizer"
 require "./source_builder"
 require "./state_store"
 require "./symlink_manager"
+require "./updater"
 require "./version"
 
 module ArchiveInstaller
@@ -30,6 +31,8 @@ module ArchiveInstaller
       "rollback",
       "cleanup-backups",
       "log",
+      "check-update",
+      "self-update",
     }
 
     GTK_PASSTHROUGH_PREFIXES = {
@@ -61,6 +64,8 @@ module ArchiveInstaller
       interactive : Bool? = nil,
       tool_checker : Proc(String, Bool)? = nil,
       app_launcher : Proc(InstalledAppRecord, Nil)? = nil,
+      update_checker : Proc(UpdateCheckResult)? = nil,
+      update_installer : Proc(UpdateReleaseInfo, String, Proc(UpdateProgress, Nil), String)? = nil,
     ) : Int32?
       return nil unless cli_invocation?(args)
 
@@ -74,7 +79,9 @@ module ArchiveInstaller
         symlink_manager: symlink_manager,
         interactive: interactive,
         tool_checker: tool_checker,
-        app_launcher: app_launcher
+        app_launcher: app_launcher,
+        update_checker: update_checker,
+        update_installer: update_installer
       ).run(args)
     end
 
@@ -99,6 +106,8 @@ module ArchiveInstaller
       @interactive : Bool? = nil,
       @tool_checker : Proc(String, Bool)? = nil,
       @app_launcher : Proc(InstalledAppRecord, Nil)? = nil,
+      @update_checker : Proc(UpdateCheckResult)? = nil,
+      @update_installer : Proc(UpdateReleaseInfo, String, Proc(UpdateProgress, Nil), String)? = nil,
     )
       @store = store
       @installer = installer
@@ -150,6 +159,10 @@ module ArchiveInstaller
         cmd_cleanup_backups(rest)
       when "log"
         cmd_log(rest)
+      when "check-update"
+        cmd_check_update(rest)
+      when "self-update"
+        cmd_self_update(rest)
       else
         usage_error("Unknown option or command: #{cmd}")
       end
@@ -157,7 +170,7 @@ module ArchiveInstaller
       msg = ex.cancelled? ? "Authorization was cancelled." : (ex.message || "Privileged operation failed.")
       @stderr.puts "Error: #{msg}"
       1
-    rescue ex : ArchiveError | File::Error
+    rescue ex : ArchiveError | UpdateError | File::Error
       @stderr.puts "Error: #{ex.message}"
       1
     rescue ex
@@ -378,6 +391,28 @@ module ArchiveInstaller
           --json          Output machine-readable JSON
           -h, --help      Show this help message
         HELP
+      when "check-update"
+        @stdout.puts <<-HELP
+        Usage: archive-installer check-update [--json]
+
+        Check GitHub Releases for a newer version of Archive Installer.
+
+        Options:
+          --json          Output machine-readable JSON
+          -h, --help      Show this help message
+        HELP
+      when "self-update"
+        @stdout.puts <<-HELP
+        Usage: archive-installer self-update [--yes] [--json]
+
+        Download, SHA-256 verify, and atomically install the latest AppImage
+        release when running as an AppImage.
+
+        Options:
+          -y, --yes       Skip interactive confirmation prompt
+          --json          Output machine-readable JSON
+          -h, --help      Show this help message
+        HELP
       when nil
         @stdout.puts <<-HELP
         #{APP_NAME} #{VERSION}
@@ -404,6 +439,8 @@ module ArchiveInstaller
           rollback <name> [backup]    Restore a backup for a program
           cleanup-backups             Delete backups older than 7 days
           log [opts]                  Show the chronological activity log
+          check-update [--json]       Check GitHub Releases for a newer version
+          self-update [--yes]         Update the running AppImage in place
           version, --version, -v      Print version information
           help [command], --help, -h  Show help for Archive Installer or a command
 
@@ -1548,6 +1585,160 @@ module ArchiveInstaller
           @stdout.puts "CLI symlinks linked: #{linked.join(", ")}"
         end
       end
+    end
+
+    private def cmd_check_update(args : Array(String)) : Int32
+      json_mode = false
+      args.each do |arg|
+        case arg
+        when "-h", "--help" then return print_help("check-update")
+        when "--json"       then json_mode = true
+        else                     return usage_error("Unknown option for check-update: #{arg}")
+        end
+      end
+
+      result = if checker = @update_checker
+                 checker.call
+               else
+                 Updater.check_for_update
+               end
+      store.record_update_check rescue nil
+
+      if json_mode
+        payload = JSON.build(indent: 2) do |json|
+          json.object do
+            json.field "current_version", result.current_version
+            json.field "update_available", result.update_available
+            json.field "runtime", result.runtime.to_s.downcase
+            json.field "can_self_update", result.can_self_update?
+            json.field "appimage_path", result.appimage_path
+            if rel = result.release
+              json.field "latest_version", rel.version
+              json.field "tag_name", rel.tag_name
+              json.field "release_url", rel.release_url
+              json.field "asset_name", rel.asset_name
+              json.field "asset_url", rel.asset_url
+              json.field "sha256_url", rel.sha256_url
+              json.field "asset_size", rel.asset_size
+              json.field "notes", rel.notes
+            else
+              json.field "latest_version", nil
+              json.field "release_url", nil
+            end
+          end
+        end
+        @stdout.puts payload
+        return 0
+      end
+
+      if result.update_available && (rel = result.release)
+        @stdout.puts "Update available: #{result.current_version} -> #{rel.version}"
+        @stdout.puts "Release: #{rel.release_url}"
+        if result.can_self_update?
+          @stdout.puts "Run 'archive-installer self-update --yes' to install the update."
+        elsif result.runtime.flatpak?
+          @stdout.puts "Run 'flatpak update #{Updater::APP_ID}' to update your Flatpak installation."
+        end
+      else
+        @stdout.puts "#{APP_NAME} is up to date (#{result.current_version})."
+      end
+      0
+    end
+
+    private def cmd_self_update(args : Array(String)) : Int32
+      assume_yes = false
+      json_mode = false
+      args.each do |arg|
+        case arg
+        when "-h", "--help" then return print_help("self-update")
+        when "-y", "--yes"  then assume_yes = true
+        when "--json"       then json_mode = true
+        else                     return usage_error("Unknown option for self-update: #{arg}")
+        end
+      end
+
+      result = if checker = @update_checker
+                 checker.call
+               else
+                 Updater.check_for_update
+               end
+      store.record_update_check rescue nil
+
+      unless result.update_available && (rel = result.release)
+        if json_mode
+          @stdout.puts JSON.build(indent: 2) { |j|
+            j.object do
+              j.field "updated", false
+              j.field "current_version", result.current_version
+              j.field "latest_version", result.release.try(&.version) || result.current_version
+            end
+          }
+        else
+          @stdout.puts "#{APP_NAME} is already up to date (#{result.current_version})."
+        end
+        return 0
+      end
+
+      unless result.runtime.app_image? && (target_path = result.appimage_path)
+        hint = if result.runtime.flatpak?
+                 "Use 'flatpak update #{Updater::APP_ID}' or GNOME Software to update the Flatpak build."
+               else
+                 "Self-update is only available for AppImage builds. Download #{rel.version} from #{rel.release_url}"
+               end
+        @stderr.puts "Error: #{hint}"
+        return 1
+      end
+
+      unless rel.can_self_update?
+        @stderr.puts "Error: Release #{rel.version} does not include an AppImage and SHA-256 checksum for #{Updater.current_arch}."
+        return 1
+      end
+
+      unless assume_yes
+        if interactive?
+          @stdout.print "Update #{APP_NAME} from #{result.current_version} to #{rel.version} at #{target_path}? [y/N] "
+          @stdout.flush
+          answer = @stdin.gets.try(&.strip.downcase)
+          unless answer == "y" || answer == "yes"
+            @stdout.puts "Update cancelled."
+            return 0
+          end
+        else
+          return usage_error("Non-interactive self-update requires --yes.")
+        end
+      end
+
+      last_stage = ""
+      progress_cb = ->(prog : UpdateProgress) {
+        return if json_mode
+        if prog.stage != last_stage
+          last_stage = prog.stage
+          @stdout.puts "==> #{prog.detail}"
+          @stdout.flush
+        end
+      }
+
+      updated_path = if inst = @update_installer
+                       inst.call(rel, target_path, progress_cb)
+                     else
+                       Updater.install_appimage_update(rel, target_path, runner: installer.runner) do |prog|
+                         progress_cb.call(prog)
+                       end
+                     end
+
+      if json_mode
+        @stdout.puts JSON.build(indent: 2) { |j|
+          j.object do
+            j.field "updated", true
+            j.field "previous_version", result.current_version
+            j.field "version", rel.version
+            j.field "appimage_path", updated_path
+          end
+        }
+      else
+        @stdout.puts "Updated #{APP_NAME} to #{rel.version} at #{updated_path}."
+      end
+      0
     end
 
     private def find_app(query : String) : InstalledAppRecord?

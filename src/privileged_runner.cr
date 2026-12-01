@@ -242,6 +242,52 @@ module ArchiveInstaller
           done
           ;;
 
+        replace-appimage)
+          src_file="$1"
+          target_file="$2"
+          mode="$3"
+
+          case "$src_file" in
+            /*) ;;
+            *) echo "Source path must be absolute: $src_file" >&2; exit 2 ;;
+          esac
+          case "$target_file" in
+            /*) ;;
+            *) echo "Target path must be absolute: $target_file" >&2; exit 2 ;;
+          esac
+          case "$src_file" in
+            */../*|*/..|../*|..) echo "Refusing traversal path: $src_file" >&2; exit 2 ;;
+          esac
+          case "$target_file" in
+            */../*|*/..|../*|..) echo "Refusing traversal path: $target_file" >&2; exit 2 ;;
+          esac
+          case "$mode" in
+            [0-7][0-7][0-7]|[0-7][0-7][0-7][0-7]) ;;
+            *) echo "Invalid file mode: $mode" >&2; exit 2 ;;
+          esac
+
+          if [ ! -f "$src_file" ] || [ -L "$src_file" ]; then
+            echo "Source file is missing or invalid: $src_file" >&2
+            exit 3
+          fi
+          if [ ! -f "$target_file" ] || [ -L "$target_file" ]; then
+            echo "Target AppImage does not exist as a regular file: $target_file" >&2
+            exit 3
+          fi
+
+          target_dir="$(dirname "$target_file")"
+          staged="$target_dir/.$(basename "$target_file").updating.$$"
+          cleanup_staged() {
+            rm -f "$staged"
+          }
+          trap cleanup_staged EXIT
+          cp -f "$src_file" "$staged"
+          chmod "$mode" "$staged"
+          mv -f "$staged" "$target_file"
+          trap - EXIT
+          rm -f "$src_file"
+          ;;
+
         *)
           echo "Unknown helper operation: $op" >&2
           exit 2
@@ -403,6 +449,30 @@ module ArchiveInstaller
         end
         args.concat(removals)
         run_privileged(args)
+      end
+    end
+
+    def run_replace_appimage(source_file : String, target_file : String, mode : Int32 = 0o755) : Nil
+      raise PrivilegedError.new("Source file does not exist: #{source_file}") unless File.file?(source_file) && !File.symlink?(source_file)
+      raise PrivilegedError.new("Target AppImage does not exist: #{target_file}") unless File.file?(target_file) && !File.symlink?(target_file)
+
+      target_dir = File.dirname(target_file)
+      if dir_writable?(target_dir)
+        staged = File.join(target_dir, ".#{File.basename(target_file)}.updating.#{Process.pid}")
+        begin
+          if File.dirname(source_file) == target_dir
+            File.rename(source_file, staged)
+          else
+            FileUtils.cp(source_file, staged)
+            File.delete(source_file) rescue nil
+          end
+          File.chmod(staged, mode)
+          File.rename(staged, target_file)
+        ensure
+          File.delete(staged) if File.exists?(staged)
+        end
+      else
+        run_privileged(["replace-appimage", source_file, target_file, mode.to_s(8)])
       end
     end
 

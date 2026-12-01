@@ -105,6 +105,7 @@ module ArchiveInstaller
     property mappings : Hash(String, String) = {} of String => String
     property apps : Hash(String, InstalledAppRecord) = {} of String => InstalledAppRecord
     property events : Array(HistoryEvent) = [] of HistoryEvent
+    property last_update_check_at : String? = nil
 
     def initialize
     end
@@ -130,6 +131,19 @@ module ArchiveInstaller
     def reload : Nil
       @mutex.synchronize do
         @state = load_state
+      end
+    end
+
+    def last_update_check_at : String?
+      @mutex.synchronize do
+        @state.last_update_check_at
+      end
+    end
+
+    def record_update_check(now : Time = Time.utc) : Nil
+      @mutex.synchronize do
+        @state.last_update_check_at = now.to_rfc3339
+        save_unlocked!
       end
     end
 

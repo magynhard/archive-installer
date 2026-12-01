@@ -63,8 +63,14 @@ Application ID: `de.magynhard.ArchiveInstaller`.
   application thread and passes `ARGV` to `LibGio.g_application_run`; use this
   entry point instead of the generated `app.run`.
 - `src/gtk_async.cr`: GC-safe wrappers for GTK4 `GAsyncReadyCallback` APIs
-  (`Gtk::FileDialog#select_folder`, `#open`, `Gtk::FileLauncher#launch`) that
-  register boxed callbacks with `GICrystal::ClosureDataManager`.
+  (`Gtk::FileDialog#select_folder`, `#open`, `Gtk::FileLauncher#launch`,
+  `Gtk::UriLauncher#launch`) that register boxed callbacks with
+  `GICrystal::ClosureDataManager`.
+- `src/updater.cr`: runtime detection (`AppImage`, `Flatpak`, `Native`),
+  24-hour startup update cooldown, GitHub Releases API check (via host
+  `curl`/`wget`/`python3` without OpenSSL linking), SHA-256 verification,
+  atomic `$APPIMAGE` replacement (in-process or via `pkexec`), relaunch, and
+  host GNOME Software / Discover detection for Flatpak builds.
 - `src/source_builder.cr`: pro/contra source-archive detection (`CMake`,
   `Meson`, `Autotools`, `Make`, `Cargo`, `Go`, `Crystal`), host-aware build
   tool checks, unprivileged streaming builds with `DESTDIR` staging and
@@ -74,10 +80,11 @@ Application ID: `de.magynhard.ArchiveInstaller`.
   GTK occupies the main thread; their copy fibers depend on the blocked default
   Crystal scheduler.
 - `src/cli.cr`: headless command-line interface (`--version`, `--help`,
-  `--list`/`list`, `info`, `install`, `add`, `remove`, `uninstall`, `backups`,
-  `rollback`, `cleanup-backups`, `log`) dispatched before GTK initialization
-  while preserving bare archive file arguments and GTK/GApplication flags for
-  GUI launch.
+  `--list`/`list`, `info`, `inspect`, `discover`, `install`, `add`,
+  `integrate`, `open`, `remove`, `uninstall`, `repair`, `backups`, `rollback`,
+  `cleanup-backups`, `log`, `check-update`, `self-update`) dispatched before
+  GTK initialization while preserving bare archive file arguments and
+  GTK/GApplication flags for GUI launch.
 - `src/i18n.cr`: gettext integration (`de` and `en` initially).
 - `src/version.cr` & `src/metadata.cr`: application identity, version (read
   from `shard.yml` without requiring GResource in headless/spec builds) and
