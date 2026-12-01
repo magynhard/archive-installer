@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.5 - 2026-12-01
+
+- Add an in-app AppImage updater with silent daily startup checks (24-hour cooldown persisted in `state.json`), an unobtrusive `Adw::Banner` update notification, release notes dialog, live download progress, mandatory SHA-256 verification, atomic in-place `$APPIMAGE` replacement (with `pkexec` fallback for root-owned folders), and one-click relaunch.
+- Add **Check for Updates** to the header menu for AppImage, native builds (opening the GitHub release page), and Flatpak builds (opening GNOME Software or KDE Discover directly on the Archive Installer page when installed on the host).
+- Add headless CLI parity commands `check-update [--json]` and `self-update [--yes] [--json]`.
+- Move the **Refresh View** action out of the burger menu to a dedicated refresh icon button next to the menu in the header bar to avoid confusion with application updates, and organize the menu into clean sections.
+- Translate all new UI strings across all 44 supported languages.
+
 ## 0.1.4 - 2026-11-30
 
 - Add `.zip` archive support across inspection, installation, and source builds.

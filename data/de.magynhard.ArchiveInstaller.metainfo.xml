@@ -342,6 +342,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.1.5" date="2026-12-01">
+      <description>
+        <p>Add an in-app AppImage updater with daily background checks, release notes, mandatory SHA-256 verification, atomic replacement, and one-click restart; add a Check for Updates menu entry (opening GNOME Software or Discover directly for Flatpak builds) and matching check-update / self-update CLI commands; and move Refresh View to a dedicated header-bar icon button next to the main menu.</p>
+        <p xml:lang="de">In-App-Updater für das AppImage mit täglicher Hintergrundprüfung, Release-Notes, zwingender SHA-256-Prüfung, atomarem Austausch und direktem Neustart hinzugefügt; Menüpunkt „Nach Updates suchen“ (öffnet bei Flatpak direkt GNOME Software bzw. Discover) sowie die CLI-Befehle check-update und self-update ergänzt; „Ansicht aktualisieren“ als eigenen Icon-Button neben das Hauptmenü in die Kopfzeile verschoben.</p>
+      </description>
+    </release>
     <release version="0.1.4" date="2026-11-30">
       <description>
         <p>Add .zip archive support, a full headless CLI mode, source-code archive detection and unprivileged live builds (CMake, Meson, Autotools, Make, Cargo, Go, and Crystal with automatic gi-crystal and Makefile handling), build-tool availability checks, existing /opt program discovery and adoption, one-click health checks and repair, disk usage reporting, a primary Open button, non-blocking async archive inspection, smarter ELF/shebang executable filtering, and working-directory Path= entries in generated desktop launchers.</p>

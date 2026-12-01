@@ -1,4 +1,3 @@
-require "digest/sha256"
 require "file_utils"
 require "json"
 require "uri"
@@ -291,15 +290,25 @@ module ArchiveInstaller
       entries.first[0]
     end
 
+    # G_CHECKSUM_SHA256 from glib/gchecksum.h (stable GLib ABI, avoids linking OpenSSL/libcrypto).
+    private G_CHECKSUM_SHA256 = 2_u32
+
     def compute_sha256(file_path : String) : String
-      digest = Digest::SHA256.new
-      buf = Bytes.new(65_536)
-      File.open(file_path, "rb") do |io|
-        while (n = io.read(buf)) > 0
-          digest.update(buf[0, n])
+      checksum = LibGLib.g_checksum_new(G_CHECKSUM_SHA256)
+      raise UpdateError.new("Failed to initialize SHA-256 checksum.") if checksum.null?
+      begin
+        buf = Bytes.new(65_536)
+        File.open(file_path, "rb") do |io|
+          while (n = io.read(buf)) > 0
+            LibGLib.g_checksum_update(checksum, buf.to_unsafe, n.to_i64)
+          end
         end
+        ptr = LibGLib.g_checksum_get_string(checksum)
+        raise UpdateError.new("Failed to read SHA-256 checksum.") if ptr.null?
+        String.new(ptr)
+      ensure
+        LibGLib.g_checksum_free(checksum)
       end
-      digest.final.hexstring
     end
 
     def verify_sha256(file_path : String, expected_hex : String) : Bool
