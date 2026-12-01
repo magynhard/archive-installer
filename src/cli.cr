@@ -708,6 +708,7 @@ module ArchiveInstaller
                   json.field "confidence", src.confidence.to_s.downcase
                   json.field "likely_source", src.likely_source?
                   json.field "auto_build_supported", src.auto_build_supported?
+                  json.field "has_git_lfs", src.has_git_lfs?
                   json.field "build_system", src.build_system.display_name
                   json.field "build_file", src.build_file
                   json.field "score", src.score
@@ -751,6 +752,9 @@ module ArchiveInstaller
         @stdout.puts "  Docs:       #{src.readme_files.join(", ")}" unless src.readme_files.empty?
         if src.likely_source? && !src.auto_build_supported? && info.executable_candidates.empty?
           @stdout.puts "Warning:      No ready-to-run Linux executables detected; this looks like a source-code repository."
+        end
+        if src.has_git_lfs?
+          @stdout.puts "Warning:      Archive references Git LFS files (.gitattributes filter=lfs), which are usually missing in downloaded repository snapshots."
         end
       elsif info.executable_candidates.empty?
         @stdout.puts "Warning:      No Linux executables detected in the root folder or bin/."

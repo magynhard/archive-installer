@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
 "issues\n"
-"POT-Creation-Date: 2026-12-01 20:02+0100\n"
+"POT-Creation-Date: 2026-12-01 20:30+0100\n"
 "PO-Revision-Date: 2026-11-27 17:00+0100\n"
 "Last-Translator: Archive Installer Translators\n"
 "Language-Team: Bulgarian\n"
@@ -45,7 +45,7 @@ msgstr "Проверка за актуализации"
 msgid "About Archive Installer"
 msgstr "Относно Archive Installer"
 
-#: src/window.cr:426 src/window.cr:1102 src/window.cr:3196
+#: src/window.cr:426 src/window.cr:1121 src/window.cr:3215
 msgid "Close"
 msgstr "Затваряне"
 
@@ -53,12 +53,12 @@ msgstr "Затваряне"
 msgid "Refresh View"
 msgstr "Опресняване на изгледа"
 
-#: src/window.cr:455 src/window.cr:654 src/window.cr:1004 src/window.cr:1030
-#: src/window.cr:1050
+#: src/window.cr:455 src/window.cr:654 src/window.cr:1023 src/window.cr:1049
+#: src/window.cr:1069
 msgid "Install"
 msgstr "Инсталиране"
 
-#: src/window.cr:465 src/window.cr:1701 src/window.cr:2160 src/window.cr:2804
+#: src/window.cr:465 src/window.cr:1720 src/window.cr:2179 src/window.cr:2823
 msgid "Installed"
 msgstr "Инсталирани"
 
@@ -90,8 +90,8 @@ msgstr "Анализиране на архива…"
 msgid "Reading archive contents and checking safety…"
 msgstr "Четене на съдържанието на архива и проверка за сигурност…"
 
-#: src/window.cr:593 src/window.cr:1256 src/window.cr:2278 src/window.cr:2340
-#: src/window.cr:2410 src/window.cr:2439 src/window.cr:2476 src/window.cr:3109
+#: src/window.cr:593 src/window.cr:1275 src/window.cr:2297 src/window.cr:2359
+#: src/window.cr:2429 src/window.cr:2458 src/window.cr:2495 src/window.cr:3128
 msgid "Cancel"
 msgstr "Отказ"
 
@@ -155,11 +155,22 @@ msgstr ""
 "Linux на страницата за изтегляне на проекта или прегледайте инструкциите за "
 "компилиране и въведете потребителски команди по-долу."
 
-#: src/window.cr:752
+#: src/window.cr:756
+msgid "Incomplete Git LFS Repository Snapshot"
+msgstr "Непълен запис на Git LFS хранилище"
+
+#: src/window.cr:762
+msgid ""
+"This archive references Git LFS files that are usually missing from "
+"downloaded repository archives. Building from source may fail — download an "
+"official release archive instead."
+msgstr "Този архив препраща към Git LFS файлове, които обикновено липсват в изтеглените архиви на хранилища. Компилирането от изходен код може да се провали — изтеглете вместо това официален архив с издание."
+
+#: src/window.cr:771
 msgid "Source Code Build"
 msgstr "Компилиране от изходен код"
 
-#: src/window.cr:754
+#: src/window.cr:773
 msgid ""
 "This archive appears to contain source code (%{system}) rather than prebuilt "
 "binaries."
@@ -167,7 +178,7 @@ msgstr ""
 "Изглежда този архив съдържа изходен код (%{system}), а не готови изпълними "
 "файлове."
 
-#: src/window.cr:756
+#: src/window.cr:775
 msgid ""
 "Source code (%{system}) was detected, but this project type has no "
 "automatic /opt build recipe."
@@ -175,7 +186,7 @@ msgstr ""
 "Открит е изходен код (%{system}), но за този тип проект няма автоматична "
 "рецепта за компилиране в /opt."
 
-#: src/window.cr:758
+#: src/window.cr:777
 msgid ""
 "Build files (%{system}) were detected alongside existing executables. You "
 "can extract as-is or build from source."
@@ -183,35 +194,35 @@ msgstr ""
 "Открити са файлове за компилиране (%{system}) редом с наличните изпълними "
 "файлове. Можете да извлечете директно или да компилирате от изходен код."
 
-#: src/window.cr:763
+#: src/window.cr:782
 msgid "Build from source before installing"
 msgstr "Компилиране от изходен код преди инсталиране"
 
-#: src/window.cr:775
+#: src/window.cr:794
 msgid "Build Tools"
 msgstr "Инструменти за компилиране"
 
-#: src/window.cr:776 src/window.cr:818
+#: src/window.cr:795 src/window.cr:837
 msgid "Checking installed build tools…"
 msgstr "Проверка на инсталираните инструменти за компилиране…"
 
-#: src/window.cr:785
+#: src/window.cr:804
 msgid "Re-check build tools"
 msgstr "Повторна проверка на инструментите за компилиране"
 
-#: src/window.cr:796
+#: src/window.cr:815
 msgid "Required Build Tools Missing"
 msgstr "Липсват необходими инструменти за компилиране"
 
-#: src/window.cr:842
+#: src/window.cr:861
 msgid "Available: %{tools}"
 msgstr "Налични: %{tools}"
 
-#: src/window.cr:845
+#: src/window.cr:864
 msgid "Missing required tools: %{tools}"
 msgstr "Липсващи необходими инструменти: %{tools}"
 
-#: src/window.cr:847
+#: src/window.cr:866
 msgid ""
 "Install %{tools} using your system package manager and click Re-check, or "
 "disable source building to extract the archive as-is."
@@ -220,26 +231,26 @@ msgstr ""
 "„Повторна проверка“, или изключете компилирането от изходния код, за да "
 "извлечете архива в текущия му вид."
 
-#: src/window.cr:867
+#: src/window.cr:886
 msgid "View Build Instructions"
 msgstr "Преглед на инструкциите за компилиране"
 
-#: src/window.cr:878
+#: src/window.cr:897
 msgid "Customize Build Commands"
 msgstr "Персонализиране на командите за компилиране"
 
-#: src/window.cr:879
+#: src/window.cr:898
 msgid ""
 "Runs unprivileged with $PREFIX set to target folder and $STAGE for staging"
 msgstr ""
 "Изпълнява се без администраторски права с $PREFIX към целевата папка и "
 "$STAGE за временно подготвяне"
 
-#: src/window.cr:923
+#: src/window.cr:942
 msgid "No Linux Executables Detected"
 msgstr "Не са открити изпълними файлове за Linux"
 
-#: src/window.cr:929
+#: src/window.cr:948
 msgid ""
 "No runnable Linux binaries were found in the root folder or bin/. This "
 "archive may contain source code, data files, or binaries for another "
@@ -249,55 +260,55 @@ msgstr ""
 "Linux. Този архив може да съдържа изходен код, файлове с данни или двоични "
 "файлове за друга операционна система."
 
-#: src/window.cr:939
+#: src/window.cr:958
 msgid "Installation Target"
 msgstr "Цел на инсталацията"
 
-#: src/window.cr:941
+#: src/window.cr:960
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "Възстановено е предишното ви персонализирано име на папка за %{norm}."
 
-#: src/window.cr:946
+#: src/window.cr:965
 msgid "Folder Name"
 msgstr "Име на папката"
 
-#: src/window.cr:952
+#: src/window.cr:971
 msgid "Target Directory"
 msgstr "Целева директория"
 
-#: src/window.cr:958
+#: src/window.cr:977
 msgid "Action"
 msgstr "Действие"
 
-#: src/window.cr:966
+#: src/window.cr:985
 msgid "Archive Contents"
 msgstr "Съдържание на архива"
 
-#: src/window.cr:967
+#: src/window.cr:986
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{files} файла в %{dirs} папки"
 
-#: src/window.cr:971
+#: src/window.cr:990
 msgid "Included .desktop files"
 msgstr "Включени .desktop файлове"
 
-#: src/window.cr:978
+#: src/window.cr:997
 msgid "Detected executables"
 msgstr "Открити изпълними файлове"
 
-#: src/window.cr:990
+#: src/window.cr:1009
 msgid "… and %{more} more entries"
 msgstr "… и още %{more} записа"
 
-#: src/window.cr:1000
+#: src/window.cr:1019
 msgid "Back"
 msgstr "Назад"
 
-#: src/window.cr:1025
+#: src/window.cr:1044
 msgid "Invalid folder name"
 msgstr "Невалидно име на папка"
 
-#: src/window.cr:1026
+#: src/window.cr:1045
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
@@ -305,64 +316,64 @@ msgstr ""
 "Използвайте букви, цифри, тирета, долни черти или точки (без да започва с "
 "точка)."
 
-#: src/window.cr:1030 src/window.cr:1050
+#: src/window.cr:1049 src/window.cr:1069
 msgid "Build & Install"
 msgstr "Компилиране и инсталиране"
 
-#: src/window.cr:1030 src/window.cr:1050
+#: src/window.cr:1049 src/window.cr:1069
 msgid "Extract Anyway"
 msgstr "Извлечи въпреки това"
 
-#: src/window.cr:1037
+#: src/window.cr:1056
 msgid "Install the missing build tools before building from source."
 msgstr ""
 "Инсталирайте липсващите инструменти за компилиране, преди да компилирате от "
 "изходния код."
 
-#: src/window.cr:1043
+#: src/window.cr:1062
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr ""
 "Презаписване на съществуващата инсталация (предишната версия се запазва в %"
 "{bak})"
 
-#: src/window.cr:1044
+#: src/window.cr:1063
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} вече съществува — ще бъде преместена в %{bak}"
 
-#: src/window.cr:1046
+#: src/window.cr:1065
 msgid "Build & Overwrite"
 msgstr "Компилиране и презаписване"
 
-#: src/window.cr:1046
+#: src/window.cr:1065
 msgid "Overwrite"
 msgstr "Презаписване"
 
-#: src/window.cr:1048
+#: src/window.cr:1067
 msgid "Fresh installation into %{path}"
 msgstr "Нова инсталация в %{path}"
 
-#: src/window.cr:1090
+#: src/window.cr:1109
 msgid "Build Instructions"
 msgstr "Инструкции за компилиране"
 
-#: src/window.cr:1119
+#: src/window.cr:1138
 msgid "Loading documentation…"
 msgstr "Зареждане на документацията…"
 
-#: src/window.cr:1144
+#: src/window.cr:1163
 msgid "Could not read documentation files from archive."
 msgstr "Неуспешно прочитане на файловете с документация от архива."
 
-#: src/window.cr:1189
+#: src/window.cr:1208
 msgid "Building %{name}…"
 msgstr "Компилиране на %{name}…"
 
-#: src/window.cr:1194
+#: src/window.cr:1213
 msgid "Extracting source archive and compiling unprivileged…"
 msgstr ""
 "Извличане на архива с изходния код и компилиране без администраторски права…"
 
-#: src/window.cr:1210
+#: src/window.cr:1229
 msgid ""
 "The build failed. Required build tools, development libraries/headers, or "
 "custom flags may be missing — inspect the build log below for details."
@@ -371,67 +382,67 @@ msgstr ""
 "компилиране, библиотеки/заглавни файлове за разработка или потребителски "
 "флагове — проверете дневника по-долу за подробности."
 
-#: src/window.cr:1245
+#: src/window.cr:1264
 msgid "Copy Log"
 msgstr "Копиране на дневника"
 
-#: src/window.cr:1251
+#: src/window.cr:1270
 msgid "Build log copied to clipboard."
 msgstr "Дневникът на компилирането е копиран в клипборда."
 
-#: src/window.cr:1262
+#: src/window.cr:1281
 msgid "Cancelling build…"
 msgstr "Отказване на компилирането…"
 
-#: src/window.cr:1281
+#: src/window.cr:1300
 msgid "Building"
 msgstr "Компилиране"
 
-#: src/window.cr:1365
+#: src/window.cr:1384
 msgid "Build Cancelled"
 msgstr "Компилирането е отменено"
 
-#: src/window.cr:1366
+#: src/window.cr:1385
 msgid "The source build was cancelled before completion."
 msgstr "Компилирането от изходен код беше отменено преди завършване."
 
-#: src/window.cr:1369 src/window.cr:1532
+#: src/window.cr:1388 src/window.cr:1551
 msgid "Installation Cancelled"
 msgstr "Инсталацията е отменена"
 
-#: src/window.cr:1369 src/window.cr:1532
+#: src/window.cr:1388 src/window.cr:1551
 msgid "Installation Failed"
 msgstr "Неуспешна инсталация"
 
-#: src/window.cr:1370 src/window.cr:1530
+#: src/window.cr:1389 src/window.cr:1549
 msgid "Installation failed."
 msgstr "Инсталацията е неуспешна."
 
-#: src/window.cr:1372
+#: src/window.cr:1391
 msgid "Build Failed"
 msgstr "Неуспешно компилиране"
 
-#: src/window.cr:1373
+#: src/window.cr:1392
 msgid "Build exited with status %{code}."
 msgstr "Компилирането завърши с код %{code}."
 
-#: src/window.cr:1381
+#: src/window.cr:1400
 msgid "Retry Build"
 msgstr "Повторен опит"
 
-#: src/window.cr:1389 src/window.cr:1658
+#: src/window.cr:1408 src/window.cr:1677
 msgid "Clean Up"
 msgstr "Почистване"
 
-#: src/window.cr:1396
+#: src/window.cr:1415
 msgid "Temporary build files cleaned up."
 msgstr "Временните файлове от компилирането са изчистени."
 
-#: src/window.cr:1403
+#: src/window.cr:1422
 msgid "Keep in %{root}"
 msgstr "Запазване в %{root}"
 
-#: src/window.cr:1407
+#: src/window.cr:1426
 msgid ""
 "Copy the unpacked source directory into %{path} so you can fix and finish "
 "building manually."
@@ -439,19 +450,19 @@ msgstr ""
 "Копиране на извлечената директория с изходния код в %{path}, за да "
 "отстраните проблемите и завършите компилирането ръчно."
 
-#: src/window.cr:1417
+#: src/window.cr:1436
 msgid "Could not copy build directory."
 msgstr "Директорията за компилиране не можа да бъде копирана."
 
-#: src/window.cr:1425
+#: src/window.cr:1444
 msgid "Saved source folder to %{path}."
 msgstr "Папката с изходния код е запазена в %{path}."
 
-#: src/window.cr:1457
+#: src/window.cr:1476
 msgid "Kept in %{path}"
 msgstr "Запазено в %{path}"
 
-#: src/window.cr:1458
+#: src/window.cr:1477
 msgid ""
 "The source files were placed in %{path} so you can inspect dependencies and "
 "finish building manually."
@@ -459,75 +470,75 @@ msgstr ""
 "Файловете с изходния код са поставени в %{path}, за да проверите "
 "зависимостите и да завършите компилирането ръчно."
 
-#: src/window.cr:1463 src/window.cr:1564
+#: src/window.cr:1482 src/window.cr:1583
 msgid "Open Folder"
 msgstr "Отваряне на папката"
 
-#: src/window.cr:1469
+#: src/window.cr:1488
 msgid "Done"
 msgstr "Готово"
 
-#: src/window.cr:1483
+#: src/window.cr:1502
 msgid "Installing %{name}…"
 msgstr "Инсталиране на %{name}…"
 
-#: src/window.cr:1484
+#: src/window.cr:1503
 msgid "Extracting archive safely and preparing target directory."
 msgstr "Безопасно извличане на архива и подготовка на целевата директория."
 
-#: src/window.cr:1498
+#: src/window.cr:1517
 msgid "Installing"
 msgstr "Инсталиране"
 
-#: src/window.cr:1534
+#: src/window.cr:1553
 msgid "Back to Archive Details"
 msgstr "Назад към подробностите за архива"
 
-#: src/window.cr:1550
+#: src/window.cr:1569
 msgid "Updated %{name}"
 msgstr "Обновено: %{name}"
 
-#: src/window.cr:1550
+#: src/window.cr:1569
 msgid "Installed %{name}"
 msgstr "Инсталирано: %{name}"
 
-#: src/window.cr:1552
+#: src/window.cr:1571
 msgid "Installed to %{path}"
 msgstr "Инсталирано в %{path}"
 
-#: src/window.cr:1554
+#: src/window.cr:1573
 msgid "Previous version backed up to %{bak}"
 msgstr "Предишната версия е запазена като резервно копие в %{bak}"
 
-#: src/window.cr:1557
+#: src/window.cr:1576
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "Почистени са %{count} изтекли резервни копия, по-стари от 7 дни."
 
-#: src/window.cr:1569
+#: src/window.cr:1588
 msgid "Launcher & Symlinks"
 msgstr "Стартер и симв. връзки"
 
-#: src/window.cr:1578
+#: src/window.cr:1597
 msgid "Install Another"
 msgstr "Инсталиране на друг"
 
-#: src/window.cr:1621 src/post_install_dialog.cr:696
+#: src/window.cr:1640 src/post_install_dialog.cr:696
 msgid "Could not apply integration settings."
 msgstr "Настройките за интеграция не могат да бъдат приложени."
 
-#: src/window.cr:1671
+#: src/window.cr:1690
 msgid "Search installed programs by name, folder, or version…"
 msgstr "Търсене на инсталирани програми по име, папка или версия…"
 
-#: src/window.cr:1675 src/window.cr:1734
+#: src/window.cr:1694 src/window.cr:1753
 msgid "Add Existing…"
 msgstr "Добавяне на съществуваща…"
 
-#: src/window.cr:1677
+#: src/window.cr:1696
 msgid "Add an already installed program from disk"
 msgstr "Добавяне на вече инсталирана програма от диска"
 
-#: src/window.cr:1712
+#: src/window.cr:1731
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
@@ -535,11 +546,11 @@ msgstr ""
 "%{count} резервни копия са по-стари от 7 дни и могат да бъдат премахнати за "
 "освобождаване на дисково пространство."
 
-#: src/window.cr:1722
+#: src/window.cr:1741
 msgid "No Installed Programs Yet"
 msgstr "Все още няма инсталирани програми"
 
-#: src/window.cr:1723
+#: src/window.cr:1742
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -547,38 +558,38 @@ msgstr ""
 "Програмите, които инсталирате с Archive Installer, ще се показват тук заедно "
 "с историята и резервните си копия."
 
-#: src/window.cr:1728
+#: src/window.cr:1747
 msgid "Install an Archive"
 msgstr "Инсталиране на архив"
 
-#: src/window.cr:1766
+#: src/window.cr:1785
 msgid "No Matching Programs"
 msgstr "Няма съвпадащи програми"
 
-#: src/window.cr:1767
+#: src/window.cr:1786
 msgid "No installed programs match “%{query}”."
 msgstr "Няма инсталирани програми, съвпадащи с „%{query}“."
 
-#: src/window.cr:1768
+#: src/window.cr:1787
 msgid "Clear Search"
 msgstr "Изчистване на търсенето"
 
-#: src/window.cr:1778
+#: src/window.cr:1797
 msgid "Installed Programs"
 msgstr "Инсталирани програми"
 
-#: src/window.cr:1782
+#: src/window.cr:1801
 msgid ""
 "%{count} program(s) · %{apps_size} installed · %{backups_size} in backups"
 msgstr ""
 "Програми: %{count} · %{apps_size} инсталирани · %{backups_size} в резервни "
 "копия"
 
-#: src/window.cr:1789
+#: src/window.cr:1808
 msgid "%{count} program(s) · %{apps_size} installed"
 msgstr "Програми: %{count} · %{apps_size} инсталирани"
 
-#: src/window.cr:1795
+#: src/window.cr:1814
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -586,112 +597,112 @@ msgstr ""
 "Щракнете върху програма, за да видите историята ѝ, да управлявате резервните "
 "копия или да настроите стартери и символни връзки."
 
-#: src/window.cr:1820
+#: src/window.cr:1839
 msgid "Manual"
 msgstr "Ръчно"
 
-#: src/window.cr:1829
+#: src/window.cr:1848
 msgid "Missing"
 msgstr "Липсва"
 
-#: src/window.cr:1835
+#: src/window.cr:1854
 msgid "%{count} issue(s)"
 msgstr "Проблеми: %{count}"
 
-#: src/window.cr:1841
+#: src/window.cr:1860
 msgid "%{count} backup(s)"
 msgstr "%{count} резервни копия"
 
-#: src/window.cr:1893
+#: src/window.cr:1912
 msgid "Health Check"
 msgstr "Проверка на състоянието"
 
-#: src/window.cr:1894
+#: src/window.cr:1913
 msgid "Issues were detected with this installation."
 msgstr "Открити са проблеми с тази инсталация."
 
-#: src/window.cr:1897
+#: src/window.cr:1916
 msgid "Repair Issues"
 msgstr "Поправяне на проблеми"
 
-#: src/window.cr:1905
+#: src/window.cr:1924
 msgid "Fix Launcher"
 msgstr "Поправяне на стартера"
 
-#: src/window.cr:1929
+#: src/window.cr:1948
 msgid "Overview"
 msgstr "Преглед"
 
-#: src/window.cr:1932
+#: src/window.cr:1951
 msgid "Installation Folder"
 msgstr "Папка за инсталация"
 
-#: src/window.cr:1933
+#: src/window.cr:1952
 msgid "%{path} (removed externally)"
 msgstr "%{path} (премахнато външно)"
 
-#: src/window.cr:1937
+#: src/window.cr:1956
 msgid "Open folder"
 msgstr "Отваряне на папката"
 
-#: src/window.cr:1947
+#: src/window.cr:1966
 msgid "Current Version"
 msgstr "Текуща версия"
 
-#: src/window.cr:1953
+#: src/window.cr:1972
 msgid "Last Installed Archive"
 msgstr "Последно инсталиран архив"
 
-#: src/window.cr:1954
+#: src/window.cr:1973
 msgid "Added manually"
 msgstr "Добавена ръчно"
 
-#: src/window.cr:1958
+#: src/window.cr:1977
 msgid "Installed / Updated"
 msgstr "Инсталирано / обновено"
 
-#: src/window.cr:1964
+#: src/window.cr:1983
 msgid "Disk Usage"
 msgstr "Използвано дисково пространство"
 
-#: src/window.cr:1968
+#: src/window.cr:1987
 msgid "Calculating…"
 msgstr "Изчисляване…"
 
-#: src/window.cr:1974 src/post_install_dialog.cr:152
+#: src/window.cr:1993 src/post_install_dialog.cr:152
 msgid "Application Launcher"
 msgstr "Стартер на приложението"
 
-#: src/window.cr:1976
+#: src/window.cr:1995
 msgid "Not configured"
 msgstr "Не е настроено"
 
-#: src/window.cr:1980
+#: src/window.cr:1999
 msgid "CLI Symlinks"
 msgstr "CLI символни връзки"
 
-#: src/window.cr:1981
+#: src/window.cr:2000
 msgid "None"
 msgstr "Няма"
 
-#: src/window.cr:1991
+#: src/window.cr:2010
 msgid "Actions"
 msgstr "Действия"
 
-#: src/window.cr:1995
+#: src/window.cr:2014
 msgid "Configure Launcher & Symlinks"
 msgstr "Настройка на стартер и символни връзки"
 
-#: src/window.cr:1996
+#: src/window.cr:2015
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr ""
 "Редактирайте прекия път или включвайте/изключвайте CLI символни връзки."
 
-#: src/window.cr:2009 src/window.cr:2164
+#: src/window.cr:2028 src/window.cr:2183
 msgid "Backups"
 msgstr "Резервни копия"
 
-#: src/window.cr:2012
+#: src/window.cr:2031
 msgid ""
 "Total backup size: %{size}. Backups older than 7 days are cleaned up "
 "automatically during installations."
@@ -699,17 +710,17 @@ msgstr ""
 "Общ размер на резервните копия: %{size}. Резервните копия, по-стари от 7 "
 "дни, се почистват автоматично при инсталация."
 
-#: src/window.cr:2016
+#: src/window.cr:2035
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr ""
 "Резервните копия, по-стари от 7 дни, се почистват автоматично при инсталации."
 
-#: src/window.cr:2021
+#: src/window.cr:2040
 msgid "No backups stored"
 msgstr "Няма съхранени резервни копия"
 
-#: src/window.cr:2022
+#: src/window.cr:2041
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -717,35 +728,35 @@ msgstr ""
 "Автоматично ще бъде създадено резервно копие с времеви печат при следващото "
 "презаписване на тази програма."
 
-#: src/window.cr:2028
+#: src/window.cr:2047
 msgid "Older than 7 days"
 msgstr "По-старо от 7 дни"
 
-#: src/window.cr:2028
+#: src/window.cr:2047
 msgid "Created %{date}"
 msgstr "Създадено на %{date}"
 
-#: src/window.cr:2037
+#: src/window.cr:2056
 msgid "Restore this backup (Rollback)"
 msgstr "Възстановяване на това резервно копие (връщане)"
 
-#: src/window.cr:2044
+#: src/window.cr:2063
 msgid "Delete backup"
 msgstr "Изтриване на резервното копие"
 
-#: src/window.cr:2058
+#: src/window.cr:2077
 msgid "Program History"
 msgstr "История на програмата"
 
-#: src/window.cr:2061
+#: src/window.cr:2080
 msgid "No history entries"
 msgstr "Няма записи в историята"
 
-#: src/window.cr:2085 src/window.cr:2440
+#: src/window.cr:2104 src/window.cr:2459
 msgid "Remove"
 msgstr "Премахване"
 
-#: src/window.cr:2087
+#: src/window.cr:2106
 msgid ""
 "Stop tracking in Archive Installer without deleting program files, launcher, "
 "or symlinks."
@@ -753,20 +764,20 @@ msgstr ""
 "Спиране на проследяването в Archive Installer без изтриване на файловете на "
 "програмата, стартера или символните връзки."
 
-#: src/window.cr:2099 src/window.cr:2341
+#: src/window.cr:2118 src/window.cr:2360
 msgid "Uninstall"
 msgstr "Деинсталиране"
 
-#: src/window.cr:2101
+#: src/window.cr:2120
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr ""
 "Премахване на инсталационната папка, резервните копия, стартера и връзките."
 
-#: src/window.cr:2110 src/window.cr:2411
+#: src/window.cr:2129 src/window.cr:2430
 msgid "Delete App"
 msgstr "Изтриване на приложението"
 
-#: src/window.cr:2112
+#: src/window.cr:2131
 msgid ""
 "Delete this manually added program folder, detected launcher, and tracked "
 "symlinks."
@@ -774,65 +785,65 @@ msgstr ""
 "Изтриване на тази ръчно добавена папка на програма, открития стартер и "
 "проследяваните символни връзки."
 
-#: src/window.cr:2123
+#: src/window.cr:2142
 msgid "Open"
 msgstr "Отвори"
 
-#: src/window.cr:2125
+#: src/window.cr:2144
 msgid "Launch %{name}"
 msgstr "Стартиране на %{name}"
 
-#: src/window.cr:2154
+#: src/window.cr:2173
 msgid "Filter log by program, archive, or path…"
 msgstr "Филтриране на дневника по програма, архив или път…"
 
-#: src/window.cr:2159
+#: src/window.cr:2178
 msgid "All Events"
 msgstr "Всички събития"
 
-#: src/window.cr:2161 src/window.cr:2806
+#: src/window.cr:2180 src/window.cr:2825
 msgid "Overwritten"
 msgstr "Презаписано"
 
-#: src/window.cr:2162 src/window.cr:2807
+#: src/window.cr:2181 src/window.cr:2826
 msgid "Rolled Back"
 msgstr "Върнато"
 
-#: src/window.cr:2163 src/window.cr:2808
+#: src/window.cr:2182 src/window.cr:2827
 msgid "Uninstalled"
 msgstr "Деинсталирано"
 
-#: src/window.cr:2165
+#: src/window.cr:2184
 msgid "Integration"
 msgstr "Интеграция"
 
-#: src/window.cr:2217
+#: src/window.cr:2236
 msgid "No Log Entries"
 msgstr "Няма записи в дневника"
 
-#: src/window.cr:2218
+#: src/window.cr:2237
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "Всички инсталации, обновления, връщания и премахвания ще се записват тук."
 
-#: src/window.cr:2218
+#: src/window.cr:2237
 msgid "No log entries match your filter."
 msgstr "Няма записи в дневника, съвпадащи с филтъра."
 
-#: src/window.cr:2224
+#: src/window.cr:2243
 msgid "Activity Log"
 msgstr "Дневник на дейностите"
 
-#: src/window.cr:2242 src/post_install_dialog.cr:695
+#: src/window.cr:2261 src/post_install_dialog.cr:695
 msgid "Authorization was cancelled."
 msgstr "Удостоверяването беше отменено."
 
-#: src/window.cr:2275
+#: src/window.cr:2294
 msgid "Restore Backup?"
 msgstr "Възстановяване на резервно копие?"
 
-#: src/window.cr:2276
+#: src/window.cr:2295
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -840,43 +851,43 @@ msgstr ""
 "Възстановяване на %{bak} в %{target}? Текущата версия ще бъде запазена като "
 "ново резервно копие."
 
-#: src/window.cr:2279
+#: src/window.cr:2298
 msgid "Restore Backup"
 msgstr "Възстановяване"
 
-#: src/window.cr:2288
+#: src/window.cr:2307
 msgid "Rollback failed."
 msgstr "Връщането е неуспешно."
 
-#: src/window.cr:2291
+#: src/window.cr:2310
 msgid "Restored backup %{bak} for %{name}."
 msgstr "Възстановено е резервно копие %{bak} за %{name}."
 
-#: src/window.cr:2304
+#: src/window.cr:2323
 msgid "Could not delete backup."
 msgstr "Резервното копие не може да бъде изтрито."
 
-#: src/window.cr:2307
+#: src/window.cr:2326
 msgid "Deleted backup %{bak}."
 msgstr "Изтрито е резервно копие %{bak}."
 
-#: src/window.cr:2318
+#: src/window.cr:2337
 msgid "No backups older than 7 days found."
 msgstr "Не са открити резервни копия, по-стари от 7 дни."
 
-#: src/window.cr:2325
+#: src/window.cr:2344
 msgid "Cleanup failed."
 msgstr "Почистването е неуспешно."
 
-#: src/window.cr:2328
+#: src/window.cr:2347
 msgid "Removed %{count} expired backup(s)."
 msgstr "Премахнати са %{count} изтекли резервни копия."
 
-#: src/window.cr:2337
+#: src/window.cr:2356
 msgid "Uninstall %{name}?"
 msgstr "Деинсталиране на %{name}?"
 
-#: src/window.cr:2338
+#: src/window.cr:2357
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -884,15 +895,15 @@ msgstr ""
 "Това ще премахне %{path}, всички свързани резервни копия, стартера на "
 "работния плот и управляваните символни връзки."
 
-#: src/window.cr:2350 src/window.cr:2420
+#: src/window.cr:2369 src/window.cr:2439
 msgid "Uninstall failed."
 msgstr "Деинсталирането е неуспешно."
 
-#: src/window.cr:2355
+#: src/window.cr:2374
 msgid "Uninstalled %{name}."
 msgstr "Деинсталирано: %{name}."
 
-#: src/window.cr:2394
+#: src/window.cr:2413
 msgid ""
 "This program was added manually. Deleting it removes %{path}, tracked CLI "
 "symlinks, and user-writable desktop launchers. Files stored elsewhere (such "
@@ -903,7 +914,7 @@ msgstr ""
 "запис от потребителя. Файловете, съхранявани на други места (като "
 "конфигурации, кеш или системни файлове), може да останат на диска."
 
-#: src/window.cr:2399
+#: src/window.cr:2418
 msgid ""
 "Warning: This folder appears to be managed by your system package manager (%"
 "{pkg}). Removing it via your package manager is recommended instead."
@@ -912,19 +923,19 @@ msgstr ""
 "мениджър (%{pkg}). Вместо това се препоръчва премахването ѝ чрез пакетния "
 "мениджър."
 
-#: src/window.cr:2407
+#: src/window.cr:2426
 msgid "Delete %{name} Manually?"
 msgstr "Ръчно изтриване на %{name}?"
 
-#: src/window.cr:2425
+#: src/window.cr:2444
 msgid "Deleted %{name}."
 msgstr "Изтрито: %{name}."
 
-#: src/window.cr:2436
+#: src/window.cr:2455
 msgid "Remove %{name} from List?"
 msgstr "Да се премахне ли %{name} от списъка?"
 
-#: src/window.cr:2437
+#: src/window.cr:2456
 msgid ""
 "This removes %{name} from Archive Installer only. Program files in %{path}, "
 "desktop launchers, and CLI symlinks will not be deleted."
@@ -933,27 +944,27 @@ msgstr ""
 "{path}, стартерите за работния плот и CLI символните връзки няма да бъдат "
 "изтрити."
 
-#: src/window.cr:2450
+#: src/window.cr:2469
 msgid "Removed %{name} from Installed Programs."
 msgstr "%{name} беше премахната от Инсталирани програми."
 
-#: src/window.cr:2452
+#: src/window.cr:2471
 msgid "Could not remove program."
 msgstr "Програмата не можа да бъде премахната."
 
-#: src/window.cr:2464
+#: src/window.cr:2483
 msgid "Add Existing Program"
 msgstr "Добавяне на съществуваща програма"
 
-#: src/window.cr:2480
+#: src/window.cr:2499
 msgid "Browse Folder…"
 msgstr "Преглед на папка…"
 
-#: src/window.cr:2502
+#: src/window.cr:2521
 msgid "Found in %{root}"
 msgstr "Открито в %{root}"
 
-#: src/window.cr:2503
+#: src/window.cr:2522
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
@@ -962,19 +973,19 @@ msgstr ""
 "Installer, да свържете изпълнимите файлове или да създадете стартер за "
 "работния плот."
 
-#: src/window.cr:2506
+#: src/window.cr:2525
 msgid "Scanning %{root}…"
 msgstr "Сканиране на %{root}…"
 
-#: src/window.cr:2515
+#: src/window.cr:2534
 msgid "Other Location"
 msgstr "Друго местоположение"
 
-#: src/window.cr:2519
+#: src/window.cr:2538
 msgid "Choose Another Folder…"
 msgstr "Избор на друга папка…"
 
-#: src/window.cr:2520
+#: src/window.cr:2539
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
@@ -982,215 +993,215 @@ msgstr ""
 "Изберете съществуваща директория с програма за проследяване, свързване на "
 "CLI файлове или създаване на стартер."
 
-#: src/window.cr:2587
+#: src/window.cr:2606
 msgid "No unmanaged folders found in %{root}"
 msgstr "Няма неуправлявани папки в %{root}"
 
-#: src/window.cr:2588
+#: src/window.cr:2607
 msgid "Use Browse Folder to add a program from another directory."
 msgstr ""
 "Използвайте Преглед на папка, за да добавите програма от друга директория."
 
-#: src/window.cr:2600
+#: src/window.cr:2619
 msgid "%{count} executable(s)"
 msgstr "Изпълними файлове: %{count}"
 
-#: src/window.cr:2603
+#: src/window.cr:2622
 msgid "Launcher found"
 msgstr "Открит е стартер"
 
-#: src/window.cr:2610
+#: src/window.cr:2629
 msgid "Add"
 msgstr "Добавяне"
 
-#: src/window.cr:2630
+#: src/window.cr:2649
 msgid "Choose Installed Program Folder"
 msgstr "Избор на папка с инсталирана програма"
 
-#: src/window.cr:2661
+#: src/window.cr:2680
 msgid "Could not add folder."
 msgstr "Папката не можа да бъде добавена."
 
-#: src/window.cr:2686
+#: src/window.cr:2705
 msgid "Added %{name} to Installed Programs."
 msgstr "%{name} беше добавена към Инсталирани програми."
 
-#: src/window.cr:2698
+#: src/window.cr:2717
 msgid "Launched %{name}."
 msgstr "%{name} беше стартирано."
 
-#: src/window.cr:2700
+#: src/window.cr:2719
 msgid "No executable or launcher found for %{name}."
 msgstr "Не е намерен изпълним файл или стартер за %{name}."
 
-#: src/window.cr:2702
+#: src/window.cr:2721
 msgid "Could not launch %{name}: %{reason}"
 msgstr "Неуспешно стартиране на %{name}: %{reason}"
 
-#: src/window.cr:2713
+#: src/window.cr:2732
 msgid "Could not repair issues."
 msgstr "Проблемите не можаха да бъдат поправени."
 
-#: src/window.cr:2717
+#: src/window.cr:2736
 msgid "Repaired issues for %{name}."
 msgstr "Проблемите за %{name} са поправени."
 
-#: src/window.cr:2719
+#: src/window.cr:2738
 msgid "No automatically repairable issues found."
 msgstr "Не са открити проблеми за автоматично поправяне."
 
-#: src/window.cr:2729
+#: src/window.cr:2748
 msgid "Installation folder is missing"
 msgstr "Папката за инсталация липсва"
 
-#: src/window.cr:2730
+#: src/window.cr:2749
 msgid "Broken CLI symlink"
 msgstr "Прекъсната CLI символна връзка"
 
-#: src/window.cr:2731
+#: src/window.cr:2750
 msgid "Desktop launcher file is missing"
 msgstr "Файлът на стартера липсва"
 
-#: src/window.cr:2732
+#: src/window.cr:2751
 msgid "Desktop launcher target is missing"
 msgstr "Целта на стартера липсва"
 
-#: src/window.cr:2733
+#: src/window.cr:2752
 msgid "Installation issue"
 msgstr "Проблем с инсталацията"
 
-#: src/window.cr:2739
+#: src/window.cr:2758
 msgid "Choose Archive to Install"
 msgstr "Изберете архив за инсталиране"
 
-#: src/window.cr:2741
+#: src/window.cr:2760
 msgid "Supported archives"
 msgstr "Поддържани архиви"
 
-#: src/window.cr:2769
+#: src/window.cr:2788
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr ""
 "Инсталирайте, обновявайте и управлявайте чисто Linux tar архиви в /opt."
 
-#: src/window.cr:2792
+#: src/window.cr:2811
 msgid "Backup: %{name}"
 msgstr "Резервно копие: %{name}"
 
-#: src/window.cr:2805
+#: src/window.cr:2824
 msgid "Added Existing"
 msgstr "Добавена съществуваща"
 
-#: src/window.cr:2809
+#: src/window.cr:2828
 msgid "Removed from List"
 msgstr "Премахнато от списъка"
 
-#: src/window.cr:2810
+#: src/window.cr:2829
 msgid "Backup Deleted"
 msgstr "Резервното копие е изтрито"
 
-#: src/window.cr:2811
+#: src/window.cr:2830
 msgid "Expired Backups Cleaned"
 msgstr "Изтеклите копия са почистени"
 
-#: src/window.cr:2812
+#: src/window.cr:2831
 msgid "Launcher Updated"
 msgstr "Стартерът е обновен"
 
-#: src/window.cr:2813
+#: src/window.cr:2832
 msgid "Symlinks Updated"
 msgstr "Символните връзки са обновени"
 
-#: src/window.cr:2897
+#: src/window.cr:2916
 msgid "Could not open folder %{path}."
 msgstr "Папката %{path} не може да бъде отворена."
 
-#: src/window.cr:2912
+#: src/window.cr:2931
 msgid "Could not open %{app}."
 msgstr "Неуспешно отваряне на %{app}."
 
-#: src/window.cr:2923 src/window.cr:2931
+#: src/window.cr:2942 src/window.cr:2950
 msgid "Checking for updates…"
 msgstr "Проверка за актуализации…"
 
-#: src/window.cr:2955
+#: src/window.cr:2974
 msgid "Version %{version} is available"
 msgstr "Налична е версия %{version}"
 
-#: src/window.cr:2956
+#: src/window.cr:2975
 msgid "Update…"
 msgstr "Актуализиране…"
 
-#: src/window.cr:2963
+#: src/window.cr:2982
 msgid "Archive Installer is up to date (%{version})."
 msgstr "Archive Installer е актуален (%{version})."
 
-#: src/window.cr:2968
+#: src/window.cr:2987
 msgid "Could not check for updates: %{reason}"
 msgstr "Неуспешна проверка за актуализации: %{reason}"
 
-#: src/window.cr:2983
+#: src/window.cr:3002
 msgid "Update Available"
 msgstr "Налична е актуализация"
 
-#: src/window.cr:2999
+#: src/window.cr:3018
 msgid "New Version"
 msgstr "Нова версия"
 
-#: src/window.cr:3005
+#: src/window.cr:3024
 msgid "Package"
 msgstr "Пакет"
 
-#: src/window.cr:3012
+#: src/window.cr:3031
 msgid "What's New"
 msgstr "Какво е новото"
 
-#: src/window.cr:3067 src/window.cr:3156
+#: src/window.cr:3086 src/window.cr:3175
 msgid "Later"
 msgstr "По-късно"
 
-#: src/window.cr:3071
+#: src/window.cr:3090
 msgid "Download & Install"
 msgstr "Изтегляне и инсталиране"
 
-#: src/window.cr:3076
+#: src/window.cr:3095
 msgid "Restart Now"
 msgstr "Рестартиране сега"
 
-#: src/window.cr:3085
+#: src/window.cr:3104
 msgid "Cancelling update…"
 msgstr "Отказване на актуализацията…"
 
-#: src/window.cr:3107 src/window.cr:3140
+#: src/window.cr:3126 src/window.cr:3159
 msgid "Downloading update…"
 msgstr "Изтегляне на актуализацията…"
 
-#: src/window.cr:3141
+#: src/window.cr:3160
 msgid "Verifying SHA-256 checksum…"
 msgstr "Проверка на контролната сума SHA-256…"
 
-#: src/window.cr:3142
+#: src/window.cr:3161
 msgid "Installing update…"
 msgstr "Инсталиране на актуализацията…"
 
-#: src/window.cr:3165
+#: src/window.cr:3184
 msgid "Update installed. Restart Archive Installer to use version %{version}."
 msgstr ""
 "Актуализацията е инсталирана. Рестартирайте Archive Installer, за да "
 "използвате версия %{version}."
 
-#: src/window.cr:3174
+#: src/window.cr:3193
 msgid "Update failed."
 msgstr "Актуализацията е неуспешна."
 
-#: src/window.cr:3190
+#: src/window.cr:3209
 msgid "In-app updates are only available for the AppImage package."
 msgstr "Актуализациите в приложението са налични само за пакета AppImage."
 
-#: src/window.cr:3200
+#: src/window.cr:3219
 msgid "Open Release Page"
 msgstr "Отваряне на страницата на изданието"
 
-#: src/window.cr:3225
+#: src/window.cr:3244
 msgid "Could not open release page."
 msgstr "Страницата на изданието не може да бъде отворена."
 

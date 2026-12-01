@@ -482,4 +482,33 @@ describe ArchiveInstaller::SourceBuilder do
     hints.any?(&.includes?("GI-Crystal bindings for Adw 1")).should be_true
     hints.any?(&.includes?("Missing GObject Introspection typelib/GIR: Adw 1")).should be_true
   end
+
+  it "strips ANSI escape sequences and diagnoses Git LFS snapshot failures" do
+    colored = "\e[31mCMake Error at CMakeLists.txt:96 (message):\n  Detected incomplete startup blend, likely due to missing Git LFS checkout.\n  Running \"make update\" or \"git lfs pull\" may resolve the issue.\n\e[0m"
+    cleaned = ArchiveInstaller::SourceBuilder.strip_ansi(colored)
+    cleaned.should_not contain("\e[")
+    cleaned.should contain("CMake Error at CMakeLists.txt:96")
+
+    hints = ArchiveInstaller::SourceBuilder.diagnose_failure(colored)
+    hints.any?(&.includes?("Missing Git LFS files")).should be_true
+  end
+
+  it "flags source archives whose .gitattributes references Git LFS" do
+    entries = [
+      make_entry("blender-5.2.5/CMakeLists.txt"),
+      make_entry("blender-5.2.5/.gitattributes"),
+      make_entry("blender-5.2.5/source/main.cc"),
+      make_entry("blender-5.2.5/source/a.cc"),
+      make_entry("blender-5.2.5/source/b.h"),
+    ]
+
+    src = ArchiveInstaller::SourceBuilder.detect(
+      entries,
+      "blender-5.2.5",
+      [] of String,
+      gitattributes_content: "*.blend filter=lfs diff=lfs merge=lfs -text\n"
+    ).not_nil!
+
+    src.has_git_lfs?.should be_true
+  end
 end

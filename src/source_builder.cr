@@ -225,7 +225,8 @@ module ArchiveInstaller
     contra_reasons : Array(String),
     readme_files : Array(String),
     default_commands : String,
-    extra_tool_requirements : Array(ToolRequirement) = [] of ToolRequirement do
+    extra_tool_requirements : Array(ToolRequirement) = [] of ToolRequirement,
+    has_git_lfs : Bool = false do
     def likely_source? : Bool
       confidence.high?
     end
@@ -236,6 +237,10 @@ module ArchiveInstaller
 
     def auto_build_supported? : Bool
       build_system.auto_build_supported?
+    end
+
+    def has_git_lfs? : Bool
+      @has_git_lfs
     end
   end
 
@@ -325,6 +330,7 @@ module ArchiveInstaller
       archive_path : String? = nil,
       cancellable : Gio::Cancellable? = nil,
       makefile_content : String? = nil,
+      gitattributes_content : String? = nil,
     ) : SourceProjectInfo?
       root_files = {} of String => String   # lower basename => relative path
       nested_files = {} of String => String # lower basename => relative path (depth 1)
@@ -523,6 +529,14 @@ module ArchiveInstaller
         end
       end
 
+      has_git_lfs = false
+      if gitattr_rel = root_files[".gitattributes"]?
+        gitattr_text = gitattributes_content || (archive_path ? extract_doc_file(archive_path, single_root, gitattr_rel, max_bytes: 16_384, cancellable: cancellable) : nil)
+        if gitattr_text && gitattr_text.includes?("filter=lfs")
+          has_git_lfs = true
+        end
+      end
+
       SourceProjectInfo.new(
         confidence: confidence,
         build_system: detected_system,
@@ -532,7 +546,8 @@ module ArchiveInstaller
         contra_reasons: contra,
         readme_files: sorted_readmes,
         default_commands: default_cmds,
-        extra_tool_requirements: extra_reqs
+        extra_tool_requirements: extra_reqs,
+        has_git_lfs: has_git_lfs
       )
     end
 
@@ -627,6 +642,12 @@ module ArchiveInstaller
       nil
     end
 
+    ANSI_ESCAPE_REGEX = /\e(?:\[[0-9;?]*[ -\/]*[@-~]|\][^\a\e]*(?:\a|\e\\))/
+
+    def strip_ansi(text : String) : String
+      text.gsub(ANSI_ESCAPE_REGEX, "").gsub('\r', "")
+    end
+
     # Scans a failed build log for common missing-tool or missing-library errors
     # and returns concise, deduplicated diagnostic hints.
     def diagnose_failure(log_text : String) : Array(String)
@@ -639,11 +660,13 @@ module ArchiveInstaller
         hints << msg
       }
 
-      log_text.each_line do |raw|
+      strip_ansi(log_text).each_line do |raw|
         line = raw.strip
         next if line.empty?
 
-        if m = line.match(/Could NOT find ([A-Za-z0-9_+.-]+)/)
+        if line.matches?(/git[\s-]*lfs/i)
+          add_hint.call("Missing Git LFS files — repository ZIP snapshots omit LFS binary assets; download an official release archive instead")
+        elsif m = line.match(/Could NOT find ([A-Za-z0-9_+.-]+)/)
           add_hint.call("Missing CMake dependency: #{m[1]}")
         elsif m = line.match(/Could not find a package configuration file provided by "([^"]+)"/i)
           add_hint.call("Missing CMake package: #{m[1]}")
@@ -726,14 +749,17 @@ module ArchiveInstaller
       script = "set -eu\n#{commands}\n"
 
       env = {
-        "PREFIX" => target_path,
-        "STAGE"  => stage_dir,
-        "LC_ALL" => "C",
-        "LANG"   => "C",
+        "PREFIX"   => target_path,
+        "STAGE"    => stage_dir,
+        "LC_ALL"   => "C",
+        "LANG"     => "C",
+        "NO_COLOR" => "1",
+        "CLICOLOR" => "0",
+        "TERM"     => "dumb",
       }
 
       cmd = if use_host_spawn && (spawn = Process.find_executable("flatpak-spawn"))
-              [spawn, "--host", "--watch-bus", "--directory=#{src_dir}", "--env=PREFIX=#{target_path}", "--env=STAGE=#{stage_dir}", "--env=LC_ALL=C", "--env=LANG=C", "/bin/sh", "-c", script]
+              [spawn, "--host", "--watch-bus", "--directory=#{src_dir}", "--env=PREFIX=#{target_path}", "--env=STAGE=#{stage_dir}", "--env=LC_ALL=C", "--env=LANG=C", "--env=NO_COLOR=1", "--env=CLICOLOR=0", "--env=TERM=dumb", "/bin/sh", "-c", script]
             else
               ["/bin/sh", "-c", script]
             end

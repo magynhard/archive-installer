@@ -748,6 +748,25 @@ module ArchiveInstaller
           body.append(warn_card)
         end
 
+        if src.has_git_lfs?
+          lfs_card = Gtk::Box.new(:vertical, 4)
+          lfs_card.name = "git-lfs-warning"
+          lfs_card.add_css_class("build-hints-card")
+
+          lfs_title = Gtk::Label.new(translate("Incomplete Git LFS Repository Snapshot"))
+          lfs_title.halign = :start
+          lfs_title.add_css_class("heading")
+          lfs_card.append(lfs_title)
+
+          lfs_lbl = Gtk::Label.new(
+            translate("This archive references Git LFS files that are usually missing from downloaded repository archives. Building from source may fail — download an official release archive instead.")
+          )
+          lfs_lbl.halign = :start
+          lfs_lbl.wrap = true
+          lfs_card.append(lfs_lbl)
+          body.append(lfs_card)
+        end
+
         build_group = Adw::PreferencesGroup.new
         build_group.title = translate("Source Code Build")
         build_group.description = if src.likely_source? && src.auto_build_supported?
@@ -1324,7 +1343,7 @@ module ArchiveInstaller
             break
           end
         end
-        text = pending.to_s
+        text = SourceBuilder.strip_ansi(pending.to_s)
         unless text.empty?
           iter = log_buffer.end_iter
           log_buffer.insert(iter, text, text.bytesize)
