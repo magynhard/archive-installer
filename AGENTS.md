@@ -38,13 +38,16 @@ Application ID: `de.magynhard.ArchiveInstaller`.
   `tar -czf ... .` carry a leading `./` component, which causes
   `--strip-components=1` to strip `.` instead of the root directory. Always
   extract into staging first and hoist `<staging>/<single_root>` afterward.
-- `src/desktop_entry.cr`: `.desktop` discovery, path rewriting, custom entry
-  generation, icon discovery/copying, `StartupWMClass` detection (included
-  `.desktop` → Electron/VS Code `resources/app/product.json` and `package.json`
-  → executable basename → folder name) and `update-desktop-database` refresh.
-  Always emit `StartupWMClass=` on both created and included `.desktop` entries
-  so GNOME Shell / Wayland / X11 match running windows to the chosen icon in
-  the taskbar and dock, not just the application launcher.
+- `src/desktop_entry.cr` & `src/asar_reader.cr`: `.desktop` discovery, path
+  rewriting, custom entry generation, icon discovery/copying (including
+  read-only Electron `resources/*.asar` icon extraction when no loose icons
+  exist), `StartupWMClass` detection (included `.desktop` → Electron/VS Code
+  `resources/app/product.json` and `package.json`, including inside
+  `resources/*.asar` → executable basename → folder name) and
+  `update-desktop-database` refresh. Always emit `StartupWMClass=` on both
+  created and included `.desktop` entries so GNOME Shell / Wayland / X11 match
+  running windows to the chosen icon in the taskbar and dock, not just the
+  application launcher.
 - `src/symlink_manager.cr`: scans executables directly in the install directory
   and `bin/`, skipping shared libraries and internal Chromium/Electron helper
   binaries (`chrome-sandbox`, `chrome_crashpad_handler`, `crashpad_handler`,

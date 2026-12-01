@@ -1,6 +1,7 @@
 require "file_utils"
 require "json"
 require "./archive_inspector"
+require "./asar_reader"
 require "./normalizer"
 
 module ArchiveInstaller
@@ -257,9 +258,21 @@ module ArchiveInstaller
         relative_icons << rel
       end
 
-      ArchiveInspector.rank_icons(relative_icons, folder_name).first(18).map do |rel|
+      ranked = ArchiveInspector.rank_icons(relative_icons, folder_name).first(18).map do |rel|
         File.join(install_dir, rel)
       end
+
+      if ranked.empty?
+        asar_paths = AsarReader.locate_asars(install_dir)
+        unless asar_paths.empty?
+          slug = Normalizer.sanitize_slug(folder_name)
+          slug = "app" if slug.empty?
+          cache_dir = File.join(Dir.tempdir, "archive-installer-asar-icons", slug)
+          ranked = AsarReader.extract_icon_candidates(asar_paths, folder_name, cache_dir)
+        end
+      end
+
+      ranked
     rescue File::Error
       [] of String
     end
@@ -328,6 +341,14 @@ module ArchiveInstaller
       end
       if wm = read_json_field(File.join(install_dir, "package.json"), {"name", "productName"})
         return wm
+      end
+      AsarReader.locate_asars(install_dir).each do |asar_path|
+        if wm = read_json_field_from_text(AsarReader.read_text(asar_path, "product.json"), {"applicationName", "linuxIconName", "nameShort"})
+          return wm
+        end
+        if wm = read_json_field_from_text(AsarReader.read_text(asar_path, "package.json"), {"name", "productName"})
+          return wm
+        end
       end
 
       if exec_path && !exec_path.strip.empty?
@@ -498,7 +519,14 @@ module ArchiveInstaller
 
     private def read_json_field(path : String, keys : Tuple) : String?
       return nil unless File.file?(path)
-      parsed = JSON.parse(File.read(path))
+      read_json_field_from_text(File.read(path), keys)
+    rescue
+      nil
+    end
+
+    private def read_json_field_from_text(text : String?, keys : Tuple) : String?
+      return nil unless text && !text.empty?
+      parsed = JSON.parse(text)
       keys.each do |key|
         if val = parsed[key]?.try(&.as_s?).try(&.strip)
           return val unless val.empty?
