@@ -414,15 +414,25 @@ module ArchiveInstaller
       menu_btn.tooltip_text = translate("Main menu")
       menu_btn.primary = true
       menu_model = Gio::Menu.new
-      menu_model.append(translate("Refresh"), "win.refresh")
-      menu_model.append(translate("Clean Up Expired Backups"), "win.cleanup-backups")
+      maintenance_section = Gio::Menu.new
+      maintenance_section.append(translate("Clean Up Expired Backups"), "win.cleanup-backups")
+      menu_model.append_section(nil, maintenance_section)
+
+      app_section = Gio::Menu.new
       if !@update_runtime.flatpak? || !@software_center.nil?
-        menu_model.append(translate("Check for Updates"), "win.check-updates")
+        app_section.append(translate("Check for Updates"), "win.check-updates")
       end
-      menu_model.append(translate("About Archive Installer"), "win.about")
-      menu_model.append(translate("Close"), "win.close")
+      app_section.append(translate("About Archive Installer"), "win.about")
+      app_section.append(translate("Close"), "win.close")
+      menu_model.append_section(nil, app_section)
       menu_btn.menu_model = menu_model
       @header.pack_end(menu_btn)
+
+      refresh_btn = Gtk::Button.new(icon_name: "archive-installer-refresh-symbolic")
+      refresh_btn.name = "header-refresh-button"
+      refresh_btn.tooltip_text = translate("Refresh View")
+      refresh_btn.action_name = "win.refresh"
+      @header.pack_end(refresh_btn)
 
       # Responsive header switcher <-> bottom bar.
       # Avoid Adw::Breakpoint.new(cond): gi-crystal calls transfer-full

@@ -216,6 +216,9 @@ app.window_factory = -> do
         end
         check(widgets.select(Gtk::Image).any? { |img| img.name == "app-logo" && img.icon_name == ArchiveInstaller::APP_ID },
           "app logo displayed on Install screen")
+        refresh_btn = widgets.select(Gtk::Button).find { |b| b.name == "header-refresh-button" }
+        check(!refresh_btn.nil? && refresh_btn.tooltip_text == "Refresh View",
+          "header bar shows Refresh View icon button next to burger menu")
         screenshot(window, "archive-installer-drop")
         # Force GC + finalizer drain to catch boxed/GObject double-frees early
         GC.collect
