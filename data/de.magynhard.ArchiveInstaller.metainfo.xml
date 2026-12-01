@@ -342,6 +342,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.1.6" date="2026-12-01">
+      <description>
+        <p>Fix Flatpak archive installations failing with Permission denied on XDG Document Portal and GVFS FUSE paths by resolving host paths or staging a temporary host-readable copy for pkexec; add read-only Electron ASAR icon and StartupWMClass extraction across resources/*.asar bundles; strip ANSI codes from source-build logs and warn on incomplete Git LFS repository snapshots; and make warning and error card text selectable.</p>
+        <p xml:lang="de">Fehler „Permission denied“ bei Archiv-Installationen im Flatpak über das XDG Document Portal oder GVFS-FUSE-Pfade behoben; schreibgeschützte Icon- und StartupWMClass-Erkennung aus Electron-ASAR-Archiven (resources/*.asar) ergänzt; ANSI-Farbcodes aus Quellcode-Build-Logs entfernt sowie Warnung bei unvollständigen Git-LFS-Snapshots hinzugefügt; Texte in Warn- und Fehlerboxen markierbar und kopierbar gemacht.</p>
+      </description>
+    </release>
     <release version="0.1.5" date="2026-12-01">
       <description>
         <p>Add an in-app AppImage updater with daily background checks, release notes, mandatory SHA-256 verification, atomic replacement, and one-click restart; add a Check for Updates menu entry (opening GNOME Software or Discover directly for Flatpak builds) and matching check-update / self-update CLI commands; and move Refresh View to a dedicated header-bar icon button next to the main menu.</p>

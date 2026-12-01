@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.6 - 2026-12-01
+
+- Fix Flatpak archive installations failing with `Permission denied` when files are selected via the XDG Document Portal (`/run/user/<uid>/doc/...`) or GVFS/FUSE mounts by resolving portal paths back to their original host path via `flatpak document-info` or staging a temporary host-readable copy in `$XDG_CACHE_HOME` for `pkexec`. Also resolve portal folder paths when adopting existing installations in Flatpak.
+- Add read-only Electron ASAR archive support (`resources/*.asar`, including companion bundles such as `obsidian.asar`) to discover and extract ranked application icons when no loose icons are present, and to read `product.json` / `package.json` for `StartupWMClass` detection.
+- Strip ANSI escape codes from live source-build logs and diagnostic hints, detect Git LFS pointer snapshots in source archives, and warn clearly when an archive is missing Git LFS assets instead of offering an unusable build.
+- Make warning and error card messages selectable so users can copy dependency names or diagnostic details directly from the UI.
+
 ## 0.1.5 - 2026-12-01
 
 - Add an in-app AppImage updater with silent daily startup checks (24-hour cooldown persisted in `state.json`), an unobtrusive `Adw::Banner` update notification, release notes dialog, live download progress, mandatory SHA-256 verification, atomic in-place `$APPIMAGE` replacement (with `pkexec` fallback for root-owned folders), and one-click relaunch.
