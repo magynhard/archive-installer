@@ -433,6 +433,8 @@ app.window_factory = -> do
         if cleanup_btn && keep_btn
           hints_box = descendants(window).select(Gtk::Box).find { |b| b.name == "build-failure-hints" }
           check(!hints_box.nil? && hints_box.visible?, "failed source build shows failure diagnostic hints")
+          hints_detail = descendants(window).select(Gtk::Label).find { |l| l.name == "build-failure-hints-detail" }
+          check(!hints_detail.nil? && hints_detail.selectable?, "build failure diagnostic hints text is selectable")
           screenshot(window, "archive-installer-build-failed")
           cleanup_btn.clicked_signal.emit
           phase = 23

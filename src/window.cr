@@ -744,6 +744,7 @@ module ArchiveInstaller
           )
           warn_lbl.halign = :start
           warn_lbl.wrap = true
+          warn_lbl.selectable = true
           warn_card.append(warn_lbl)
           body.append(warn_card)
         end
@@ -763,6 +764,7 @@ module ArchiveInstaller
           )
           lfs_lbl.halign = :start
           lfs_lbl.wrap = true
+          lfs_lbl.selectable = true
           lfs_card.append(lfs_lbl)
           body.append(lfs_card)
         end
@@ -820,6 +822,7 @@ module ArchiveInstaller
         err_lbl = Gtk::Label.new("")
         err_lbl.halign = :start
         err_lbl.wrap = true
+        err_lbl.selectable = true
         err_card.append(err_lbl)
         missing_tools_card = err_card
 
@@ -949,6 +952,7 @@ module ArchiveInstaller
         )
         no_exec_lbl.halign = :start
         no_exec_lbl.wrap = true
+        no_exec_lbl.selectable = true
         no_exec_card.append(no_exec_lbl)
         body.append(no_exec_card)
       end
@@ -1230,11 +1234,14 @@ module ArchiveInstaller
       )
       failure_summary_lbl.halign = :start
       failure_summary_lbl.wrap = true
+      failure_summary_lbl.selectable = true
       hints_box.append(failure_summary_lbl)
 
       hints_detail_lbl = Gtk::Label.new("")
+      hints_detail_lbl.name = "build-failure-hints-detail"
       hints_detail_lbl.halign = :start
       hints_detail_lbl.wrap = true
+      hints_detail_lbl.selectable = true
       hints_detail_lbl.add_css_class("caption")
       hints_detail_lbl.visible = false
       hints_box.append(hints_detail_lbl)
@@ -3071,6 +3078,7 @@ module ArchiveInstaller
       err_lbl = Gtk::Label.new("")
       err_lbl.halign = :start
       err_lbl.wrap = true
+      err_lbl.selectable = true
       err_card.append(err_lbl)
       body.append(err_card)
 
