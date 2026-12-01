@@ -331,6 +331,83 @@ module ArchiveInstaller
       (!sandboxed || !Process.find_executable("flatpak-spawn").nil?) && !pkexec_path(sandboxed).nil?
     end
 
+    def self.portal_document_path?(path : String) : Bool
+      expanded = File.expand_path(path)
+      return true if expanded.matches?(/\A\/run\/user\/\d+\/doc(?:\/|\z)/)
+      if runtime_dir = ENV["XDG_RUNTIME_DIR"]?
+        unless runtime_dir.empty?
+          rt = runtime_dir.rstrip('/')
+          return true if expanded == "#{rt}/doc" || expanded.starts_with?("#{rt}/doc/")
+        end
+      end
+      false
+    end
+
+    # Returns true when `path` may not be readable by host `root` via `pkexec`
+    # (for example XDG Document Portal / GVFS user-owned FUSE mounts without
+    # `allow_other`, or private Flatpak sandbox paths like `/tmp` and `/run`).
+    def self.needs_host_staging?(path : String, sandboxed : Bool = sandboxed?) : Bool
+      return true if portal_document_path?(path)
+      expanded = File.expand_path(path)
+      return true if expanded.matches?(/\A\/run\/user\/\d+\/gvfs(?:\/|\z)/)
+
+      if runtime_dir = ENV["XDG_RUNTIME_DIR"]?
+        unless runtime_dir.empty?
+          rt = runtime_dir.rstrip('/')
+          return true if expanded == "#{rt}/gvfs" || expanded.starts_with?("#{rt}/gvfs/")
+        end
+      end
+
+      if sandboxed
+        return true if expanded.starts_with?("/tmp/") ||
+                       expanded.starts_with?("/var/tmp/") ||
+                       expanded.starts_with?("/app/") ||
+                       expanded.starts_with?("/run/")
+      end
+
+      false
+    end
+
+    # Returns a directory writable by the current process and visible at the
+    # exact same path on the host (inside Flatpak, XDG_CACHE_HOME is
+    # bind-mounted 1:1 from ~/.var/app/de.magynhard.ArchiveInstaller/cache).
+    def self.host_staging_base_dir(sandboxed : Bool = sandboxed?) : String
+      if sandboxed
+        cache_dir = ENV["XDG_CACHE_HOME"]?
+        return cache_dir if cache_dir && !cache_dir.empty?
+        return File.join(Path.home.to_s, ".var", "app", "de.magynhard.ArchiveInstaller", "cache")
+      end
+      Dir.tempdir
+    end
+
+    def self.parse_document_info_origin(output : String) : String?
+      output.each_line do |line|
+        stripped = line.strip
+        if stripped.starts_with?("origin:")
+          origin = stripped["origin:".size..].strip
+          return origin unless origin.empty?
+        end
+      end
+      nil
+    end
+
+    # Resolves an XDG Document Portal FUSE path (`/run/user/<uid>/doc/...`) back
+    # to its original host path using `flatpak document-info` when available.
+    def self.resolve_portal_host_path(path : String) : String?
+      return nil unless portal_document_path?(path) && host_spawn_available?
+      spawn = Process.find_executable("flatpak-spawn")
+      return nil unless spawn
+
+      res = SubprocessOutput.run(
+        [spawn, "--host", "--env=LC_ALL=C", "--env=LANG=C", "flatpak", "document-info", path],
+        {"LC_ALL" => "C", "LANG" => "C"}
+      )
+      return nil unless res.success?
+      parse_document_info_origin(res.stdout)
+    rescue
+      nil
+    end
+
     def writable_opt? : Bool
       dir_writable?(@opt_root)
     end
@@ -355,16 +432,60 @@ module ArchiveInstaller
       if writable_opt?
         direct_install(archive_path, target_path, staging_path, backup_path, single_root_dir, expired_backups)
       else
-        args = [
-          "install",
-          @opt_root,
-          archive_path,
-          target_path,
-          staging_path,
-          backup_path || "",
-          single_root_dir || "",
-        ] + expired_backups
-        run_privileged(args)
+        staged_dir, effective_archive = stage_archive_for_host(archive_path)
+        begin
+          args = [
+            "install",
+            @opt_root,
+            effective_archive,
+            target_path,
+            staging_path,
+            backup_path || "",
+            single_root_dir || "",
+          ] + expired_backups
+          run_privileged(args)
+        ensure
+          FileUtils.rm_rf(staged_dir) if staged_dir && Dir.exists?(staged_dir)
+        end
+      end
+    end
+
+    # Resolves or stages a host-readable archive path when `archive_path` lives
+    # on a user-only FUSE mount (such as Flatpak's XDG Document Portal or GVFS)
+    # or a sandbox-private directory that `pkexec` (host root) cannot open.
+    # Returns `{cleanup_dir, effective_archive_path}`.
+    def stage_archive_for_host(
+      archive_path : String,
+      sandboxed : Bool = self.class.sandboxed?,
+      base_dir : String? = nil,
+    ) : {String?, String}
+      return {nil, archive_path} unless self.class.needs_host_staging?(archive_path, sandboxed)
+
+      if resolved = self.class.resolve_portal_host_path(archive_path)
+        if !self.class.needs_host_staging?(resolved, sandboxed) && host_regular_file?(resolved, sandboxed)
+          return {nil, resolved}
+        end
+      end
+
+      root = base_dir || self.class.host_staging_base_dir(sandboxed)
+      stage_dir = File.join(root, "archive-installer-stage-#{Process.pid}-#{Random.rand(100_000)}")
+      Dir.mkdir_p(stage_dir)
+
+      base_name = File.basename(archive_path)
+      base_name = "archive.tar" if base_name.empty? || base_name == "." || base_name == ".."
+      staged_path = File.join(stage_dir, base_name)
+
+      begin
+        File.open(archive_path, "rb") do |src|
+          File.open(staged_path, "wb") do |dst|
+            IO.copy(src, dst)
+          end
+        end
+        File.chmod(staged_path, 0o644) rescue nil
+        {stage_dir, staged_path}
+      rescue ex
+        FileUtils.rm_rf(stage_dir) if Dir.exists?(stage_dir)
+        raise PrivilegedError.new("Failed to stage archive for installation: #{ex.message}")
       end
     end
 
@@ -474,6 +595,14 @@ module ArchiveInstaller
       else
         run_privileged(["replace-appimage", source_file, target_file, mode.to_s(8)])
       end
+    end
+
+    private def host_regular_file?(host_path : String, sandboxed : Bool) : Bool
+      return true if File.file?(host_path)
+      return true if sandboxed && File.file?("/run/host/root#{host_path}")
+      false
+    rescue File::Error
+      false
     end
 
     private def dir_writable?(path : String) : Bool

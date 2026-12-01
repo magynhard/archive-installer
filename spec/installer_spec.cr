@@ -273,4 +273,64 @@ describe ArchiveInstaller::Installer do
       store.app(home_rec.folder_name).should be_nil
     end
   end
+
+  it "detects Flatpak portal/FUSE archive paths and stages host-readable copies" do
+    ArchiveInstaller::PrivilegedRunner.needs_host_staging?(
+      "/run/user/1000/doc/8WJMJC_WFm3ENA_xDiXDxw/obsidian-1.15.1.tar.gz",
+      sandboxed: false
+    ).should be_true
+    ArchiveInstaller::PrivilegedRunner.needs_host_staging?(
+      "/run/user/1000/doc/8WJMJC_WFm3ENA_xDiXDxw/obsidian-1.15.1.tar.gz",
+      sandboxed: true
+    ).should be_true
+    ArchiveInstaller::PrivilegedRunner.needs_host_staging?(
+      "/run/user/1000/gvfs/sftp:host=example/app.tar.gz",
+      sandboxed: false
+    ).should be_true
+    ArchiveInstaller::PrivilegedRunner.needs_host_staging?(
+      "/tmp/private-sandbox-archive.tar.gz",
+      sandboxed: true
+    ).should be_true
+    ArchiveInstaller::PrivilegedRunner.needs_host_staging?(
+      "/tmp/host-archive.tar.gz",
+      sandboxed: false
+    ).should be_false
+    ArchiveInstaller::PrivilegedRunner.needs_host_staging?(
+      "/home/user/Downloads/obsidian-1.15.1.tar.gz",
+      sandboxed: true
+    ).should be_false
+
+    origin = ArchiveInstaller::PrivilegedRunner.parse_document_info_origin(<<-OUT)
+      id: 8WJMJC_WFm3ENA_xDiXDxw
+      path: /run/user/1000/doc/8WJMJC_WFm3ENA_xDiXDxw/obsidian-1.15.1.tar.gz
+      origin: /home/user/My Downloads/obsidian-1.15.1.tar.gz
+      permissions:
+        de.magynhard.ArchiveInstaller read, write
+    OUT
+    origin.should eq("/home/user/My Downloads/obsidian-1.15.1.tar.gz")
+
+    SpecHelpers.with_temp_dir do |dir|
+      archive = File.join(dir, "obsidian-1.15.1.tar.gz")
+      File.write(archive, "fake-gzip-payload")
+      stage_root = File.join(dir, "cache")
+      runner = ArchiveInstaller::PrivilegedRunner.new(File.join(dir, "opt"), File.join(dir, "bin"))
+
+      # Non-sandboxed /tmp file does not need staging
+      cleanup_none, unchanged = runner.stage_archive_for_host(archive, sandboxed: false, base_dir: stage_root)
+      cleanup_none.should be_nil
+      unchanged.should eq(archive)
+
+      # Sandboxed /tmp file gets staged into base_dir preserving filename and contents
+      cleanup_dir, staged = runner.stage_archive_for_host(archive, sandboxed: true, base_dir: stage_root)
+      begin
+        cleanup_dir.should_not be_nil
+        staged.should_not eq(archive)
+        File.basename(staged).should eq("obsidian-1.15.1.tar.gz")
+        staged.starts_with?(stage_root).should be_true
+        File.read(staged).should eq("fake-gzip-payload")
+      ensure
+        FileUtils.rm_rf(cleanup_dir) if cleanup_dir && Dir.exists?(cleanup_dir)
+      end
+    end
+  end
 end

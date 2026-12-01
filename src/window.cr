@@ -2689,7 +2689,8 @@ module ArchiveInstaller
       result_ch = Channel({InstalledAppRecord?, PostInstallScanData?, String?}).new(1)
       Fiber::ExecutionContext::Isolated.new("adopt-existing") do
         begin
-          record = installer.adopt_existing(path, desktop_mgr, symlink_mgr)
+          resolved_path = PrivilegedRunner.resolve_portal_host_path(path) || path
+          record = installer.adopt_existing(resolved_path, desktop_mgr, symlink_mgr)
           scan_data = PostInstallScanData.scan(record, desktop_mgr, symlink_mgr)
           result_ch.send({record, scan_data, nil})
         rescue ex : ArchiveError
