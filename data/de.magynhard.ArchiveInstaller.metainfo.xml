@@ -342,6 +342,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.1.7" date="2026-12-02">
+      <description>
+        <p>Fix Flatpak builds writing .desktop launchers and icons into the Flatpak sandbox data directory instead of the host ~/.local/share/applications and ~/.local/share/icons, and unify state.json under ~/.local/share/de.magynhard.ArchiveInstaller across Flatpak, AppImage, native builds, and CLI (with automatic one-time migration from legacy Flatpak sandbox state).</p>
+        <p xml:lang="de">Fehler behoben, durch den Flatpak-Builds .desktop-Starter und Icons im Sandbox-Datenordner statt unter ~/.local/share/applications bzw. ~/.local/share/icons ablegten; state.json wird nun unter ~/.local/share/de.magynhard.ArchiveInstaller zwischen Flatpak, AppImage, nativem Build und CLI geteilt (inkl. einmaliger automatischer Migration bestehender Sandbox-Daten).</p>
+      </description>
+    </release>
     <release version="0.1.6" date="2026-12-01">
       <description>
         <p>Fix Flatpak archive installations failing with Permission denied on XDG Document Portal and GVFS FUSE paths by resolving host paths or staging a temporary host-readable copy for pkexec; add read-only Electron ASAR icon and StartupWMClass extraction across resources/*.asar bundles; strip ANSI codes from source-build logs and warn on incomplete Git LFS repository snapshots; and make warning and error card text selectable.</p>

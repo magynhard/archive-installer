@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.7 - 2026-12-02
+
+- Fix Flatpak builds writing `.desktop` launchers and copied icons into `~/.var/app/de.magynhard.ArchiveInstaller/data/` instead of the host's `~/.local/share/applications` and `~/.local/share/icons/archive-installer`, ensuring launchers created from the Flatpak appear in GNOME/KDE application menus.
+- Share `state.json` under `~/.local/share/de.magynhard.ArchiveInstaller/state.json` across Flatpak (`--filesystem=xdg-data/de.magynhard.ArchiveInstaller:create`), AppImage, native builds, and the CLI, with automatic one-time migration from legacy Flatpak sandbox state when no host state file exists yet.
+
 ## 0.1.6 - 2026-12-01
 
 - Fix Flatpak archive installations failing with `Permission denied` when files are selected via the XDG Document Portal (`/run/user/<uid>/doc/...`) or GVFS/FUSE mounts by resolving portal paths back to their original host path via `flatpak document-info` or staging a temporary host-readable copy in `$XDG_CACHE_HOME` for `pkexec`. Also resolve portal folder paths when adopting existing installations in Flatpak.
