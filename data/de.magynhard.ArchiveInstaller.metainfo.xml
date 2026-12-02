@@ -342,6 +342,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.1.8" date="2026-12-02">
+      <description>
+        <p>Speed up Flatpak repository publication by using parallel HTTP/1.1 Keep-Alive SHA-256 verification to skip already-published immutable OSTree objects and caching FTPS directory listings while keeping full integrity verification intact.</p>
+        <p xml:lang="de">Veröffentlichung des Flatpak-Repositorys deutlich beschleunigt durch parallele HTTP/1.1-Keep-Alive-SHA-256-Prüfung (bereits vorhandene unveränderliche OSTree-Objekte werden übersprungen) und FTPS-Verzeichnis-Caching bei unveränderter Integritätsprüfung.</p>
+      </description>
+    </release>
     <release version="0.1.7" date="2026-12-02">
       <description>
         <p>Fix Flatpak builds writing .desktop launchers and icons into the Flatpak sandbox data directory instead of the host ~/.local/share/applications and ~/.local/share/icons, and unify state.json under ~/.local/share/de.magynhard.ArchiveInstaller across Flatpak, AppImage, native builds, and CLI (with automatic one-time migration from legacy Flatpak sandbox state).</p>

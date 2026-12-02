@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.8 - 2026-12-02
+
+- Dramatically speed up Flatpak repository publication (`scripts/stage-flatpak-ftps.py`) without relaxing any integrity guarantees by using parallel HTTP/1.1 Keep-Alive SHA-256 verification to skip already-published immutable OSTree objects and caching FTPS directory creation/listings for newly staged files.
+
 ## 0.1.7 - 2026-12-02
 
 - Fix Flatpak builds writing `.desktop` launchers and copied icons into `~/.var/app/de.magynhard.ArchiveInstaller/data/` instead of the host's `~/.local/share/applications` and `~/.local/share/icons/archive-installer`, ensuring launchers created from the Flatpak appear in GNOME/KDE application menus.
