@@ -3,6 +3,7 @@
 
 import argparse
 import base64
+import concurrent.futures
 import configparser
 import ftplib
 import hashlib
@@ -15,6 +16,7 @@ import ssl
 import subprocess
 import sys
 import tempfile
+import threading
 from pathlib import Path
 
 REQUIRED = ("FTPS_HOST", "FTPS_PORT", "FTPS_USERNAME", "FTPS_PASSWORD")
@@ -26,6 +28,7 @@ APP_ID = "de.magynhard.ArchiveInstaller"
 DESCRIPTOR = f"{APP_ID}.flatpakref"
 RELEASE_RECORD = "archive-installer-release.json"
 VERSION = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
+HTTPS_WORKERS = 12
 
 
 def settings(environment):
@@ -120,15 +123,39 @@ def entries(ftp):
     return dict(ftp.mlsd())
 
 
-def enter_directory(ftp, parts):
-    ftp.cwd(APP_ROOT)
-    for part in parts:
-        listing = entries(ftp)
+def ensure_directory(ftp, parts, ensured_dirs, dir_listings, current_dir):
+    if current_dir == parts:
+        return parts
+    if parts in ensured_dirs:
+        target = APP_ROOT + ("/" + "/".join(parts) if parts else "")
+        ftp.cwd(target)
+        return parts
+
+    ensured_len = 0
+    for index in range(len(parts), 0, -1):
+        if parts[:index] in ensured_dirs:
+            ensured_len = index
+            break
+
+    prefix = parts[:ensured_len]
+    if current_dir != prefix:
+        target = APP_ROOT + ("/" + "/".join(prefix) if prefix else "")
+        ftp.cwd(target)
+
+    for part in parts[ensured_len:]:
+        listing = dir_listings.get(prefix)
+        if listing is None:
+            listing = entries(ftp)
+            dir_listings[prefix] = listing
         if part not in listing:
             ftp.mkd(part)
+            listing[part] = {"type": "dir"}
         elif listing[part].get("type") != "dir":
             raise RuntimeError("Remote repository path is not a directory")
         ftp.cwd(part)
+        prefix = (*prefix, part)
+        ensured_dirs.add(prefix)
+    return prefix
 
 
 def remote_digest(ftp, name):
@@ -140,6 +167,162 @@ def remote_digest(ftp, name):
 def local_digest(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").digest()
+
+
+def open_https_connection():
+    return http.client.HTTPSConnection(PUBLIC_HOST, timeout=30, context=ssl.create_default_context())
+
+
+class HTTPSVerifierPool:
+    """Thread-safe pool of reusable HTTP/1.1 Keep-Alive connections."""
+
+    def __init__(self, max_workers=HTTPS_WORKERS):
+        self._max_workers = max(1, max_workers)
+        self._local = threading.local()
+        self._connections = []
+        self._lock = threading.Lock()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        self.close()
+
+    def close(self):
+        with self._lock:
+            connections = list(self._connections)
+            self._connections.clear()
+        for connection in connections:
+            try:
+                connection.close()
+            except OSError:
+                pass
+
+    def _get_connection(self):
+        connection = getattr(self._local, "connection", None)
+        if connection is None:
+            connection = open_https_connection()
+            self._local.connection = connection
+            with self._lock:
+                self._connections.append(connection)
+        return connection
+
+    def _reset_connection(self):
+        connection = getattr(self._local, "connection", None)
+        if connection is not None:
+            self._local.connection = None
+            with self._lock:
+                if connection in self._connections:
+                    self._connections.remove(connection)
+            try:
+                connection.close()
+            except OSError:
+                pass
+
+    def check_file(self, path, expected_digest, expected_size):
+        """Return 'match', 'missing' (404), 'mismatch', or 'unknown' (non-200/404)."""
+        for attempt in range(2):
+            connection = self._get_connection()
+            try:
+                connection.request(
+                    "GET",
+                    APP_ROOT + path,
+                    headers={"Cache-Control": "no-cache", "Connection": "keep-alive"},
+                )
+                response = connection.getresponse()
+                if response.status == 200:
+                    digest = hashlib.sha256()
+                    remaining = expected_size + 1
+                    while remaining and (chunk := response.read(min(1024 * 1024, remaining))):
+                        digest.update(chunk)
+                        remaining -= len(chunk)
+                    if remaining == 0 or response.will_close:
+                        self._reset_connection()
+                    if remaining != 1 or digest.digest() != expected_digest:
+                        return "mismatch"
+                    return "match"
+                status = response.status
+                # Drain small error responses so Keep-Alive stays synchronized.
+                response.read(65536)
+                if response.will_close or response.read(1):
+                    self._reset_connection()
+                if status == 404:
+                    return "missing"
+                return "unknown"
+            except (http.client.HTTPException, OSError):
+                self._reset_connection()
+                if attempt == 1:
+                    raise
+        return "unknown"
+
+    def verify_all(self, items):
+        """Verify all (relative_url_path, expected_digest, expected_size) entries in parallel."""
+        if not items:
+            return
+        workers = min(self._max_workers, len(items))
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as executor:
+            futures = [
+                executor.submit(self.check_file, url_path, digest, size)
+                for url_path, digest, size in items
+            ]
+            for future in concurrent.futures.as_completed(futures):
+                if future.result() != "match":
+                    raise RuntimeError("Public HTTPS content does not match the staged data")
+
+
+def filter_files_needing_stage(publication, files, digests, max_workers=HTTPS_WORKERS):
+    """Return the subset of files not yet verified live over HTTPS.
+
+    Any file already served over HTTPS with the exact expected size and SHA-256
+    can be skipped during FTPS staging; any mismatch aborts immediately.
+    """
+    if not files:
+        return []
+    repo = publication / "repo"
+    items = [
+        (path, "/repo/" + path.relative_to(repo).as_posix(), digests[path], path.stat().st_size)
+        for path in files
+    ]
+
+    with HTTPSVerifierPool(max_workers=max_workers) as pool:
+        # Probe repo/config first so an initial upload to an empty server skips
+        # hundreds of guaranteed 404 requests.
+        config_item = next((item for item in items if item[1] == "/repo/config"), None)
+        remaining_items = items
+        if config_item is not None:
+            try:
+                config_status = pool.check_file(config_item[1], config_item[2], config_item[3])
+            except (http.client.HTTPException, OSError):
+                return list(files)
+            if config_status == "mismatch":
+                raise RuntimeError("Existing remote repository data differs")
+            if config_status != "match":
+                return list(files)
+            remaining_items = [item for item in items if item is not config_item]
+
+        if not remaining_items:
+            return []
+
+        workers = min(max_workers, len(remaining_items))
+        missing_or_unknown = set()
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as executor:
+            future_to_path = {
+                executor.submit(pool.check_file, url_path, digest, size): path
+                for path, url_path, digest, size in remaining_items
+            }
+            for future in concurrent.futures.as_completed(future_to_path):
+                path = future_to_path[future]
+                try:
+                    status = future.result()
+                except (http.client.HTTPException, OSError):
+                    missing_or_unknown.add(path)
+                    continue
+                if status == "mismatch":
+                    raise RuntimeError("Existing remote repository data differs")
+                if status != "match":
+                    missing_or_unknown.add(path)
+
+    return [path for path in files if path in missing_or_unknown]
 
 
 def stage(ftp, publication, files):
@@ -160,14 +343,31 @@ def stage(ftp, publication, files):
     locked = True
     temporary = None
     try:
-        for path in files:
-            relative = path.relative_to(publication / "repo")
-            enter_directory(ftp, ("repo", *relative.parts[:-1]))
+        digests = {path: local_digest(path) for path in files}
+        pending = filter_files_needing_stage(publication, files, digests)
+        skipped = len(files) - len(pending)
+        print(f"Staging check: {skipped} already verified via HTTPS, {len(pending)} to stage via FTPS.")
+        if pending:
+            # Keep FTPS control connection fresh after parallel HTTPS pre-check.
+            ftp.voidcmd("NOOP")
+
+        ensured_dirs = set()
+        dir_listings = {}
+        current_dir = ()
+        repo = publication / "repo"
+
+        for path in pending:
+            relative = path.relative_to(repo)
+            dir_parts = ("repo", *relative.parts[:-1])
+            current_dir = ensure_directory(ftp, dir_parts, ensured_dirs, dir_listings, current_dir)
             name = relative.name
-            digest = local_digest(path)
-            listing = entries(ftp)
-            if name in listing:
-                if listing[name].get("type") != "file" or remote_digest(ftp, name) != digest:
+            digest = digests[path]
+            dir_listing = dir_listings.get(dir_parts)
+            if dir_listing is None:
+                dir_listing = entries(ftp)
+                dir_listings[dir_parts] = dir_listing
+            if name in dir_listing:
+                if dir_listing[name].get("type") != "file" or remote_digest(ftp, name) != digest:
                     raise RuntimeError("Existing remote repository data differs")
                 continue
             temporary = "archive-installer-upload-" + secrets.token_hex(16) + ".tmp"
@@ -175,9 +375,13 @@ def stage(ftp, publication, files):
                 ftp.storbinary("STOR " + temporary, stream)
             if remote_digest(ftp, temporary) != digest:
                 raise RuntimeError("Uploaded file verification failed")
-            if name in entries(ftp):
+            fresh_listing = entries(ftp)
+            dir_listings[dir_parts] = fresh_listing
+            if name in fresh_listing:
                 raise RuntimeError("Remote repository changed during staging")
             ftp.rename(temporary, name)
+            fresh_listing[name] = {"type": "file"}
+            fresh_listing.pop(temporary, None)
             temporary = None
     finally:
         active_error = sys.exc_info()[0] is not None
@@ -200,19 +404,9 @@ def stage(ftp, publication, files):
 
 
 def verify_https(path, expected_digest, expected_size):
-    connection = http.client.HTTPSConnection(PUBLIC_HOST, timeout=30, context=ssl.create_default_context())
-    try:
-        connection.request("GET", APP_ROOT + path, headers={"Cache-Control": "no-cache"})
-        response = connection.getresponse()
-        digest = hashlib.sha256()
-        remaining = expected_size + 1
-        while remaining and (chunk := response.read(min(1024 * 1024, remaining))):
-            digest.update(chunk)
-            remaining -= len(chunk)
-        if response.status != 200 or remaining != 1 or digest.digest() != expected_digest:
+    with HTTPSVerifierPool(max_workers=1) as pool:
+        if pool.check_file(path, expected_digest, expected_size) != "match":
             raise RuntimeError("Public HTTPS content does not match the staged data")
-    finally:
-        connection.close()
 
 
 def atomic_upload(ftp, source, name):
@@ -264,9 +458,14 @@ def activate(ftp, publication, files, expected, version):
     ftp.cwd(APP_ROOT)
     ftp.mkd(LOCK)
     try:
-        for path in files:
-            relative = path.relative_to(publication / "repo")
-            verify_https("/repo/" + relative.as_posix(), local_digest(path), path.stat().st_size)
+        repo = publication / "repo"
+        verify_items = [
+            ("/repo/" + path.relative_to(repo).as_posix(), local_digest(path), path.stat().st_size)
+            for path in files
+        ]
+        with HTTPSVerifierPool() as pool:
+            pool.verify_all(verify_items)
+        print(f"Verified {len(verify_items)} staged files via HTTPS.")
 
         ftp.cwd(APP_ROOT)
         root_entries = entries(ftp)
@@ -365,7 +564,7 @@ def main():
             stage(ftp, args.publication, files)
         else:
             activate(ftp, args.publication, files, args.expected_current_index, args.release_version)
-    except (ftplib.Error, OSError, EOFError, RuntimeError) as error:
+    except (ftplib.Error, http.client.HTTPException, OSError, EOFError, RuntimeError) as error:
         message = (
             "no index was activated"
             if args.confirm_stage

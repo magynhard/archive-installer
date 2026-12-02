@@ -2,6 +2,7 @@ import base64
 import configparser
 import functools
 import gzip
+import http.client
 import http.server
 import importlib.util
 import io
@@ -440,6 +441,218 @@ class FlatpakRepositoryTests(unittest.TestCase):
                 flatpak("update", "--user", "--noninteractive", "--no-deps", APP_ID)
                 second = flatpak("info", "--user", "--show-commit", APP_ID).stdout.strip()
                 self.assertNotEqual(first, second)
+            finally:
+                server.shutdown()
+                thread.join()
+                server.server_close()
+
+
+class KeepAliveHandler(http.server.SimpleHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, format, *args):
+        pass
+
+
+class FakeFTP:
+    """Minimal in-memory FTP double for testing directory caching and staging."""
+
+    def __init__(self, root: Path):
+        self.root = root
+        self.cwd_rel = Path()
+        self.mlsd_calls = []
+        self.stor_calls = []
+        self.retr_calls = []
+
+    def _current(self) -> Path:
+        return self.root / self.cwd_rel
+
+    def cwd(self, path: str):
+        if path.startswith("/"):
+            target = Path(path.lstrip("/"))
+        else:
+            target = self.cwd_rel / path
+        full = self.root / target
+        if not full.is_dir():
+            raise staging.ftplib.error_perm(f"550 Not a directory: {path}")
+        self.cwd_rel = target
+
+    def mlsd(self):
+        rel = "/" + self.cwd_rel.as_posix() if self.cwd_rel.parts else "/"
+        self.mlsd_calls.append(rel)
+        for child in sorted(self._current().iterdir()):
+            kind = "dir" if child.is_dir() else "file"
+            yield child.name, {"type": kind}
+
+    def mkd(self, name: str):
+        target = self._current() / name
+        if target.exists():
+            raise staging.ftplib.error_perm(f"550 Exists: {name}")
+        target.mkdir()
+
+    def rmd(self, name: str):
+        (self._current() / name).rmdir()
+
+    def storbinary(self, cmd: str, stream):
+        name = cmd.split(" ", 1)[1]
+        self.stor_calls.append(self.cwd_rel / name)
+        (self._current() / name).write_bytes(stream.read())
+
+    def retrbinary(self, cmd: str, callback):
+        name = cmd.split(" ", 1)[1]
+        self.retr_calls.append(self.cwd_rel / name)
+        callback((self._current() / name).read_bytes())
+
+    def rename(self, src: str, dst: str):
+        (self._current() / src).rename(self._current() / dst)
+
+    def delete(self, name: str):
+        (self._current() / name).unlink()
+
+    def voidcmd(self, cmd: str):
+        return "200 OK"
+
+
+class FTPSStagingOptimizationTests(unittest.TestCase):
+    def _build_publication(self, root: Path, files_map: dict[str, bytes]) -> Path:
+        pub = root / "publication"
+        repo = pub / "repo"
+        (repo / "objects").mkdir(parents=True)
+        (repo / "summaries").mkdir(parents=True)
+        (repo / "summary.idx").write_bytes(b"index-bytes")
+        (pub / staging.DESCRIPTOR).write_text("[Flatpak Ref]\nName=de.magynhard.ArchiveInstaller\n")
+        for rel, content in files_map.items():
+            target = repo / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
+        return pub
+
+    def test_https_precheck_reuses_connections_skips_matching_and_rejects_mismatch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            files_map = {"config": b"[core]\nmode=archive\n", "summaries/abc.sig": b"sig-data"}
+            for i in range(18):
+                files_map[f"objects/{i:02x}/obj{i}.filez"] = f"payload-{i}".encode()
+            missing_rels = {"objects/fa/new1.filez", "objects/fa/new2.filez", "objects/fb/new3.filez"}
+            for rel in missing_rels:
+                files_map[rel] = f"new-{rel}".encode()
+
+            pub = self._build_publication(root, files_map)
+            files = staging.publication_files(pub)
+            digests = {path: staging.local_digest(path) for path in files}
+
+            web_root = root / "web"
+            app_web_repo = web_root / staging.APP_ROOT.lstrip("/") / "repo"
+            for rel, content in files_map.items():
+                if rel in missing_rels:
+                    continue
+                target = app_web_repo / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(content)
+
+            handler = functools.partial(KeepAliveHandler, directory=str(web_root))
+            server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            opened = []
+
+            def fake_conn():
+                conn = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=10)
+                opened.append(conn)
+                return conn
+
+            try:
+                with patch.object(staging, "open_https_connection", side_effect=fake_conn):
+                    pending = staging.filter_files_needing_stage(pub, files, digests, max_workers=4)
+                    pending_rels = {p.relative_to(pub / "repo").as_posix() for p in pending}
+                    self.assertEqual(pending_rels, missing_rels)
+                    # Keep-Alive connection pool reuses connections across the 23 files
+                    # (main thread config probe + 4 workers + reconnects after 404 Connection: close).
+                    self.assertLessEqual(len(opened), 1 + 4 + len(missing_rels))
+
+                    # Pure 200 OK batch reuses strictly <= max_workers Keep-Alive connections.
+                    opened.clear()
+                    matching_items = [
+                        ("/repo/" + p.relative_to(pub / "repo").as_posix(), digests[p], p.stat().st_size)
+                        for p in files
+                        if p.relative_to(pub / "repo").as_posix() not in missing_rels
+                    ]
+                    with staging.HTTPSVerifierPool(max_workers=4) as pool:
+                        pool.verify_all(matching_items)
+                    self.assertLessEqual(len(opened), 4)
+
+                    # Tampering with an existing remote file aborts immediately.
+                    (app_web_repo / "objects/00/obj0.filez").write_bytes(b"corrupted")
+                    with self.assertRaisesRegex(RuntimeError, "differs"):
+                        staging.filter_files_needing_stage(pub, files, digests, max_workers=4)
+
+                    # Removing config simulates a brand-new server: fast-path returns all files with 1 request.
+                    (app_web_repo / "config").unlink()
+                    opened.clear()
+                    all_pending = staging.filter_files_needing_stage(pub, files, digests, max_workers=4)
+                    self.assertEqual(all_pending, files)
+                    self.assertEqual(len(opened), 1)
+            finally:
+                server.shutdown()
+                thread.join()
+                server.server_close()
+
+    def test_stage_caches_directories_and_uploads_only_missing_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            files_map = {
+                "config": b"[core]\nmode=archive\n",
+                "summaries/s1": b"summary-1",
+                "objects/aa/existing1.filez": b"keep-1",
+                "objects/aa/new1.filez": b"upload-1",
+                "objects/aa/new2.filez": b"upload-2",
+                "objects/bb/new3.filez": b"upload-3",
+                "objects/bb/new4.filez": b"upload-4",
+            }
+            pub = self._build_publication(root, files_map)
+            files = staging.publication_files(pub)
+
+            ftp_root = root / "ftp"
+            remote_repo = ftp_root / staging.APP_ROOT.lstrip("/") / "repo"
+            for rel in ("config", "summaries/s1", "objects/aa/existing1.filez"):
+                target = remote_repo / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(files_map[rel])
+
+            handler = functools.partial(KeepAliveHandler, directory=str(ftp_root))
+            server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            fake_ftp = FakeFTP(ftp_root)
+
+            try:
+                with (
+                    patch.object(
+                        staging,
+                        "open_https_connection",
+                        side_effect=lambda: http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=10),
+                    ),
+                    patch("sys.stdout", io.StringIO()),
+                ):
+                    staging.stage(fake_ftp, pub, files)
+
+                    # Only the 4 missing files were uploaded over FTPS.
+                    self.assertEqual(len(fake_ftp.stor_calls), 4)
+                    # Parent directories were listed at most once instead of once per file.
+                    self.assertEqual(fake_ftp.mlsd_calls.count(f"{staging.APP_ROOT}/repo/objects"), 1)
+                    self.assertEqual(fake_ftp.mlsd_calls.count(f"{staging.APP_ROOT}/repo"), 1)
+                    # Lock was released and all files are now present with exact bytes.
+                    self.assertFalse((ftp_root / staging.APP_ROOT.lstrip("/") / staging.LOCK).exists())
+                    for rel, expected in files_map.items():
+                        self.assertEqual((remote_repo / rel).read_bytes(), expected)
+
+                    # Parallel HTTPS verification passes for all staged files.
+                    items = [
+                        ("/repo/" + p.relative_to(pub / "repo").as_posix(), staging.local_digest(p), p.stat().st_size)
+                        for p in files
+                    ]
+                    with staging.HTTPSVerifierPool(max_workers=4) as pool:
+                        pool.verify_all(items)
             finally:
                 server.shutdown()
                 thread.join()
