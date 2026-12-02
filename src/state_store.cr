@@ -1,6 +1,7 @@
 require "c/sched"
 require "json"
 require "uuid"
+require "./xdg_paths"
 
 module ArchiveInstaller
   # Lightweight atomic lock that never calls `Fiber.suspend` (safe on the GTK
@@ -118,12 +119,39 @@ module ArchiveInstaller
     @mutex = AtomicLock.new
 
     def self.default_data_dir : String
-      base = ENV["XDG_DATA_HOME"]?
-      base = File.join(Path.home.to_s, ".local", "share") if base.nil? || base.empty?
-      File.join(base, "de.magynhard.ArchiveInstaller")
+      File.join(XdgPaths.host_data_home, XdgPaths::APP_DATA_DIR_NAME)
     end
 
-    def initialize(@data_dir : String = StateStore.default_data_dir)
+    # One-time migration for existing Flatpak users upgrading from builds that
+    # stored `state.json` under `~/.var/app/<app-id>/data/...` instead of the
+    # shared host `~/.local/share/de.magynhard.ArchiveInstaller/state.json`.
+    def self.migrate_legacy_flatpak_state(
+      target_dir : String,
+      legacy_dir : String? = XdgPaths.legacy_flatpak_data_dir,
+    ) : Bool
+      return false unless legacy_dir && !legacy_dir.empty?
+      return false if File.expand_path(target_dir) == File.expand_path(legacy_dir)
+
+      target_state = File.join(target_dir, "state.json")
+      legacy_state = File.join(legacy_dir, "state.json")
+      return false if File.file?(target_state)
+      return false unless File.file?(legacy_state)
+
+      Dir.mkdir_p(target_dir)
+      tmp_path = "#{target_state}.migrating.#{Process.pid}"
+      File.write(tmp_path, File.read(legacy_state))
+      File.rename(tmp_path, target_state)
+      true
+    rescue
+      false
+    end
+
+    def initialize(
+      @data_dir : String = StateStore.default_data_dir,
+      migrate_legacy : Bool? = nil,
+    )
+      should_migrate = migrate_legacy.nil? ? (@data_dir == StateStore.default_data_dir) : migrate_legacy
+      StateStore.migrate_legacy_flatpak_state(@data_dir) if should_migrate
       @state_path = File.join(@data_dir, "state.json")
       @state = load_state
     end

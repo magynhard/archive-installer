@@ -22,9 +22,12 @@ Application ID: `de.magynhard.ArchiveInstaller`.
 - `src/health_and_usage.cr`: installation health checks (missing folder, broken
   CLI symlinks, missing or broken `.desktop` launcher), one-click repair, and
   permission-safe recursive disk/backup usage measurement.
-- `src/state_store.cr`: atomic JSON persistence (`state.json` under
-  `XDG_DATA_HOME/de.magynhard.ArchiveInstaller`) storing `normalized -> custom`
-  folder name mappings, installed program records and chronological events.
+- `src/state_store.cr` & `src/xdg_paths.cr`: atomic JSON persistence
+  (`state.json` under host `~/.local/share/de.magynhard.ArchiveInstaller`,
+  shared across native, AppImage, CLI, and Flatpak builds with one-time
+  migration from legacy Flatpak sandbox state, and shared host
+  `applications`/`icons` dirs in Flatpak) storing `normalized -> custom` folder
+  name mappings, installed program records and chronological events.
 - `src/privileged_runner.cr`: keeps the GUI unprivileged. Runs filesystem
   operations directly in-process when target directories are writable (e.g.
   tests) and via `pkexec` (prefixed with `flatpak-spawn --host` when sandboxed)

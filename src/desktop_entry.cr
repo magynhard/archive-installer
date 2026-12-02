@@ -3,6 +3,7 @@ require "json"
 require "./archive_inspector"
 require "./asar_reader"
 require "./normalizer"
+require "./xdg_paths"
 
 module ArchiveInstaller
   record ParsedDesktopFile,
@@ -48,15 +49,11 @@ module ArchiveInstaller
     getter icons_dir : String
 
     def self.default_applications_dir : String
-      base = ENV["XDG_DATA_HOME"]?
-      base = File.join(Path.home.to_s, ".local", "share") if base.nil? || base.empty?
-      File.join(base, "applications")
+      File.join(XdgPaths.host_data_home, "applications")
     end
 
     def self.default_icons_dir : String
-      base = ENV["XDG_DATA_HOME"]?
-      base = File.join(Path.home.to_s, ".local", "share") if base.nil? || base.empty?
-      File.join(base, "icons", "archive-installer")
+      File.join(XdgPaths.host_data_home, "icons", "archive-installer")
     end
 
     def initialize(
@@ -193,7 +190,7 @@ module ArchiveInstaller
       unless cleaned.includes?("/")
         icon_search_roots = [@icons_dir]
         if @applications_dir == DesktopEntryManager.default_applications_dir
-          home_icons = File.join(Path.home.to_s, ".local", "share", "icons")
+          home_icons = File.join(XdgPaths.host_data_home, "icons")
           icon_search_roots << home_icons
           icon_search_roots << "/usr/share/pixmaps"
           icon_search_roots << "/usr/local/share/pixmaps"
