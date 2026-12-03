@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.9 - 2026-12-03
+
+- Fix AppImage builds overriding host GSettings schema defaults (such as distro window `button-layout` overrides for minimize/maximize/close buttons) by removing `GSETTINGS_SCHEMA_DIR` and keeping `$APPDIR/usr/share` as a fallback at the end of `XDG_DATA_DIRS`.
+- Fetch `gettext.cr` from its GitHub mirror to avoid Codeberg rate limits during CI builds.
+
 ## 0.1.8 - 2026-12-02
 
 - Dramatically speed up Flatpak repository publication (`scripts/stage-flatpak-ftps.py`) without relaxing any integrity guarantees by using parallel HTTP/1.1 Keep-Alive SHA-256 verification to skip already-published immutable OSTree objects and caching FTPS directory creation/listings for newly staged files.

@@ -342,6 +342,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.1.9" date="2026-12-03">
+      <description>
+        <p>Fix AppImage builds overriding host GSettings schema defaults so distro window button layouts (minimize, maximize, close) and desktop defaults are preserved while keeping bundled schemas as a fallback.</p>
+        <p xml:lang="de">Fehler in den AppImage-Builds behoben, durch den Host-GSettings-Overrides (z. B. Distro-Fensterbuttons für Minimieren, Maximieren und Schließen) überschrieben wurden; gebündelte Schemas bleiben als Fallback erhalten.</p>
+      </description>
+    </release>
     <release version="0.1.8" date="2026-12-02">
       <description>
         <p>Speed up Flatpak repository publication by using parallel HTTP/1.1 Keep-Alive SHA-256 verification to skip already-published immutable OSTree objects and caching FTPS directory listings while keeping full integrity verification intact.</p>
