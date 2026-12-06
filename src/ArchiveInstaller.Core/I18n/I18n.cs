@@ -20,7 +20,7 @@ public static partial class I18n
     private static partial nint NativeBindTextDomainCodeset(string domainName, string codeset);
 
     [LibraryImport("libc", EntryPoint = "dgettext", StringMarshalling = StringMarshalling.Utf8)]
-    private static partial nint NativeDGettext(string domainName, string messageId);
+    private static partial nint NativeDGettext(string domainName, nint messageId);
 
     [LibraryImport("libc", EntryPoint = "setenv", StringMarshalling = StringMarshalling.Utf8)]
     private static partial int NativeSetEnv(string name, string value, int overwrite);
@@ -66,6 +66,18 @@ public static partial class I18n
                 if (NativeSetLocale(LcMessages, "C.UTF-8") == 0)
                 {
                     NativeSetLocale(LcMessages, "C");
+                }
+            }
+            else
+            {
+                var current = QueryLocale();
+                if (string.IsNullOrEmpty(current) || current is "C" or "POSIX" or "C.UTF-8")
+                {
+                    var langCode = overrideLang.Split(':', StringSplitOptions.RemoveEmptyEntries)[0];
+                    if (NativeSetLocale(LcMessages, $"{langCode}_{langCode.ToUpperInvariant()}.UTF-8") == 0)
+                    {
+                        _ = NativeSetLocale(LcMessages, "en_US.UTF-8");
+                    }
                 }
             }
         }
@@ -129,8 +141,21 @@ public static partial class I18n
 
     public static string Translate(string message)
     {
-        var ptr = NativeDGettext(Domain, message);
-        return ptr == 0 ? message : (Marshal.PtrToStringUTF8(ptr) ?? message);
+        var msgPtr = Marshal.StringToCoTaskMemUTF8(message);
+        try
+        {
+            var resPtr = NativeDGettext(Domain, msgPtr);
+            if (resPtr == 0 || resPtr == msgPtr)
+            {
+                return message;
+            }
+
+            return Marshal.PtrToStringUTF8(resPtr) ?? message;
+        }
+        finally
+        {
+            Marshal.FreeCoTaskMem(msgPtr);
+        }
     }
 
     public static string Translate(string message, params (string Key, object? Value)[] values)

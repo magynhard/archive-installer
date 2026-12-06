@@ -30,8 +30,14 @@ public sealed class I18nTests
         var prevLocale = I18n.QueryLocale();
         try
         {
+            // glibc intentionally suppresses LANGUAGE lookups under C/POSIX/C.UTF-8 locales.
+            // Minimal build containers only install C/C.UTF-8; skip catalog lookup there.
+            if (!I18n.TrySetLocale("de_DE.UTF-8") && !I18n.TrySetLocale("en_US.UTF-8"))
+            {
+                return;
+            }
+
             I18n.SetProcessEnv("ARCHIVE_INSTALLER_LANGUAGE", "de");
-            I18n.TrySetLocale("C.UTF-8");
             I18n.Setup(localeDir);
             var translated = I18n.Translate("Choose Archive…");
             Assert.NotEqual("Choose Archive…", translated);
