@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 - 2026-12-06
+
+- Port Archive Installer from Crystal to C# (.NET 10) with `GirCore.Adw-1` (`0.8.1`) GTK4 and libadwaita bindings, split into a pure `.NET 10` headless core library (`ArchiveInstaller.Core`) and a native GTK4/libadwaita GUI (`ArchiveInstaller`). The legacy Crystal codebase is preserved on the `legacy-cr` branch.
+- Preserve full feature parity across atomic `/opt` staging/swap installations, timestamped `.bak.YYYY-MM-DD` backups with 7-day cleanup and rollback, custom folder name mappings, post-install `.desktop` launcher and `/usr/local/bin` symlink integration, read-only Electron ASAR icon and `StartupWMClass` discovery, unprivileged source-code archive detection and live builds, health checks and repair, disk usage reporting, all 19 headless CLI subcommands, built-in AppImage updater and Flatpak software-center integration, and all 44 `gettext` translations.
+- Switch AppImage and Flatpak packaging to SHA-256-pinned offline `.NET 10` SDK and NuGet builds with partial trimming (`PublishTrimmed=true`, `TrimMode=partial`) and full xUnit + 25-phase Xvfb GUI smoke tests.
+- Rename the GitHub repository from `magynhard/archive-installer.cr` to `magynhard/archive-installer` and update AppStream metadata, Polkit vendor URL, updater endpoint, and documentation accordingly.
+
 ## 0.1.9 - 2026-12-03
 
 - Fix AppImage builds overriding host GSettings schema defaults (such as distro window `button-layout` overrides for minimize/maximize/close buttons) by removing `GSETTINGS_SCHEMA_DIR` and keeping `$APPDIR/usr/share` as a fallback at the end of `XDG_DATA_DIRS`.

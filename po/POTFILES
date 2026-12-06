@@ -1,2 +1,5 @@
-src/window.cr
-src/post_install_dialog.cr
+src/ArchiveInstaller/MainWindow.cs
+src/ArchiveInstaller/MainWindow.InstallTab.cs
+src/ArchiveInstaller/MainWindow.InstalledTab.cs
+src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs
+src/ArchiveInstaller/PostInstallDialog.cs

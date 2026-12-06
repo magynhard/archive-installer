@@ -35,22 +35,26 @@ class PackagingTests(unittest.TestCase):
             self.assertFalse((snapshot / ".env.local").exists())
             self.assertTrue((snapshot / "safe.txt").exists())
 
-    def test_shard_pins_and_appstream_version_match(self):
+    def test_nuget_pins_and_appstream_version_match(self):
         self.assertRegex(packaging.verify(), r"^\d+\.\d+\.\d+(?:[-+].+)?$")
 
     def test_downloads_have_sha256_and_https(self):
-        sources = [packaging.PINS[name] for name in ("gc", "linuxdeploy", "gtk_plugin", "appimage_runtime")]
-        sources += [packaging.PINS["crystal"][arch] for arch in ("x86_64", "aarch64")]
+        sources = [packaging.PINS[name] for name in ("linuxdeploy", "gtk_plugin", "appimage_runtime")]
+        sources += [packaging.PINS["dotnet"][arch] for arch in ("x86_64", "aarch64")]
+        sources += list(packaging.PINS["nuget"])
         for source in sources:
             self.assertRegex(source["sha256"], r"^[a-f0-9]{64}$")
             self.assertTrue(source["url"].startswith("https://"))
 
-    def test_lock_drift_is_rejected(self):
+    def test_package_reference_drift_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "shard.lock").write_text((ROOT / "shard.lock").read_text().replace("0.26.0", "0.25.0"))
-            (root / "shard.yml").write_text((ROOT / "shard.yml").read_text())
-            with self.assertRaisesRegex(ValueError, "gi-crystal"):
+            (root / "Directory.Build.props").write_text((ROOT / "Directory.Build.props").read_text())
+            (root / "src/ArchiveInstaller").mkdir(parents=True)
+            (root / "tests").mkdir(parents=True)
+            csproj = (ROOT / "src/ArchiveInstaller/ArchiveInstaller.csproj").read_text().replace("0.8.1", "0.8.0")
+            (root / "src/ArchiveInstaller/ArchiveInstaller.csproj").write_text(csproj)
+            with self.assertRaisesRegex(ValueError, "gircore.adw-1"):
                 packaging.verify(root)
 
     def test_manifest_has_expected_permissions_and_offline_sources(self):
@@ -68,12 +72,15 @@ class PackagingTests(unittest.TestCase):
             for permission in ("--device=all", "--share=network", "--socket=system-bus"):
                 self.assertNotIn(permission, permissions)
             self.assertFalse(manifest["separate-locales"])
+            self.assertEqual([item["name"] for item in manifest["modules"]], ["archive-installer"])
             module = manifest["modules"][-1]
-            self.assertEqual(module["name"], "archive-installer")
-            git_sources = [source for source in module["sources"] if source["type"] == "git"]
-            self.assertEqual(len(git_sources), len(packaging.PINS["shards"]))
-            for source in git_sources:
-                self.assertRegex(source["commit"], r"^[a-f0-9]{40}$")
+            nuget_sources = [source for source in module["sources"] if source["type"] == "file"]
+            self.assertEqual(len(nuget_sources), len(packaging.PINS["nuget"]))
+            for source in nuget_sources:
+                self.assertRegex(source["sha256"], r"^[a-f0-9]{64}$")
+            snapshot = Path(module["sources"][0]["path"])
+            for name in (".git", "bin", "obj", "build", "dist"):
+                self.assertFalse((snapshot / name).exists(), name)
 
     def test_appimage_preserves_system_theme_and_display_backend(self):
         hook = (ROOT / "packaging/appimage/gtk-runtime.sh").read_text()
