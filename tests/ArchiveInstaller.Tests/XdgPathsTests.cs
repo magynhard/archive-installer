@@ -69,4 +69,38 @@ public sealed class XdgPathsTests
             Assert.Equal("1.16.0", new StateStore(hostDir, migrateLegacy: false).App("obsidian")!.CurrentVersion);
         });
     }
+
+    [Fact]
+    public void ResolvesAndUnwrapsFlatpakHostRootPathsForExternalPartitionsAndHostTmp()
+    {
+        TestHelpers.WithTempDir(dir =>
+        {
+            var fakeHostRoot = Path.Combine(dir, "run-host-root");
+            var hostArchive = Path.Combine(fakeHostRoot, "nonexistent-partition-test", "data", "downloads", "sample-1.0.0.zip");
+            Directory.CreateDirectory(Path.GetDirectoryName(hostArchive)!);
+            File.WriteAllText(hostArchive, "zip");
+
+            var requested = "/nonexistent-partition-test/data/downloads/sample-1.0.0.zip";
+            Assert.Equal(
+                hostArchive,
+                PrivilegedRunner.ResolveReadableFilePath(requested, sandboxed: true, hostRootPrefix: fakeHostRoot));
+
+            Assert.Equal(
+                requested,
+                PrivilegedRunner.ResolveReadableFilePath(requested, sandboxed: false, hostRootPrefix: fakeHostRoot));
+
+            Assert.Equal(
+                requested,
+                PrivilegedRunner.StripHostRootPrefix(hostArchive, hostRootPrefix: fakeHostRoot));
+
+            var runner = new PrivilegedRunner(Path.Combine(dir, "opt"), Path.Combine(dir, "bin"));
+            var (cleanupDir, effectivePath) = runner.StageArchiveForHost(
+                hostArchive,
+                sandboxed: true,
+                baseDir: Path.Combine(dir, "cache"),
+                hostRootPrefix: fakeHostRoot);
+            Assert.Null(cleanupDir);
+            Assert.Equal(requested, effectivePath);
+        });
+    }
 }

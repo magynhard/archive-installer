@@ -403,6 +403,47 @@ public sealed partial class PrivilegedRunner
         return false;
     }
 
+    public const string FlatpakHostRootPrefix = "/run/host/root";
+
+    public static string ResolveReadableFilePath(
+        string path,
+        bool? sandboxed = null,
+        string hostRootPrefix = FlatpakHostRootPrefix)
+    {
+        if (string.IsNullOrEmpty(path) || UnixFs.SafeFileExists(path))
+        {
+            return path;
+        }
+
+        var isSandboxed = sandboxed ?? IsSandboxed();
+        if (!isSandboxed || !path.StartsWith('/'))
+        {
+            return path;
+        }
+
+        var prefix = hostRootPrefix.TrimEnd('/');
+        if (path == prefix || path.StartsWith(prefix + "/", StringComparison.Ordinal))
+        {
+            return path;
+        }
+
+        var hostMapped = prefix + path;
+        return UnixFs.SafeFileExists(hostMapped) ? hostMapped : path;
+    }
+
+    public static string? StripHostRootPrefix(
+        string path,
+        string hostRootPrefix = FlatpakHostRootPrefix)
+    {
+        var prefix = hostRootPrefix.TrimEnd('/');
+        if (path.StartsWith(prefix + "/", StringComparison.Ordinal))
+        {
+            return path[prefix.Length..];
+        }
+
+        return null;
+    }
+
     public static bool NeedsHostStaging(string path, bool? sandboxed = null)
     {
         var isSandboxed = sandboxed ?? IsSandboxed();
@@ -562,9 +603,18 @@ public sealed partial class PrivilegedRunner
     public (string? CleanupDir, string EffectiveArchivePath) StageArchiveForHost(
         string archivePath,
         bool? sandboxed = null,
-        string? baseDir = null)
+        string? baseDir = null,
+        string hostRootPrefix = FlatpakHostRootPrefix)
     {
         var isSandboxed = sandboxed ?? IsSandboxed();
+        if (isSandboxed &&
+            StripHostRootPrefix(archivePath, hostRootPrefix) is { } strippedHostPath &&
+            !NeedsHostStaging(strippedHostPath, sandboxed: false) &&
+            IsHostRegularFile(strippedHostPath, isSandboxed, hostRootPrefix))
+        {
+            return (null, strippedHostPath);
+        }
+
         if (!NeedsHostStaging(archivePath, isSandboxed))
         {
             return (null, archivePath);
@@ -573,7 +623,7 @@ public sealed partial class PrivilegedRunner
         var resolved = ResolvePortalHostPath(archivePath);
         if (resolved is not null &&
             !NeedsHostStaging(resolved, isSandboxed) &&
-            IsHostRegularFile(resolved, isSandboxed))
+            IsHostRegularFile(resolved, isSandboxed, hostRootPrefix))
         {
             return (null, resolved);
         }
@@ -835,8 +885,11 @@ public sealed partial class PrivilegedRunner
         }
     }
 
-    private static bool IsHostRegularFile(string hostPath, bool sandboxed) =>
-        UnixFs.SafeFileExists(hostPath) || (sandboxed && UnixFs.SafeFileExists($"/run/host/root{hostPath}"));
+    private static bool IsHostRegularFile(
+        string hostPath,
+        bool sandboxed,
+        string hostRootPrefix = FlatpakHostRootPrefix) =>
+        UnixFs.SafeFileExists(hostPath) || (sandboxed && UnixFs.SafeFileExists($"{hostRootPrefix.TrimEnd('/')}{hostPath}"));
 
     private static bool IsDirWritable(string path)
     {

@@ -81,6 +81,7 @@ public static partial class ArchiveInspector
 
     public static ArchiveInfo Inspect(string archivePath, CancellationToken cancellationToken = default)
     {
+        archivePath = PrivilegedRunner.ResolveReadableFilePath(archivePath);
         if (!File.Exists(archivePath))
         {
             throw new ArchiveError($"Archive does not exist: {archivePath}");

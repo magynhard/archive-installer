@@ -171,6 +171,7 @@ def flatpak_manifest(destination):
             "--socket=wayland",
             "--socket=x11",
             "--share=ipc",
+            "--filesystem=host:ro",
             "--filesystem=host-root:ro",
             "--filesystem=/opt:ro",
             "--filesystem=home:ro",

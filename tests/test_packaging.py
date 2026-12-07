@@ -64,6 +64,8 @@ class PackagingTests(unittest.TestCase):
             self.assertEqual(manifest["command"], "archive-installer")
             permissions = manifest["finish-args"]
             self.assertIn("--talk-name=org.freedesktop.Flatpak", permissions)
+            self.assertIn("--filesystem=host:ro", permissions)
+            self.assertIn("--filesystem=host-root:ro", permissions)
             self.assertIn("--filesystem=xdg-data/applications:create", permissions)
             self.assertIn("--filesystem=xdg-data/icons:create", permissions)
             self.assertIn("--filesystem=xdg-data/de.magynhard.ArchiveInstaller:create", permissions)

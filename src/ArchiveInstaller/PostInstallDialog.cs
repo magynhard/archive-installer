@@ -672,7 +672,7 @@ public sealed class PostInstallDialog
 
     private void SelectIcon(string? path)
     {
-        _selectedIconPath = path;
+        _selectedIconPath = string.IsNullOrEmpty(path) ? path : PrivilegedRunner.ResolveReadableFilePath(path);
         UpdateIconPreview();
     }
 
