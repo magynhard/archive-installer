@@ -156,4 +156,62 @@ public sealed class ZipHealthUsageTests
             }
         });
     }
+
+    [Fact]
+    public void PreservesSafeRelativeParentSymlinksInZipArchivesDuringInstallAndSourceBuild()
+    {
+        TestHelpers.WithTempDir(dir =>
+        {
+            var zipPath = Path.Combine(dir, "relsym-1.0.0.zip");
+            var script = """
+                import sys, zipfile
+                with zipfile.ZipFile(sys.argv[1], "w") as zf:
+                    asset = zipfile.ZipInfo("relsym-1.0.0/extra/logo.txt")
+                    asset.external_attr = (0o100644 << 16)
+                    zf.writestr(asset, "logo-bytes")
+
+                    link = zipfile.ZipInfo("relsym-1.0.0/sub/extra")
+                    link.create_system = 3
+                    link.external_attr = (0o120777 << 16)
+                    zf.writestr(link, "../extra")
+
+                    mk = zipfile.ZipInfo("relsym-1.0.0/Makefile")
+                    mk.external_attr = (0o100644 << 16)
+                    mk_body = "all:\n\ttest -f sub/extra/logo.txt\n\tmkdir -p bin && printf '#!/bin/sh\\necho ok\\n' > bin/relsym && chmod 755 bin/relsym\ninstall:\n\tmkdir -p $(DESTDIR)$(PREFIX)/bin && cp bin/relsym $(DESTDIR)$(PREFIX)/bin/relsym\n"
+                    zf.writestr(mk, mk_body)
+                """;
+            var py = UnixFs.FindExecutable("python3") ?? "/usr/bin/python3";
+            var res = ArchiveInstaller.Core.Subprocess.SubprocessOutput.Run([py, "-c", script, zipPath]);
+            Assert.True(res.Success, res.Stderr);
+
+            var info = ArchiveInspector.Inspect(zipPath);
+            Assert.Equal("relsym-1.0.0", info.SingleRootDir);
+
+            // 1. Source build extracts zip and verifies sub/extra/logo.txt resolves through ../extra
+            var outcome = SourceBuilder.Build(
+                archivePath: zipPath,
+                singleRoot: info.SingleRootDir,
+                folderName: "relsym",
+                targetPath: Path.Combine(dir, "opt", "relsym"),
+                commands: "make && make install DESTDIR=\"$STAGE\" PREFIX=\"$PREFIX\"",
+                onOutput: _ => { });
+            try
+            {
+                Assert.True(outcome.Succeeded, outcome.Log);
+                Assert.NotNull(outcome.InstallSourceDir);
+                Assert.True(File.Exists(Path.Combine(outcome.InstallSourceDir!, "bin", "relsym")));
+            }
+            finally
+            {
+                SourceBuilder.CleanupWorkspace(outcome.WorkspaceDir);
+            }
+
+            // 2. Direct archive install also preserves the relative symlink
+            var store = new StateStore(Path.Combine(dir, "data"), migrateLegacy: false);
+            var installer = new Installer(store, Path.Combine(dir, "opt"), Path.Combine(dir, "bin"));
+            var installed = installer.Install(info, "relsym");
+            Assert.True(UnixFs.IsSymlink(Path.Combine(installed.TargetPath, "sub", "extra")));
+            Assert.Equal("logo-bytes", File.ReadAllText(Path.Combine(installed.TargetPath, "sub", "extra", "logo.txt")));
+        });
+    }
 }

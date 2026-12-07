@@ -55,13 +55,11 @@ public sealed partial class PrivilegedRunner
 
             case "$archive" in
               *.zip|*.ZIP)
-                if command -v unzip >/dev/null 2>&1; then
-                  unzip -q -o "$archive" -d "$staging"
-                elif command -v bsdtar >/dev/null 2>&1; then
+                if command -v bsdtar >/dev/null 2>&1; then
                   bsdtar --no-same-owner -xf "$archive" -C "$staging"
                 elif command -v python3 >/dev/null 2>&1; then
                   python3 -c '
-        import os, stat, sys, zipfile
+        import os, shutil, stat, sys, zipfile
         src, dst = sys.argv[1], sys.argv[2]
         with zipfile.ZipFile(src, "r") as zf:
           for info in zf.infolist():
@@ -77,11 +75,13 @@ public sealed partial class PrivilegedRunner
             else:
               os.makedirs(os.path.dirname(out), exist_ok=True)
               with zf.open(info, "r") as r, open(out, "wb") as w:
-                w.write(r.read())
+                shutil.copyfileobj(r, w)
               if mode: os.chmod(out, mode)
         ' "$archive" "$staging"
+                elif command -v unzip >/dev/null 2>&1; then
+                  unzip -q -o "$archive" -d "$staging"
                 else
-                  echo "Extracting .zip archives requires unzip, bsdtar, or python3." >&2
+                  echo "Extracting .zip archives requires bsdtar, python3, or unzip." >&2
                   exit 6
                 fi
                 ;;
@@ -286,7 +286,7 @@ public sealed partial class PrivilegedRunner
         """;
 
     internal const string ZipExtractPython = """
-        import os, stat, sys, zipfile
+        import os, shutil, stat, sys, zipfile
         src, dst = sys.argv[1], sys.argv[2]
         with zipfile.ZipFile(src, "r") as zf:
           for info in zf.infolist():
@@ -302,7 +302,7 @@ public sealed partial class PrivilegedRunner
             else:
               os.makedirs(os.path.dirname(out), exist_ok=True)
               with zf.open(info, "r") as r, open(out, "wb") as w:
-                w.write(r.read())
+                shutil.copyfileobj(r, w)
               if mode: os.chmod(out, mode)
         """;
 
@@ -1034,18 +1034,8 @@ public sealed partial class PrivilegedRunner
     {
         if (archivePath.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
         {
-            if (UnixFs.FindExecutable("unzip") is { } unzip)
-            {
-                var res = SubprocessOutput.Run([unzip, "-q", "-o", archivePath, "-d", stagingPath], CLocaleEnv);
-                if (!res.Success)
-                {
-                    var detail = res.Stderr.Trim();
-                    throw new PrivilegedError(string.IsNullOrEmpty(detail) ? "Zip extraction failed." : detail);
-                }
-
-                return;
-            }
-
+            // Prefer bsdtar / python3 over unzip: GNOME Flatpak runtimes ship bsdunzip
+            // as /usr/bin/unzip, which silently drops valid in-archive relative "../" symlinks.
             if (UnixFs.FindExecutable("bsdtar") is { } bsdtar)
             {
                 var res = SubprocessOutput.Run([bsdtar, "--no-same-owner", "-xf", archivePath, "-C", stagingPath], CLocaleEnv);
@@ -1061,6 +1051,18 @@ public sealed partial class PrivilegedRunner
             if (UnixFs.FindExecutable("python3") is { } python3)
             {
                 var res = SubprocessOutput.Run([python3, "-c", ZipExtractPython, archivePath, stagingPath], CLocaleEnv);
+                if (!res.Success)
+                {
+                    var detail = res.Stderr.Trim();
+                    throw new PrivilegedError(string.IsNullOrEmpty(detail) ? "Zip extraction failed." : detail);
+                }
+
+                return;
+            }
+
+            if (UnixFs.FindExecutable("unzip") is { } unzip)
+            {
+                var res = SubprocessOutput.Run([unzip, "-q", "-o", archivePath, "-d", stagingPath], CLocaleEnv);
                 if (!res.Success)
                 {
                     var detail = res.Stderr.Trim();

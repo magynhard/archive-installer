@@ -1105,17 +1105,8 @@ public static partial class SourceBuilder
     {
         if (Normalizer.IsZipArchive(archivePath))
         {
-            if (UnixFs.FindExecutable("unzip") is { } unzip)
-            {
-                var res = SubprocessOutput.Run([unzip, "-q", "-o", archivePath, "-d", dest], CLocaleEnv, cancellationToken: cancellationToken);
-                if (!res.Success)
-                {
-                    throw new ArchiveError(string.IsNullOrWhiteSpace(res.Stderr) ? "Zip extraction failed." : res.Stderr.Trim());
-                }
-
-                return;
-            }
-
+            // Prefer bsdtar / python3 over unzip: GNOME Flatpak runtimes ship bsdunzip
+            // as /usr/bin/unzip, which silently drops valid in-archive relative "../" symlinks.
             if (UnixFs.FindExecutable("bsdtar") is { } bsdtar)
             {
                 var res = SubprocessOutput.Run([bsdtar, "--no-same-owner", "-xf", archivePath, "-C", dest], CLocaleEnv, cancellationToken: cancellationToken);
@@ -1130,6 +1121,17 @@ public static partial class SourceBuilder
             if (UnixFs.FindExecutable("python3") is { } python3)
             {
                 var res = SubprocessOutput.Run([python3, "-c", PrivilegedRunner.ZipExtractPython, archivePath, dest], CLocaleEnv, cancellationToken: cancellationToken);
+                if (!res.Success)
+                {
+                    throw new ArchiveError(string.IsNullOrWhiteSpace(res.Stderr) ? "Zip extraction failed." : res.Stderr.Trim());
+                }
+
+                return;
+            }
+
+            if (UnixFs.FindExecutable("unzip") is { } unzip)
+            {
+                var res = SubprocessOutput.Run([unzip, "-q", "-o", archivePath, "-d", dest], CLocaleEnv, cancellationToken: cancellationToken);
                 if (!res.Success)
                 {
                     throw new ArchiveError(string.IsNullOrWhiteSpace(res.Stderr) ? "Zip extraction failed." : res.Stderr.Trim());
