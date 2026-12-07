@@ -12,6 +12,8 @@
 
 A native GTK4 and libadwaita application — with a built-in headless CLI — for cleanly installing, updating, and managing standalone Linux tar and zip releases in `/opt`.
 
+> Tired of unpacking `.tar.gz` and `.zip` releases by hand? Drop an archive in, and Archive Installer takes care of installing, updating, desktop launchers, backups, and clean removal.
+
 ![Archive Installer showing the archive drag-and-drop install view](doc/screenshot.png)
 
 ## Download and install
