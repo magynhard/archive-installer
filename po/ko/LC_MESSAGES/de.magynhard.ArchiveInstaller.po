@@ -5,9 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
-"issues\n"
-"POT-Creation-Date: 2026-12-01 20:30+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer/issues\n"
+"POT-Creation-Date: 2026-12-06 22:38+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Translators\n"
 "Language-Team: Korean\n"
@@ -17,60 +16,145 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/window.cr:265
-msgid "Unsafe archive rejected: %{reason}"
-msgstr "안전하지 않은 아카이브가 거부되었습니다: %{reason}"
-
-#: src/window.cr:267 src/window.cr:269
-msgid "Could not open archive: %{reason}"
-msgstr "아카이브를 열 수 없습니다: %{reason}"
-
-#: src/window.cr:349
-msgid "%{app_size} (plus %{backup_size} in backups)"
-msgstr "%{app_size} (백업 %{backup_size} 별도)"
-
-#: src/window.cr:414
+#: src/ArchiveInstaller/MainWindow.cs:204
 msgid "Main menu"
 msgstr "주 메뉴"
 
-#: src/window.cr:418
+#: src/ArchiveInstaller/MainWindow.cs:209
 msgid "Clean Up Expired Backups"
 msgstr "만료된 백업 정리"
 
-#: src/window.cr:423
+#: src/ArchiveInstaller/MainWindow.cs:215
 msgid "Check for Updates"
 msgstr "업데이트 확인"
 
-#: src/window.cr:425
+#: src/ArchiveInstaller/MainWindow.cs:218
 msgid "About Archive Installer"
 msgstr "Archive Installer 정보"
 
-#: src/window.cr:426 src/window.cr:1121 src/window.cr:3215
+#: src/ArchiveInstaller/MainWindow.cs:219
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:767
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:472
 msgid "Close"
 msgstr "닫기"
 
-#: src/window.cr:433
+#: src/ArchiveInstaller/MainWindow.cs:226
 msgid "Refresh View"
 msgstr "보기 새로 고침"
 
-#: src/window.cr:455 src/window.cr:654 src/window.cr:1023 src/window.cr:1049
-#: src/window.cr:1069
+#: src/ArchiveInstaller/MainWindow.cs:246
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:231
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:638
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
 msgid "Install"
 msgstr "설치"
 
-#: src/window.cr:465 src/window.cr:1720 src/window.cr:2179 src/window.cr:2823
+#: src/ArchiveInstaller/MainWindow.cs:258
+#: src/ArchiveInstaller/MainWindow.cs:304
+#: src/ArchiveInstaller/MainWindow.cs:438
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:118
 msgid "Installed"
 msgstr "설치됨"
 
-#: src/window.cr:468
+#: src/ArchiveInstaller/MainWindow.cs:261
 msgid "Log"
 msgstr "로그"
 
-#: src/window.cr:542
+#: src/ArchiveInstaller/MainWindow.cs:297
+msgid "Filter log by program, archive, or path…"
+msgstr "프로그램, 아카이브 또는 경로로 로그 필터링…"
+
+#: src/ArchiveInstaller/MainWindow.cs:303
+msgid "All Events"
+msgstr "모든 이벤트"
+
+#: src/ArchiveInstaller/MainWindow.cs:305
+#: src/ArchiveInstaller/MainWindow.cs:440
+msgid "Overwritten"
+msgstr "덮어씀"
+
+#: src/ArchiveInstaller/MainWindow.cs:306
+#: src/ArchiveInstaller/MainWindow.cs:441
+msgid "Rolled Back"
+msgstr "롤백됨"
+
+#: src/ArchiveInstaller/MainWindow.cs:307
+#: src/ArchiveInstaller/MainWindow.cs:442
+msgid "Uninstalled"
+msgstr "제거됨"
+
+#: src/ArchiveInstaller/MainWindow.cs:308
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:453
+msgid "Backups"
+msgstr "백업"
+
+#: src/ArchiveInstaller/MainWindow.cs:309
+msgid "Integration"
+msgstr "시스템 통합"
+
+#: src/ArchiveInstaller/MainWindow.cs:383
+msgid "No Log Entries"
+msgstr "로그 항목 없음"
+
+#: src/ArchiveInstaller/MainWindow.cs:385
+msgid ""
+"All installations, updates, rollbacks, and removals will be logged here."
+msgstr "모든 설치, 업데이트, 롤백 및 제거 작업이 여기에 기록됩니다."
+
+#: src/ArchiveInstaller/MainWindow.cs:386
+msgid "No log entries match your filter."
+msgstr "필터와 일치하는 로그 항목이 없습니다."
+
+#: src/ArchiveInstaller/MainWindow.cs:392
+msgid "Activity Log"
+msgstr "활동 로그"
+
+#: src/ArchiveInstaller/MainWindow.cs:423
+msgid "Backup: %{name}"
+msgstr "백업: %{name}"
+
+#: src/ArchiveInstaller/MainWindow.cs:439
+msgid "Added Existing"
+msgstr "기존 추가됨"
+
+#: src/ArchiveInstaller/MainWindow.cs:443
+msgid "Removed from List"
+msgstr "목록에서 제거됨"
+
+#: src/ArchiveInstaller/MainWindow.cs:444
+msgid "Backup Deleted"
+msgstr "백업 삭제됨"
+
+#: src/ArchiveInstaller/MainWindow.cs:445
+msgid "Expired Backups Cleaned"
+msgstr "만료된 백업 정리됨"
+
+#: src/ArchiveInstaller/MainWindow.cs:446
+msgid "Launcher Updated"
+msgstr "실행기 업데이트됨"
+
+#: src/ArchiveInstaller/MainWindow.cs:447
+msgid "Symlinks Updated"
+msgstr "심볼릭 링크 업데이트됨"
+
+#: src/ArchiveInstaller/MainWindow.cs:506
+msgid "%{app_size} (plus %{backup_size} in backups)"
+msgstr "%{app_size} (백업 %{backup_size} 별도)"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:61
+msgid "Unsafe archive rejected: %{reason}"
+msgstr "안전하지 않은 아카이브가 거부되었습니다: %{reason}"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:65
+msgid "Could not open archive: %{reason}"
+msgstr "아카이브를 열 수 없습니다: %{reason}"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:137
 msgid "Drop a Linux archive here"
 msgstr "여기에 Linux 아카이브를 끌어다 놓으세요"
 
-#: src/window.cr:548
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:143
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
@@ -78,24 +162,30 @@ msgstr ""
 "이 영역의 아무 곳이나 클릭하여 파일을 선택하거나, 아카이브를 마우스 오른쪽 버"
 "튼으로 클릭하고 “Archive Installer로 열기”를 선택하세요."
 
-#: src/window.cr:559
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:154
 msgid "Choose Archive…"
 msgstr "아카이브 선택…"
 
-#: src/window.cr:576
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:171
 msgid "Analyzing Archive…"
 msgstr "아카이브 분석 중…"
 
-#: src/window.cr:587
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:182
 msgid "Reading archive contents and checking safety…"
 msgstr "아카이브 내용을 읽고 안전성을 확인하는 중…"
 
-#: src/window.cr:593 src/window.cr:1275 src/window.cr:2297 src/window.cr:2359
-#: src/window.cr:2429 src/window.cr:2458 src/window.cr:2495 src/window.cr:3128
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:188
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:934
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:606
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:667
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:736
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:767
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:812
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:381
 msgid "Cancel"
 msgstr "취소"
 
-#: src/window.cr:641
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:218
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
@@ -103,45 +193,45 @@ msgstr ""
 "아카이브는 %{root}에 안전하게 압축 해제되며, 덮어쓰기 시 타임스탬프가 포함된 "
 "백업이 자동으로 생성됩니다."
 
-#: src/window.cr:683
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:260
 msgid "Archive Information"
 msgstr "아카이브 정보"
 
-#: src/window.cr:686
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:264
 msgid "Archive"
 msgstr "아카이브"
 
-#: src/window.cr:692
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:271
 msgid "Format & Size"
 msgstr "형식 및 크기"
 
-#: src/window.cr:695
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:275
 msgid "%{free} free"
 msgstr "%{free} 사용 가능"
 
-#: src/window.cr:702
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:285
 msgid "Detected Version"
 msgstr "감지된 버전"
 
-#: src/window.cr:708
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:292
 msgid "Archive Structure"
 msgstr "아카이브 구조"
 
-#: src/window.cr:710
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:294
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
 msgstr "단일 최상위 폴더 (%{dir}) — 대상 경로에 내용만 깔끔하게 추출됩니다"
 
-#: src/window.cr:712
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:295
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "단일 계층 아카이브 (파일 %{count}개) — 대상 디렉터리가 생성됩니다"
 
-#: src/window.cr:734
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:316
 msgid "Source Code Archive Without Automatic Build"
 msgstr "자동 빌드가 없는 소스 코드 아카이브"
 
-#: src/window.cr:741
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:322
 msgid ""
 "This archive appears to be a %{system} source-code repository with no ready-"
 "to-run Linux executables. Look for a prebuilt Linux release on the project's "
@@ -152,22 +242,25 @@ msgstr ""
 "저장소로 보입니다. 프로젝트 다운로드 페이지에서 미리 빌드된 Linux 릴리스를 찾"
 "거나 빌드 지침을 검토한 뒤 아래에 사용자 지정 빌드 명령을 입력하세요."
 
-#: src/window.cr:756
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:337
 msgid "Incomplete Git LFS Repository Snapshot"
 msgstr "불완전한 Git LFS 저장소 스냅샷"
 
-#: src/window.cr:762
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:343
 msgid ""
 "This archive references Git LFS files that are usually missing from "
 "downloaded repository archives. Building from source may fail — download an "
 "official release archive instead."
-msgstr "이 아카이브는 다운로드한 저장소 아카이브에 대개 누락되는 Git LFS 파일을 참조합니다. 소스에서 빌드가 실패할 수 있으므로 공식 릴리스 아카이브를 대신 다운로드하세요."
+msgstr ""
+"이 아카이브는 다운로드한 저장소 아카이브에 대개 누락되는 Git LFS 파일을 참조"
+"합니다. 소스에서 빌드가 실패할 수 있으므로 공식 릴리스 아카이브를 대신 다운로"
+"드하세요."
 
-#: src/window.cr:771
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:352
 msgid "Source Code Build"
 msgstr "소스 코드 빌드"
 
-#: src/window.cr:773
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:355
 msgid ""
 "This archive appears to contain source code (%{system}) rather than prebuilt "
 "binaries."
@@ -175,7 +268,7 @@ msgstr ""
 "이 아카이브에는 사전 빌드된 바이너리 대신 소스 코드(%{system})가 포함된 것으"
 "로 보입니다."
 
-#: src/window.cr:775
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:357
 msgid ""
 "Source code (%{system}) was detected, but this project type has no "
 "automatic /opt build recipe."
@@ -183,7 +276,7 @@ msgstr ""
 "소스 코드(%{system})가 감지되었지만, 이 프로젝트 유형에는 자동 /opt 빌드 레시"
 "피가 없습니다."
 
-#: src/window.cr:777
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:358
 msgid ""
 "Build files (%{system}) were detected alongside existing executables. You "
 "can extract as-is or build from source."
@@ -191,35 +284,36 @@ msgstr ""
 "기존 실행 파일과 함께 빌드 파일(%{system})이 감지되었습니다. 그대로 압축 해제"
 "하거나 소스에서 빌드할 수 있습니다."
 
-#: src/window.cr:782
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:363
 msgid "Build from source before installing"
 msgstr "설치하기 전에 소스에서 빌드"
 
-#: src/window.cr:794
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:378
 msgid "Build Tools"
 msgstr "빌드 도구"
 
-#: src/window.cr:795 src/window.cr:837
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:379
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:422
 msgid "Checking installed build tools…"
 msgstr "설치된 빌드 도구 확인 중…"
 
-#: src/window.cr:804
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:388
 msgid "Re-check build tools"
 msgstr "빌드 도구 다시 확인"
 
-#: src/window.cr:815
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:399
 msgid "Required Build Tools Missing"
 msgstr "필수 빌드 도구 누락됨"
 
-#: src/window.cr:861
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:452
 msgid "Available: %{tools}"
 msgstr "사용 가능: %{tools}"
 
-#: src/window.cr:864
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:457
 msgid "Missing required tools: %{tools}"
 msgstr "필요한 도구가 누락됨: %{tools}"
 
-#: src/window.cr:866
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:459
 msgid ""
 "Install %{tools} using your system package manager and click Re-check, or "
 "disable source building to extract the archive as-is."
@@ -227,25 +321,25 @@ msgstr ""
 "시스템 패키지 관리자를 사용하여 %{tools}을(를) 설치한 후 ‘다시 확인’을 클릭하"
 "거나, 아카이브를 있는 그대로 압축 해제하려면 소스에서 빌드를 비활성화하세요."
 
-#: src/window.cr:886
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:477
 msgid "View Build Instructions"
 msgstr "빌드 지침 보기"
 
-#: src/window.cr:897
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:489
 msgid "Customize Build Commands"
 msgstr "빌드 명령 사용자 지정"
 
-#: src/window.cr:898
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:490
 msgid ""
 "Runs unprivileged with $PREFIX set to target folder and $STAGE for staging"
 msgstr ""
 "대상 폴더를 $PREFIX로, 스테이징을 $STAGE로 설정하여 비특권으로 실행됩니다"
 
-#: src/window.cr:942
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:542
 msgid "No Linux Executables Detected"
 msgstr "Linux 실행 파일이 감지되지 않음"
 
-#: src/window.cr:948
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:548
 msgid ""
 "No runnable Linux binaries were found in the root folder or bin/. This "
 "archive may contain source code, data files, or binaries for another "
@@ -255,55 +349,55 @@ msgstr ""
 "브에는 소스 코드, 데이터 파일 또는 다른 운영 체제용 바이너리가 포함되어 있을 "
 "수 있습니다."
 
-#: src/window.cr:958
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:558
 msgid "Installation Target"
 msgstr "설치 대상"
 
-#: src/window.cr:960
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:561
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "%{norm}에 대해 이전에 사용자 지정한 폴더 이름을 복원했습니다."
 
-#: src/window.cr:965
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:567
 msgid "Folder Name"
 msgstr "폴더 이름"
 
-#: src/window.cr:971
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:574
 msgid "Target Directory"
 msgstr "대상 디렉터리"
 
-#: src/window.cr:977
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:581
 msgid "Action"
 msgstr "작업"
 
-#: src/window.cr:985
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:590
 msgid "Archive Contents"
 msgstr "아카이브 내용"
 
-#: src/window.cr:986
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:591
 msgid "%{files} files in %{dirs} folders"
 msgstr "폴더 %{dirs}개에 파일 %{files}개"
 
-#: src/window.cr:990
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:597
 msgid "Included .desktop files"
 msgstr "포함된 .desktop 파일"
 
-#: src/window.cr:997
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:606
 msgid "Detected executables"
 msgstr "감지된 실행 파일"
 
-#: src/window.cr:1009
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:623
 msgid "… and %{more} more entries"
 msgstr "… 외 %{more}개 항목"
 
-#: src/window.cr:1019
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:634
 msgid "Back"
 msgstr "뒤로"
 
-#: src/window.cr:1044
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:665
 msgid "Invalid folder name"
 msgstr "유효하지 않은 폴더 이름"
 
-#: src/window.cr:1045
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:666
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
@@ -311,59 +405,61 @@ msgstr ""
 "문자, 숫자, 하이픈, 밑줄 또는 마침표를 사용하세요 (마침표로 시작할 수 없습니"
 "다)."
 
-#: src/window.cr:1049 src/window.cr:1069
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
 msgid "Build & Install"
 msgstr "빌드 및 설치"
 
-#: src/window.cr:1049 src/window.cr:1069
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
 msgid "Extract Anyway"
 msgstr "계속 압축 풀기"
 
-#: src/window.cr:1056
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:679
 msgid "Install the missing build tools before building from source."
 msgstr "소스에서 빌드하기 전에 누락된 빌드 도구를 설치하세요."
 
-#: src/window.cr:1062
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr "기존 설치 덮어쓰기 (이전 버전은 %{bak}에 백업됨)"
 
-#: src/window.cr:1063
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:686
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} 경로가 이미 존재합니다 — %{bak}(으)로 이동됩니다"
 
-#: src/window.cr:1065
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:688
 msgid "Build & Overwrite"
 msgstr "빌드 및 덮어쓰기"
 
-#: src/window.cr:1065
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:688
 msgid "Overwrite"
 msgstr "덮어쓰기"
 
-#: src/window.cr:1067
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:692
 msgid "Fresh installation into %{path}"
 msgstr "%{path}에 새로 설치"
 
-#: src/window.cr:1109
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:756
 msgid "Build Instructions"
 msgstr "빌드 지침"
 
-#: src/window.cr:1138
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:784
 msgid "Loading documentation…"
 msgstr "문서 불러오는 중…"
 
-#: src/window.cr:1163
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:816
 msgid "Could not read documentation files from archive."
 msgstr "아카이브에서 문서 파일을 읽을 수 없습니다."
 
-#: src/window.cr:1208
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:863
 msgid "Building %{name}…"
 msgstr "%{name} 빌드 중…"
 
-#: src/window.cr:1213
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:868
 msgid "Extracting source archive and compiling unprivileged…"
 msgstr "소스 아카이브 압축을 풀고 비특권으로 컴파일하는 중…"
 
-#: src/window.cr:1229
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:883
 msgid ""
 "The build failed. Required build tools, development libraries/headers, or "
 "custom flags may be missing — inspect the build log below for details."
@@ -371,67 +467,71 @@ msgstr ""
 "빌드에 실패했습니다. 필요한 빌드 도구, 개발 라이브러리/헤더 또는 사용자 지정 "
 "플래그가 누락되었을 수 있습니다 — 자세한 내용은 아래 빌드 로그를 확인하세요."
 
-#: src/window.cr:1264
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:920
 msgid "Copy Log"
 msgstr "로그 복사"
 
-#: src/window.cr:1270
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:929
 msgid "Build log copied to clipboard."
 msgstr "빌드 로그가 클립보드에 복사되었습니다."
 
-#: src/window.cr:1281
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:941
 msgid "Cancelling build…"
 msgstr "빌드 취소 중…"
 
-#: src/window.cr:1300
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:964
 msgid "Building"
 msgstr "빌드 중"
 
-#: src/window.cr:1384
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1068
 msgid "Build Cancelled"
 msgstr "빌드 취소됨"
 
-#: src/window.cr:1385
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1069
 msgid "The source build was cancelled before completion."
 msgstr "소스 빌드가 완료되기 전에 취소되었습니다."
 
-#: src/window.cr:1388 src/window.cr:1551
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1074
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1244
 msgid "Installation Cancelled"
 msgstr "설치 취소됨"
 
-#: src/window.cr:1388 src/window.cr:1551
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1074
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1244
 msgid "Installation Failed"
 msgstr "설치 실패"
 
-#: src/window.cr:1389 src/window.cr:1549
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1075
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1242
 msgid "Installation failed."
 msgstr "설치에 실패했습니다."
 
-#: src/window.cr:1391
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1079
 msgid "Build Failed"
 msgstr "빌드 실패"
 
-#: src/window.cr:1392
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1080
 msgid "Build exited with status %{code}."
 msgstr "빌드가 상태 %{code}(으)로 종료되었습니다."
 
-#: src/window.cr:1400
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1089
 msgid "Retry Build"
 msgstr "빌드 다시 시도"
 
-#: src/window.cr:1408 src/window.cr:1677
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1095
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:75
 msgid "Clean Up"
 msgstr "정리"
 
-#: src/window.cr:1415
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1103
 msgid "Temporary build files cleaned up."
 msgstr "임시 빌드 파일이 정리되었습니다."
 
-#: src/window.cr:1422
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1111
 msgid "Keep in %{root}"
 msgstr "%{root}에 유지"
 
-#: src/window.cr:1426
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1115
 msgid ""
 "Copy the unpacked source directory into %{path} so you can fix and finish "
 "building manually."
@@ -439,19 +539,19 @@ msgstr ""
 "압축 해제된 소스 디렉터리를 %{path}에 복사하여 수동으로 수정하고 빌드를 완료"
 "할 수 있도록 합니다."
 
-#: src/window.cr:1436
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1125
 msgid "Could not copy build directory."
 msgstr "빌드 디렉터리를 복사할 수 없습니다."
 
-#: src/window.cr:1444
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1137
 msgid "Saved source folder to %{path}."
 msgstr "소스 폴더를 %{path}에 저장했습니다."
 
-#: src/window.cr:1476
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1157
 msgid "Kept in %{path}"
 msgstr "%{path}에 유지됨"
 
-#: src/window.cr:1477
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1158
 msgid ""
 "The source files were placed in %{path} so you can inspect dependencies and "
 "finish building manually."
@@ -459,75 +559,78 @@ msgstr ""
 "의존성을 확인하고 수동으로 빌드를 완료할 수 있도록 소스 파일이 %{path}에 배치"
 "되었습니다."
 
-#: src/window.cr:1482 src/window.cr:1583
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1163
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1279
 msgid "Open Folder"
 msgstr "폴더 열기"
 
-#: src/window.cr:1488
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1169
 msgid "Done"
 msgstr "완료"
 
-#: src/window.cr:1502
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1188
 msgid "Installing %{name}…"
 msgstr "%{name} 설치 중…"
 
-#: src/window.cr:1503
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1189
 msgid "Extracting archive safely and preparing target directory."
 msgstr "아카이브를 안전하게 압축 해제하고 대상 디렉터리를 준비하는 중입니다."
 
-#: src/window.cr:1517
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1203
 msgid "Installing"
 msgstr "설치 중"
 
-#: src/window.cr:1553
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1246
 msgid "Back to Archive Details"
 msgstr "아카이브 세부 정보로 돌아가기"
 
-#: src/window.cr:1569
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1260
 msgid "Updated %{name}"
 msgstr "%{name} 업데이트 완료"
 
-#: src/window.cr:1569
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1261
 msgid "Installed %{name}"
 msgstr "%{name} 설치 완료"
 
-#: src/window.cr:1571
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1263
 msgid "Installed to %{path}"
 msgstr "%{path}에 설치되었습니다"
 
-#: src/window.cr:1573
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1266
 msgid "Previous version backed up to %{bak}"
 msgstr "이전 버전이 %{bak}에 백업되었습니다"
 
-#: src/window.cr:1576
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1271
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "7일이 지난 만료된 백업 %{count}개를 정리했습니다."
 
-#: src/window.cr:1588
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1284
 msgid "Launcher & Symlinks"
 msgstr "실행기 및 심볼릭 링크"
 
-#: src/window.cr:1597
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1294
 msgid "Install Another"
 msgstr "다른 아카이브 설치"
 
-#: src/window.cr:1640 src/post_install_dialog.cr:696
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1346
+#: src/ArchiveInstaller/PostInstallDialog.cs:827
 msgid "Could not apply integration settings."
 msgstr "시스템 통합 설정을 적용할 수 없습니다."
 
-#: src/window.cr:1690
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:88
 msgid "Search installed programs by name, folder, or version…"
 msgstr "이름, 폴더 또는 버전으로 설치된 프로그램 검색…"
 
-#: src/window.cr:1694 src/window.cr:1753
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:92
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:156
 msgid "Add Existing…"
 msgstr "기존 프로그램 추가…"
 
-#: src/window.cr:1696
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:94
 msgid "Add an already installed program from disk"
 msgstr "디스크에 이미 설치된 프로그램 추가"
 
-#: src/window.cr:1731
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:133
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
@@ -535,47 +638,47 @@ msgstr ""
 "백업 %{count}개가 7일이 지났습니다. 제거하여 디스크 공간을 확보할 수 있습니"
 "다."
 
-#: src/window.cr:1741
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:144
 msgid "No Installed Programs Yet"
 msgstr "설치된 프로그램이 아직 없습니다"
 
-#: src/window.cr:1742
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:145
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
 msgstr ""
 "Archive Installer로 설치한 프로그램이 기록 및 백업과 함께 여기에 표시됩니다."
 
-#: src/window.cr:1747
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:150
 msgid "Install an Archive"
 msgstr "아카이브 설치"
 
-#: src/window.cr:1785
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:184
 msgid "No Matching Programs"
 msgstr "일치하는 프로그램 없음"
 
-#: src/window.cr:1786
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:185
 msgid "No installed programs match “%{query}”."
 msgstr "“%{query}”와 일치하는 설치된 프로그램이 없습니다."
 
-#: src/window.cr:1787
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:186
 msgid "Clear Search"
 msgstr "검색 지우기"
 
-#: src/window.cr:1797
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:196
 msgid "Installed Programs"
 msgstr "설치된 프로그램"
 
-#: src/window.cr:1801
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:200
 msgid ""
 "%{count} program(s) · %{apps_size} installed · %{backups_size} in backups"
 msgstr "프로그램 %{count}개 · %{apps_size} 설치됨 · 백업 %{backups_size}"
 
-#: src/window.cr:1808
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:204
 msgid "%{count} program(s) · %{apps_size} installed"
 msgstr "프로그램 %{count}개 · %{apps_size} 설치됨"
 
-#: src/window.cr:1814
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:210
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -583,127 +686,124 @@ msgstr ""
 "프로그램을 클릭하여 기록을 확인하거나, 백업을 관리하거나, 실행기 및 심볼릭 링"
 "크를 설정하세요."
 
-#: src/window.cr:1839
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:241
 msgid "Manual"
 msgstr "수동"
 
-#: src/window.cr:1848
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:251
 msgid "Missing"
 msgstr "누락됨"
 
-#: src/window.cr:1854
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:259
 msgid "%{count} issue(s)"
 msgstr "문제 %{count}개"
 
-#: src/window.cr:1860
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:267
 msgid "%{count} backup(s)"
 msgstr "백업 %{count}개"
 
-#: src/window.cr:1912
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:323
 msgid "Health Check"
 msgstr "상태 검사"
 
-#: src/window.cr:1913
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:324
 msgid "Issues were detected with this installation."
 msgstr "이 설치에서 문제가 감지되었습니다."
 
-#: src/window.cr:1916
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:328
 msgid "Repair Issues"
 msgstr "문제 복구"
 
-#: src/window.cr:1924
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:338
 msgid "Fix Launcher"
 msgstr "실행기 수정"
 
-#: src/window.cr:1948
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:364
 msgid "Overview"
 msgstr "개요"
 
-#: src/window.cr:1951
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:368
 msgid "Installation Folder"
 msgstr "설치 폴더"
 
-#: src/window.cr:1952
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:369
 msgid "%{path} (removed externally)"
 msgstr "%{path} (외부에서 제거됨)"
 
-#: src/window.cr:1956
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:374
 msgid "Open folder"
 msgstr "폴더 열기"
 
-#: src/window.cr:1966
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:387
 msgid "Current Version"
 msgstr "현재 버전"
 
-#: src/window.cr:1972
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:394
 msgid "Last Installed Archive"
 msgstr "마지막으로 설치한 아카이브"
 
-#: src/window.cr:1973
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:395
 msgid "Added manually"
 msgstr "수동으로 추가됨"
 
-#: src/window.cr:1977
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:400
 msgid "Installed / Updated"
 msgstr "설치 / 업데이트 일시"
 
-#: src/window.cr:1983
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:407
 msgid "Disk Usage"
 msgstr "디스크 사용량"
 
-#: src/window.cr:1987
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:410
 msgid "Calculating…"
 msgstr "계산 중…"
 
-#: src/window.cr:1993 src/post_install_dialog.cr:152
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:416
+#: src/ArchiveInstaller/PostInstallDialog.cs:168
 msgid "Application Launcher"
 msgstr "애플리케이션 실행기"
 
-#: src/window.cr:1995
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:418
 msgid "Not configured"
 msgstr "설정되지 않음"
 
-#: src/window.cr:1999
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:423
 msgid "CLI Symlinks"
 msgstr "CLI 심볼릭 링크"
 
-#: src/window.cr:2000
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:424
 msgid "None"
 msgstr "없음"
 
-#: src/window.cr:2010
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:434
 msgid "Actions"
 msgstr "작업"
 
-#: src/window.cr:2014
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:439
 msgid "Configure Launcher & Symlinks"
 msgstr "실행기 및 심볼릭 링크 설정"
 
-#: src/window.cr:2015
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:440
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr "데스크톱 바로 가기를 편집하거나 명령줄 심볼릭 링크를 전환합니다."
 
-#: src/window.cr:2028 src/window.cr:2183
-msgid "Backups"
-msgstr "백업"
-
-#: src/window.cr:2031
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:455
 msgid ""
 "Total backup size: %{size}. Backups older than 7 days are cleaned up "
 "automatically during installations."
 msgstr ""
 "총 백업 크기: %{size}. 7일이 지난 백업은 설치 중에 자동으로 정리됩니다."
 
-#: src/window.cr:2035
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:457
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr "7일이 지난 백업은 이후 설치 시 자동으로 정리됩니다."
 
-#: src/window.cr:2040
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:463
 msgid "No backups stored"
 msgstr "저장된 백업 없음"
 
-#: src/window.cr:2041
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:464
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -711,35 +811,36 @@ msgstr ""
 "다음에 이 프로그램을 덮어쓸 때 타임스탬프가 포함된 백업이 자동으로 생성됩니"
 "다."
 
-#: src/window.cr:2047
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:475
 msgid "Older than 7 days"
 msgstr "7일 이상 경과"
 
-#: src/window.cr:2047
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:476
 msgid "Created %{date}"
 msgstr "생성일: %{date}"
 
-#: src/window.cr:2056
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:484
 msgid "Restore this backup (Rollback)"
 msgstr "이 백업 복원 (롤백)"
 
-#: src/window.cr:2063
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:491
 msgid "Delete backup"
 msgstr "백업 삭제"
 
-#: src/window.cr:2077
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:506
 msgid "Program History"
 msgstr "프로그램 기록"
 
-#: src/window.cr:2080
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:511
 msgid "No history entries"
 msgstr "기록 항목 없음"
 
-#: src/window.cr:2104 src/window.cr:2459
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:537
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:768
 msgid "Remove"
 msgstr "제거"
 
-#: src/window.cr:2106
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:541
 msgid ""
 "Stop tracking in Archive Installer without deleting program files, launcher, "
 "or symlinks."
@@ -747,19 +848,21 @@ msgstr ""
 "프로그램 파일, 실행기, 심볼릭 링크를 삭제하지 않고 Archive Installer에서 추적"
 "을 중단합니다."
 
-#: src/window.cr:2118 src/window.cr:2360
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:551
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:668
 msgid "Uninstall"
 msgstr "제거"
 
-#: src/window.cr:2120
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:555
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr "설치 폴더, 백업, 데스크톱 실행기 및 심볼릭 링크를 제거합니다."
 
-#: src/window.cr:2129 src/window.cr:2430
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:564
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:737
 msgid "Delete App"
 msgstr "앱 삭제"
 
-#: src/window.cr:2131
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:568
 msgid ""
 "Delete this manually added program folder, detected launcher, and tracked "
 "symlinks."
@@ -767,107 +870,62 @@ msgstr ""
 "수동으로 추가된 이 프로그램 폴더, 감지된 실행기 및 추적 중인 심볼릭 링크를 삭"
 "제합니다."
 
-#: src/window.cr:2142
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:578
 msgid "Open"
 msgstr "열기"
 
-#: src/window.cr:2144
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:582
 msgid "Launch %{name}"
 msgstr "%{name} 실행"
 
-#: src/window.cr:2173
-msgid "Filter log by program, archive, or path…"
-msgstr "프로그램, 아카이브 또는 경로로 로그 필터링…"
-
-#: src/window.cr:2178
-msgid "All Events"
-msgstr "모든 이벤트"
-
-#: src/window.cr:2180 src/window.cr:2825
-msgid "Overwritten"
-msgstr "덮어씀"
-
-#: src/window.cr:2181 src/window.cr:2826
-msgid "Rolled Back"
-msgstr "롤백됨"
-
-#: src/window.cr:2182 src/window.cr:2827
-msgid "Uninstalled"
-msgstr "제거됨"
-
-#: src/window.cr:2184
-msgid "Integration"
-msgstr "시스템 통합"
-
-#: src/window.cr:2236
-msgid "No Log Entries"
-msgstr "로그 항목 없음"
-
-#: src/window.cr:2237
-msgid ""
-"All installations, updates, rollbacks, and removals will be logged here."
-msgstr "모든 설치, 업데이트, 롤백 및 제거 작업이 여기에 기록됩니다."
-
-#: src/window.cr:2237
-msgid "No log entries match your filter."
-msgstr "필터와 일치하는 로그 항목이 없습니다."
-
-#: src/window.cr:2243
-msgid "Activity Log"
-msgstr "활동 로그"
-
-#: src/window.cr:2261 src/post_install_dialog.cr:695
-msgid "Authorization was cancelled."
-msgstr "인증이 취소되었습니다."
-
-#: src/window.cr:2294
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:604
 msgid "Restore Backup?"
 msgstr "백업을 복원할까요?"
 
-#: src/window.cr:2295
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:605
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
 msgstr ""
 "%{bak}을(를) %{target}(으)로 복원할까요? 현재 버전은 새 백업으로 보관됩니다."
 
-#: src/window.cr:2298
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:607
 msgid "Restore Backup"
 msgstr "백업 복원"
 
-#: src/window.cr:2307
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:619
 msgid "Rollback failed."
 msgstr "롤백에 실패했습니다."
 
-#: src/window.cr:2310
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:624
 msgid "Restored backup %{bak} for %{name}."
 msgstr "%{name}의 백업 %{bak}을(를) 복원했습니다."
 
-#: src/window.cr:2323
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:633
 msgid "Could not delete backup."
 msgstr "백업을 삭제할 수 없습니다."
 
-#: src/window.cr:2326
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:638
 msgid "Deleted backup %{bak}."
 msgstr "백업 %{bak}을(를) 삭제했습니다."
 
-#: src/window.cr:2337
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:647
 msgid "No backups older than 7 days found."
 msgstr "7일이 지난 백업을 찾을 수 없습니다."
 
-#: src/window.cr:2344
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:653
 msgid "Cleanup failed."
 msgstr "정리에 실패했습니다."
 
-#: src/window.cr:2347
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:658
 msgid "Removed %{count} expired backup(s)."
 msgstr "만료된 백업 %{count}개를 제거했습니다."
 
-#: src/window.cr:2356
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:665
 msgid "Uninstall %{name}?"
 msgstr "%{name}을(를) 제거할까요?"
 
-#: src/window.cr:2357
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:666
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -875,15 +933,16 @@ msgstr ""
 "%{path}, 관련된 모든 백업, 데스크톱 실행기 및 관리 중인 심볼릭 링크를 제거합"
 "니다."
 
-#: src/window.cr:2369 src/window.cr:2439
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:680
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:749
 msgid "Uninstall failed."
 msgstr "제거에 실패했습니다."
 
-#: src/window.cr:2374
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:687
 msgid "Uninstalled %{name}."
 msgstr "%{name}을(를) 제거했습니다."
 
-#: src/window.cr:2413
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:729
 msgid ""
 "This program was added manually. Deleting it removes %{path}, tracked CLI "
 "symlinks, and user-writable desktop launchers. Files stored elsewhere (such "
@@ -893,7 +952,7 @@ msgstr ""
 "릭 링크 및 사용자가 쓸 수 있는 데스크톱 실행기가 제거됩니다. 다른 위치에 저장"
 "된 파일(예: 설정, 캐시 또는 시스템 파일)은 디스크에 남아 있을 수 있습니다."
 
-#: src/window.cr:2418
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:732
 msgid ""
 "Warning: This folder appears to be managed by your system package manager (%"
 "{pkg}). Removing it via your package manager is recommended instead."
@@ -901,19 +960,19 @@ msgstr ""
 "경고: 이 폴더는 시스템 패키지 관리자(%{pkg})가 관리하는 것으로 보입니다. 대"
 "신 패키지 관리자를 통해 제거하는 것이 좋습니다."
 
-#: src/window.cr:2426
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:735
 msgid "Delete %{name} Manually?"
 msgstr "%{name}을(를) 수동으로 삭제할까요?"
 
-#: src/window.cr:2444
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:756
 msgid "Deleted %{name}."
 msgstr "%{name}을(를) 삭제했습니다."
 
-#: src/window.cr:2455
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:765
 msgid "Remove %{name} from List?"
 msgstr "목록에서 %{name}을(를) 제거하시겠습니까?"
 
-#: src/window.cr:2456
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:766
 msgid ""
 "This removes %{name} from Archive Installer only. Program files in %{path}, "
 "desktop launchers, and CLI symlinks will not be deleted."
@@ -921,27 +980,27 @@ msgstr ""
 "이 작업은 Archive Installer에서만 %{name} 항목을 제거합니다. %{path}의 프로그"
 "램 파일, 데스크톱 실행기 및 CLI 심볼릭 링크는 삭제되지 않습니다."
 
-#: src/window.cr:2469
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:784
 msgid "Removed %{name} from Installed Programs."
 msgstr "설치된 프로그램에서 %{name}을(를) 제거했습니다."
 
-#: src/window.cr:2471
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:788
 msgid "Could not remove program."
 msgstr "프로그램을 제거할 수 없습니다."
 
-#: src/window.cr:2483
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:801
 msgid "Add Existing Program"
 msgstr "기존 프로그램 추가"
 
-#: src/window.cr:2499
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:816
 msgid "Browse Folder…"
 msgstr "폴더 찾아보기…"
 
-#: src/window.cr:2521
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:838
 msgid "Found in %{root}"
 msgstr "%{root}에서 찾음"
 
-#: src/window.cr:2522
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:839
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
@@ -949,19 +1008,19 @@ msgstr ""
 "이전에 설치한 프로그램을 선택하여 Archive Installer에 추가하거나, 실행 파일"
 "을 연결하거나, 데스크톱 실행기를 만드세요."
 
-#: src/window.cr:2525
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:843
 msgid "Scanning %{root}…"
 msgstr "%{root} 검색 중…"
 
-#: src/window.cr:2534
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:852
 msgid "Other Location"
 msgstr "다른 위치"
 
-#: src/window.cr:2538
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:857
 msgid "Choose Another Folder…"
 msgstr "다른 폴더 선택…"
 
-#: src/window.cr:2539
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:858
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
@@ -969,315 +1028,295 @@ msgstr ""
 "추적하거나 CLI 바이너리를 연결하거나 데스크톱 실행기를 만들 기존 프로그램 디"
 "렉터리를 선택하세요."
 
-#: src/window.cr:2606
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:921
 msgid "No unmanaged folders found in %{root}"
 msgstr "%{root}에서 관리되지 않는 폴더를 찾을 수 없습니다"
 
-#: src/window.cr:2607
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:922
 msgid "Use Browse Folder to add a program from another directory."
 msgstr "다른 디렉터리에서 프로그램을 추가하려면 '폴더 찾아보기'를 사용하세요."
 
-#: src/window.cr:2619
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:939
 msgid "%{count} executable(s)"
 msgstr "실행 파일 %{count}개"
 
-#: src/window.cr:2622
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:944
 msgid "Launcher found"
 msgstr "실행기 찾음"
 
-#: src/window.cr:2629
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:950
 msgid "Add"
 msgstr "추가"
 
-#: src/window.cr:2649
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:970
 msgid "Choose Installed Program Folder"
 msgstr "설치된 프로그램 폴더 선택"
 
-#: src/window.cr:2680
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1002
 msgid "Could not add folder."
 msgstr "폴더를 추가할 수 없습니다."
 
-#: src/window.cr:2705
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1035
 msgid "Added %{name} to Installed Programs."
 msgstr "설치된 프로그램에 %{name}을(를) 추가했습니다."
 
-#: src/window.cr:2717
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1047
 msgid "Launched %{name}."
 msgstr "%{name}을(를) 실행했습니다."
 
-#: src/window.cr:2719
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1051
 msgid "No executable or launcher found for %{name}."
 msgstr "%{name}의 실행 파일이나 실행기를 찾을 수 없습니다."
 
-#: src/window.cr:2721
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1055
 msgid "Could not launch %{name}: %{reason}"
 msgstr "%{name}을(를) 실행할 수 없습니다: %{reason}"
 
-#: src/window.cr:2732
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1063
 msgid "Could not repair issues."
 msgstr "문제를 복구할 수 없습니다."
 
-#: src/window.cr:2736
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1070
 msgid "Repaired issues for %{name}."
 msgstr "%{name}의 문제를 복구했습니다."
 
-#: src/window.cr:2738
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1074
 msgid "No automatically repairable issues found."
 msgstr "자동으로 복구할 수 있는 문제가 없습니다."
 
-#: src/window.cr:2748
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1081
 msgid "Installation folder is missing"
 msgstr "설치 폴더가 없습니다"
 
-#: src/window.cr:2749
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1082
 msgid "Broken CLI symlink"
 msgstr "깨진 CLI 심볼릭 링크"
 
-#: src/window.cr:2750
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1083
 msgid "Desktop launcher file is missing"
 msgstr "데스크톱 실행기 파일이 없습니다"
 
-#: src/window.cr:2751
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1084
 msgid "Desktop launcher target is missing"
 msgstr "데스크톱 실행기 대상이 없습니다"
 
-#: src/window.cr:2752
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1085
 msgid "Installation issue"
 msgstr "설치 문제"
 
-#: src/window.cr:2758
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:20
+#: src/ArchiveInstaller/PostInstallDialog.cs:826
+msgid "Authorization was cancelled."
+msgstr "인증이 취소되었습니다."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:64
 msgid "Choose Archive to Install"
 msgstr "설치할 아카이브 선택"
 
-#: src/window.cr:2760
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:66
 msgid "Supported archives"
 msgstr "지원되는 아카이브"
 
-#: src/window.cr:2788
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:98
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr "/opt에 Linux tar 아카이브를 깔끔하게 설치, 업데이트 및 관리합니다."
 
-#: src/window.cr:2811
-msgid "Backup: %{name}"
-msgstr "백업: %{name}"
-
-#: src/window.cr:2824
-msgid "Added Existing"
-msgstr "기존 추가됨"
-
-#: src/window.cr:2828
-msgid "Removed from List"
-msgstr "목록에서 제거됨"
-
-#: src/window.cr:2829
-msgid "Backup Deleted"
-msgstr "백업 삭제됨"
-
-#: src/window.cr:2830
-msgid "Expired Backups Cleaned"
-msgstr "만료된 백업 정리됨"
-
-#: src/window.cr:2831
-msgid "Launcher Updated"
-msgstr "실행기 업데이트됨"
-
-#: src/window.cr:2832
-msgid "Symlinks Updated"
-msgstr "심볼릭 링크 업데이트됨"
-
-#: src/window.cr:2916
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:111
 msgid "Could not open folder %{path}."
 msgstr "폴더 %{path}을(를) 열 수 없습니다."
 
-#: src/window.cr:2931
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:136
 msgid "Could not open %{app}."
 msgstr "%{app}을(를) 열 수 없습니다."
 
-#: src/window.cr:2942 src/window.cr:2950
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:151
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:163
 msgid "Checking for updates…"
 msgstr "업데이트 확인 중…"
 
-#: src/window.cr:2974
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:203
 msgid "Version %{version} is available"
 msgstr "버전 %{version}을(를) 사용할 수 있습니다"
 
-#: src/window.cr:2975
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:204
 msgid "Update…"
 msgstr "업데이트…"
 
-#: src/window.cr:2982
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:217
 msgid "Archive Installer is up to date (%{version})."
 msgstr "Archive Installer가 최신 버전입니다 (%{version})."
 
-#: src/window.cr:2987
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:223
 msgid "Could not check for updates: %{reason}"
 msgstr "업데이트를 확인할 수 없습니다: %{reason}"
 
-#: src/window.cr:3002
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:237
 msgid "Update Available"
 msgstr "업데이트 사용 가능"
 
-#: src/window.cr:3018
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:254
 msgid "New Version"
 msgstr "새 버전"
 
-#: src/window.cr:3024
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:262
 msgid "Package"
 msgstr "패키지"
 
-#: src/window.cr:3031
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:273
 msgid "What's New"
 msgstr "새로운 기능"
 
-#: src/window.cr:3086 src/window.cr:3175
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:329
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:431
 msgid "Later"
 msgstr "나중에"
 
-#: src/window.cr:3090
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:333
 msgid "Download & Install"
 msgstr "다운로드 및 설치"
 
-#: src/window.cr:3095
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:338
 msgid "Restart Now"
 msgstr "지금 다시 시작"
 
-#: src/window.cr:3104
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:349
 msgid "Cancelling update…"
 msgstr "업데이트 취소 중…"
 
-#: src/window.cr:3126 src/window.cr:3159
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:379
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:407
 msgid "Downloading update…"
 msgstr "업데이트 다운로드 중…"
 
-#: src/window.cr:3160
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:408
 msgid "Verifying SHA-256 checksum…"
 msgstr "SHA-256 체크섬 확인 중…"
 
-#: src/window.cr:3161
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:409
 msgid "Installing update…"
 msgstr "업데이트 설치 중…"
 
-#: src/window.cr:3184
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:440
 msgid "Update installed. Restart Archive Installer to use version %{version}."
 msgstr ""
 "업데이트가 설치되었습니다. 버전 %{version}을(를) 사용하려면 Archive Installer"
 "를 다시 시작하세요."
 
-#: src/window.cr:3193
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:452
 msgid "Update failed."
 msgstr "업데이트에 실패했습니다."
 
-#: src/window.cr:3209
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:466
 msgid "In-app updates are only available for the AppImage package."
 msgstr "앱 내 업데이트는 AppImage 패키지에서만 사용할 수 있습니다."
 
-#: src/window.cr:3219
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:476
 msgid "Open Release Page"
 msgstr "릴리스 페이지 열기"
 
-#: src/window.cr:3244
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:505
 msgid "Could not open release page."
 msgstr "릴리스 페이지를 열 수 없습니다."
 
-#: src/post_install_dialog.cr:82
+#: src/ArchiveInstaller/PostInstallDialog.cs:88
 msgid "Desktop & CLI Integration"
 msgstr "데스크톱 및 CLI 통합"
 
-#: src/post_install_dialog.cr:112
+#: src/ArchiveInstaller/PostInstallDialog.cs:127
 msgid "Skip"
 msgstr "건너뛰기"
 
-#: src/post_install_dialog.cr:118
+#: src/ArchiveInstaller/PostInstallDialog.cs:133
 msgid "Apply"
 msgstr "적용"
 
-#: src/post_install_dialog.cr:153
+#: src/ArchiveInstaller/PostInstallDialog.cs:169
 msgid "Make %{name} available in your application menu."
 msgstr "%{name}을(를) 애플리케이션 메뉴에서 사용할 수 있도록 합니다."
 
-#: src/post_install_dialog.cr:158
+#: src/ArchiveInstaller/PostInstallDialog.cs:176
 msgid "Replace existing application launcher"
 msgstr "기존 애플리케이션 실행기 교체"
 
-#: src/post_install_dialog.cr:159
+#: src/ArchiveInstaller/PostInstallDialog.cs:177
 msgid ""
 "An existing launcher was found and will be kept unchanged unless enabled."
 msgstr ""
 "기존 실행기가 발견되었습니다. 활성화하지 않으면 변경 없이 그대로 유지됩니다."
 
-#: src/post_install_dialog.cr:162
+#: src/ArchiveInstaller/PostInstallDialog.cs:182
 msgid "Install application launcher"
 msgstr "애플리케이션 실행기 설치"
 
-#: src/post_install_dialog.cr:163
+#: src/ArchiveInstaller/PostInstallDialog.cs:183
 msgid "This archive includes a .desktop launcher file."
 msgstr "이 아카이브에는 .desktop 실행기 파일이 포함되어 있습니다."
 
-#: src/post_install_dialog.cr:166
+#: src/ArchiveInstaller/PostInstallDialog.cs:188
 msgid "Create application launcher"
 msgstr "애플리케이션 실행기 만들기"
 
-#: src/post_install_dialog.cr:167
+#: src/ArchiveInstaller/PostInstallDialog.cs:189
 msgid "Generate a .desktop entry in your user applications folder."
 msgstr "사용자 애플리케이션 폴더에 .desktop 항목을 생성합니다."
 
-#: src/post_install_dialog.cr:184
+#: src/ArchiveInstaller/PostInstallDialog.cs:208
 msgid "Use included .desktop file"
 msgstr "포함된 .desktop 파일 사용"
 
-#: src/post_install_dialog.cr:192
+#: src/ArchiveInstaller/PostInstallDialog.cs:218
 msgid "Included launcher file"
 msgstr "포함된 실행기 파일"
 
-#: src/post_install_dialog.cr:200
+#: src/ArchiveInstaller/PostInstallDialog.cs:226
 msgid "Create custom launcher instead"
 msgstr "대신 사용자 지정 실행기 만들기"
 
-#: src/post_install_dialog.cr:201
+#: src/ArchiveInstaller/PostInstallDialog.cs:227
 msgid "Customize display name, executable, categories, and icon."
 msgstr "표시 이름, 실행 파일, 카테고리 및 아이콘을 사용자 지정합니다."
 
-#: src/post_install_dialog.cr:240
+#: src/ArchiveInstaller/PostInstallDialog.cs:273
 msgid "Launcher Details"
 msgstr "실행기 세부 정보"
 
-#: src/post_install_dialog.cr:246
+#: src/ArchiveInstaller/PostInstallDialog.cs:281
 msgid "Display Name"
 msgstr "표시 이름"
 
-#: src/post_install_dialog.cr:261
+#: src/ArchiveInstaller/PostInstallDialog.cs:299
 msgid "Executable"
 msgstr "실행 파일"
 
-#: src/post_install_dialog.cr:284
+#: src/ArchiveInstaller/PostInstallDialog.cs:331
 msgid "Executable Path"
 msgstr "실행 파일 경로"
 
-#: src/post_install_dialog.cr:305
+#: src/ArchiveInstaller/PostInstallDialog.cs:350
 msgid "Window Class (StartupWMClass)"
 msgstr "창 클래스 (StartupWMClass)"
 
-#: src/post_install_dialog.cr:306
+#: src/ArchiveInstaller/PostInstallDialog.cs:351
 msgid "Matches running windows to this launcher icon in the taskbar and dock."
 msgstr "작업 표시줄과 독에서 실행 중인 창을 이 실행기 아이콘과 일치시킵니다."
 
-#: src/post_install_dialog.cr:324
+#: src/ArchiveInstaller/PostInstallDialog.cs:381
 msgid "Description (optional)"
 msgstr "설명 (선택 사항)"
 
-#: src/post_install_dialog.cr:330
+#: src/ArchiveInstaller/PostInstallDialog.cs:388
 msgid "Run in Terminal"
 msgstr "터미널에서 실행"
 
-#: src/post_install_dialog.cr:342
+#: src/ArchiveInstaller/PostInstallDialog.cs:400
 msgid "Categories"
 msgstr "카테고리"
 
-#: src/post_install_dialog.cr:421
+#: src/ArchiveInstaller/PostInstallDialog.cs:477
 msgid "Icon"
 msgstr "아이콘"
 
-#: src/post_install_dialog.cr:434
+#: src/ArchiveInstaller/PostInstallDialog.cs:490
 msgid ""
 "Choose a detected icon below, browse, or drag & drop an image onto the "
 "preview."
@@ -1285,97 +1324,97 @@ msgstr ""
 "아래에서 감지된 아이콘을 선택하거나, 찾아보거나, 미리 보기에 이미지를 끌어다 "
 "놓으세요."
 
-#: src/post_install_dialog.cr:444
+#: src/ArchiveInstaller/PostInstallDialog.cs:500
 msgid "Browse…"
 msgstr "찾아보기…"
 
-#: src/post_install_dialog.cr:449
+#: src/ArchiveInstaller/PostInstallDialog.cs:505
 msgid "Clear icon"
 msgstr "아이콘 지우기"
 
-#: src/post_install_dialog.cr:495
+#: src/ArchiveInstaller/PostInstallDialog.cs:562
 msgid "Command-Line Symlinks"
 msgstr "명령줄 심볼릭 링크"
 
-#: src/post_install_dialog.cr:496
+#: src/ArchiveInstaller/PostInstallDialog.cs:563
 msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
 msgstr ""
 "기본 폴더 또는 bin/ 내의 실행 파일에 대한 심볼릭 링크를 %{dir}에 생성합니다."
 
-#: src/post_install_dialog.cr:500
+#: src/ArchiveInstaller/PostInstallDialog.cs:569
 msgid "No executables detected"
 msgstr "감지된 실행 파일 없음"
 
-#: src/post_install_dialog.cr:501
+#: src/ArchiveInstaller/PostInstallDialog.cs:570
 msgid ""
 "No executable files were found directly in the install directory or bin/."
 msgstr "설치 디렉터리 바로 아래 또는 bin/에서 실행 파일을 찾을 수 없습니다."
 
-#: src/post_install_dialog.cr:511
+#: src/ArchiveInstaller/PostInstallDialog.cs:581
 msgid "Select all executables"
 msgstr "모든 실행 파일 선택"
 
-#: src/post_install_dialog.cr:512
+#: src/ArchiveInstaller/PostInstallDialog.cs:582
 msgid "Toggle all available command-line binaries at once."
 msgstr "사용 가능한 모든 명령줄 바이너리를 한 번에 전환합니다."
 
-#: src/post_install_dialog.cr:526
+#: src/ArchiveInstaller/PostInstallDialog.cs:599
 msgid "%{rel} — blocked by an existing file at %{link}"
 msgstr "%{rel} — %{link}의 기존 파일로 인해 차단됨"
 
-#: src/post_install_dialog.cr:601
+#: src/ArchiveInstaller/PostInstallDialog.cs:708
 msgid "No icon selected"
 msgstr "선택된 아이콘 없음"
 
-#: src/post_install_dialog.cr:613
+#: src/ArchiveInstaller/PostInstallDialog.cs:726
 msgid "Choose Icon Image"
 msgstr "아이콘 이미지 선택"
 
-#: src/post_install_dialog.cr:615
+#: src/ArchiveInstaller/PostInstallDialog.cs:728
 msgid "Image files"
 msgstr "이미지 파일"
 
-#: src/post_install_dialog.cr:781
+#: src/ArchiveInstaller/PostInstallDialog.cs:939
 msgid "Integration settings applied for %{name}."
 msgstr "%{name}의 시스템 통합 설정이 적용되었습니다."
 
-#: src/post_install_dialog.cr:810
+#: src/ArchiveInstaller/PostInstallDialog.cs:947
 msgid "Utility"
 msgstr "유틸리티"
 
-#: src/post_install_dialog.cr:811
+#: src/ArchiveInstaller/PostInstallDialog.cs:948
 msgid "Development"
 msgstr "개발"
 
-#: src/post_install_dialog.cr:812
+#: src/ArchiveInstaller/PostInstallDialog.cs:949
 msgid "Graphics"
 msgstr "그래픽"
 
-#: src/post_install_dialog.cr:813
+#: src/ArchiveInstaller/PostInstallDialog.cs:950
 msgid "Network"
 msgstr "네트워크"
 
-#: src/post_install_dialog.cr:814
+#: src/ArchiveInstaller/PostInstallDialog.cs:951
 msgid "Audio & Video"
 msgstr "음악 및 비디오"
 
-#: src/post_install_dialog.cr:815
+#: src/ArchiveInstaller/PostInstallDialog.cs:952
 msgid "Office"
 msgstr "오피스"
 
-#: src/post_install_dialog.cr:816
+#: src/ArchiveInstaller/PostInstallDialog.cs:953
 msgid "System"
 msgstr "시스템"
 
-#: src/post_install_dialog.cr:817
+#: src/ArchiveInstaller/PostInstallDialog.cs:954
 msgid "Games"
 msgstr "게임"
 
-#: src/post_install_dialog.cr:818
+#: src/ArchiveInstaller/PostInstallDialog.cs:955
 msgid "Education"
 msgstr "교육"
 
-#: src/post_install_dialog.cr:819
+#: src/ArchiveInstaller/PostInstallDialog.cs:956
 msgid "Science"
 msgstr "과학"
 

@@ -1,7 +1,10 @@
 .git
 .idea
-lib
-bin
+.vs
+**/bin
+**/obj
+TestResults
+nuget-feed
 build
 dist
 .flatpak-builder

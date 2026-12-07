@@ -4,13 +4,15 @@
 
 # Archive Installer
 
-[![GitHub Release](https://img.shields.io/github/v/release/magynhard/archive-installer.cr?style=plastic&color=blue&label=GitHub&logo=github)](https://github.com/magynhard/archive-installer.cr/releases)
-[![Crystal](https://img.shields.io/badge/_-Crystal-Sub?style=plastic&color=gray&logo=crystal&logoColor=white)](https://crystal-lang.org/)
+[![GitHub Release](https://img.shields.io/github/v/release/magynhard/archive-installer?style=plastic&color=blue&label=GitHub&logo=github)](https://github.com/magynhard/archive-installer/releases)
+[![.NET 10](https://img.shields.io/badge/_-.NET_10_(C%23)-Sub?style=plastic&color=512bd4&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![GTK](https://img.shields.io/badge/_-GTK4-Sub?style=plastic&color=gray&logo=gtk&logoColor=green)](https://www.gtk.org/)
 [![libadwaita](https://img.shields.io/badge/_-libadwaita-Sub?style=plastic&color=gray&logo=gnome&logoColor=white)](https://gnome.pages.gitlab.gnome.org/libadwaita/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-gold.svg?style=plastic&logo=mit)](LICENSE)
 
-A native GTK4 and libadwaita application — with a built-in headless CLI — for cleanly installing, updating, and managing standalone Linux tar and zip releases in `/opt`.
+A native GTK4 and libadwaita application — written in C# (.NET 10) with Gir.Core and a built-in headless CLI — for cleanly installing, updating, and managing standalone Linux tar and zip releases in `/opt`.
+
+> The legacy Crystal implementation is preserved on the [`legacy-cr`](https://github.com/magynhard/archive-installer/tree/legacy-cr) branch.
 
 ![Archive Installer showing the archive drag-and-drop install view](doc/screenshot.png)
 
@@ -24,7 +26,7 @@ without downloading each release manually.
 
 The Flatpak requires Flatpak 1.17 or newer and the GNOME 51 runtime from Flathub.
 After installation, open **Archive Installer** from your applications menu or via
-**Open With** on any supported tar archive.
+**Open With** on any supported tar or zip archive.
 
 #### Using a software manager
 
@@ -40,7 +42,7 @@ flatpak install --user --from https://flatpak.magynhard.de/archive-installer/de.
 
 ### Install standalone packages
 
-**[Download the latest release](https://github.com/magynhard/archive-installer.cr/releases/latest)** to install a standalone package. These packages do not receive automatic updates from the signed repository:
+**[Download the latest release](https://github.com/magynhard/archive-installer/releases/latest)** to install a standalone package. These packages do not receive automatic updates from the signed repository:
 
 - **AppImage (`x86_64`):** Download the `.AppImage` file, make it executable (`chmod +x Archive_Installer-*.AppImage`), and launch it. Requires glibc 2.39 or newer.
 - **Standalone Flatpak (`x86_64` and `aarch64`):** Download the `.flatpak` file and install it via your software manager or `flatpak install --user Archive_Installer-*.flatpak`. Requires Flatpak 1.17+ and the GNOME 51 runtime from Flathub.
@@ -123,7 +125,7 @@ archive-installer uninstall my-tool --allow-manual --yes
 - **Smart normalization & remembered custom paths:** Automatically strips version numbers, architecture tags, and OS suffixes (for both single-root and flat archives) to derive a clean `/opt/<name>` folder name. If you customize the target folder name, the mapping is saved and pre-filled automatically on future updates.
 - **Safe atomic installation & backups:** Validates archives against path traversal and escaping symlinks, extracts into a staging directory (`<name>.installing.<pid>`) first, and moves existing installations to a timestamped backup (`<name>.bak.YYYY-MM-DD`) before swapping in the new version. Backups older than 7 days are automatically cleaned up.
 - **Post-install Desktop & CLI integration:**
-  - Install an included `.desktop` launcher (with rewritten `/opt/<name>` paths) or create a custom one with pre-filled name, executable, categories, and automatic icon discovery (plus custom icon browsing or drag & drop). Existing launchers are preserved on updates by default.
+  - Install an included `.desktop` launcher (with rewritten `/opt/<name>` paths) or create a custom one with pre-filled name, executable, categories, and automatic icon discovery (including read-only Electron ASAR extraction, plus custom icon browsing or drag & drop). Existing launchers are preserved on updates by default.
   - Link executables found in the main folder or `bin/` into `/usr/local/bin` with a select-all checkbox.
 - **Installed list, Health Check, Disk Usage & Activity Log:** Inspect every installed program with per-app and total backup disk usage, automatically detect missing directories, broken CLI symlinks, or broken desktop launchers with one-click repair, add already manually installed folders, untrack entries without deleting files, restore backups (rollback), clean up backups, uninstall cleanly, and browse a searchable chronological log.
 - **Localized:** Ships with 44 languages via `gettext` (see `po/LINGUAS`).
@@ -140,8 +142,8 @@ make run
 To force English or German regardless of system locale:
 
 ```sh
-ARCHIVE_INSTALLER_LANGUAGE=en ./bin/archive-installer
-ARCHIVE_INSTALLER_LANGUAGE=de ./bin/archive-installer
+ARCHIVE_INSTALLER_LANGUAGE=en make run
+ARCHIVE_INSTALLER_LANGUAGE=de make run
 ```
 
 ## Author and License

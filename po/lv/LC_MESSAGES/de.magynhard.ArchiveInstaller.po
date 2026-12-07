@@ -5,9 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
-"issues\n"
-"POT-Creation-Date: 2026-12-01 20:30+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer/issues\n"
+"POT-Creation-Date: 2026-12-06 22:38+0100\n"
 "PO-Revision-Date: 2026-11-27 17:00+0100\n"
 "Last-Translator: Archive Installer Translators\n"
 "Language-Team: Latvian\n"
@@ -18,60 +17,147 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
 
-#: src/window.cr:265
-msgid "Unsafe archive rejected: %{reason}"
-msgstr "Nedrošs arhīvs noraidīts: %{reason}"
-
-#: src/window.cr:267 src/window.cr:269
-msgid "Could not open archive: %{reason}"
-msgstr "Neizdevās atvērt arhīvu: %{reason}"
-
-#: src/window.cr:349
-msgid "%{app_size} (plus %{backup_size} in backups)"
-msgstr "%{app_size} (un %{backup_size} dublējumkopijās)"
-
-#: src/window.cr:414
+#: src/ArchiveInstaller/MainWindow.cs:204
 msgid "Main menu"
 msgstr "Galvenā izvēlne"
 
-#: src/window.cr:418
+#: src/ArchiveInstaller/MainWindow.cs:209
 msgid "Clean Up Expired Backups"
 msgstr "Notīrīt novecojušās dublējumkopijas"
 
-#: src/window.cr:423
+#: src/ArchiveInstaller/MainWindow.cs:215
 msgid "Check for Updates"
 msgstr "Pārbaudīt atjauninājumus"
 
-#: src/window.cr:425
+#: src/ArchiveInstaller/MainWindow.cs:218
 msgid "About Archive Installer"
 msgstr "Par Archive Installer"
 
-#: src/window.cr:426 src/window.cr:1121 src/window.cr:3215
+#: src/ArchiveInstaller/MainWindow.cs:219
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:767
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:472
 msgid "Close"
 msgstr "Aizvērt"
 
-#: src/window.cr:433
+#: src/ArchiveInstaller/MainWindow.cs:226
 msgid "Refresh View"
 msgstr "Atsvaidzināt skatu"
 
-#: src/window.cr:455 src/window.cr:654 src/window.cr:1023 src/window.cr:1049
-#: src/window.cr:1069
+#: src/ArchiveInstaller/MainWindow.cs:246
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:231
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:638
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
 msgid "Install"
 msgstr "Instalēt"
 
-#: src/window.cr:465 src/window.cr:1720 src/window.cr:2179 src/window.cr:2823
+#: src/ArchiveInstaller/MainWindow.cs:258
+#: src/ArchiveInstaller/MainWindow.cs:304
+#: src/ArchiveInstaller/MainWindow.cs:438
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:118
 msgid "Installed"
 msgstr "Instalētās"
 
-#: src/window.cr:468
+#: src/ArchiveInstaller/MainWindow.cs:261
 msgid "Log"
 msgstr "Žurnāls"
 
-#: src/window.cr:542
+#: src/ArchiveInstaller/MainWindow.cs:297
+msgid "Filter log by program, archive, or path…"
+msgstr "Filtrēt žurnālu pēc programmas, arhīva vai ceļa…"
+
+#: src/ArchiveInstaller/MainWindow.cs:303
+msgid "All Events"
+msgstr "Visi notikumi"
+
+#: src/ArchiveInstaller/MainWindow.cs:305
+#: src/ArchiveInstaller/MainWindow.cs:440
+msgid "Overwritten"
+msgstr "Pārrakstīts"
+
+#: src/ArchiveInstaller/MainWindow.cs:306
+#: src/ArchiveInstaller/MainWindow.cs:441
+msgid "Rolled Back"
+msgstr "Atritināts"
+
+#: src/ArchiveInstaller/MainWindow.cs:307
+#: src/ArchiveInstaller/MainWindow.cs:442
+msgid "Uninstalled"
+msgstr "Atinstalēts"
+
+#: src/ArchiveInstaller/MainWindow.cs:308
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:453
+msgid "Backups"
+msgstr "Dublējumkopijas"
+
+#: src/ArchiveInstaller/MainWindow.cs:309
+msgid "Integration"
+msgstr "Integrācija"
+
+#: src/ArchiveInstaller/MainWindow.cs:383
+msgid "No Log Entries"
+msgstr "Nav žurnāla ierakstu"
+
+#: src/ArchiveInstaller/MainWindow.cs:385
+msgid ""
+"All installations, updates, rollbacks, and removals will be logged here."
+msgstr ""
+"Šeit tiks reģistrētas visas instalācijas, atjauninājumi, atritināšanas un "
+"noņemšanas."
+
+#: src/ArchiveInstaller/MainWindow.cs:386
+msgid "No log entries match your filter."
+msgstr "Neviens žurnāla ieraksts neatbilst jūsu filtram."
+
+#: src/ArchiveInstaller/MainWindow.cs:392
+msgid "Activity Log"
+msgstr "Darbību žurnāls"
+
+#: src/ArchiveInstaller/MainWindow.cs:423
+msgid "Backup: %{name}"
+msgstr "Dublējumkopija: %{name}"
+
+#: src/ArchiveInstaller/MainWindow.cs:439
+msgid "Added Existing"
+msgstr "Pievienota esoša"
+
+#: src/ArchiveInstaller/MainWindow.cs:443
+msgid "Removed from List"
+msgstr "Noņemts no saraksta"
+
+#: src/ArchiveInstaller/MainWindow.cs:444
+msgid "Backup Deleted"
+msgstr "Dublējumkopija dzēsta"
+
+#: src/ArchiveInstaller/MainWindow.cs:445
+msgid "Expired Backups Cleaned"
+msgstr "Novecojušās kopijas notīrītas"
+
+#: src/ArchiveInstaller/MainWindow.cs:446
+msgid "Launcher Updated"
+msgstr "Palaidējs atjaunināts"
+
+#: src/ArchiveInstaller/MainWindow.cs:447
+msgid "Symlinks Updated"
+msgstr "Simboliskās saites atjauninātas"
+
+#: src/ArchiveInstaller/MainWindow.cs:506
+msgid "%{app_size} (plus %{backup_size} in backups)"
+msgstr "%{app_size} (un %{backup_size} dublējumkopijās)"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:61
+msgid "Unsafe archive rejected: %{reason}"
+msgstr "Nedrošs arhīvs noraidīts: %{reason}"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:65
+msgid "Could not open archive: %{reason}"
+msgstr "Neizdevās atvērt arhīvu: %{reason}"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:137
 msgid "Drop a Linux archive here"
 msgstr "Nometiet Linux arhīvu šeit"
 
-#: src/window.cr:548
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:143
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
@@ -79,24 +165,30 @@ msgstr ""
 "Noklikšķiniet jebkur šajā apgabalā, lai izvēlētos datni, vai veiciet labo "
 "klikšķi uz arhīva un izvēlieties „Atvērt ar Archive Installer“."
 
-#: src/window.cr:559
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:154
 msgid "Choose Archive…"
 msgstr "Izvēlēties arhīvu…"
 
-#: src/window.cr:576
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:171
 msgid "Analyzing Archive…"
 msgstr "Analizē arhīvu…"
 
-#: src/window.cr:587
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:182
 msgid "Reading archive contents and checking safety…"
 msgstr "Lasa arhīva saturu un pārbauda drošību…"
 
-#: src/window.cr:593 src/window.cr:1275 src/window.cr:2297 src/window.cr:2359
-#: src/window.cr:2429 src/window.cr:2458 src/window.cr:2495 src/window.cr:3128
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:188
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:934
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:606
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:667
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:736
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:767
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:812
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:381
 msgid "Cancel"
 msgstr "Atcelt"
 
-#: src/window.cr:641
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:218
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
@@ -104,31 +196,31 @@ msgstr ""
 "Arhīvi tiek droši izpakoti mapē %{root}, pārrakstīšanas gadījumā automātiski "
 "izveidojot dublējumkopijas ar laika zīmogu."
 
-#: src/window.cr:683
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:260
 msgid "Archive Information"
 msgstr "Arhīva informācija"
 
-#: src/window.cr:686
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:264
 msgid "Archive"
 msgstr "Arhīvs"
 
-#: src/window.cr:692
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:271
 msgid "Format & Size"
 msgstr "Formāts un izmērs"
 
-#: src/window.cr:695
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:275
 msgid "%{free} free"
 msgstr "%{free} brīvs"
 
-#: src/window.cr:702
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:285
 msgid "Detected Version"
 msgstr "Noteiktā versija"
 
-#: src/window.cr:708
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:292
 msgid "Archive Structure"
 msgstr "Arhīva struktūra"
 
-#: src/window.cr:710
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:294
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
@@ -136,15 +228,15 @@ msgstr ""
 "Viena augstākā līmeņa mape (%{dir}) — saturs tiks glīti izpakots mērķa "
 "direktorijā"
 
-#: src/window.cr:712
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:295
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "Plakans arhīvs (datnes: %{count}) — tiks izveidota mērķa direktorija"
 
-#: src/window.cr:734
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:316
 msgid "Source Code Archive Without Automatic Build"
 msgstr "Pirmkoda arhīvs bez automātiskas būvēšanas"
 
-#: src/window.cr:741
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:322
 msgid ""
 "This archive appears to be a %{system} source-code repository with no ready-"
 "to-run Linux executables. Look for a prebuilt Linux release on the project's "
@@ -156,22 +248,25 @@ msgstr ""
 "laidienu projekta lejupielāžu lapā vai pārskatiet būvēšanas norādījumus un "
 "ievadiet pielāgotas būvēšanas komandas zemāk."
 
-#: src/window.cr:756
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:337
 msgid "Incomplete Git LFS Repository Snapshot"
 msgstr "Nepilnīgs Git LFS krātuves momentuzņēmums"
 
-#: src/window.cr:762
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:343
 msgid ""
 "This archive references Git LFS files that are usually missing from "
 "downloaded repository archives. Building from source may fail — download an "
 "official release archive instead."
-msgstr "Šis arhīvs atsaucas uz Git LFS failiem, kas lejupielādētos krātuves arhīvos parasti trūkst. Būvēšana no pirmkoda var neizdoties — tā vietā lejupielādējiet oficiālu laidiena arhīvu."
+msgstr ""
+"Šis arhīvs atsaucas uz Git LFS failiem, kas lejupielādētos krātuves arhīvos "
+"parasti trūkst. Būvēšana no pirmkoda var neizdoties — tā vietā "
+"lejupielādējiet oficiālu laidiena arhīvu."
 
-#: src/window.cr:771
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:352
 msgid "Source Code Build"
 msgstr "Pirmkoda būvēšana"
 
-#: src/window.cr:773
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:355
 msgid ""
 "This archive appears to contain source code (%{system}) rather than prebuilt "
 "binaries."
@@ -179,7 +274,7 @@ msgstr ""
 "Šķiet, ka šis arhīvs satur pirmkodu (%{system}), nevis iepriekš kompilētus "
 "bināros failus."
 
-#: src/window.cr:775
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:357
 msgid ""
 "Source code (%{system}) was detected, but this project type has no "
 "automatic /opt build recipe."
@@ -187,7 +282,7 @@ msgstr ""
 "Tika atrasts pirmkods (%{system}), taču šim projekta tipam nav automātiskas /"
 "opt būvēšanas receptes."
 
-#: src/window.cr:777
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:358
 msgid ""
 "Build files (%{system}) were detected alongside existing executables. You "
 "can extract as-is or build from source."
@@ -195,35 +290,36 @@ msgstr ""
 "Līdzās esošajiem izpildāmajiem failiem tika atklāti būvēšanas faili (%"
 "{system}). Varat izpakot kā ir vai būvēt no pirmkoda."
 
-#: src/window.cr:782
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:363
 msgid "Build from source before installing"
 msgstr "Pirms instalēšanas būvēt no pirmkoda"
 
-#: src/window.cr:794
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:378
 msgid "Build Tools"
 msgstr "Būvēšanas rīki"
 
-#: src/window.cr:795 src/window.cr:837
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:379
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:422
 msgid "Checking installed build tools…"
 msgstr "Pārbauda instalētos būvēšanas rīkus…"
 
-#: src/window.cr:804
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:388
 msgid "Re-check build tools"
 msgstr "Atkārtoti pārbaudīt būvēšanas rīkus"
 
-#: src/window.cr:815
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:399
 msgid "Required Build Tools Missing"
 msgstr "Trūkst nepieciešamo būvēšanas rīku"
 
-#: src/window.cr:861
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:452
 msgid "Available: %{tools}"
 msgstr "Pieejami: %{tools}"
 
-#: src/window.cr:864
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:457
 msgid "Missing required tools: %{tools}"
 msgstr "Trūkst nepieciešamo rīku: %{tools}"
 
-#: src/window.cr:866
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:459
 msgid ""
 "Install %{tools} using your system package manager and click Re-check, or "
 "disable source building to extract the archive as-is."
@@ -232,26 +328,26 @@ msgstr ""
 "noklikšķiniet uz Atkārtoti pārbaudīt vai atspējojiet būvēšanu no pirmkoda, "
 "lai izvilktu arhīvu tādu, kāds tas ir."
 
-#: src/window.cr:886
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:477
 msgid "View Build Instructions"
 msgstr "Skatīt būvēšanas norādījumus"
 
-#: src/window.cr:897
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:489
 msgid "Customize Build Commands"
 msgstr "Pielāgot būvēšanas komandas"
 
-#: src/window.cr:898
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:490
 msgid ""
 "Runs unprivileged with $PREFIX set to target folder and $STAGE for staging"
 msgstr ""
 "Darbojas bez paaugstinātām privilēģijām ar $PREFIX mērķa mapei un $STAGE "
 "sagatavošanai"
 
-#: src/window.cr:942
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:542
 msgid "No Linux Executables Detected"
 msgstr "Nav atrasti Linux izpildāmie faili"
 
-#: src/window.cr:948
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:548
 msgid ""
 "No runnable Linux binaries were found in the root folder or bin/. This "
 "archive may contain source code, data files, or binaries for another "
@@ -260,56 +356,56 @@ msgstr ""
 "Saknes mapē vai bin/ netika atrasti palaižami Linux binārie faili. Šajā "
 "arhīvā var būt pirmkods, datu faili vai binārie faili citai operētājsistēmai."
 
-#: src/window.cr:958
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:558
 msgid "Installation Target"
 msgstr "Instalācijas mērķis"
 
-#: src/window.cr:960
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:561
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr ""
 "Atjaunots jūsu iepriekš pielāgotais mapes nosaukums programmai %{norm}."
 
-#: src/window.cr:965
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:567
 msgid "Folder Name"
 msgstr "Mapes nosaukums"
 
-#: src/window.cr:971
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:574
 msgid "Target Directory"
 msgstr "Mērķa direktorija"
 
-#: src/window.cr:977
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:581
 msgid "Action"
 msgstr "Darbība"
 
-#: src/window.cr:985
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:590
 msgid "Archive Contents"
 msgstr "Arhīva saturs"
 
-#: src/window.cr:986
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:591
 msgid "%{files} files in %{dirs} folders"
 msgstr "Datnes: %{files}, mapes: %{dirs}"
 
-#: src/window.cr:990
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:597
 msgid "Included .desktop files"
 msgstr "Iekļautās .desktop datnes"
 
-#: src/window.cr:997
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:606
 msgid "Detected executables"
 msgstr "Noteiktās izpildāmās datnes"
 
-#: src/window.cr:1009
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:623
 msgid "… and %{more} more entries"
 msgstr "… un vēl %{more} ieraksti"
 
-#: src/window.cr:1019
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:634
 msgid "Back"
 msgstr "Atpakaļ"
 
-#: src/window.cr:1044
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:665
 msgid "Invalid folder name"
 msgstr "Nederīgs mapes nosaukums"
 
-#: src/window.cr:1045
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:666
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
@@ -317,60 +413,62 @@ msgstr ""
 "Izmantojiet burtus, ciparus, defises, pasvītras vai punktus (nesākot ar "
 "punktu)."
 
-#: src/window.cr:1049 src/window.cr:1069
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
 msgid "Build & Install"
 msgstr "Būvēt un instalēt"
 
-#: src/window.cr:1049 src/window.cr:1069
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
 msgid "Extract Anyway"
 msgstr "Izvilkt tik un tā"
 
-#: src/window.cr:1056
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:679
 msgid "Install the missing build tools before building from source."
 msgstr "Pirms būvēšanas no pirmkoda instalējiet trūkstošos būvēšanas rīkus."
 
-#: src/window.cr:1062
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr ""
 "Pārrakstīt esošo instalāciju (iepriekšējā versija tiks saglabāta %{bak})"
 
-#: src/window.cr:1063
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:686
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} jau pastāv — tiks pārvietota uz %{bak}"
 
-#: src/window.cr:1065
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:688
 msgid "Build & Overwrite"
 msgstr "Būvēt un pārrakstīt"
 
-#: src/window.cr:1065
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:688
 msgid "Overwrite"
 msgstr "Pārrakstīt"
 
-#: src/window.cr:1067
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:692
 msgid "Fresh installation into %{path}"
 msgstr "Jauna instalācija mapē %{path}"
 
-#: src/window.cr:1109
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:756
 msgid "Build Instructions"
 msgstr "Būvēšanas norādījumi"
 
-#: src/window.cr:1138
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:784
 msgid "Loading documentation…"
 msgstr "Ielādē dokumentāciju…"
 
-#: src/window.cr:1163
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:816
 msgid "Could not read documentation files from archive."
 msgstr "Nevarēja nolasīt dokumentācijas failus no arhīva."
 
-#: src/window.cr:1208
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:863
 msgid "Building %{name}…"
 msgstr "Būvē %{name}…"
 
-#: src/window.cr:1213
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:868
 msgid "Extracting source archive and compiling unprivileged…"
 msgstr "Izpako pirmkoda arhīvu un kompilē bez paaugstinātām privilēģijām…"
 
-#: src/window.cr:1229
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:883
 msgid ""
 "The build failed. Required build tools, development libraries/headers, or "
 "custom flags may be missing — inspect the build log below for details."
@@ -378,67 +476,71 @@ msgstr ""
 "Būvēšana neizdevās. Iespējams, trūkst nepieciešamo būvēšanas rīku, izstrādes "
 "bibliotēku/galveņu vai pielāgotu karodziņu — skatiet būvēšanas žurnālu zemāk."
 
-#: src/window.cr:1264
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:920
 msgid "Copy Log"
 msgstr "Kopēt žurnālu"
 
-#: src/window.cr:1270
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:929
 msgid "Build log copied to clipboard."
 msgstr "Būvēšanas žurnāls nokopēts starpliktuvē."
 
-#: src/window.cr:1281
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:941
 msgid "Cancelling build…"
 msgstr "Atceļ būvēšanu…"
 
-#: src/window.cr:1300
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:964
 msgid "Building"
 msgstr "Būvēšana"
 
-#: src/window.cr:1384
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1068
 msgid "Build Cancelled"
 msgstr "Būvēšana atcelta"
 
-#: src/window.cr:1385
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1069
 msgid "The source build was cancelled before completion."
 msgstr "Pirmkoda būvēšana tika atcelta pirms pabeigšanas."
 
-#: src/window.cr:1388 src/window.cr:1551
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1074
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1244
 msgid "Installation Cancelled"
 msgstr "Instalēšana atcelta"
 
-#: src/window.cr:1388 src/window.cr:1551
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1074
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1244
 msgid "Installation Failed"
 msgstr "Instalēšana neizdevās"
 
-#: src/window.cr:1389 src/window.cr:1549
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1075
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1242
 msgid "Installation failed."
 msgstr "Instalēšana neizdevās."
 
-#: src/window.cr:1391
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1079
 msgid "Build Failed"
 msgstr "Būvēšana neizdevās"
 
-#: src/window.cr:1392
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1080
 msgid "Build exited with status %{code}."
 msgstr "Būvēšana beidzās ar statusu %{code}."
 
-#: src/window.cr:1400
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1089
 msgid "Retry Build"
 msgstr "Mēģināt būvēt vēlreiz"
 
-#: src/window.cr:1408 src/window.cr:1677
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1095
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:75
 msgid "Clean Up"
 msgstr "Notīrīt"
 
-#: src/window.cr:1415
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1103
 msgid "Temporary build files cleaned up."
 msgstr "Pagaidu būvēšanas faili notīrīti."
 
-#: src/window.cr:1422
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1111
 msgid "Keep in %{root}"
 msgstr "Saglabāt mapē %{root}"
 
-#: src/window.cr:1426
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1115
 msgid ""
 "Copy the unpacked source directory into %{path} so you can fix and finish "
 "building manually."
@@ -446,19 +548,19 @@ msgstr ""
 "Kopēt izpakoto pirmkoda direktoriju uz %{path}, lai varētu novērst kļūdas un "
 "pabeigt būvēšanu manuāli."
 
-#: src/window.cr:1436
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1125
 msgid "Could not copy build directory."
 msgstr "Nevarēja nokopēt būvēšanas direktoriju."
 
-#: src/window.cr:1444
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1137
 msgid "Saved source folder to %{path}."
 msgstr "Pirmkoda mape saglabāta ceļā %{path}."
 
-#: src/window.cr:1476
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1157
 msgid "Kept in %{path}"
 msgstr "Saglabāts ceļā %{path}"
 
-#: src/window.cr:1477
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1158
 msgid ""
 "The source files were placed in %{path} so you can inspect dependencies and "
 "finish building manually."
@@ -466,75 +568,78 @@ msgstr ""
 "Pirmkoda faili tika ievietoti ceļā %{path}, lai varētu pārbaudīt atkarības "
 "un pabeigt būvēšanu manuāli."
 
-#: src/window.cr:1482 src/window.cr:1583
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1163
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1279
 msgid "Open Folder"
 msgstr "Atvērt mapi"
 
-#: src/window.cr:1488
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1169
 msgid "Done"
 msgstr "Pabeigts"
 
-#: src/window.cr:1502
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1188
 msgid "Installing %{name}…"
 msgstr "Instalē %{name}…"
 
-#: src/window.cr:1503
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1189
 msgid "Extracting archive safely and preparing target directory."
 msgstr "Droša arhīva izpakošana un mērķa direktorijas sagatavošana."
 
-#: src/window.cr:1517
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1203
 msgid "Installing"
 msgstr "Instalēšana"
 
-#: src/window.cr:1553
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1246
 msgid "Back to Archive Details"
 msgstr "Atpakaļ uz arhīva informāciju"
 
-#: src/window.cr:1569
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1260
 msgid "Updated %{name}"
 msgstr "Atjaunināta %{name}"
 
-#: src/window.cr:1569
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1261
 msgid "Installed %{name}"
 msgstr "Instalēta %{name}"
 
-#: src/window.cr:1571
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1263
 msgid "Installed to %{path}"
 msgstr "Instalēts mapē %{path}"
 
-#: src/window.cr:1573
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1266
 msgid "Previous version backed up to %{bak}"
 msgstr "Iepriekšējā versija saglabāta dublējumkopijā %{bak}"
 
-#: src/window.cr:1576
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1271
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "Notīrītas %{count} novecojušās dublējumkopijas (vecākas par 7 dienām)."
 
-#: src/window.cr:1588
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1284
 msgid "Launcher & Symlinks"
 msgstr "Palaidējs un simboliskās saites"
 
-#: src/window.cr:1597
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1294
 msgid "Install Another"
 msgstr "Instalēt citu"
 
-#: src/window.cr:1640 src/post_install_dialog.cr:696
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1346
+#: src/ArchiveInstaller/PostInstallDialog.cs:827
 msgid "Could not apply integration settings."
 msgstr "Neizdevās lietot integrācijas iestatījumus."
 
-#: src/window.cr:1690
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:88
 msgid "Search installed programs by name, folder, or version…"
 msgstr "Meklēt instalētās programmas pēc nosaukuma, mapes vai versijas…"
 
-#: src/window.cr:1694 src/window.cr:1753
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:92
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:156
 msgid "Add Existing…"
 msgstr "Pievienot esošu…"
 
-#: src/window.cr:1696
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:94
 msgid "Add an already installed program from disk"
 msgstr "Pievienot no diska jau instalētu programmu"
 
-#: src/window.cr:1731
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:133
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
@@ -542,11 +647,11 @@ msgstr ""
 "Dublējumkopiju skaits, kas vecākas par 7 dienām: %{count}. Tās var izdzēst, "
 "lai atbrīvotu vietu diskā."
 
-#: src/window.cr:1741
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:144
 msgid "No Installed Programs Yet"
 msgstr "Vēl nav instalētu programmu"
 
-#: src/window.cr:1742
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:145
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -554,38 +659,38 @@ msgstr ""
 "Programmas, kuras instalēsiet ar Archive Installer, parādīsies šeit kopā ar "
 "to vēsturi un dublējumkopijām."
 
-#: src/window.cr:1747
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:150
 msgid "Install an Archive"
 msgstr "Instalēt arhīvu"
 
-#: src/window.cr:1785
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:184
 msgid "No Matching Programs"
 msgstr "Nav atbilstošu programmu"
 
-#: src/window.cr:1786
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:185
 msgid "No installed programs match “%{query}”."
 msgstr "Neviena instalētā programma neatbilst meklējumam „%{query}“."
 
-#: src/window.cr:1787
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:186
 msgid "Clear Search"
 msgstr "Notīrīt meklēšanu"
 
-#: src/window.cr:1797
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:196
 msgid "Installed Programs"
 msgstr "Instalētās programmas"
 
-#: src/window.cr:1801
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:200
 msgid ""
 "%{count} program(s) · %{apps_size} installed · %{backups_size} in backups"
 msgstr ""
 "Programmas: %{count} · %{apps_size} instalēts · %{backups_size} "
 "dublējumkopijās"
 
-#: src/window.cr:1808
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:204
 msgid "%{count} program(s) · %{apps_size} installed"
 msgstr "Programmas: %{count} · %{apps_size} instalēts"
 
-#: src/window.cr:1814
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:210
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -593,113 +698,110 @@ msgstr ""
 "Noklikšķiniet uz programmas, lai skatītu tās vēsturi, pārvaldītu "
 "dublējumkopijas vai konfigurētu palaidējus un simboliskās saites."
 
-#: src/window.cr:1839
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:241
 msgid "Manual"
 msgstr "Manuāli"
 
-#: src/window.cr:1848
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:251
 msgid "Missing"
 msgstr "Trūkst"
 
-#: src/window.cr:1854
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:259
 msgid "%{count} issue(s)"
 msgstr "Problēmas: %{count}"
 
-#: src/window.cr:1860
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:267
 msgid "%{count} backup(s)"
 msgstr "Dublējumkopijas: %{count}"
 
-#: src/window.cr:1912
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:323
 msgid "Health Check"
 msgstr "Stāvokļa pārbaude"
 
-#: src/window.cr:1913
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:324
 msgid "Issues were detected with this installation."
 msgstr "Šajā instalācijā tika konstatētas problēmas."
 
-#: src/window.cr:1916
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:328
 msgid "Repair Issues"
 msgstr "Labot problēmas"
 
-#: src/window.cr:1924
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:338
 msgid "Fix Launcher"
 msgstr "Labot palaidēju"
 
-#: src/window.cr:1948
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:364
 msgid "Overview"
 msgstr "Pārskats"
 
-#: src/window.cr:1951
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:368
 msgid "Installation Folder"
 msgstr "Instalācijas mape"
 
-#: src/window.cr:1952
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:369
 msgid "%{path} (removed externally)"
 msgstr "%{path} (noņemta ārēji)"
 
-#: src/window.cr:1956
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:374
 msgid "Open folder"
 msgstr "Atvērt mapi"
 
-#: src/window.cr:1966
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:387
 msgid "Current Version"
 msgstr "Pašreizējā versija"
 
-#: src/window.cr:1972
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:394
 msgid "Last Installed Archive"
 msgstr "Pēdējais instalētais arhīvs"
 
-#: src/window.cr:1973
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:395
 msgid "Added manually"
 msgstr "Pievienota manuāli"
 
-#: src/window.cr:1977
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:400
 msgid "Installed / Updated"
 msgstr "Instalēts / atjaunināts"
 
-#: src/window.cr:1983
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:407
 msgid "Disk Usage"
 msgstr "Diska lietojums"
 
-#: src/window.cr:1987
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:410
 msgid "Calculating…"
 msgstr "Aprēķina…"
 
-#: src/window.cr:1993 src/post_install_dialog.cr:152
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:416
+#: src/ArchiveInstaller/PostInstallDialog.cs:168
 msgid "Application Launcher"
 msgstr "Lietotnes palaidējs"
 
-#: src/window.cr:1995
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:418
 msgid "Not configured"
 msgstr "Nav konfigurēts"
 
-#: src/window.cr:1999
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:423
 msgid "CLI Symlinks"
 msgstr "CLI simboliskās saites"
 
-#: src/window.cr:2000
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:424
 msgid "None"
 msgstr "Nav"
 
-#: src/window.cr:2010
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:434
 msgid "Actions"
 msgstr "Darbības"
 
-#: src/window.cr:2014
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:439
 msgid "Configure Launcher & Symlinks"
 msgstr "Konfigurēt palaidēju un simboliskās saites"
 
-#: src/window.cr:2015
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:440
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr ""
 "Rediģējiet darbvirsmas saīsni vai pārslēdziet komandrindas simboliskās "
 "saites."
 
-#: src/window.cr:2028 src/window.cr:2183
-msgid "Backups"
-msgstr "Dublējumkopijas"
-
-#: src/window.cr:2031
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:455
 msgid ""
 "Total backup size: %{size}. Backups older than 7 days are cleaned up "
 "automatically during installations."
@@ -707,18 +809,18 @@ msgstr ""
 "Kopējais dublējumkopiju izmērs: %{size}. Dublējumkopijas, kas vecākas par 7 "
 "dienām, instalēšanas laikā tiek automātiski notīrītas."
 
-#: src/window.cr:2035
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:457
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr ""
 "Dublējumkopijas, kas vecākas par 7 dienām, instalāciju laikā tiek "
 "automātiski notīrītas."
 
-#: src/window.cr:2040
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:463
 msgid "No backups stored"
 msgstr "Nav saglabātu dublējumkopiju"
 
-#: src/window.cr:2041
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:464
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -726,35 +828,36 @@ msgstr ""
 "Nākamajā reizē, kad šī programma tiks pārrakstīta, automātiski tiks "
 "izveidota dublējumkopija ar laika zīmogu."
 
-#: src/window.cr:2047
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:475
 msgid "Older than 7 days"
 msgstr "Vecāka par 7 dienām"
 
-#: src/window.cr:2047
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:476
 msgid "Created %{date}"
 msgstr "Izveidota %{date}"
 
-#: src/window.cr:2056
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:484
 msgid "Restore this backup (Rollback)"
 msgstr "Atjaunot šo dublējumkopiju (atritināt)"
 
-#: src/window.cr:2063
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:491
 msgid "Delete backup"
 msgstr "Dzēst dublējumkopiju"
 
-#: src/window.cr:2077
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:506
 msgid "Program History"
 msgstr "Programmas vēsture"
 
-#: src/window.cr:2080
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:511
 msgid "No history entries"
 msgstr "Nav vēstures ierakstu"
 
-#: src/window.cr:2104 src/window.cr:2459
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:537
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:768
 msgid "Remove"
 msgstr "Noņemt"
 
-#: src/window.cr:2106
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:541
 msgid ""
 "Stop tracking in Archive Installer without deleting program files, launcher, "
 "or symlinks."
@@ -762,20 +865,22 @@ msgstr ""
 "Pārtraukt izsekošanu Archive Installer, neizdzēšot programmas failus, "
 "palaidēju vai simboliskās saites."
 
-#: src/window.cr:2118 src/window.cr:2360
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:551
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:668
 msgid "Uninstall"
 msgstr "Atinstalēt"
 
-#: src/window.cr:2120
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:555
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr ""
 "Noņemt instalācijas mapi, dublējumkopijas, darbvirsmas palaidēju un saites."
 
-#: src/window.cr:2129 src/window.cr:2430
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:564
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:737
 msgid "Delete App"
 msgstr "Dzēst lietotni"
 
-#: src/window.cr:2131
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:568
 msgid ""
 "Delete this manually added program folder, detected launcher, and tracked "
 "symlinks."
@@ -783,66 +888,19 @@ msgstr ""
 "Dzēst šo manuāli pievienoto programmas mapi, atrasto palaidēju un izsekotās "
 "simboliskās saites."
 
-#: src/window.cr:2142
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:578
 msgid "Open"
 msgstr "Atvērt"
 
-#: src/window.cr:2144
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:582
 msgid "Launch %{name}"
 msgstr "Palaist %{name}"
 
-#: src/window.cr:2173
-msgid "Filter log by program, archive, or path…"
-msgstr "Filtrēt žurnālu pēc programmas, arhīva vai ceļa…"
-
-#: src/window.cr:2178
-msgid "All Events"
-msgstr "Visi notikumi"
-
-#: src/window.cr:2180 src/window.cr:2825
-msgid "Overwritten"
-msgstr "Pārrakstīts"
-
-#: src/window.cr:2181 src/window.cr:2826
-msgid "Rolled Back"
-msgstr "Atritināts"
-
-#: src/window.cr:2182 src/window.cr:2827
-msgid "Uninstalled"
-msgstr "Atinstalēts"
-
-#: src/window.cr:2184
-msgid "Integration"
-msgstr "Integrācija"
-
-#: src/window.cr:2236
-msgid "No Log Entries"
-msgstr "Nav žurnāla ierakstu"
-
-#: src/window.cr:2237
-msgid ""
-"All installations, updates, rollbacks, and removals will be logged here."
-msgstr ""
-"Šeit tiks reģistrētas visas instalācijas, atjauninājumi, atritināšanas un "
-"noņemšanas."
-
-#: src/window.cr:2237
-msgid "No log entries match your filter."
-msgstr "Neviens žurnāla ieraksts neatbilst jūsu filtram."
-
-#: src/window.cr:2243
-msgid "Activity Log"
-msgstr "Darbību žurnāls"
-
-#: src/window.cr:2261 src/post_install_dialog.cr:695
-msgid "Authorization was cancelled."
-msgstr "Autorizācija tika atcelta."
-
-#: src/window.cr:2294
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:604
 msgid "Restore Backup?"
 msgstr "Atjaunot dublējumkopiju?"
 
-#: src/window.cr:2295
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:605
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -850,43 +908,43 @@ msgstr ""
 "Atjaunot %{bak} uz %{target}? Pašreizējā versija tiks saglabāta kā jauna "
 "dublējumkopija."
 
-#: src/window.cr:2298
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:607
 msgid "Restore Backup"
 msgstr "Atjaunot dublējumkopiju"
 
-#: src/window.cr:2307
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:619
 msgid "Rollback failed."
 msgstr "Atritināšana neizdevās."
 
-#: src/window.cr:2310
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:624
 msgid "Restored backup %{bak} for %{name}."
 msgstr "Atjaunota dublējumkopija %{bak} programmai %{name}."
 
-#: src/window.cr:2323
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:633
 msgid "Could not delete backup."
 msgstr "Neizdevās dzēst dublējumkopiju."
 
-#: src/window.cr:2326
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:638
 msgid "Deleted backup %{bak}."
 msgstr "Dzēsta dublējumkopija %{bak}."
 
-#: src/window.cr:2337
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:647
 msgid "No backups older than 7 days found."
 msgstr "Netika atrastas dublējumkopijas, kas vecākas par 7 dienām."
 
-#: src/window.cr:2344
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:653
 msgid "Cleanup failed."
 msgstr "Notīrīšana neizdevās."
 
-#: src/window.cr:2347
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:658
 msgid "Removed %{count} expired backup(s)."
 msgstr "Noņemtas novecojušās dublējumkopijas: %{count}."
 
-#: src/window.cr:2356
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:665
 msgid "Uninstall %{name}?"
 msgstr "Atinstalēt %{name}?"
 
-#: src/window.cr:2357
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:666
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -894,15 +952,16 @@ msgstr ""
 "Tas noņems %{path}, visas saistītās dublējumkopijas, darbvirsmas palaidēju "
 "un pārvaldītās simboliskās saites."
 
-#: src/window.cr:2369 src/window.cr:2439
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:680
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:749
 msgid "Uninstall failed."
 msgstr "Atinstalēšana neizdevās."
 
-#: src/window.cr:2374
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:687
 msgid "Uninstalled %{name}."
 msgstr "Atinstalēta %{name}."
 
-#: src/window.cr:2413
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:729
 msgid ""
 "This program was added manually. Deleting it removes %{path}, tracked CLI "
 "symlinks, and user-writable desktop launchers. Files stored elsewhere (such "
@@ -913,7 +972,7 @@ msgstr ""
 "Citviet saglabāti faili (piemēram, konfigurācijas, kešatmiņas vai sistēmas "
 "faili) var palikt diskā."
 
-#: src/window.cr:2418
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:732
 msgid ""
 "Warning: This folder appears to be managed by your system package manager (%"
 "{pkg}). Removing it via your package manager is recommended instead."
@@ -921,19 +980,19 @@ msgstr ""
 "Brīdinājums: Šķiet, ka šo mapi pārvalda jūsu sistēmas pakotņu pārvaldnieks (%"
 "{pkg}). Tā vietā ieteicams to noņemt, izmantojot pakotņu pārvaldnieku."
 
-#: src/window.cr:2426
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:735
 msgid "Delete %{name} Manually?"
 msgstr "Dzēst %{name} manuāli?"
 
-#: src/window.cr:2444
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:756
 msgid "Deleted %{name}."
 msgstr "Dzēsta %{name}."
 
-#: src/window.cr:2455
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:765
 msgid "Remove %{name} from List?"
 msgstr "Noņemt %{name} no saraksta?"
 
-#: src/window.cr:2456
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:766
 msgid ""
 "This removes %{name} from Archive Installer only. Program files in %{path}, "
 "desktop launchers, and CLI symlinks will not be deleted."
@@ -941,27 +1000,27 @@ msgstr ""
 "Tas noņem %{name} tikai no Archive Installer. Programmas faili mapē %{path}, "
 "darbvirsmas palaidēji un CLI simboliskās saites netiks dzēstas."
 
-#: src/window.cr:2469
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:784
 msgid "Removed %{name} from Installed Programs."
 msgstr "%{name} noņemta no instalētajām programmām."
 
-#: src/window.cr:2471
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:788
 msgid "Could not remove program."
 msgstr "Neizdevās noņemt programmu."
 
-#: src/window.cr:2483
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:801
 msgid "Add Existing Program"
 msgstr "Pievienot esošu programmu"
 
-#: src/window.cr:2499
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:816
 msgid "Browse Folder…"
 msgstr "Pārlūkot mapi…"
 
-#: src/window.cr:2521
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:838
 msgid "Found in %{root}"
 msgstr "Atrasts mapē %{root}"
 
-#: src/window.cr:2522
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:839
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
@@ -969,19 +1028,19 @@ msgstr ""
 "Atlasiet iepriekš instalētu programmu, lai pievienotu to Archive Installer, "
 "sasaistītu izpildāmās datnes vai izveidotu darbvirsmas palaidēju."
 
-#: src/window.cr:2525
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:843
 msgid "Scanning %{root}…"
 msgstr "Skenē %{root}…"
 
-#: src/window.cr:2534
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:852
 msgid "Other Location"
 msgstr "Cita atrašanās vieta"
 
-#: src/window.cr:2538
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:857
 msgid "Choose Another Folder…"
 msgstr "Izvēlēties citu mapi…"
 
-#: src/window.cr:2539
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:858
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
@@ -989,318 +1048,298 @@ msgstr ""
 "Izvēlieties jebkuru esošu programmas direktoriju izsekošanai, CLI bināro "
 "datņu sasaistei vai darbvirsmas palaidēja izveidei."
 
-#: src/window.cr:2606
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:921
 msgid "No unmanaged folders found in %{root}"
 msgstr "Mapē %{root} netika atrastas nepārvaldītas mapes"
 
-#: src/window.cr:2607
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:922
 msgid "Use Browse Folder to add a program from another directory."
 msgstr ""
 "Izmantojiet Pārlūkot mapi, lai pievienotu programmu no citas direktorijas."
 
-#: src/window.cr:2619
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:939
 msgid "%{count} executable(s)"
 msgstr "Izpildāmās datnes: %{count}"
 
-#: src/window.cr:2622
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:944
 msgid "Launcher found"
 msgstr "Palaidējs atrasts"
 
-#: src/window.cr:2629
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:950
 msgid "Add"
 msgstr "Pievienot"
 
-#: src/window.cr:2649
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:970
 msgid "Choose Installed Program Folder"
 msgstr "Izvēlieties instalētās programmas mapi"
 
-#: src/window.cr:2680
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1002
 msgid "Could not add folder."
 msgstr "Neizdevās pievienot mapi."
 
-#: src/window.cr:2705
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1035
 msgid "Added %{name} to Installed Programs."
 msgstr "%{name} pievienota instalētajām programmām."
 
-#: src/window.cr:2717
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1047
 msgid "Launched %{name}."
 msgstr "%{name} tika palaists."
 
-#: src/window.cr:2719
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1051
 msgid "No executable or launcher found for %{name}."
 msgstr "Programmai %{name} netika atrasts izpildāmais fails vai palaidējs."
 
-#: src/window.cr:2721
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1055
 msgid "Could not launch %{name}: %{reason}"
 msgstr "Neizdevās palaist %{name}: %{reason}"
 
-#: src/window.cr:2732
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1063
 msgid "Could not repair issues."
 msgstr "Neizdevās izlabot problēmas."
 
-#: src/window.cr:2736
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1070
 msgid "Repaired issues for %{name}."
 msgstr "Izlabotas programmas %{name} problēmas."
 
-#: src/window.cr:2738
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1074
 msgid "No automatically repairable issues found."
 msgstr "Netika atrastas automātiski labojamas problēmas."
 
-#: src/window.cr:2748
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1081
 msgid "Installation folder is missing"
 msgstr "Trūkst instalācijas mapes"
 
-#: src/window.cr:2749
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1082
 msgid "Broken CLI symlink"
 msgstr "Bojāta CLI simboliskā saite"
 
-#: src/window.cr:2750
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1083
 msgid "Desktop launcher file is missing"
 msgstr "Trūkst darbvirsmas palaidēja faila"
 
-#: src/window.cr:2751
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1084
 msgid "Desktop launcher target is missing"
 msgstr "Trūkst darbvirsmas palaidēja mērķa"
 
-#: src/window.cr:2752
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1085
 msgid "Installation issue"
 msgstr "Instalācijas problēma"
 
-#: src/window.cr:2758
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:20
+#: src/ArchiveInstaller/PostInstallDialog.cs:826
+msgid "Authorization was cancelled."
+msgstr "Autorizācija tika atcelta."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:64
 msgid "Choose Archive to Install"
 msgstr "Izvēlieties arhīvu instalēšanai"
 
-#: src/window.cr:2760
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:66
 msgid "Supported archives"
 msgstr "Atbalstītie arhīvi"
 
-#: src/window.cr:2788
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:98
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr ""
 "Instalējiet, atjauniniet un kārtīgi pārvaldiet Linux tar arhīvus mapē /opt."
 
-#: src/window.cr:2811
-msgid "Backup: %{name}"
-msgstr "Dublējumkopija: %{name}"
-
-#: src/window.cr:2824
-msgid "Added Existing"
-msgstr "Pievienota esoša"
-
-#: src/window.cr:2828
-msgid "Removed from List"
-msgstr "Noņemts no saraksta"
-
-#: src/window.cr:2829
-msgid "Backup Deleted"
-msgstr "Dublējumkopija dzēsta"
-
-#: src/window.cr:2830
-msgid "Expired Backups Cleaned"
-msgstr "Novecojušās kopijas notīrītas"
-
-#: src/window.cr:2831
-msgid "Launcher Updated"
-msgstr "Palaidējs atjaunināts"
-
-#: src/window.cr:2832
-msgid "Symlinks Updated"
-msgstr "Simboliskās saites atjauninātas"
-
-#: src/window.cr:2916
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:111
 msgid "Could not open folder %{path}."
 msgstr "Neizdevās atvērt mapi %{path}."
 
-#: src/window.cr:2931
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:136
 msgid "Could not open %{app}."
 msgstr "Neizdevās atvērt %{app}."
 
-#: src/window.cr:2942 src/window.cr:2950
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:151
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:163
 msgid "Checking for updates…"
 msgstr "Pārbauda atjauninājumus…"
 
-#: src/window.cr:2974
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:203
 msgid "Version %{version} is available"
 msgstr "Ir pieejama versija %{version}"
 
-#: src/window.cr:2975
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:204
 msgid "Update…"
 msgstr "Atjaunināt…"
 
-#: src/window.cr:2982
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:217
 msgid "Archive Installer is up to date (%{version})."
 msgstr "Archive Installer ir jaunākajā versijā (%{version})."
 
-#: src/window.cr:2987
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:223
 msgid "Could not check for updates: %{reason}"
 msgstr "Neizdevās pārbaudīt atjauninājumus: %{reason}"
 
-#: src/window.cr:3002
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:237
 msgid "Update Available"
 msgstr "Pieejams atjauninājums"
 
-#: src/window.cr:3018
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:254
 msgid "New Version"
 msgstr "Jaunā versija"
 
-#: src/window.cr:3024
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:262
 msgid "Package"
 msgstr "Pakotne"
 
-#: src/window.cr:3031
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:273
 msgid "What's New"
 msgstr "Kas jauns"
 
-#: src/window.cr:3086 src/window.cr:3175
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:329
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:431
 msgid "Later"
 msgstr "Vēlāk"
 
-#: src/window.cr:3090
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:333
 msgid "Download & Install"
 msgstr "Lejupielādēt un instalēt"
 
-#: src/window.cr:3095
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:338
 msgid "Restart Now"
 msgstr "Pārstartēt tagad"
 
-#: src/window.cr:3104
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:349
 msgid "Cancelling update…"
 msgstr "Atceļ atjaunināšanu…"
 
-#: src/window.cr:3126 src/window.cr:3159
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:379
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:407
 msgid "Downloading update…"
 msgstr "Lejupielādē atjauninājumu…"
 
-#: src/window.cr:3160
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:408
 msgid "Verifying SHA-256 checksum…"
 msgstr "Pārbauda SHA-256 kontrolsummu…"
 
-#: src/window.cr:3161
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:409
 msgid "Installing update…"
 msgstr "Instalē atjauninājumu…"
 
-#: src/window.cr:3184
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:440
 msgid "Update installed. Restart Archive Installer to use version %{version}."
 msgstr ""
 "Atjauninājums instalēts. Pārstartējiet Archive Installer, lai izmantotu "
 "versiju %{version}."
 
-#: src/window.cr:3193
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:452
 msgid "Update failed."
 msgstr "Atjaunināšana neizdevās."
 
-#: src/window.cr:3209
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:466
 msgid "In-app updates are only available for the AppImage package."
 msgstr "Atjauninājumi lietotnē ir pieejami tikai AppImage pakotnei."
 
-#: src/window.cr:3219
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:476
 msgid "Open Release Page"
 msgstr "Atvērt laidiena lapu"
 
-#: src/window.cr:3244
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:505
 msgid "Could not open release page."
 msgstr "Neizdevās atvērt laidiena lapu."
 
-#: src/post_install_dialog.cr:82
+#: src/ArchiveInstaller/PostInstallDialog.cs:88
 msgid "Desktop & CLI Integration"
 msgstr "Darbvirsmas un CLI integrācija"
 
-#: src/post_install_dialog.cr:112
+#: src/ArchiveInstaller/PostInstallDialog.cs:127
 msgid "Skip"
 msgstr "Izlaist"
 
-#: src/post_install_dialog.cr:118
+#: src/ArchiveInstaller/PostInstallDialog.cs:133
 msgid "Apply"
 msgstr "Lietot"
 
-#: src/post_install_dialog.cr:153
+#: src/ArchiveInstaller/PostInstallDialog.cs:169
 msgid "Make %{name} available in your application menu."
 msgstr "Padarīt %{name} pieejamu lietotņu izvēlnē."
 
-#: src/post_install_dialog.cr:158
+#: src/ArchiveInstaller/PostInstallDialog.cs:176
 msgid "Replace existing application launcher"
 msgstr "Aizstāt esošo lietotnes palaidēju"
 
-#: src/post_install_dialog.cr:159
+#: src/ArchiveInstaller/PostInstallDialog.cs:177
 msgid ""
 "An existing launcher was found and will be kept unchanged unless enabled."
 msgstr ""
 "Tika atrasts esošs palaidējs; tas paliks nemainīts, ja šī opcija netiks "
 "iespējota."
 
-#: src/post_install_dialog.cr:162
+#: src/ArchiveInstaller/PostInstallDialog.cs:182
 msgid "Install application launcher"
 msgstr "Instalēt lietotnes palaidēju"
 
-#: src/post_install_dialog.cr:163
+#: src/ArchiveInstaller/PostInstallDialog.cs:183
 msgid "This archive includes a .desktop launcher file."
 msgstr "Šajā arhīvā ir iekļauta .desktop palaidēja datne."
 
-#: src/post_install_dialog.cr:166
+#: src/ArchiveInstaller/PostInstallDialog.cs:188
 msgid "Create application launcher"
 msgstr "Izveidot lietotnes palaidēju"
 
-#: src/post_install_dialog.cr:167
+#: src/ArchiveInstaller/PostInstallDialog.cs:189
 msgid "Generate a .desktop entry in your user applications folder."
 msgstr "Izveidot .desktop ierakstu jūsu lietotāja lietotņu mapē."
 
-#: src/post_install_dialog.cr:184
+#: src/ArchiveInstaller/PostInstallDialog.cs:208
 msgid "Use included .desktop file"
 msgstr "Izmantot iekļauto .desktop datni"
 
-#: src/post_install_dialog.cr:192
+#: src/ArchiveInstaller/PostInstallDialog.cs:218
 msgid "Included launcher file"
 msgstr "Iekļautā palaidēja datne"
 
-#: src/post_install_dialog.cr:200
+#: src/ArchiveInstaller/PostInstallDialog.cs:226
 msgid "Create custom launcher instead"
 msgstr "Tā vietā izveidot pielāgotu palaidēju"
 
-#: src/post_install_dialog.cr:201
+#: src/ArchiveInstaller/PostInstallDialog.cs:227
 msgid "Customize display name, executable, categories, and icon."
 msgstr "Pielāgojiet redzamo nosaukumu, izpildāmo datni, kategorijas un ikonu."
 
-#: src/post_install_dialog.cr:240
+#: src/ArchiveInstaller/PostInstallDialog.cs:273
 msgid "Launcher Details"
 msgstr "Palaidēja informācija"
 
-#: src/post_install_dialog.cr:246
+#: src/ArchiveInstaller/PostInstallDialog.cs:281
 msgid "Display Name"
 msgstr "Redzamais nosaukums"
 
-#: src/post_install_dialog.cr:261
+#: src/ArchiveInstaller/PostInstallDialog.cs:299
 msgid "Executable"
 msgstr "Izpildāmā datne"
 
-#: src/post_install_dialog.cr:284
+#: src/ArchiveInstaller/PostInstallDialog.cs:331
 msgid "Executable Path"
 msgstr "Izpildāmās datnes ceļš"
 
-#: src/post_install_dialog.cr:305
+#: src/ArchiveInstaller/PostInstallDialog.cs:350
 msgid "Window Class (StartupWMClass)"
 msgstr "Loga klase (StartupWMClass)"
 
-#: src/post_install_dialog.cr:306
+#: src/ArchiveInstaller/PostInstallDialog.cs:351
 msgid "Matches running windows to this launcher icon in the taskbar and dock."
 msgstr "Sasaista atvērtos logus ar šo palaidēja ikonu uzdevumjoslā un dokā."
 
-#: src/post_install_dialog.cr:324
+#: src/ArchiveInstaller/PostInstallDialog.cs:381
 msgid "Description (optional)"
 msgstr "Apraksts (neobligāts)"
 
-#: src/post_install_dialog.cr:330
+#: src/ArchiveInstaller/PostInstallDialog.cs:388
 msgid "Run in Terminal"
 msgstr "Palaist terminālī"
 
-#: src/post_install_dialog.cr:342
+#: src/ArchiveInstaller/PostInstallDialog.cs:400
 msgid "Categories"
 msgstr "Kategorijas"
 
-#: src/post_install_dialog.cr:421
+#: src/ArchiveInstaller/PostInstallDialog.cs:477
 msgid "Icon"
 msgstr "Ikona"
 
-#: src/post_install_dialog.cr:434
+#: src/ArchiveInstaller/PostInstallDialog.cs:490
 msgid ""
 "Choose a detected icon below, browse, or drag & drop an image onto the "
 "preview."
@@ -1308,99 +1347,99 @@ msgstr ""
 "Izvēlieties zemāk noteikto ikonu, pārlūkojiet vai velciet un nometiet attēlu "
 "uz priekšskatījuma."
 
-#: src/post_install_dialog.cr:444
+#: src/ArchiveInstaller/PostInstallDialog.cs:500
 msgid "Browse…"
 msgstr "Pārlūkot…"
 
-#: src/post_install_dialog.cr:449
+#: src/ArchiveInstaller/PostInstallDialog.cs:505
 msgid "Clear icon"
 msgstr "Notīrīt ikonu"
 
-#: src/post_install_dialog.cr:495
+#: src/ArchiveInstaller/PostInstallDialog.cs:562
 msgid "Command-Line Symlinks"
 msgstr "Komandrindas simboliskās saites"
 
-#: src/post_install_dialog.cr:496
+#: src/ArchiveInstaller/PostInstallDialog.cs:563
 msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
 msgstr ""
 "Izveidot simboliskās saites mapē %{dir} izpildāmajām datnēm galvenajā mapē "
 "vai bin/."
 
-#: src/post_install_dialog.cr:500
+#: src/ArchiveInstaller/PostInstallDialog.cs:569
 msgid "No executables detected"
 msgstr "Izpildāmās datnes netika noteiktas"
 
-#: src/post_install_dialog.cr:501
+#: src/ArchiveInstaller/PostInstallDialog.cs:570
 msgid ""
 "No executable files were found directly in the install directory or bin/."
 msgstr ""
 "Tieši instalācijas direktorijā vai bin/ netika atrastas izpildāmās datnes."
 
-#: src/post_install_dialog.cr:511
+#: src/ArchiveInstaller/PostInstallDialog.cs:581
 msgid "Select all executables"
 msgstr "Atlasīt visas izpildāmās datnes"
 
-#: src/post_install_dialog.cr:512
+#: src/ArchiveInstaller/PostInstallDialog.cs:582
 msgid "Toggle all available command-line binaries at once."
 msgstr "Pārslēgt visas pieejamās komandrindas binārās datnes uzreiz."
 
-#: src/post_install_dialog.cr:526
+#: src/ArchiveInstaller/PostInstallDialog.cs:599
 msgid "%{rel} — blocked by an existing file at %{link}"
 msgstr "%{rel} — bloķē esoša datne vietā %{link}"
 
-#: src/post_install_dialog.cr:601
+#: src/ArchiveInstaller/PostInstallDialog.cs:708
 msgid "No icon selected"
 msgstr "Ikona nav izvēlēta"
 
-#: src/post_install_dialog.cr:613
+#: src/ArchiveInstaller/PostInstallDialog.cs:726
 msgid "Choose Icon Image"
 msgstr "Izvēlieties ikonas attēlu"
 
-#: src/post_install_dialog.cr:615
+#: src/ArchiveInstaller/PostInstallDialog.cs:728
 msgid "Image files"
 msgstr "Attēlu datnes"
 
-#: src/post_install_dialog.cr:781
+#: src/ArchiveInstaller/PostInstallDialog.cs:939
 msgid "Integration settings applied for %{name}."
 msgstr "Integrācijas iestatījumi lietoti programmai %{name}."
 
-#: src/post_install_dialog.cr:810
+#: src/ArchiveInstaller/PostInstallDialog.cs:947
 msgid "Utility"
 msgstr "Utilītas"
 
-#: src/post_install_dialog.cr:811
+#: src/ArchiveInstaller/PostInstallDialog.cs:948
 msgid "Development"
 msgstr "Izstrāde"
 
-#: src/post_install_dialog.cr:812
+#: src/ArchiveInstaller/PostInstallDialog.cs:949
 msgid "Graphics"
 msgstr "Grafika"
 
-#: src/post_install_dialog.cr:813
+#: src/ArchiveInstaller/PostInstallDialog.cs:950
 msgid "Network"
 msgstr "Tīkls"
 
-#: src/post_install_dialog.cr:814
+#: src/ArchiveInstaller/PostInstallDialog.cs:951
 msgid "Audio & Video"
 msgstr "Audio un video"
 
-#: src/post_install_dialog.cr:815
+#: src/ArchiveInstaller/PostInstallDialog.cs:952
 msgid "Office"
 msgstr "Birojs"
 
-#: src/post_install_dialog.cr:816
+#: src/ArchiveInstaller/PostInstallDialog.cs:953
 msgid "System"
 msgstr "Sistēma"
 
-#: src/post_install_dialog.cr:817
+#: src/ArchiveInstaller/PostInstallDialog.cs:954
 msgid "Games"
 msgstr "Spēles"
 
-#: src/post_install_dialog.cr:818
+#: src/ArchiveInstaller/PostInstallDialog.cs:955
 msgid "Education"
 msgstr "Izglītība"
 
-#: src/post_install_dialog.cr:819
+#: src/ArchiveInstaller/PostInstallDialog.cs:956
 msgid "Science"
 msgstr "Zinātne"
 

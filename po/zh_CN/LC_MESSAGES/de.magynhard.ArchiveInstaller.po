@@ -5,9 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
-"issues\n"
-"POT-Creation-Date: 2026-12-01 20:30+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer/issues\n"
+"POT-Creation-Date: 2026-12-06 22:38+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Translators\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -17,60 +16,145 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/window.cr:265
-msgid "Unsafe archive rejected: %{reason}"
-msgstr "已拒绝不安全的归档文件：%{reason}"
-
-#: src/window.cr:267 src/window.cr:269
-msgid "Could not open archive: %{reason}"
-msgstr "无法打开归档文件：%{reason}"
-
-#: src/window.cr:349
-msgid "%{app_size} (plus %{backup_size} in backups)"
-msgstr "%{app_size}（另含 %{backup_size} 备份）"
-
-#: src/window.cr:414
+#: src/ArchiveInstaller/MainWindow.cs:204
 msgid "Main menu"
 msgstr "主菜单"
 
-#: src/window.cr:418
+#: src/ArchiveInstaller/MainWindow.cs:209
 msgid "Clean Up Expired Backups"
 msgstr "清理过期备份"
 
-#: src/window.cr:423
+#: src/ArchiveInstaller/MainWindow.cs:215
 msgid "Check for Updates"
 msgstr "检查更新"
 
-#: src/window.cr:425
+#: src/ArchiveInstaller/MainWindow.cs:218
 msgid "About Archive Installer"
 msgstr "关于 Archive Installer"
 
-#: src/window.cr:426 src/window.cr:1121 src/window.cr:3215
+#: src/ArchiveInstaller/MainWindow.cs:219
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:767
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:472
 msgid "Close"
 msgstr "关闭"
 
-#: src/window.cr:433
+#: src/ArchiveInstaller/MainWindow.cs:226
 msgid "Refresh View"
 msgstr "刷新视图"
 
-#: src/window.cr:455 src/window.cr:654 src/window.cr:1023 src/window.cr:1049
-#: src/window.cr:1069
+#: src/ArchiveInstaller/MainWindow.cs:246
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:231
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:638
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
 msgid "Install"
 msgstr "安装"
 
-#: src/window.cr:465 src/window.cr:1720 src/window.cr:2179 src/window.cr:2823
+#: src/ArchiveInstaller/MainWindow.cs:258
+#: src/ArchiveInstaller/MainWindow.cs:304
+#: src/ArchiveInstaller/MainWindow.cs:438
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:118
 msgid "Installed"
 msgstr "已安装"
 
-#: src/window.cr:468
+#: src/ArchiveInstaller/MainWindow.cs:261
 msgid "Log"
 msgstr "日志"
 
-#: src/window.cr:542
+#: src/ArchiveInstaller/MainWindow.cs:297
+msgid "Filter log by program, archive, or path…"
+msgstr "按程序、归档文件或路径筛选日志…"
+
+#: src/ArchiveInstaller/MainWindow.cs:303
+msgid "All Events"
+msgstr "全部事件"
+
+#: src/ArchiveInstaller/MainWindow.cs:305
+#: src/ArchiveInstaller/MainWindow.cs:440
+msgid "Overwritten"
+msgstr "已覆盖"
+
+#: src/ArchiveInstaller/MainWindow.cs:306
+#: src/ArchiveInstaller/MainWindow.cs:441
+msgid "Rolled Back"
+msgstr "已回滚"
+
+#: src/ArchiveInstaller/MainWindow.cs:307
+#: src/ArchiveInstaller/MainWindow.cs:442
+msgid "Uninstalled"
+msgstr "已卸载"
+
+#: src/ArchiveInstaller/MainWindow.cs:308
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:453
+msgid "Backups"
+msgstr "备份"
+
+#: src/ArchiveInstaller/MainWindow.cs:309
+msgid "Integration"
+msgstr "系统集成"
+
+#: src/ArchiveInstaller/MainWindow.cs:383
+msgid "No Log Entries"
+msgstr "暂无日志条目"
+
+#: src/ArchiveInstaller/MainWindow.cs:385
+msgid ""
+"All installations, updates, rollbacks, and removals will be logged here."
+msgstr "所有安装、更新、回滚和移除操作都将记录在此处。"
+
+#: src/ArchiveInstaller/MainWindow.cs:386
+msgid "No log entries match your filter."
+msgstr "没有符合筛选条件的日志条目。"
+
+#: src/ArchiveInstaller/MainWindow.cs:392
+msgid "Activity Log"
+msgstr "活动日志"
+
+#: src/ArchiveInstaller/MainWindow.cs:423
+msgid "Backup: %{name}"
+msgstr "备份：%{name}"
+
+#: src/ArchiveInstaller/MainWindow.cs:439
+msgid "Added Existing"
+msgstr "已添加现有程序"
+
+#: src/ArchiveInstaller/MainWindow.cs:443
+msgid "Removed from List"
+msgstr "已从列表移除"
+
+#: src/ArchiveInstaller/MainWindow.cs:444
+msgid "Backup Deleted"
+msgstr "已删除备份"
+
+#: src/ArchiveInstaller/MainWindow.cs:445
+msgid "Expired Backups Cleaned"
+msgstr "已清理过期备份"
+
+#: src/ArchiveInstaller/MainWindow.cs:446
+msgid "Launcher Updated"
+msgstr "已更新启动器"
+
+#: src/ArchiveInstaller/MainWindow.cs:447
+msgid "Symlinks Updated"
+msgstr "已更新符号链接"
+
+#: src/ArchiveInstaller/MainWindow.cs:506
+msgid "%{app_size} (plus %{backup_size} in backups)"
+msgstr "%{app_size}（另含 %{backup_size} 备份）"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:61
+msgid "Unsafe archive rejected: %{reason}"
+msgstr "已拒绝不安全的归档文件：%{reason}"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:65
+msgid "Could not open archive: %{reason}"
+msgstr "无法打开归档文件：%{reason}"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:137
 msgid "Drop a Linux archive here"
 msgstr "将 Linux 归档文件拖放到此处"
 
-#: src/window.cr:548
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:143
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
@@ -78,68 +162,74 @@ msgstr ""
 "点击此区域任意位置以选择文件，或右键点击归档文件并选择“使用 Archive "
 "Installer 打开”。"
 
-#: src/window.cr:559
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:154
 msgid "Choose Archive…"
 msgstr "选择归档文件…"
 
-#: src/window.cr:576
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:171
 msgid "Analyzing Archive…"
 msgstr "正在分析归档文件…"
 
-#: src/window.cr:587
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:182
 msgid "Reading archive contents and checking safety…"
 msgstr "正在读取归档内容并检查安全性…"
 
-#: src/window.cr:593 src/window.cr:1275 src/window.cr:2297 src/window.cr:2359
-#: src/window.cr:2429 src/window.cr:2458 src/window.cr:2495 src/window.cr:3128
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:188
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:934
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:606
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:667
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:736
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:767
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:812
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:381
 msgid "Cancel"
 msgstr "取消"
 
-#: src/window.cr:641
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:218
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
 msgstr "归档文件将安全解压至 %{root}，覆盖安装时会自动创建带时间戳的备份。"
 
-#: src/window.cr:683
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:260
 msgid "Archive Information"
 msgstr "归档信息"
 
-#: src/window.cr:686
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:264
 msgid "Archive"
 msgstr "归档文件"
 
-#: src/window.cr:692
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:271
 msgid "Format & Size"
 msgstr "格式与大小"
 
-#: src/window.cr:695
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:275
 msgid "%{free} free"
 msgstr "剩余 %{free}"
 
-#: src/window.cr:702
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:285
 msgid "Detected Version"
 msgstr "检测到的版本"
 
-#: src/window.cr:708
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:292
 msgid "Archive Structure"
 msgstr "归档结构"
 
-#: src/window.cr:710
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:294
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
 msgstr "单一顶层文件夹（%{dir}）— 内容将直接提取到目标目录"
 
-#: src/window.cr:712
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:295
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "扁平归档（%{count} 个文件）— 将创建目标目录"
 
-#: src/window.cr:734
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:316
 msgid "Source Code Archive Without Automatic Build"
 msgstr "无自动构建的源代码归档"
 
-#: src/window.cr:741
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:322
 msgid ""
 "This archive appears to be a %{system} source-code repository with no ready-"
 "to-run Linux executables. Look for a prebuilt Linux release on the project's "
@@ -150,34 +240,36 @@ msgstr ""
 "请在项目的下载页面查找预构建的 Linux 发行版，或查看构建说明并在下方输入自定义"
 "构建命令。"
 
-#: src/window.cr:756
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:337
 msgid "Incomplete Git LFS Repository Snapshot"
 msgstr "不完整的 Git LFS 仓库快照"
 
-#: src/window.cr:762
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:343
 msgid ""
 "This archive references Git LFS files that are usually missing from "
 "downloaded repository archives. Building from source may fail — download an "
 "official release archive instead."
-msgstr "此归档引用了 Git LFS 文件，而直接下载的仓库归档中通常缺少这些文件。从源代码编译可能会失败——请改为下载官方发行归档。"
+msgstr ""
+"此归档引用了 Git LFS 文件，而直接下载的仓库归档中通常缺少这些文件。从源代码编"
+"译可能会失败——请改为下载官方发行归档。"
 
-#: src/window.cr:771
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:352
 msgid "Source Code Build"
 msgstr "源代码构建"
 
-#: src/window.cr:773
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:355
 msgid ""
 "This archive appears to contain source code (%{system}) rather than prebuilt "
 "binaries."
 msgstr "此归档似乎包含源代码（%{system}），而非预编译的二进制文件。"
 
-#: src/window.cr:775
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:357
 msgid ""
 "Source code (%{system}) was detected, but this project type has no "
 "automatic /opt build recipe."
 msgstr "检测到源代码 (%{system})，但此项目类型没有自动构建到 /opt 的配方。"
 
-#: src/window.cr:777
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:358
 msgid ""
 "Build files (%{system}) were detected alongside existing executables. You "
 "can extract as-is or build from source."
@@ -185,35 +277,36 @@ msgstr ""
 "在现有可执行文件旁检测到构建文件（%{system}）。您可以按原样解压，或从源代码构"
 "建。"
 
-#: src/window.cr:782
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:363
 msgid "Build from source before installing"
 msgstr "安装前从源代码构建"
 
-#: src/window.cr:794
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:378
 msgid "Build Tools"
 msgstr "构建工具"
 
-#: src/window.cr:795 src/window.cr:837
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:379
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:422
 msgid "Checking installed build tools…"
 msgstr "正在检查已安装的构建工具…"
 
-#: src/window.cr:804
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:388
 msgid "Re-check build tools"
 msgstr "重新检查构建工具"
 
-#: src/window.cr:815
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:399
 msgid "Required Build Tools Missing"
 msgstr "缺少必需的构建工具"
 
-#: src/window.cr:861
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:452
 msgid "Available: %{tools}"
 msgstr "可用：%{tools}"
 
-#: src/window.cr:864
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:457
 msgid "Missing required tools: %{tools}"
 msgstr "缺少必需工具：%{tools}"
 
-#: src/window.cr:866
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:459
 msgid ""
 "Install %{tools} using your system package manager and click Re-check, or "
 "disable source building to extract the archive as-is."
@@ -221,24 +314,24 @@ msgstr ""
 "请使用系统包管理器安装 %{tools}，然后点击“重新检查”；或禁用从源代码构建以按原"
 "样解压归档文件。"
 
-#: src/window.cr:886
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:477
 msgid "View Build Instructions"
 msgstr "查看构建说明"
 
-#: src/window.cr:897
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:489
 msgid "Customize Build Commands"
 msgstr "自定义构建命令"
 
-#: src/window.cr:898
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:490
 msgid ""
 "Runs unprivileged with $PREFIX set to target folder and $STAGE for staging"
 msgstr "以非特权模式运行，将 $PREFIX 设为目标文件夹，将 $STAGE 用于暂存"
 
-#: src/window.cr:942
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:542
 msgid "No Linux Executables Detected"
 msgstr "未检测到 Linux 可执行文件"
 
-#: src/window.cr:948
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:548
 msgid ""
 "No runnable Linux binaries were found in the root folder or bin/. This "
 "archive may contain source code, data files, or binaries for another "
@@ -247,113 +340,115 @@ msgstr ""
 "在根目录或 bin/ 中未找到可运行的 Linux 二进制文件。此归档可能包含源代码、数据"
 "文件或适用于其他操作系统的二进制文件。"
 
-#: src/window.cr:958
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:558
 msgid "Installation Target"
 msgstr "安装目标"
 
-#: src/window.cr:960
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:561
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "已恢复您之前为 %{norm} 自定义的文件夹名称。"
 
-#: src/window.cr:965
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:567
 msgid "Folder Name"
 msgstr "文件夹名称"
 
-#: src/window.cr:971
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:574
 msgid "Target Directory"
 msgstr "目标目录"
 
-#: src/window.cr:977
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:581
 msgid "Action"
 msgstr "操作"
 
-#: src/window.cr:985
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:590
 msgid "Archive Contents"
 msgstr "归档内容"
 
-#: src/window.cr:986
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:591
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{dirs} 个文件夹中共有 %{files} 个文件"
 
-#: src/window.cr:990
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:597
 msgid "Included .desktop files"
 msgstr "包含的 .desktop 文件"
 
-#: src/window.cr:997
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:606
 msgid "Detected executables"
 msgstr "检测到的可执行文件"
 
-#: src/window.cr:1009
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:623
 msgid "… and %{more} more entries"
 msgstr "… 以及另外 %{more} 个条目"
 
-#: src/window.cr:1019
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:634
 msgid "Back"
 msgstr "返回"
 
-#: src/window.cr:1044
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:665
 msgid "Invalid folder name"
 msgstr "无效的文件夹名称"
 
-#: src/window.cr:1045
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:666
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
 msgstr "请使用字母、数字、连字符、下划线或点号（不能以点号开头）。"
 
-#: src/window.cr:1049 src/window.cr:1069
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
 msgid "Build & Install"
 msgstr "构建并安装"
 
-#: src/window.cr:1049 src/window.cr:1069
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
 msgid "Extract Anyway"
 msgstr "仍然提取"
 
-#: src/window.cr:1056
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:679
 msgid "Install the missing build tools before building from source."
 msgstr "从源代码构建之前请安装缺少的构建工具。"
 
-#: src/window.cr:1062
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr "覆盖现有安装（旧版本将备份至 %{bak}）"
 
-#: src/window.cr:1063
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:686
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} 已存在 — 将移动至 %{bak}"
 
-#: src/window.cr:1065
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:688
 msgid "Build & Overwrite"
 msgstr "构建并覆盖"
 
-#: src/window.cr:1065
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:688
 msgid "Overwrite"
 msgstr "覆盖"
 
-#: src/window.cr:1067
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:692
 msgid "Fresh installation into %{path}"
 msgstr "全新安装至 %{path}"
 
-#: src/window.cr:1109
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:756
 msgid "Build Instructions"
 msgstr "构建说明"
 
-#: src/window.cr:1138
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:784
 msgid "Loading documentation…"
 msgstr "正在加载文档…"
 
-#: src/window.cr:1163
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:816
 msgid "Could not read documentation files from archive."
 msgstr "无法从归档中读取文档文件。"
 
-#: src/window.cr:1208
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:863
 msgid "Building %{name}…"
 msgstr "正在构建 %{name}…"
 
-#: src/window.cr:1213
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:868
 msgid "Extracting source archive and compiling unprivileged…"
 msgstr "正在解压源代码归档并以非特权模式编译…"
 
-#: src/window.cr:1229
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:883
 msgid ""
 "The build failed. Required build tools, development libraries/headers, or "
 "custom flags may be missing — inspect the build log below for details."
@@ -361,500 +456,463 @@ msgstr ""
 "构建失败。可能缺少必需的构建工具、开发库/头文件或自定义标志 — 请查看下方构建"
 "日志了解详情。"
 
-#: src/window.cr:1264
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:920
 msgid "Copy Log"
 msgstr "复制日志"
 
-#: src/window.cr:1270
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:929
 msgid "Build log copied to clipboard."
 msgstr "构建日志已复制到剪贴板。"
 
-#: src/window.cr:1281
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:941
 msgid "Cancelling build…"
 msgstr "正在取消构建…"
 
-#: src/window.cr:1300
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:964
 msgid "Building"
 msgstr "正在构建"
 
-#: src/window.cr:1384
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1068
 msgid "Build Cancelled"
 msgstr "构建已取消"
 
-#: src/window.cr:1385
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1069
 msgid "The source build was cancelled before completion."
 msgstr "源代码构建在完成前已被取消。"
 
-#: src/window.cr:1388 src/window.cr:1551
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1074
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1244
 msgid "Installation Cancelled"
 msgstr "安装已取消"
 
-#: src/window.cr:1388 src/window.cr:1551
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1074
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1244
 msgid "Installation Failed"
 msgstr "安装失败"
 
-#: src/window.cr:1389 src/window.cr:1549
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1075
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1242
 msgid "Installation failed."
 msgstr "安装失败。"
 
-#: src/window.cr:1391
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1079
 msgid "Build Failed"
 msgstr "构建失败"
 
-#: src/window.cr:1392
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1080
 msgid "Build exited with status %{code}."
 msgstr "构建已退出，状态码 %{code}。"
 
-#: src/window.cr:1400
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1089
 msgid "Retry Build"
 msgstr "重试构建"
 
-#: src/window.cr:1408 src/window.cr:1677
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1095
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:75
 msgid "Clean Up"
 msgstr "清理"
 
-#: src/window.cr:1415
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1103
 msgid "Temporary build files cleaned up."
 msgstr "已清理临时构建文件。"
 
-#: src/window.cr:1422
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1111
 msgid "Keep in %{root}"
 msgstr "保留在 %{root} 中"
 
-#: src/window.cr:1426
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1115
 msgid ""
 "Copy the unpacked source directory into %{path} so you can fix and finish "
 "building manually."
 msgstr "将解压后的源代码目录复制到 %{path}，以便您手动修复并完成构建。"
 
-#: src/window.cr:1436
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1125
 msgid "Could not copy build directory."
 msgstr "无法复制构建目录。"
 
-#: src/window.cr:1444
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1137
 msgid "Saved source folder to %{path}."
 msgstr "已将源代码文件夹保存至 %{path}。"
 
-#: src/window.cr:1476
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1157
 msgid "Kept in %{path}"
 msgstr "已保留在 %{path}"
 
-#: src/window.cr:1477
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1158
 msgid ""
 "The source files were placed in %{path} so you can inspect dependencies and "
 "finish building manually."
 msgstr "源代码文件已放置在 %{path}，以便您检查依赖项并手动完成构建。"
 
-#: src/window.cr:1482 src/window.cr:1583
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1163
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1279
 msgid "Open Folder"
 msgstr "打开文件夹"
 
-#: src/window.cr:1488
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1169
 msgid "Done"
 msgstr "完成"
 
-#: src/window.cr:1502
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1188
 msgid "Installing %{name}…"
 msgstr "正在安装 %{name}…"
 
-#: src/window.cr:1503
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1189
 msgid "Extracting archive safely and preparing target directory."
 msgstr "正在安全解压归档文件并准备目标目录。"
 
-#: src/window.cr:1517
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1203
 msgid "Installing"
 msgstr "正在安装"
 
-#: src/window.cr:1553
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1246
 msgid "Back to Archive Details"
 msgstr "返回归档详情"
 
-#: src/window.cr:1569
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1260
 msgid "Updated %{name}"
 msgstr "已更新 %{name}"
 
-#: src/window.cr:1569
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1261
 msgid "Installed %{name}"
 msgstr "已安装 %{name}"
 
-#: src/window.cr:1571
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1263
 msgid "Installed to %{path}"
 msgstr "已安装至 %{path}"
 
-#: src/window.cr:1573
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1266
 msgid "Previous version backed up to %{bak}"
 msgstr "旧版本已备份至 %{bak}"
 
-#: src/window.cr:1576
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1271
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "已清理 %{count} 个超过 7 天的过期备份。"
 
-#: src/window.cr:1588
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1284
 msgid "Launcher & Symlinks"
 msgstr "启动器与符号链接"
 
-#: src/window.cr:1597
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1294
 msgid "Install Another"
 msgstr "安装其他归档"
 
-#: src/window.cr:1640 src/post_install_dialog.cr:696
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1346
+#: src/ArchiveInstaller/PostInstallDialog.cs:827
 msgid "Could not apply integration settings."
 msgstr "无法应用系统集成设置。"
 
-#: src/window.cr:1690
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:88
 msgid "Search installed programs by name, folder, or version…"
 msgstr "按名称、文件夹或版本搜索已安装的程序…"
 
-#: src/window.cr:1694 src/window.cr:1753
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:92
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:156
 msgid "Add Existing…"
 msgstr "添加现有程序…"
 
-#: src/window.cr:1696
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:94
 msgid "Add an already installed program from disk"
 msgstr "从磁盘添加已安装的程序"
 
-#: src/window.cr:1731
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:133
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
 msgstr "有 %{count} 个备份已超过 7 天，可移除以释放磁盘空间。"
 
-#: src/window.cr:1741
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:144
 msgid "No Installed Programs Yet"
 msgstr "尚未安装任何程序"
 
-#: src/window.cr:1742
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:145
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
 msgstr "您通过 Archive Installer 安装的程序及其历史记录和备份将显示在此处。"
 
-#: src/window.cr:1747
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:150
 msgid "Install an Archive"
 msgstr "安装归档文件"
 
-#: src/window.cr:1785
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:184
 msgid "No Matching Programs"
 msgstr "没有匹配的程序"
 
-#: src/window.cr:1786
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:185
 msgid "No installed programs match “%{query}”."
 msgstr "没有与“%{query}”匹配的已安装程序。"
 
-#: src/window.cr:1787
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:186
 msgid "Clear Search"
 msgstr "清除搜索"
 
-#: src/window.cr:1797
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:196
 msgid "Installed Programs"
 msgstr "已安装的程序"
 
-#: src/window.cr:1801
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:200
 msgid ""
 "%{count} program(s) · %{apps_size} installed · %{backups_size} in backups"
 msgstr "%{count} 个程序 · 已安装 %{apps_size} · 备份占 %{backups_size}"
 
-#: src/window.cr:1808
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:204
 msgid "%{count} program(s) · %{apps_size} installed"
 msgstr "%{count} 个程序 · 已安装 %{apps_size}"
 
-#: src/window.cr:1814
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:210
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
 msgstr "点击程序以查看历史记录、管理备份，或配置启动器和符号链接。"
 
-#: src/window.cr:1839
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:241
 msgid "Manual"
 msgstr "手动"
 
-#: src/window.cr:1848
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:251
 msgid "Missing"
 msgstr "已缺失"
 
-#: src/window.cr:1854
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:259
 msgid "%{count} issue(s)"
 msgstr "%{count} 个问题"
 
-#: src/window.cr:1860
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:267
 msgid "%{count} backup(s)"
 msgstr "%{count} 个备份"
 
-#: src/window.cr:1912
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:323
 msgid "Health Check"
 msgstr "健康检查"
 
-#: src/window.cr:1913
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:324
 msgid "Issues were detected with this installation."
 msgstr "检测到此安装存在问题。"
 
-#: src/window.cr:1916
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:328
 msgid "Repair Issues"
 msgstr "修复问题"
 
-#: src/window.cr:1924
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:338
 msgid "Fix Launcher"
 msgstr "修复启动器"
 
-#: src/window.cr:1948
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:364
 msgid "Overview"
 msgstr "概览"
 
-#: src/window.cr:1951
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:368
 msgid "Installation Folder"
 msgstr "安装文件夹"
 
-#: src/window.cr:1952
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:369
 msgid "%{path} (removed externally)"
 msgstr "%{path}（已在外部移除）"
 
-#: src/window.cr:1956
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:374
 msgid "Open folder"
 msgstr "打开文件夹"
 
-#: src/window.cr:1966
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:387
 msgid "Current Version"
 msgstr "当前版本"
 
-#: src/window.cr:1972
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:394
 msgid "Last Installed Archive"
 msgstr "上次安装的归档"
 
-#: src/window.cr:1973
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:395
 msgid "Added manually"
 msgstr "手动添加"
 
-#: src/window.cr:1977
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:400
 msgid "Installed / Updated"
 msgstr "安装 / 更新时间"
 
-#: src/window.cr:1983
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:407
 msgid "Disk Usage"
 msgstr "磁盘占用"
 
-#: src/window.cr:1987
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:410
 msgid "Calculating…"
 msgstr "正在计算…"
 
-#: src/window.cr:1993 src/post_install_dialog.cr:152
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:416
+#: src/ArchiveInstaller/PostInstallDialog.cs:168
 msgid "Application Launcher"
 msgstr "应用程序启动器"
 
-#: src/window.cr:1995
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:418
 msgid "Not configured"
 msgstr "未配置"
 
-#: src/window.cr:1999
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:423
 msgid "CLI Symlinks"
 msgstr "CLI 符号链接"
 
-#: src/window.cr:2000
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:424
 msgid "None"
 msgstr "无"
 
-#: src/window.cr:2010
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:434
 msgid "Actions"
 msgstr "操作"
 
-#: src/window.cr:2014
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:439
 msgid "Configure Launcher & Symlinks"
 msgstr "配置启动器与符号链接"
 
-#: src/window.cr:2015
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:440
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr "编辑桌面快捷方式或开关命令行符号链接。"
 
-#: src/window.cr:2028 src/window.cr:2183
-msgid "Backups"
-msgstr "备份"
-
-#: src/window.cr:2031
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:455
 msgid ""
 "Total backup size: %{size}. Backups older than 7 days are cleaned up "
 "automatically during installations."
 msgstr "备份总大小：%{size}。超过 7 天的备份会在安装期间自动清理。"
 
-#: src/window.cr:2035
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:457
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr "超过 7 天的备份会在后续安装时自动清理。"
 
-#: src/window.cr:2040
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:463
 msgid "No backups stored"
 msgstr "没有已保存的备份"
 
-#: src/window.cr:2041
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:464
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
 msgstr "下次覆盖安装此程序时，将自动创建带时间戳的备份。"
 
-#: src/window.cr:2047
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:475
 msgid "Older than 7 days"
 msgstr "超过 7 天"
 
-#: src/window.cr:2047
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:476
 msgid "Created %{date}"
 msgstr "创建于 %{date}"
 
-#: src/window.cr:2056
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:484
 msgid "Restore this backup (Rollback)"
 msgstr "恢复此备份（回滚）"
 
-#: src/window.cr:2063
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:491
 msgid "Delete backup"
 msgstr "删除备份"
 
-#: src/window.cr:2077
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:506
 msgid "Program History"
 msgstr "程序历史记录"
 
-#: src/window.cr:2080
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:511
 msgid "No history entries"
 msgstr "暂无历史记录"
 
-#: src/window.cr:2104 src/window.cr:2459
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:537
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:768
 msgid "Remove"
 msgstr "移除"
 
-#: src/window.cr:2106
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:541
 msgid ""
 "Stop tracking in Archive Installer without deleting program files, launcher, "
 "or symlinks."
 msgstr "停止在 Archive Installer 中跟踪，不删除程序文件、启动器或符号链接。"
 
-#: src/window.cr:2118 src/window.cr:2360
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:551
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:668
 msgid "Uninstall"
 msgstr "卸载"
 
-#: src/window.cr:2120
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:555
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr "移除安装文件夹、备份、桌面启动器和符号链接。"
 
-#: src/window.cr:2129 src/window.cr:2430
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:564
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:737
 msgid "Delete App"
 msgstr "删除应用"
 
-#: src/window.cr:2131
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:568
 msgid ""
 "Delete this manually added program folder, detected launcher, and tracked "
 "symlinks."
 msgstr "删除此手动添加的程序文件夹、检测到的启动器和已跟踪的符号链接。"
 
-#: src/window.cr:2142
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:578
 msgid "Open"
 msgstr "打开"
 
-#: src/window.cr:2144
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:582
 msgid "Launch %{name}"
 msgstr "启动 %{name}"
 
-#: src/window.cr:2173
-msgid "Filter log by program, archive, or path…"
-msgstr "按程序、归档文件或路径筛选日志…"
-
-#: src/window.cr:2178
-msgid "All Events"
-msgstr "全部事件"
-
-#: src/window.cr:2180 src/window.cr:2825
-msgid "Overwritten"
-msgstr "已覆盖"
-
-#: src/window.cr:2181 src/window.cr:2826
-msgid "Rolled Back"
-msgstr "已回滚"
-
-#: src/window.cr:2182 src/window.cr:2827
-msgid "Uninstalled"
-msgstr "已卸载"
-
-#: src/window.cr:2184
-msgid "Integration"
-msgstr "系统集成"
-
-#: src/window.cr:2236
-msgid "No Log Entries"
-msgstr "暂无日志条目"
-
-#: src/window.cr:2237
-msgid ""
-"All installations, updates, rollbacks, and removals will be logged here."
-msgstr "所有安装、更新、回滚和移除操作都将记录在此处。"
-
-#: src/window.cr:2237
-msgid "No log entries match your filter."
-msgstr "没有符合筛选条件的日志条目。"
-
-#: src/window.cr:2243
-msgid "Activity Log"
-msgstr "活动日志"
-
-#: src/window.cr:2261 src/post_install_dialog.cr:695
-msgid "Authorization was cancelled."
-msgstr "已取消授权。"
-
-#: src/window.cr:2294
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:604
 msgid "Restore Backup?"
 msgstr "恢复备份？"
 
-#: src/window.cr:2295
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:605
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
 msgstr "要将 %{bak} 恢复到 %{target} 吗？当前版本将保留为新的备份。"
 
-#: src/window.cr:2298
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:607
 msgid "Restore Backup"
 msgstr "恢复备份"
 
-#: src/window.cr:2307
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:619
 msgid "Rollback failed."
 msgstr "回滚失败。"
 
-#: src/window.cr:2310
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:624
 msgid "Restored backup %{bak} for %{name}."
 msgstr "已为 %{name} 恢复备份 %{bak}。"
 
-#: src/window.cr:2323
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:633
 msgid "Could not delete backup."
 msgstr "无法删除备份。"
 
-#: src/window.cr:2326
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:638
 msgid "Deleted backup %{bak}."
 msgstr "已删除备份 %{bak}。"
 
-#: src/window.cr:2337
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:647
 msgid "No backups older than 7 days found."
 msgstr "未找到超过 7 天的备份。"
 
-#: src/window.cr:2344
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:653
 msgid "Cleanup failed."
 msgstr "清理失败。"
 
-#: src/window.cr:2347
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:658
 msgid "Removed %{count} expired backup(s)."
 msgstr "已移除 %{count} 个过期备份。"
 
-#: src/window.cr:2356
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:665
 msgid "Uninstall %{name}?"
 msgstr "卸载 %{name}？"
 
-#: src/window.cr:2357
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:666
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
 msgstr "此操作将移除 %{path}、所有相关备份、桌面启动器及已托管的符号链接。"
 
-#: src/window.cr:2369 src/window.cr:2439
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:680
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:749
 msgid "Uninstall failed."
 msgstr "卸载失败。"
 
-#: src/window.cr:2374
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:687
 msgid "Uninstalled %{name}."
 msgstr "已卸载 %{name}。"
 
-#: src/window.cr:2413
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:729
 msgid ""
 "This program was added manually. Deleting it removes %{path}, tracked CLI "
 "symlinks, and user-writable desktop launchers. Files stored elsewhere (such "
@@ -864,26 +922,26 @@ msgstr ""
 "面启动器。存储在其他位置的文件（例如配置、缓存或系统文件）可能会保留在磁盘"
 "上。"
 
-#: src/window.cr:2418
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:732
 msgid ""
 "Warning: This folder appears to be managed by your system package manager (%"
 "{pkg}). Removing it via your package manager is recommended instead."
 msgstr ""
 "警告：此文件夹似乎由系统包管理器（%{pkg}）管理。建议改用包管理器将其移除。"
 
-#: src/window.cr:2426
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:735
 msgid "Delete %{name} Manually?"
 msgstr "手动删除 %{name}？"
 
-#: src/window.cr:2444
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:756
 msgid "Deleted %{name}."
 msgstr "已删除 %{name}。"
 
-#: src/window.cr:2455
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:765
 msgid "Remove %{name} from List?"
 msgstr "要从列表中移除 %{name} 吗？"
 
-#: src/window.cr:2456
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:766
 msgid ""
 "This removes %{name} from Archive Installer only. Program files in %{path}, "
 "desktop launchers, and CLI symlinks will not be deleted."
@@ -891,27 +949,27 @@ msgstr ""
 "此操作仅将 %{name} 从 Archive Installer 中移除。%{path} 中的程序文件、桌面启"
 "动器和 CLI 符号链接不会被删除。"
 
-#: src/window.cr:2469
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:784
 msgid "Removed %{name} from Installed Programs."
 msgstr "已从“已安装的程序”中移除 %{name}。"
 
-#: src/window.cr:2471
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:788
 msgid "Could not remove program."
 msgstr "无法移除程序。"
 
-#: src/window.cr:2483
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:801
 msgid "Add Existing Program"
 msgstr "添加现有程序"
 
-#: src/window.cr:2499
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:816
 msgid "Browse Folder…"
 msgstr "浏览文件夹…"
 
-#: src/window.cr:2521
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:838
 msgid "Found in %{root}"
 msgstr "在 %{root} 中找到"
 
-#: src/window.cr:2522
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:839
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
@@ -919,425 +977,405 @@ msgstr ""
 "选择先前已安装的程序以将其添加到 Archive Installer、链接可执行文件或创建桌面"
 "启动器。"
 
-#: src/window.cr:2525
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:843
 msgid "Scanning %{root}…"
 msgstr "正在扫描 %{root}…"
 
-#: src/window.cr:2534
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:852
 msgid "Other Location"
 msgstr "其他位置"
 
-#: src/window.cr:2538
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:857
 msgid "Choose Another Folder…"
 msgstr "选择其他文件夹…"
 
-#: src/window.cr:2539
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:858
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
 msgstr "选择任意现有程序目录以进行跟踪、链接 CLI 二进制文件或创建桌面启动器。"
 
-#: src/window.cr:2606
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:921
 msgid "No unmanaged folders found in %{root}"
 msgstr "在 %{root} 中未找到未受管的文件夹"
 
-#: src/window.cr:2607
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:922
 msgid "Use Browse Folder to add a program from another directory."
 msgstr "请使用“浏览文件夹”从其他目录添加程序。"
 
-#: src/window.cr:2619
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:939
 msgid "%{count} executable(s)"
 msgstr "%{count} 个可执行文件"
 
-#: src/window.cr:2622
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:944
 msgid "Launcher found"
 msgstr "已找到启动器"
 
-#: src/window.cr:2629
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:950
 msgid "Add"
 msgstr "添加"
 
-#: src/window.cr:2649
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:970
 msgid "Choose Installed Program Folder"
 msgstr "选择已安装程序的文件夹"
 
-#: src/window.cr:2680
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1002
 msgid "Could not add folder."
 msgstr "无法添加文件夹。"
 
-#: src/window.cr:2705
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1035
 msgid "Added %{name} to Installed Programs."
 msgstr "已将 %{name} 添加到“已安装的程序”。"
 
-#: src/window.cr:2717
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1047
 msgid "Launched %{name}."
 msgstr "已启动 %{name}。"
 
-#: src/window.cr:2719
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1051
 msgid "No executable or launcher found for %{name}."
 msgstr "未找到 %{name} 的可执行文件或启动器。"
 
-#: src/window.cr:2721
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1055
 msgid "Could not launch %{name}: %{reason}"
 msgstr "无法启动 %{name}：%{reason}"
 
-#: src/window.cr:2732
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1063
 msgid "Could not repair issues."
 msgstr "无法修复问题。"
 
-#: src/window.cr:2736
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1070
 msgid "Repaired issues for %{name}."
 msgstr "已修复 %{name} 的问题。"
 
-#: src/window.cr:2738
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1074
 msgid "No automatically repairable issues found."
 msgstr "未找到可自动修复的问题。"
 
-#: src/window.cr:2748
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1081
 msgid "Installation folder is missing"
 msgstr "安装文件夹缺失"
 
-#: src/window.cr:2749
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1082
 msgid "Broken CLI symlink"
 msgstr "损坏的 CLI 符号链接"
 
-#: src/window.cr:2750
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1083
 msgid "Desktop launcher file is missing"
 msgstr "桌面启动器文件缺失"
 
-#: src/window.cr:2751
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1084
 msgid "Desktop launcher target is missing"
 msgstr "桌面启动器目标缺失"
 
-#: src/window.cr:2752
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1085
 msgid "Installation issue"
 msgstr "安装问题"
 
-#: src/window.cr:2758
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:20
+#: src/ArchiveInstaller/PostInstallDialog.cs:826
+msgid "Authorization was cancelled."
+msgstr "已取消授权。"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:64
 msgid "Choose Archive to Install"
 msgstr "选择要安装的归档文件"
 
-#: src/window.cr:2760
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:66
 msgid "Supported archives"
 msgstr "支持的归档文件"
 
-#: src/window.cr:2788
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:98
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr "在 /opt 中整洁地安装、更新和管理 Linux tar 归档文件。"
 
-#: src/window.cr:2811
-msgid "Backup: %{name}"
-msgstr "备份：%{name}"
-
-#: src/window.cr:2824
-msgid "Added Existing"
-msgstr "已添加现有程序"
-
-#: src/window.cr:2828
-msgid "Removed from List"
-msgstr "已从列表移除"
-
-#: src/window.cr:2829
-msgid "Backup Deleted"
-msgstr "已删除备份"
-
-#: src/window.cr:2830
-msgid "Expired Backups Cleaned"
-msgstr "已清理过期备份"
-
-#: src/window.cr:2831
-msgid "Launcher Updated"
-msgstr "已更新启动器"
-
-#: src/window.cr:2832
-msgid "Symlinks Updated"
-msgstr "已更新符号链接"
-
-#: src/window.cr:2916
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:111
 msgid "Could not open folder %{path}."
 msgstr "无法打开文件夹 %{path}。"
 
-#: src/window.cr:2931
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:136
 msgid "Could not open %{app}."
 msgstr "无法打开 %{app}。"
 
-#: src/window.cr:2942 src/window.cr:2950
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:151
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:163
 msgid "Checking for updates…"
 msgstr "正在检查更新…"
 
-#: src/window.cr:2974
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:203
 msgid "Version %{version} is available"
 msgstr "版本 %{version} 可用"
 
-#: src/window.cr:2975
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:204
 msgid "Update…"
 msgstr "更新…"
 
-#: src/window.cr:2982
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:217
 msgid "Archive Installer is up to date (%{version})."
 msgstr "Archive Installer 已是最新版本（%{version}）。"
 
-#: src/window.cr:2987
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:223
 msgid "Could not check for updates: %{reason}"
 msgstr "无法检查更新：%{reason}"
 
-#: src/window.cr:3002
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:237
 msgid "Update Available"
 msgstr "有可用更新"
 
-#: src/window.cr:3018
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:254
 msgid "New Version"
 msgstr "新版本"
 
-#: src/window.cr:3024
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:262
 msgid "Package"
 msgstr "软件包"
 
-#: src/window.cr:3031
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:273
 msgid "What's New"
 msgstr "更新内容"
 
-#: src/window.cr:3086 src/window.cr:3175
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:329
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:431
 msgid "Later"
 msgstr "稍后"
 
-#: src/window.cr:3090
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:333
 msgid "Download & Install"
 msgstr "下载并安装"
 
-#: src/window.cr:3095
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:338
 msgid "Restart Now"
 msgstr "立即重启"
 
-#: src/window.cr:3104
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:349
 msgid "Cancelling update…"
 msgstr "正在取消更新…"
 
-#: src/window.cr:3126 src/window.cr:3159
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:379
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:407
 msgid "Downloading update…"
 msgstr "正在下载更新…"
 
-#: src/window.cr:3160
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:408
 msgid "Verifying SHA-256 checksum…"
 msgstr "正在验证 SHA-256 校验和…"
 
-#: src/window.cr:3161
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:409
 msgid "Installing update…"
 msgstr "正在安装更新…"
 
-#: src/window.cr:3184
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:440
 msgid "Update installed. Restart Archive Installer to use version %{version}."
 msgstr "更新已安装。请重启 Archive Installer 以使用版本 %{version}。"
 
-#: src/window.cr:3193
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:452
 msgid "Update failed."
 msgstr "更新失败。"
 
-#: src/window.cr:3209
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:466
 msgid "In-app updates are only available for the AppImage package."
 msgstr "应用内更新仅适用于 AppImage 软件包。"
 
-#: src/window.cr:3219
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:476
 msgid "Open Release Page"
 msgstr "打开发布页面"
 
-#: src/window.cr:3244
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:505
 msgid "Could not open release page."
 msgstr "无法打开发布页面。"
 
-#: src/post_install_dialog.cr:82
+#: src/ArchiveInstaller/PostInstallDialog.cs:88
 msgid "Desktop & CLI Integration"
 msgstr "桌面与 CLI 集成"
 
-#: src/post_install_dialog.cr:112
+#: src/ArchiveInstaller/PostInstallDialog.cs:127
 msgid "Skip"
 msgstr "跳过"
 
-#: src/post_install_dialog.cr:118
+#: src/ArchiveInstaller/PostInstallDialog.cs:133
 msgid "Apply"
 msgstr "应用"
 
-#: src/post_install_dialog.cr:153
+#: src/ArchiveInstaller/PostInstallDialog.cs:169
 msgid "Make %{name} available in your application menu."
 msgstr "让 %{name} 出现在您的应用程序菜单中。"
 
-#: src/post_install_dialog.cr:158
+#: src/ArchiveInstaller/PostInstallDialog.cs:176
 msgid "Replace existing application launcher"
 msgstr "替换现有应用程序启动器"
 
-#: src/post_install_dialog.cr:159
+#: src/ArchiveInstaller/PostInstallDialog.cs:177
 msgid ""
 "An existing launcher was found and will be kept unchanged unless enabled."
 msgstr "检测到已有启动器；除非启用此选项，否则将保持原样。"
 
-#: src/post_install_dialog.cr:162
+#: src/ArchiveInstaller/PostInstallDialog.cs:182
 msgid "Install application launcher"
 msgstr "安装应用程序启动器"
 
-#: src/post_install_dialog.cr:163
+#: src/ArchiveInstaller/PostInstallDialog.cs:183
 msgid "This archive includes a .desktop launcher file."
 msgstr "此归档包含一个 .desktop 启动器文件。"
 
-#: src/post_install_dialog.cr:166
+#: src/ArchiveInstaller/PostInstallDialog.cs:188
 msgid "Create application launcher"
 msgstr "创建应用程序启动器"
 
-#: src/post_install_dialog.cr:167
+#: src/ArchiveInstaller/PostInstallDialog.cs:189
 msgid "Generate a .desktop entry in your user applications folder."
 msgstr "在您的用户应用程序文件夹中生成 .desktop 条目。"
 
-#: src/post_install_dialog.cr:184
+#: src/ArchiveInstaller/PostInstallDialog.cs:208
 msgid "Use included .desktop file"
 msgstr "使用内置的 .desktop 文件"
 
-#: src/post_install_dialog.cr:192
+#: src/ArchiveInstaller/PostInstallDialog.cs:218
 msgid "Included launcher file"
 msgstr "内置启动器文件"
 
-#: src/post_install_dialog.cr:200
+#: src/ArchiveInstaller/PostInstallDialog.cs:226
 msgid "Create custom launcher instead"
 msgstr "改为创建自定义启动器"
 
-#: src/post_install_dialog.cr:201
+#: src/ArchiveInstaller/PostInstallDialog.cs:227
 msgid "Customize display name, executable, categories, and icon."
 msgstr "自定义显示名称、可执行文件、分类和图标。"
 
-#: src/post_install_dialog.cr:240
+#: src/ArchiveInstaller/PostInstallDialog.cs:273
 msgid "Launcher Details"
 msgstr "启动器详情"
 
-#: src/post_install_dialog.cr:246
+#: src/ArchiveInstaller/PostInstallDialog.cs:281
 msgid "Display Name"
 msgstr "显示名称"
 
-#: src/post_install_dialog.cr:261
+#: src/ArchiveInstaller/PostInstallDialog.cs:299
 msgid "Executable"
 msgstr "可执行文件"
 
-#: src/post_install_dialog.cr:284
+#: src/ArchiveInstaller/PostInstallDialog.cs:331
 msgid "Executable Path"
 msgstr "可执行文件路径"
 
-#: src/post_install_dialog.cr:305
+#: src/ArchiveInstaller/PostInstallDialog.cs:350
 msgid "Window Class (StartupWMClass)"
 msgstr "窗口类（StartupWMClass）"
 
-#: src/post_install_dialog.cr:306
+#: src/ArchiveInstaller/PostInstallDialog.cs:351
 msgid "Matches running windows to this launcher icon in the taskbar and dock."
 msgstr "在任务栏和程序坞中将运行中的窗口与此启动器图标匹配。"
 
-#: src/post_install_dialog.cr:324
+#: src/ArchiveInstaller/PostInstallDialog.cs:381
 msgid "Description (optional)"
 msgstr "描述（可选）"
 
-#: src/post_install_dialog.cr:330
+#: src/ArchiveInstaller/PostInstallDialog.cs:388
 msgid "Run in Terminal"
 msgstr "在终端中运行"
 
-#: src/post_install_dialog.cr:342
+#: src/ArchiveInstaller/PostInstallDialog.cs:400
 msgid "Categories"
 msgstr "分类"
 
-#: src/post_install_dialog.cr:421
+#: src/ArchiveInstaller/PostInstallDialog.cs:477
 msgid "Icon"
 msgstr "图标"
 
-#: src/post_install_dialog.cr:434
+#: src/ArchiveInstaller/PostInstallDialog.cs:490
 msgid ""
 "Choose a detected icon below, browse, or drag & drop an image onto the "
 "preview."
 msgstr "从下方选择检测到的图标、浏览文件，或将图片拖放到预览区。"
 
-#: src/post_install_dialog.cr:444
+#: src/ArchiveInstaller/PostInstallDialog.cs:500
 msgid "Browse…"
 msgstr "浏览…"
 
-#: src/post_install_dialog.cr:449
+#: src/ArchiveInstaller/PostInstallDialog.cs:505
 msgid "Clear icon"
 msgstr "清除图标"
 
-#: src/post_install_dialog.cr:495
+#: src/ArchiveInstaller/PostInstallDialog.cs:562
 msgid "Command-Line Symlinks"
 msgstr "命令行符号链接"
 
-#: src/post_install_dialog.cr:496
+#: src/ArchiveInstaller/PostInstallDialog.cs:563
 msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
 msgstr "在 %{dir} 中为主目录或 bin/ 下的可执行文件创建符号链接。"
 
-#: src/post_install_dialog.cr:500
+#: src/ArchiveInstaller/PostInstallDialog.cs:569
 msgid "No executables detected"
 msgstr "未检测到可执行文件"
 
-#: src/post_install_dialog.cr:501
+#: src/ArchiveInstaller/PostInstallDialog.cs:570
 msgid ""
 "No executable files were found directly in the install directory or bin/."
 msgstr "在安装根目录或 bin/ 中未直接找到可执行文件。"
 
-#: src/post_install_dialog.cr:511
+#: src/ArchiveInstaller/PostInstallDialog.cs:581
 msgid "Select all executables"
 msgstr "全选可执行文件"
 
-#: src/post_install_dialog.cr:512
+#: src/ArchiveInstaller/PostInstallDialog.cs:582
 msgid "Toggle all available command-line binaries at once."
 msgstr "一键切换所有可用的命令行二进制文件。"
 
-#: src/post_install_dialog.cr:526
+#: src/ArchiveInstaller/PostInstallDialog.cs:599
 msgid "%{rel} — blocked by an existing file at %{link}"
 msgstr "%{rel} — 已被 %{link} 处的现有文件占用"
 
-#: src/post_install_dialog.cr:601
+#: src/ArchiveInstaller/PostInstallDialog.cs:708
 msgid "No icon selected"
 msgstr "未选择图标"
 
-#: src/post_install_dialog.cr:613
+#: src/ArchiveInstaller/PostInstallDialog.cs:726
 msgid "Choose Icon Image"
 msgstr "选择图标图片"
 
-#: src/post_install_dialog.cr:615
+#: src/ArchiveInstaller/PostInstallDialog.cs:728
 msgid "Image files"
 msgstr "图片文件"
 
-#: src/post_install_dialog.cr:781
+#: src/ArchiveInstaller/PostInstallDialog.cs:939
 msgid "Integration settings applied for %{name}."
 msgstr "已为 %{name} 应用系统集成设置。"
 
-#: src/post_install_dialog.cr:810
+#: src/ArchiveInstaller/PostInstallDialog.cs:947
 msgid "Utility"
 msgstr "实用工具"
 
-#: src/post_install_dialog.cr:811
+#: src/ArchiveInstaller/PostInstallDialog.cs:948
 msgid "Development"
 msgstr "开发"
 
-#: src/post_install_dialog.cr:812
+#: src/ArchiveInstaller/PostInstallDialog.cs:949
 msgid "Graphics"
 msgstr "图像"
 
-#: src/post_install_dialog.cr:813
+#: src/ArchiveInstaller/PostInstallDialog.cs:950
 msgid "Network"
 msgstr "网络"
 
-#: src/post_install_dialog.cr:814
+#: src/ArchiveInstaller/PostInstallDialog.cs:951
 msgid "Audio & Video"
 msgstr "影音"
 
-#: src/post_install_dialog.cr:815
+#: src/ArchiveInstaller/PostInstallDialog.cs:952
 msgid "Office"
 msgstr "办公"
 
-#: src/post_install_dialog.cr:816
+#: src/ArchiveInstaller/PostInstallDialog.cs:953
 msgid "System"
 msgstr "系统"
 
-#: src/post_install_dialog.cr:817
+#: src/ArchiveInstaller/PostInstallDialog.cs:954
 msgid "Games"
 msgstr "游戏"
 
-#: src/post_install_dialog.cr:818
+#: src/ArchiveInstaller/PostInstallDialog.cs:955
 msgid "Education"
 msgstr "教育"
 
-#: src/post_install_dialog.cr:819
+#: src/ArchiveInstaller/PostInstallDialog.cs:956
 msgid "Science"
 msgstr "科学"
 

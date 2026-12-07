@@ -1,9 +1,12 @@
 /bin/
-/lib/
-/.shards/
+bin/
+obj/
+TestResults/
+/nuget-feed/
 *.gresource
 *.mo
 .idea
+.vs/
 /build/
 /dist/
 /.flatpak-builder/

@@ -5,9 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
-"issues\n"
-"POT-Creation-Date: 2026-12-01 20:30+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer/issues\n"
+"POT-Creation-Date: 2026-12-06 22:38+0100\n"
 "PO-Revision-Date: 2026-11-27 17:00+0100\n"
 "Last-Translator: Archive Installer Localization Team\n"
 "Language-Team: Danish <da@li.org>\n"
@@ -17,60 +16,146 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/window.cr:265
-msgid "Unsafe archive rejected: %{reason}"
-msgstr "Usikkert arkiv afvist: %{reason}"
-
-#: src/window.cr:267 src/window.cr:269
-msgid "Could not open archive: %{reason}"
-msgstr "Kunne ikke åbne arkivet: %{reason}"
-
-#: src/window.cr:349
-msgid "%{app_size} (plus %{backup_size} in backups)"
-msgstr "%{app_size} (plus %{backup_size} i sikkerhedskopier)"
-
-#: src/window.cr:414
+#: src/ArchiveInstaller/MainWindow.cs:204
 msgid "Main menu"
 msgstr "Hovedmenu"
 
-#: src/window.cr:418
+#: src/ArchiveInstaller/MainWindow.cs:209
 msgid "Clean Up Expired Backups"
 msgstr "Ryd op i udløbne sikkerhedskopier"
 
-#: src/window.cr:423
+#: src/ArchiveInstaller/MainWindow.cs:215
 msgid "Check for Updates"
 msgstr "Søg efter opdateringer"
 
-#: src/window.cr:425
+#: src/ArchiveInstaller/MainWindow.cs:218
 msgid "About Archive Installer"
 msgstr "Om Archive Installer"
 
-#: src/window.cr:426 src/window.cr:1121 src/window.cr:3215
+#: src/ArchiveInstaller/MainWindow.cs:219
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:767
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:472
 msgid "Close"
 msgstr "Luk"
 
-#: src/window.cr:433
+#: src/ArchiveInstaller/MainWindow.cs:226
 msgid "Refresh View"
 msgstr "Opdatér visning"
 
-#: src/window.cr:455 src/window.cr:654 src/window.cr:1023 src/window.cr:1049
-#: src/window.cr:1069
+#: src/ArchiveInstaller/MainWindow.cs:246
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:231
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:638
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
 msgid "Install"
 msgstr "Installér"
 
-#: src/window.cr:465 src/window.cr:1720 src/window.cr:2179 src/window.cr:2823
+#: src/ArchiveInstaller/MainWindow.cs:258
+#: src/ArchiveInstaller/MainWindow.cs:304
+#: src/ArchiveInstaller/MainWindow.cs:438
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:118
 msgid "Installed"
 msgstr "Installeret"
 
-#: src/window.cr:468
+#: src/ArchiveInstaller/MainWindow.cs:261
 msgid "Log"
 msgstr "Log"
 
-#: src/window.cr:542
+#: src/ArchiveInstaller/MainWindow.cs:297
+msgid "Filter log by program, archive, or path…"
+msgstr "Filtrér log efter program, arkiv eller sti…"
+
+#: src/ArchiveInstaller/MainWindow.cs:303
+msgid "All Events"
+msgstr "Alle hændelser"
+
+#: src/ArchiveInstaller/MainWindow.cs:305
+#: src/ArchiveInstaller/MainWindow.cs:440
+msgid "Overwritten"
+msgstr "Overskrevet"
+
+#: src/ArchiveInstaller/MainWindow.cs:306
+#: src/ArchiveInstaller/MainWindow.cs:441
+msgid "Rolled Back"
+msgstr "Rullet tilbage"
+
+#: src/ArchiveInstaller/MainWindow.cs:307
+#: src/ArchiveInstaller/MainWindow.cs:442
+msgid "Uninstalled"
+msgstr "Afinstalleret"
+
+#: src/ArchiveInstaller/MainWindow.cs:308
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:453
+msgid "Backups"
+msgstr "Sikkerhedskopier"
+
+#: src/ArchiveInstaller/MainWindow.cs:309
+msgid "Integration"
+msgstr "Integration"
+
+#: src/ArchiveInstaller/MainWindow.cs:383
+msgid "No Log Entries"
+msgstr "Ingen logposter"
+
+#: src/ArchiveInstaller/MainWindow.cs:385
+msgid ""
+"All installations, updates, rollbacks, and removals will be logged here."
+msgstr ""
+"Alle installationer, opdateringer, tilbagerulninger og fjernelser logges her."
+
+#: src/ArchiveInstaller/MainWindow.cs:386
+msgid "No log entries match your filter."
+msgstr "Ingen logposter matcher dit filter."
+
+#: src/ArchiveInstaller/MainWindow.cs:392
+msgid "Activity Log"
+msgstr "Aktivitetslog"
+
+#: src/ArchiveInstaller/MainWindow.cs:423
+msgid "Backup: %{name}"
+msgstr "Sikkerhedskopi: %{name}"
+
+#: src/ArchiveInstaller/MainWindow.cs:439
+msgid "Added Existing"
+msgstr "Eksisterende tilføjet"
+
+#: src/ArchiveInstaller/MainWindow.cs:443
+msgid "Removed from List"
+msgstr "Fjernet fra listen"
+
+#: src/ArchiveInstaller/MainWindow.cs:444
+msgid "Backup Deleted"
+msgstr "Sikkerhedskopi slettet"
+
+#: src/ArchiveInstaller/MainWindow.cs:445
+msgid "Expired Backups Cleaned"
+msgstr "Udløbne sikkerhedskopier ryddet op"
+
+#: src/ArchiveInstaller/MainWindow.cs:446
+msgid "Launcher Updated"
+msgstr "Programstarter opdateret"
+
+#: src/ArchiveInstaller/MainWindow.cs:447
+msgid "Symlinks Updated"
+msgstr "Symlinks opdateret"
+
+#: src/ArchiveInstaller/MainWindow.cs:506
+msgid "%{app_size} (plus %{backup_size} in backups)"
+msgstr "%{app_size} (plus %{backup_size} i sikkerhedskopier)"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:61
+msgid "Unsafe archive rejected: %{reason}"
+msgstr "Usikkert arkiv afvist: %{reason}"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:65
+msgid "Could not open archive: %{reason}"
+msgstr "Kunne ikke åbne arkivet: %{reason}"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:137
 msgid "Drop a Linux archive here"
 msgstr "Slip et Linux-arkiv her"
 
-#: src/window.cr:548
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:143
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
@@ -78,24 +163,30 @@ msgstr ""
 "Klik et vilkårligt sted i dette område for at vælge en fil, eller højreklik "
 "på et arkiv og vælg Åbn med Archive Installer."
 
-#: src/window.cr:559
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:154
 msgid "Choose Archive…"
 msgstr "Vælg arkiv…"
 
-#: src/window.cr:576
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:171
 msgid "Analyzing Archive…"
 msgstr "Analyserer arkiv…"
 
-#: src/window.cr:587
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:182
 msgid "Reading archive contents and checking safety…"
 msgstr "Læser arkivindhold og kontrollerer sikkerhed…"
 
-#: src/window.cr:593 src/window.cr:1275 src/window.cr:2297 src/window.cr:2359
-#: src/window.cr:2429 src/window.cr:2458 src/window.cr:2495 src/window.cr:3128
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:188
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:934
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:606
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:667
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:736
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:767
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:812
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:381
 msgid "Cancel"
 msgstr "Annullér"
 
-#: src/window.cr:641
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:218
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
@@ -103,45 +194,45 @@ msgstr ""
 "Arkiver pakkes sikkert ud i %{root} med automatiske tidsstemplede "
 "sikkerhedskopier ved overskrivning."
 
-#: src/window.cr:683
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:260
 msgid "Archive Information"
 msgstr "Arkivinformation"
 
-#: src/window.cr:686
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:264
 msgid "Archive"
 msgstr "Arkiv"
 
-#: src/window.cr:692
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:271
 msgid "Format & Size"
 msgstr "Format og størrelse"
 
-#: src/window.cr:695
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:275
 msgid "%{free} free"
 msgstr "%{free} ledig"
 
-#: src/window.cr:702
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:285
 msgid "Detected Version"
 msgstr "Registreret version"
 
-#: src/window.cr:708
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:292
 msgid "Archive Structure"
 msgstr "Arkivstruktur"
 
-#: src/window.cr:710
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:294
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
 msgstr "Enkelt topmappe (%{dir}) — indholdet pakkes rent ud i målmappen"
 
-#: src/window.cr:712
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:295
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "Fladt arkiv (%{count} filer) — målmappen oprettes automatisk"
 
-#: src/window.cr:734
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:316
 msgid "Source Code Archive Without Automatic Build"
 msgstr "Kildekodearkiv uden automatisk bygning"
 
-#: src/window.cr:741
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:322
 msgid ""
 "This archive appears to be a %{system} source-code repository with no ready-"
 "to-run Linux executables. Look for a prebuilt Linux release on the project's "
@@ -153,22 +244,25 @@ msgstr ""
 "downloadside, eller gennemgå byggeinstruktionerne og indtast tilpassede "
 "byggekommandoer nedenfor."
 
-#: src/window.cr:756
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:337
 msgid "Incomplete Git LFS Repository Snapshot"
 msgstr "Ufuldstændigt Git LFS-arkiveksemplar"
 
-#: src/window.cr:762
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:343
 msgid ""
 "This archive references Git LFS files that are usually missing from "
 "downloaded repository archives. Building from source may fail — download an "
 "official release archive instead."
-msgstr "Dette arkiv henviser til Git LFS-filer, som normalt mangler i hentede arkiver fra et kodearkiv. Kompilering fra kildekode kan mislykkes — hent i stedet et officielt udgivelsesarkiv."
+msgstr ""
+"Dette arkiv henviser til Git LFS-filer, som normalt mangler i hentede "
+"arkiver fra et kodearkiv. Kompilering fra kildekode kan mislykkes — hent i "
+"stedet et officielt udgivelsesarkiv."
 
-#: src/window.cr:771
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:352
 msgid "Source Code Build"
 msgstr "Byg fra kildekode"
 
-#: src/window.cr:773
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:355
 msgid ""
 "This archive appears to contain source code (%{system}) rather than prebuilt "
 "binaries."
@@ -176,7 +270,7 @@ msgstr ""
 "Dette arkiv ser ud til at indeholde kildekode (%{system}) i stedet for "
 "prækompilerede binære filer."
 
-#: src/window.cr:775
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:357
 msgid ""
 "Source code (%{system}) was detected, but this project type has no "
 "automatic /opt build recipe."
@@ -184,7 +278,7 @@ msgstr ""
 "Kildekode (%{system}) blev fundet, men denne projekttype har ingen "
 "automatisk byggeopskrift til /opt."
 
-#: src/window.cr:777
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:358
 msgid ""
 "Build files (%{system}) were detected alongside existing executables. You "
 "can extract as-is or build from source."
@@ -192,35 +286,36 @@ msgstr ""
 "Byggefiler (%{system}) blev fundet sammen med eksisterende eksekverbare "
 "filer. Du kan udpakke som det er eller bygge fra kildekode."
 
-#: src/window.cr:782
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:363
 msgid "Build from source before installing"
 msgstr "Byg fra kildekode før installation"
 
-#: src/window.cr:794
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:378
 msgid "Build Tools"
 msgstr "Byggeværktøjer"
 
-#: src/window.cr:795 src/window.cr:837
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:379
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:422
 msgid "Checking installed build tools…"
 msgstr "Kontrollerer installerede byggeværktøjer…"
 
-#: src/window.cr:804
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:388
 msgid "Re-check build tools"
 msgstr "Kontrollér byggeværktøjer igen"
 
-#: src/window.cr:815
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:399
 msgid "Required Build Tools Missing"
 msgstr "Nødvendige byggeværktøjer mangler"
 
-#: src/window.cr:861
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:452
 msgid "Available: %{tools}"
 msgstr "Tilgængelige: %{tools}"
 
-#: src/window.cr:864
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:457
 msgid "Missing required tools: %{tools}"
 msgstr "Manglende påkrævede værktøjer: %{tools}"
 
-#: src/window.cr:866
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:459
 msgid ""
 "Install %{tools} using your system package manager and click Re-check, or "
 "disable source building to extract the archive as-is."
@@ -229,26 +324,26 @@ msgstr ""
 "Kontrollér igen, eller deaktiver bygning fra kildekode for at udpakke "
 "arkivet som det er."
 
-#: src/window.cr:886
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:477
 msgid "View Build Instructions"
 msgstr "Vis byggevejledning"
 
-#: src/window.cr:897
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:489
 msgid "Customize Build Commands"
 msgstr "Tilpas byggekommandoer"
 
-#: src/window.cr:898
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:490
 msgid ""
 "Runs unprivileged with $PREFIX set to target folder and $STAGE for staging"
 msgstr ""
 "Kører uden udvidede rettigheder med $PREFIX sat til målmappen og $STAGE til "
 "midlertidig klargøring"
 
-#: src/window.cr:942
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:542
 msgid "No Linux Executables Detected"
 msgstr "Ingen kørbare Linux-filer fundet"
 
-#: src/window.cr:948
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:548
 msgid ""
 "No runnable Linux binaries were found in the root folder or bin/. This "
 "archive may contain source code, data files, or binaries for another "
@@ -258,55 +353,55 @@ msgstr ""
 "arkiv kan indeholde kildekode, datafiler eller binærfiler til et andet "
 "styresystem."
 
-#: src/window.cr:958
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:558
 msgid "Installation Target"
 msgstr "Installationsmål"
 
-#: src/window.cr:960
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:561
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr "Gendannede dit tidligere tilpassede mappenavn for %{norm}."
 
-#: src/window.cr:965
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:567
 msgid "Folder Name"
 msgstr "Mappenavn"
 
-#: src/window.cr:971
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:574
 msgid "Target Directory"
 msgstr "Målmappe"
 
-#: src/window.cr:977
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:581
 msgid "Action"
 msgstr "Handling"
 
-#: src/window.cr:985
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:590
 msgid "Archive Contents"
 msgstr "Arkivindhold"
 
-#: src/window.cr:986
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:591
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{files} filer i %{dirs} mapper"
 
-#: src/window.cr:990
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:597
 msgid "Included .desktop files"
 msgstr "Medfølgende .desktop-filer"
 
-#: src/window.cr:997
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:606
 msgid "Detected executables"
 msgstr "Registrerede kørbare filer"
 
-#: src/window.cr:1009
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:623
 msgid "… and %{more} more entries"
 msgstr "… og %{more} flere elementer"
 
-#: src/window.cr:1019
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:634
 msgid "Back"
 msgstr "Tilbage"
 
-#: src/window.cr:1044
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:665
 msgid "Invalid folder name"
 msgstr "Ugyldigt mappenavn"
 
-#: src/window.cr:1045
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:666
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
@@ -314,61 +409,63 @@ msgstr ""
 "Brug bogstaver, tal, bindestreger, understreger eller punktummer (må ikke "
 "begynde med et punktum)."
 
-#: src/window.cr:1049 src/window.cr:1069
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
 msgid "Build & Install"
 msgstr "Byg og installér"
 
-#: src/window.cr:1049 src/window.cr:1069
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
 msgid "Extract Anyway"
 msgstr "Udpak alligevel"
 
-#: src/window.cr:1056
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:679
 msgid "Install the missing build tools before building from source."
 msgstr "Installer de manglende byggeværktøjer, før du bygger fra kildekode."
 
-#: src/window.cr:1062
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr ""
 "Overskriv eksisterende installation (forrige version sikkerhedskopieres til %"
 "{bak})"
 
-#: src/window.cr:1063
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:686
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} findes allerede — flyttes til %{bak}"
 
-#: src/window.cr:1065
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:688
 msgid "Build & Overwrite"
 msgstr "Byg og overskriv"
 
-#: src/window.cr:1065
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:688
 msgid "Overwrite"
 msgstr "Overskriv"
 
-#: src/window.cr:1067
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:692
 msgid "Fresh installation into %{path}"
 msgstr "Ny installation i %{path}"
 
-#: src/window.cr:1109
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:756
 msgid "Build Instructions"
 msgstr "Byggevejledning"
 
-#: src/window.cr:1138
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:784
 msgid "Loading documentation…"
 msgstr "Indlæser dokumentation…"
 
-#: src/window.cr:1163
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:816
 msgid "Could not read documentation files from archive."
 msgstr "Kunne ikke læse dokumentationsfiler fra arkivet."
 
-#: src/window.cr:1208
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:863
 msgid "Building %{name}…"
 msgstr "Bygger %{name}…"
 
-#: src/window.cr:1213
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:868
 msgid "Extracting source archive and compiling unprivileged…"
 msgstr "Udpakker kildekodearkiv og kompilerer uden udvidede rettigheder…"
 
-#: src/window.cr:1229
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:883
 msgid ""
 "The build failed. Required build tools, development libraries/headers, or "
 "custom flags may be missing — inspect the build log below for details."
@@ -377,67 +474,71 @@ msgstr ""
 "eller brugerdefinerede flag kan mangle — se byggeloggen nedenfor for "
 "detaljer."
 
-#: src/window.cr:1264
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:920
 msgid "Copy Log"
 msgstr "Kopiér log"
 
-#: src/window.cr:1270
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:929
 msgid "Build log copied to clipboard."
 msgstr "Byggelog kopieret til udklipsholder."
 
-#: src/window.cr:1281
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:941
 msgid "Cancelling build…"
 msgstr "Annullerer byg…"
 
-#: src/window.cr:1300
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:964
 msgid "Building"
 msgstr "Bygger"
 
-#: src/window.cr:1384
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1068
 msgid "Build Cancelled"
 msgstr "Byg annulleret"
 
-#: src/window.cr:1385
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1069
 msgid "The source build was cancelled before completion."
 msgstr "Bygget fra kildekode blev annulleret før fuldførelse."
 
-#: src/window.cr:1388 src/window.cr:1551
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1074
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1244
 msgid "Installation Cancelled"
 msgstr "Installation annulleret"
 
-#: src/window.cr:1388 src/window.cr:1551
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1074
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1244
 msgid "Installation Failed"
 msgstr "Installation mislykkedes"
 
-#: src/window.cr:1389 src/window.cr:1549
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1075
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1242
 msgid "Installation failed."
 msgstr "Installationen mislykkedes."
 
-#: src/window.cr:1391
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1079
 msgid "Build Failed"
 msgstr "Byg mislykkedes"
 
-#: src/window.cr:1392
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1080
 msgid "Build exited with status %{code}."
 msgstr "Bygget afsluttede med status %{code}."
 
-#: src/window.cr:1400
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1089
 msgid "Retry Build"
 msgstr "Prøv at bygge igen"
 
-#: src/window.cr:1408 src/window.cr:1677
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1095
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:75
 msgid "Clean Up"
 msgstr "Ryd op"
 
-#: src/window.cr:1415
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1103
 msgid "Temporary build files cleaned up."
 msgstr "Midlertidige byggefiler ryddet op."
 
-#: src/window.cr:1422
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1111
 msgid "Keep in %{root}"
 msgstr "Behold i %{root}"
 
-#: src/window.cr:1426
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1115
 msgid ""
 "Copy the unpacked source directory into %{path} so you can fix and finish "
 "building manually."
@@ -445,19 +546,19 @@ msgstr ""
 "Kopiér den udpakkede kildekodemappe til %{path}, så du kan rette fejl og "
 "afslutte bygget manuelt."
 
-#: src/window.cr:1436
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1125
 msgid "Could not copy build directory."
 msgstr "Kunne ikke kopiere byggemappen."
 
-#: src/window.cr:1444
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1137
 msgid "Saved source folder to %{path}."
 msgstr "Kildekodemappe gemt i %{path}."
 
-#: src/window.cr:1476
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1157
 msgid "Kept in %{path}"
 msgstr "Beholdt i %{path}"
 
-#: src/window.cr:1477
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1158
 msgid ""
 "The source files were placed in %{path} so you can inspect dependencies and "
 "finish building manually."
@@ -465,75 +566,78 @@ msgstr ""
 "Kildekodefilerne blev placeret i %{path}, så du kan kontrollere "
 "afhængigheder og fuldføre bygget manuelt."
 
-#: src/window.cr:1482 src/window.cr:1583
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1163
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1279
 msgid "Open Folder"
 msgstr "Åbn mappe"
 
-#: src/window.cr:1488
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1169
 msgid "Done"
 msgstr "Færdig"
 
-#: src/window.cr:1502
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1188
 msgid "Installing %{name}…"
 msgstr "Installerer %{name}…"
 
-#: src/window.cr:1503
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1189
 msgid "Extracting archive safely and preparing target directory."
 msgstr "Pakker arkivet sikkert ud og klargør målmappen."
 
-#: src/window.cr:1517
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1203
 msgid "Installing"
 msgstr "Installerer"
 
-#: src/window.cr:1553
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1246
 msgid "Back to Archive Details"
 msgstr "Tilbage til arkivdetaljer"
 
-#: src/window.cr:1569
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1260
 msgid "Updated %{name}"
 msgstr "Opdaterede %{name}"
 
-#: src/window.cr:1569
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1261
 msgid "Installed %{name}"
 msgstr "Installerede %{name}"
 
-#: src/window.cr:1571
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1263
 msgid "Installed to %{path}"
 msgstr "Installeret i %{path}"
 
-#: src/window.cr:1573
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1266
 msgid "Previous version backed up to %{bak}"
 msgstr "Forrige version sikkerhedskopieret til %{bak}"
 
-#: src/window.cr:1576
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1271
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "Ryddede op i %{count} udløbne sikkerhedskopier ældre end 7 dage."
 
-#: src/window.cr:1588
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1284
 msgid "Launcher & Symlinks"
 msgstr "Programstarter og symlinks"
 
-#: src/window.cr:1597
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1294
 msgid "Install Another"
 msgstr "Installér en anden"
 
-#: src/window.cr:1640 src/post_install_dialog.cr:696
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1346
+#: src/ArchiveInstaller/PostInstallDialog.cs:827
 msgid "Could not apply integration settings."
 msgstr "Kunne ikke anvende integrationsindstillingerne."
 
-#: src/window.cr:1690
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:88
 msgid "Search installed programs by name, folder, or version…"
 msgstr "Søg i installerede programmer efter navn, mappe eller version…"
 
-#: src/window.cr:1694 src/window.cr:1753
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:92
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:156
 msgid "Add Existing…"
 msgstr "Tilføj eksisterende…"
 
-#: src/window.cr:1696
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:94
 msgid "Add an already installed program from disk"
 msgstr "Tilføj et allerede installeret program fra disken"
 
-#: src/window.cr:1731
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:133
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
@@ -541,11 +645,11 @@ msgstr ""
 "%{count} sikkerhedskopi(er) er ældre end 7 dage og kan fjernes for at "
 "frigøre diskplads."
 
-#: src/window.cr:1741
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:144
 msgid "No Installed Programs Yet"
 msgstr "Ingen installerede programmer endnu"
 
-#: src/window.cr:1742
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:145
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -553,38 +657,38 @@ msgstr ""
 "Programmer, du installerer med Archive Installer, vises her med deres "
 "historik og sikkerhedskopier."
 
-#: src/window.cr:1747
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:150
 msgid "Install an Archive"
 msgstr "Installér et arkiv"
 
-#: src/window.cr:1785
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:184
 msgid "No Matching Programs"
 msgstr "Ingen matchende programmer"
 
-#: src/window.cr:1786
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:185
 msgid "No installed programs match “%{query}”."
 msgstr "Ingen installerede programmer matcher ”%{query}”."
 
-#: src/window.cr:1787
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:186
 msgid "Clear Search"
 msgstr "Ryd søgning"
 
-#: src/window.cr:1797
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:196
 msgid "Installed Programs"
 msgstr "Installerede programmer"
 
-#: src/window.cr:1801
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:200
 msgid ""
 "%{count} program(s) · %{apps_size} installed · %{backups_size} in backups"
 msgstr ""
 "%{count} program(mer) · %{apps_size} installeret · %{backups_size} i "
 "sikkerhedskopier"
 
-#: src/window.cr:1808
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:204
 msgid "%{count} program(s) · %{apps_size} installed"
 msgstr "%{count} program(mer) · %{apps_size} installeret"
 
-#: src/window.cr:1814
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:210
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -592,112 +696,109 @@ msgstr ""
 "Klik på et program for at se dets historik, administrere sikkerhedskopier "
 "eller konfigurere programstartere og symlinks."
 
-#: src/window.cr:1839
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:241
 msgid "Manual"
 msgstr "Manuel"
 
-#: src/window.cr:1848
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:251
 msgid "Missing"
 msgstr "Mangler"
 
-#: src/window.cr:1854
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:259
 msgid "%{count} issue(s)"
 msgstr "%{count} problem(er)"
 
-#: src/window.cr:1860
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:267
 msgid "%{count} backup(s)"
 msgstr "%{count} sikkerhedskopi(er)"
 
-#: src/window.cr:1912
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:323
 msgid "Health Check"
 msgstr "Tilstandstjek"
 
-#: src/window.cr:1913
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:324
 msgid "Issues were detected with this installation."
 msgstr "Der blev fundet problemer med denne installation."
 
-#: src/window.cr:1916
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:328
 msgid "Repair Issues"
 msgstr "Reparer problemer"
 
-#: src/window.cr:1924
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:338
 msgid "Fix Launcher"
 msgstr "Ret programstarter"
 
-#: src/window.cr:1948
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:364
 msgid "Overview"
 msgstr "Oversigt"
 
-#: src/window.cr:1951
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:368
 msgid "Installation Folder"
 msgstr "Installationsmappe"
 
-#: src/window.cr:1952
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:369
 msgid "%{path} (removed externally)"
 msgstr "%{path} (fjernet eksternt)"
 
-#: src/window.cr:1956
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:374
 msgid "Open folder"
 msgstr "Åbn mappe"
 
-#: src/window.cr:1966
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:387
 msgid "Current Version"
 msgstr "Nuværende version"
 
-#: src/window.cr:1972
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:394
 msgid "Last Installed Archive"
 msgstr "Senest installerede arkiv"
 
-#: src/window.cr:1973
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:395
 msgid "Added manually"
 msgstr "Tilføjet manuelt"
 
-#: src/window.cr:1977
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:400
 msgid "Installed / Updated"
 msgstr "Installeret / opdateret"
 
-#: src/window.cr:1983
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:407
 msgid "Disk Usage"
 msgstr "Diskforbrug"
 
-#: src/window.cr:1987
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:410
 msgid "Calculating…"
 msgstr "Beregner…"
 
-#: src/window.cr:1993 src/post_install_dialog.cr:152
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:416
+#: src/ArchiveInstaller/PostInstallDialog.cs:168
 msgid "Application Launcher"
 msgstr "Programstarter"
 
-#: src/window.cr:1995
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:418
 msgid "Not configured"
 msgstr "Ikke konfigureret"
 
-#: src/window.cr:1999
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:423
 msgid "CLI Symlinks"
 msgstr "CLI-symlinks"
 
-#: src/window.cr:2000
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:424
 msgid "None"
 msgstr "Ingen"
 
-#: src/window.cr:2010
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:434
 msgid "Actions"
 msgstr "Handlinger"
 
-#: src/window.cr:2014
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:439
 msgid "Configure Launcher & Symlinks"
 msgstr "Konfigurér programstarter og symlinks"
 
-#: src/window.cr:2015
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:440
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr ""
 "Redigér skrivebordsgenvejen eller slå kommandolinje-symlinks til eller fra."
 
-#: src/window.cr:2028 src/window.cr:2183
-msgid "Backups"
-msgstr "Sikkerhedskopier"
-
-#: src/window.cr:2031
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:455
 msgid ""
 "Total backup size: %{size}. Backups older than 7 days are cleaned up "
 "automatically during installations."
@@ -705,17 +806,17 @@ msgstr ""
 "Samlet størrelse på sikkerhedskopier: %{size}. Sikkerhedskopier ældre end 7 "
 "dage ryddes automatisk op under installationer."
 
-#: src/window.cr:2035
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:457
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr ""
 "Sikkerhedskopier ældre end 7 dage ryddes automatisk op under installationer."
 
-#: src/window.cr:2040
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:463
 msgid "No backups stored"
 msgstr "Ingen gemte sikkerhedskopier"
 
-#: src/window.cr:2041
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:464
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -723,35 +824,36 @@ msgstr ""
 "En tidsstemplet sikkerhedskopi oprettes automatisk næste gang dette program "
 "overskrives."
 
-#: src/window.cr:2047
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:475
 msgid "Older than 7 days"
 msgstr "Ældre end 7 dage"
 
-#: src/window.cr:2047
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:476
 msgid "Created %{date}"
 msgstr "Oprettet %{date}"
 
-#: src/window.cr:2056
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:484
 msgid "Restore this backup (Rollback)"
 msgstr "Gendan denne sikkerhedskopi (tilbagerulning)"
 
-#: src/window.cr:2063
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:491
 msgid "Delete backup"
 msgstr "Slet sikkerhedskopi"
 
-#: src/window.cr:2077
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:506
 msgid "Program History"
 msgstr "Programhistorik"
 
-#: src/window.cr:2080
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:511
 msgid "No history entries"
 msgstr "Ingen historikposter"
 
-#: src/window.cr:2104 src/window.cr:2459
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:537
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:768
 msgid "Remove"
 msgstr "Fjern"
 
-#: src/window.cr:2106
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:541
 msgid ""
 "Stop tracking in Archive Installer without deleting program files, launcher, "
 "or symlinks."
@@ -759,20 +861,22 @@ msgstr ""
 "Stop sporing i Archive Installer uden at slette programfiler, genvej eller "
 "symlinks."
 
-#: src/window.cr:2118 src/window.cr:2360
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:551
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:668
 msgid "Uninstall"
 msgstr "Afinstallér"
 
-#: src/window.cr:2120
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:555
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr ""
 "Fjern installationsmappe, sikkerhedskopier, programstarter og symlinks."
 
-#: src/window.cr:2129 src/window.cr:2430
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:564
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:737
 msgid "Delete App"
 msgstr "Slet app"
 
-#: src/window.cr:2131
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:568
 msgid ""
 "Delete this manually added program folder, detected launcher, and tracked "
 "symlinks."
@@ -780,65 +884,19 @@ msgstr ""
 "Slet denne manuelt tilføjede programmappe, fundne programstarter og "
 "registrerede symlinks."
 
-#: src/window.cr:2142
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:578
 msgid "Open"
 msgstr "Åbn"
 
-#: src/window.cr:2144
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:582
 msgid "Launch %{name}"
 msgstr "Start %{name}"
 
-#: src/window.cr:2173
-msgid "Filter log by program, archive, or path…"
-msgstr "Filtrér log efter program, arkiv eller sti…"
-
-#: src/window.cr:2178
-msgid "All Events"
-msgstr "Alle hændelser"
-
-#: src/window.cr:2180 src/window.cr:2825
-msgid "Overwritten"
-msgstr "Overskrevet"
-
-#: src/window.cr:2181 src/window.cr:2826
-msgid "Rolled Back"
-msgstr "Rullet tilbage"
-
-#: src/window.cr:2182 src/window.cr:2827
-msgid "Uninstalled"
-msgstr "Afinstalleret"
-
-#: src/window.cr:2184
-msgid "Integration"
-msgstr "Integration"
-
-#: src/window.cr:2236
-msgid "No Log Entries"
-msgstr "Ingen logposter"
-
-#: src/window.cr:2237
-msgid ""
-"All installations, updates, rollbacks, and removals will be logged here."
-msgstr ""
-"Alle installationer, opdateringer, tilbagerulninger og fjernelser logges her."
-
-#: src/window.cr:2237
-msgid "No log entries match your filter."
-msgstr "Ingen logposter matcher dit filter."
-
-#: src/window.cr:2243
-msgid "Activity Log"
-msgstr "Aktivitetslog"
-
-#: src/window.cr:2261 src/post_install_dialog.cr:695
-msgid "Authorization was cancelled."
-msgstr "Godkendelsen blev annulleret."
-
-#: src/window.cr:2294
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:604
 msgid "Restore Backup?"
 msgstr "Gendan sikkerhedskopi?"
 
-#: src/window.cr:2295
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:605
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -846,43 +904,43 @@ msgstr ""
 "Gendan %{bak} til %{target}? Den nuværende version gemmes som en ny "
 "sikkerhedskopi."
 
-#: src/window.cr:2298
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:607
 msgid "Restore Backup"
 msgstr "Gendan sikkerhedskopi"
 
-#: src/window.cr:2307
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:619
 msgid "Rollback failed."
 msgstr "Tilbagerulningen mislykkedes."
 
-#: src/window.cr:2310
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:624
 msgid "Restored backup %{bak} for %{name}."
 msgstr "Gendannede sikkerhedskopien %{bak} for %{name}."
 
-#: src/window.cr:2323
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:633
 msgid "Could not delete backup."
 msgstr "Kunne ikke slette sikkerhedskopien."
 
-#: src/window.cr:2326
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:638
 msgid "Deleted backup %{bak}."
 msgstr "Slettede sikkerhedskopien %{bak}."
 
-#: src/window.cr:2337
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:647
 msgid "No backups older than 7 days found."
 msgstr "Ingen sikkerhedskopier ældre end 7 dage blev fundet."
 
-#: src/window.cr:2344
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:653
 msgid "Cleanup failed."
 msgstr "Oprydningen mislykkedes."
 
-#: src/window.cr:2347
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:658
 msgid "Removed %{count} expired backup(s)."
 msgstr "Fjernede %{count} udløbne sikkerhedskopier."
 
-#: src/window.cr:2356
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:665
 msgid "Uninstall %{name}?"
 msgstr "Afinstallér %{name}?"
 
-#: src/window.cr:2357
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:666
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
@@ -890,15 +948,16 @@ msgstr ""
 "Dette fjerner %{path}, alle tilhørende sikkerhedskopier, programstarter og "
 "administrerede symlinks."
 
-#: src/window.cr:2369 src/window.cr:2439
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:680
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:749
 msgid "Uninstall failed."
 msgstr "Afinstallationen mislykkedes."
 
-#: src/window.cr:2374
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:687
 msgid "Uninstalled %{name}."
 msgstr "Afinstallerede %{name}."
 
-#: src/window.cr:2413
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:729
 msgid ""
 "This program was added manually. Deleting it removes %{path}, tracked CLI "
 "symlinks, and user-writable desktop launchers. Files stored elsewhere (such "
@@ -909,7 +968,7 @@ msgstr ""
 "andre steder (såsom konfiguration, cache eller systemfiler) kan forblive på "
 "disken."
 
-#: src/window.cr:2418
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:732
 msgid ""
 "Warning: This folder appears to be managed by your system package manager (%"
 "{pkg}). Removing it via your package manager is recommended instead."
@@ -918,19 +977,19 @@ msgstr ""
 "pakkehåndtering (%{pkg}). Det anbefales i stedet at fjerne den via "
 "pakkehåndteringen."
 
-#: src/window.cr:2426
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:735
 msgid "Delete %{name} Manually?"
 msgstr "Slet %{name} manuelt?"
 
-#: src/window.cr:2444
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:756
 msgid "Deleted %{name}."
 msgstr "Slettede %{name}."
 
-#: src/window.cr:2455
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:765
 msgid "Remove %{name} from List?"
 msgstr "Fjern %{name} fra listen?"
 
-#: src/window.cr:2456
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:766
 msgid ""
 "This removes %{name} from Archive Installer only. Program files in %{path}, "
 "desktop launchers, and CLI symlinks will not be deleted."
@@ -938,27 +997,27 @@ msgstr ""
 "Dette fjerner kun %{name} fra Archive Installer. Programfiler i %{path}, "
 "skrivebordsgenveje og CLI-symlinks slettes ikke."
 
-#: src/window.cr:2469
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:784
 msgid "Removed %{name} from Installed Programs."
 msgstr "Fjernede %{name} fra Installerede programmer."
 
-#: src/window.cr:2471
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:788
 msgid "Could not remove program."
 msgstr "Kunne ikke fjerne programmet."
 
-#: src/window.cr:2483
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:801
 msgid "Add Existing Program"
 msgstr "Tilføj eksisterende program"
 
-#: src/window.cr:2499
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:816
 msgid "Browse Folder…"
 msgstr "Gennemse mappe…"
 
-#: src/window.cr:2521
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:838
 msgid "Found in %{root}"
 msgstr "Fundet i %{root}"
 
-#: src/window.cr:2522
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:839
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
@@ -966,19 +1025,19 @@ msgstr ""
 "Vælg et tidligere installeret program for at tilføje det til Archive "
 "Installer, linke kørbare filer eller oprette en programstarter."
 
-#: src/window.cr:2525
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:843
 msgid "Scanning %{root}…"
 msgstr "Scanner %{root}…"
 
-#: src/window.cr:2534
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:852
 msgid "Other Location"
 msgstr "Anden placering"
 
-#: src/window.cr:2538
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:857
 msgid "Choose Another Folder…"
 msgstr "Vælg en anden mappe…"
 
-#: src/window.cr:2539
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:858
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
@@ -986,318 +1045,298 @@ msgstr ""
 "Vælg en vilkårlig eksisterende programmappe til sporing, linkning af CLI-"
 "binærfiler eller oprettelse af en programstarter."
 
-#: src/window.cr:2606
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:921
 msgid "No unmanaged folders found in %{root}"
 msgstr "Ingen ikke-administrerede mapper fundet i %{root}"
 
-#: src/window.cr:2607
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:922
 msgid "Use Browse Folder to add a program from another directory."
 msgstr "Brug ”Gennemse mappe” til at tilføje et program fra en anden mappe."
 
-#: src/window.cr:2619
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:939
 msgid "%{count} executable(s)"
 msgstr "%{count} kørbar(e) fil(er)"
 
-#: src/window.cr:2622
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:944
 msgid "Launcher found"
 msgstr "Programstarter fundet"
 
-#: src/window.cr:2629
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:950
 msgid "Add"
 msgstr "Tilføj"
 
-#: src/window.cr:2649
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:970
 msgid "Choose Installed Program Folder"
 msgstr "Vælg mappe til installeret program"
 
-#: src/window.cr:2680
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1002
 msgid "Could not add folder."
 msgstr "Kunne ikke tilføje mappen."
 
-#: src/window.cr:2705
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1035
 msgid "Added %{name} to Installed Programs."
 msgstr "Tilføjede %{name} til Installerede programmer."
 
-#: src/window.cr:2717
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1047
 msgid "Launched %{name}."
 msgstr "%{name} blev startet."
 
-#: src/window.cr:2719
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1051
 msgid "No executable or launcher found for %{name}."
 msgstr "Ingen eksekverbar fil eller programgenvej fundet til %{name}."
 
-#: src/window.cr:2721
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1055
 msgid "Could not launch %{name}: %{reason}"
 msgstr "Kunne ikke starte %{name}: %{reason}"
 
-#: src/window.cr:2732
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1063
 msgid "Could not repair issues."
 msgstr "Kunne ikke reparere problemer."
 
-#: src/window.cr:2736
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1070
 msgid "Repaired issues for %{name}."
 msgstr "Reparerede problemer for %{name}."
 
-#: src/window.cr:2738
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1074
 msgid "No automatically repairable issues found."
 msgstr "Ingen automatisk reparerbare problemer fundet."
 
-#: src/window.cr:2748
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1081
 msgid "Installation folder is missing"
 msgstr "Installationsmappen mangler"
 
-#: src/window.cr:2749
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1082
 msgid "Broken CLI symlink"
 msgstr "Brudt CLI-symlink"
 
-#: src/window.cr:2750
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1083
 msgid "Desktop launcher file is missing"
 msgstr "Skrivebordsstarterfil mangler"
 
-#: src/window.cr:2751
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1084
 msgid "Desktop launcher target is missing"
 msgstr "Mål for skrivebordsstarter mangler"
 
-#: src/window.cr:2752
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1085
 msgid "Installation issue"
 msgstr "Installationsproblem"
 
-#: src/window.cr:2758
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:20
+#: src/ArchiveInstaller/PostInstallDialog.cs:826
+msgid "Authorization was cancelled."
+msgstr "Godkendelsen blev annulleret."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:64
 msgid "Choose Archive to Install"
 msgstr "Vælg arkiv at installere"
 
-#: src/window.cr:2760
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:66
 msgid "Supported archives"
 msgstr "Understøttede arkiver"
 
-#: src/window.cr:2788
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:98
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr ""
 "Installér, opdatér og administrér Linux tar-arkiver overskueligt i /opt."
 
-#: src/window.cr:2811
-msgid "Backup: %{name}"
-msgstr "Sikkerhedskopi: %{name}"
-
-#: src/window.cr:2824
-msgid "Added Existing"
-msgstr "Eksisterende tilføjet"
-
-#: src/window.cr:2828
-msgid "Removed from List"
-msgstr "Fjernet fra listen"
-
-#: src/window.cr:2829
-msgid "Backup Deleted"
-msgstr "Sikkerhedskopi slettet"
-
-#: src/window.cr:2830
-msgid "Expired Backups Cleaned"
-msgstr "Udløbne sikkerhedskopier ryddet op"
-
-#: src/window.cr:2831
-msgid "Launcher Updated"
-msgstr "Programstarter opdateret"
-
-#: src/window.cr:2832
-msgid "Symlinks Updated"
-msgstr "Symlinks opdateret"
-
-#: src/window.cr:2916
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:111
 msgid "Could not open folder %{path}."
 msgstr "Kunne ikke åbne mappen %{path}."
 
-#: src/window.cr:2931
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:136
 msgid "Could not open %{app}."
 msgstr "Kunne ikke åbne %{app}."
 
-#: src/window.cr:2942 src/window.cr:2950
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:151
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:163
 msgid "Checking for updates…"
 msgstr "Søger efter opdateringer…"
 
-#: src/window.cr:2974
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:203
 msgid "Version %{version} is available"
 msgstr "Version %{version} er tilgængelig"
 
-#: src/window.cr:2975
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:204
 msgid "Update…"
 msgstr "Opdatér…"
 
-#: src/window.cr:2982
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:217
 msgid "Archive Installer is up to date (%{version})."
 msgstr "Archive Installer er opdateret (%{version})."
 
-#: src/window.cr:2987
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:223
 msgid "Could not check for updates: %{reason}"
 msgstr "Kunne ikke søge efter opdateringer: %{reason}"
 
-#: src/window.cr:3002
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:237
 msgid "Update Available"
 msgstr "Opdatering tilgængelig"
 
-#: src/window.cr:3018
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:254
 msgid "New Version"
 msgstr "Ny version"
 
-#: src/window.cr:3024
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:262
 msgid "Package"
 msgstr "Pakke"
 
-#: src/window.cr:3031
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:273
 msgid "What's New"
 msgstr "Nyheder"
 
-#: src/window.cr:3086 src/window.cr:3175
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:329
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:431
 msgid "Later"
 msgstr "Senere"
 
-#: src/window.cr:3090
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:333
 msgid "Download & Install"
 msgstr "Hent og installér"
 
-#: src/window.cr:3095
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:338
 msgid "Restart Now"
 msgstr "Genstart nu"
 
-#: src/window.cr:3104
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:349
 msgid "Cancelling update…"
 msgstr "Annullerer opdatering…"
 
-#: src/window.cr:3126 src/window.cr:3159
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:379
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:407
 msgid "Downloading update…"
 msgstr "Henter opdatering…"
 
-#: src/window.cr:3160
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:408
 msgid "Verifying SHA-256 checksum…"
 msgstr "Verificerer SHA-256-kontrolsum…"
 
-#: src/window.cr:3161
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:409
 msgid "Installing update…"
 msgstr "Installerer opdatering…"
 
-#: src/window.cr:3184
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:440
 msgid "Update installed. Restart Archive Installer to use version %{version}."
 msgstr ""
 "Opdatering installeret. Genstart Archive Installer for at bruge version %"
 "{version}."
 
-#: src/window.cr:3193
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:452
 msgid "Update failed."
 msgstr "Opdateringen mislykkedes."
 
-#: src/window.cr:3209
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:466
 msgid "In-app updates are only available for the AppImage package."
 msgstr "Opdateringer i appen er kun tilgængelige for AppImage-pakken."
 
-#: src/window.cr:3219
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:476
 msgid "Open Release Page"
 msgstr "Åbn udgivelsesside"
 
-#: src/window.cr:3244
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:505
 msgid "Could not open release page."
 msgstr "Kunne ikke åbne udgivelsessiden."
 
-#: src/post_install_dialog.cr:82
+#: src/ArchiveInstaller/PostInstallDialog.cs:88
 msgid "Desktop & CLI Integration"
 msgstr "Skrivebords- og CLI-integration"
 
-#: src/post_install_dialog.cr:112
+#: src/ArchiveInstaller/PostInstallDialog.cs:127
 msgid "Skip"
 msgstr "Spring over"
 
-#: src/post_install_dialog.cr:118
+#: src/ArchiveInstaller/PostInstallDialog.cs:133
 msgid "Apply"
 msgstr "Anvend"
 
-#: src/post_install_dialog.cr:153
+#: src/ArchiveInstaller/PostInstallDialog.cs:169
 msgid "Make %{name} available in your application menu."
 msgstr "Gør %{name} tilgængelig i din programmenu."
 
-#: src/post_install_dialog.cr:158
+#: src/ArchiveInstaller/PostInstallDialog.cs:176
 msgid "Replace existing application launcher"
 msgstr "Erstat eksisterende programstarter"
 
-#: src/post_install_dialog.cr:159
+#: src/ArchiveInstaller/PostInstallDialog.cs:177
 msgid ""
 "An existing launcher was found and will be kept unchanged unless enabled."
 msgstr ""
 "En eksisterende programstarter blev fundet og forbliver uændret, medmindre "
 "dette aktiveres."
 
-#: src/post_install_dialog.cr:162
+#: src/ArchiveInstaller/PostInstallDialog.cs:182
 msgid "Install application launcher"
 msgstr "Installér programstarter"
 
-#: src/post_install_dialog.cr:163
+#: src/ArchiveInstaller/PostInstallDialog.cs:183
 msgid "This archive includes a .desktop launcher file."
 msgstr "Dette arkiv indeholder en .desktop-starterfil."
 
-#: src/post_install_dialog.cr:166
+#: src/ArchiveInstaller/PostInstallDialog.cs:188
 msgid "Create application launcher"
 msgstr "Opret programstarter"
 
-#: src/post_install_dialog.cr:167
+#: src/ArchiveInstaller/PostInstallDialog.cs:189
 msgid "Generate a .desktop entry in your user applications folder."
 msgstr "Opret en .desktop-fil i din brugermappe til programmer."
 
-#: src/post_install_dialog.cr:184
+#: src/ArchiveInstaller/PostInstallDialog.cs:208
 msgid "Use included .desktop file"
 msgstr "Brug medfølgende .desktop-fil"
 
-#: src/post_install_dialog.cr:192
+#: src/ArchiveInstaller/PostInstallDialog.cs:218
 msgid "Included launcher file"
 msgstr "Medfølgende starterfil"
 
-#: src/post_install_dialog.cr:200
+#: src/ArchiveInstaller/PostInstallDialog.cs:226
 msgid "Create custom launcher instead"
 msgstr "Opret tilpasset programstarter i stedet"
 
-#: src/post_install_dialog.cr:201
+#: src/ArchiveInstaller/PostInstallDialog.cs:227
 msgid "Customize display name, executable, categories, and icon."
 msgstr "Tilpas visningsnavn, kørbar fil, kategorier og ikon."
 
-#: src/post_install_dialog.cr:240
+#: src/ArchiveInstaller/PostInstallDialog.cs:273
 msgid "Launcher Details"
 msgstr "Starterdetaljer"
 
-#: src/post_install_dialog.cr:246
+#: src/ArchiveInstaller/PostInstallDialog.cs:281
 msgid "Display Name"
 msgstr "Visningsnavn"
 
-#: src/post_install_dialog.cr:261
+#: src/ArchiveInstaller/PostInstallDialog.cs:299
 msgid "Executable"
 msgstr "Kørbar fil"
 
-#: src/post_install_dialog.cr:284
+#: src/ArchiveInstaller/PostInstallDialog.cs:331
 msgid "Executable Path"
 msgstr "Sti til kørbar fil"
 
-#: src/post_install_dialog.cr:305
+#: src/ArchiveInstaller/PostInstallDialog.cs:350
 msgid "Window Class (StartupWMClass)"
 msgstr "Vinduesklasse (StartupWMClass)"
 
-#: src/post_install_dialog.cr:306
+#: src/ArchiveInstaller/PostInstallDialog.cs:351
 msgid "Matches running windows to this launcher icon in the taskbar and dock."
 msgstr ""
 "Knytter kørende vinduer til dette starterikon i proceslinjen og docken."
 
-#: src/post_install_dialog.cr:324
+#: src/ArchiveInstaller/PostInstallDialog.cs:381
 msgid "Description (optional)"
 msgstr "Beskrivelse (valgfri)"
 
-#: src/post_install_dialog.cr:330
+#: src/ArchiveInstaller/PostInstallDialog.cs:388
 msgid "Run in Terminal"
 msgstr "Kør i terminal"
 
-#: src/post_install_dialog.cr:342
+#: src/ArchiveInstaller/PostInstallDialog.cs:400
 msgid "Categories"
 msgstr "Kategorier"
 
-#: src/post_install_dialog.cr:421
+#: src/ArchiveInstaller/PostInstallDialog.cs:477
 msgid "Icon"
 msgstr "Ikon"
 
-#: src/post_install_dialog.cr:434
+#: src/ArchiveInstaller/PostInstallDialog.cs:490
 msgid ""
 "Choose a detected icon below, browse, or drag & drop an image onto the "
 "preview."
@@ -1305,99 +1344,99 @@ msgstr ""
 "Vælg et registreret ikon nedenfor, gennemse, eller træk og slip et billede "
 "på forhåndsvisningen."
 
-#: src/post_install_dialog.cr:444
+#: src/ArchiveInstaller/PostInstallDialog.cs:500
 msgid "Browse…"
 msgstr "Gennemse…"
 
-#: src/post_install_dialog.cr:449
+#: src/ArchiveInstaller/PostInstallDialog.cs:505
 msgid "Clear icon"
 msgstr "Ryd ikon"
 
-#: src/post_install_dialog.cr:495
+#: src/ArchiveInstaller/PostInstallDialog.cs:562
 msgid "Command-Line Symlinks"
 msgstr "Kommandolinje-symlinks"
 
-#: src/post_install_dialog.cr:496
+#: src/ArchiveInstaller/PostInstallDialog.cs:563
 msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
 msgstr "Opret symlinks i %{dir} for kørbare filer i hovedmappen eller bin/."
 
-#: src/post_install_dialog.cr:500
+#: src/ArchiveInstaller/PostInstallDialog.cs:569
 msgid "No executables detected"
 msgstr "Ingen kørbare filer fundet"
 
-#: src/post_install_dialog.cr:501
+#: src/ArchiveInstaller/PostInstallDialog.cs:570
 msgid ""
 "No executable files were found directly in the install directory or bin/."
 msgstr ""
 "Der blev ikke fundet nogen kørbare filer direkte i installationsmappen eller "
 "bin/."
 
-#: src/post_install_dialog.cr:511
+#: src/ArchiveInstaller/PostInstallDialog.cs:581
 msgid "Select all executables"
 msgstr "Vælg alle kørbare filer"
 
-#: src/post_install_dialog.cr:512
+#: src/ArchiveInstaller/PostInstallDialog.cs:582
 msgid "Toggle all available command-line binaries at once."
 msgstr ""
 "Slå alle tilgængelige kommandolinjeprogrammer til eller fra på én gang."
 
-#: src/post_install_dialog.cr:526
+#: src/ArchiveInstaller/PostInstallDialog.cs:599
 msgid "%{rel} — blocked by an existing file at %{link}"
 msgstr "%{rel} — blokeret af en eksisterende fil ved %{link}"
 
-#: src/post_install_dialog.cr:601
+#: src/ArchiveInstaller/PostInstallDialog.cs:708
 msgid "No icon selected"
 msgstr "Intet ikon valgt"
 
-#: src/post_install_dialog.cr:613
+#: src/ArchiveInstaller/PostInstallDialog.cs:726
 msgid "Choose Icon Image"
 msgstr "Vælg ikonbillede"
 
-#: src/post_install_dialog.cr:615
+#: src/ArchiveInstaller/PostInstallDialog.cs:728
 msgid "Image files"
 msgstr "Billedfiler"
 
-#: src/post_install_dialog.cr:781
+#: src/ArchiveInstaller/PostInstallDialog.cs:939
 msgid "Integration settings applied for %{name}."
 msgstr "Integrationsindstillinger anvendt for %{name}."
 
-#: src/post_install_dialog.cr:810
+#: src/ArchiveInstaller/PostInstallDialog.cs:947
 msgid "Utility"
 msgstr "Tilbehør"
 
-#: src/post_install_dialog.cr:811
+#: src/ArchiveInstaller/PostInstallDialog.cs:948
 msgid "Development"
 msgstr "Udvikling"
 
-#: src/post_install_dialog.cr:812
+#: src/ArchiveInstaller/PostInstallDialog.cs:949
 msgid "Graphics"
 msgstr "Grafik"
 
-#: src/post_install_dialog.cr:813
+#: src/ArchiveInstaller/PostInstallDialog.cs:950
 msgid "Network"
 msgstr "Netværk"
 
-#: src/post_install_dialog.cr:814
+#: src/ArchiveInstaller/PostInstallDialog.cs:951
 msgid "Audio & Video"
 msgstr "Lyd & video"
 
-#: src/post_install_dialog.cr:815
+#: src/ArchiveInstaller/PostInstallDialog.cs:952
 msgid "Office"
 msgstr "Kontor"
 
-#: src/post_install_dialog.cr:816
+#: src/ArchiveInstaller/PostInstallDialog.cs:953
 msgid "System"
 msgstr "System"
 
-#: src/post_install_dialog.cr:817
+#: src/ArchiveInstaller/PostInstallDialog.cs:954
 msgid "Games"
 msgstr "Spil"
 
-#: src/post_install_dialog.cr:818
+#: src/ArchiveInstaller/PostInstallDialog.cs:955
 msgid "Education"
 msgstr "Uddannelse"
 
-#: src/post_install_dialog.cr:819
+#: src/ArchiveInstaller/PostInstallDialog.cs:956
 msgid "Science"
 msgstr "Videnskab"
 

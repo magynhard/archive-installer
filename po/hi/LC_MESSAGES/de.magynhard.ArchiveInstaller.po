@@ -5,9 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer.cr/"
-"issues\n"
-"POT-Creation-Date: 2026-12-01 20:30+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer/issues\n"
+"POT-Creation-Date: 2026-12-06 22:38+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Localization Team\n"
 "Language-Team: Hindi\n"
@@ -17,60 +16,145 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/window.cr:265
-msgid "Unsafe archive rejected: %{reason}"
-msgstr "असुरक्षित आर्काइव अस्वीकार किया गया: %{reason}"
-
-#: src/window.cr:267 src/window.cr:269
-msgid "Could not open archive: %{reason}"
-msgstr "आर्काइव नहीं खोला जा सका: %{reason}"
-
-#: src/window.cr:349
-msgid "%{app_size} (plus %{backup_size} in backups)"
-msgstr "%{app_size} (साथ ही बैकअप में %{backup_size})"
-
-#: src/window.cr:414
+#: src/ArchiveInstaller/MainWindow.cs:204
 msgid "Main menu"
 msgstr "मुख्य मेनू"
 
-#: src/window.cr:418
+#: src/ArchiveInstaller/MainWindow.cs:209
 msgid "Clean Up Expired Backups"
 msgstr "समय-सीमा समाप्त बैकअप साफ़ करें"
 
-#: src/window.cr:423
+#: src/ArchiveInstaller/MainWindow.cs:215
 msgid "Check for Updates"
 msgstr "अपडेट जाँचें"
 
-#: src/window.cr:425
+#: src/ArchiveInstaller/MainWindow.cs:218
 msgid "About Archive Installer"
 msgstr "Archive Installer के बारे में"
 
-#: src/window.cr:426 src/window.cr:1121 src/window.cr:3215
+#: src/ArchiveInstaller/MainWindow.cs:219
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:767
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:472
 msgid "Close"
 msgstr "बंद करें"
 
-#: src/window.cr:433
+#: src/ArchiveInstaller/MainWindow.cs:226
 msgid "Refresh View"
 msgstr "दृश्य ताज़ा करें"
 
-#: src/window.cr:455 src/window.cr:654 src/window.cr:1023 src/window.cr:1049
-#: src/window.cr:1069
+#: src/ArchiveInstaller/MainWindow.cs:246
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:231
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:638
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
 msgid "Install"
 msgstr "इंस्टॉल करें"
 
-#: src/window.cr:465 src/window.cr:1720 src/window.cr:2179 src/window.cr:2823
+#: src/ArchiveInstaller/MainWindow.cs:258
+#: src/ArchiveInstaller/MainWindow.cs:304
+#: src/ArchiveInstaller/MainWindow.cs:438
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:118
 msgid "Installed"
 msgstr "इंस्टॉल किए गए"
 
-#: src/window.cr:468
+#: src/ArchiveInstaller/MainWindow.cs:261
 msgid "Log"
 msgstr "लॉग"
 
-#: src/window.cr:542
+#: src/ArchiveInstaller/MainWindow.cs:297
+msgid "Filter log by program, archive, or path…"
+msgstr "प्रोग्राम, आर्काइव या पथ के अनुसार लॉग फ़िल्टर करें…"
+
+#: src/ArchiveInstaller/MainWindow.cs:303
+msgid "All Events"
+msgstr "सभी घटनाएँ"
+
+#: src/ArchiveInstaller/MainWindow.cs:305
+#: src/ArchiveInstaller/MainWindow.cs:440
+msgid "Overwritten"
+msgstr "ओवरराइट किया गया"
+
+#: src/ArchiveInstaller/MainWindow.cs:306
+#: src/ArchiveInstaller/MainWindow.cs:441
+msgid "Rolled Back"
+msgstr "रोलबैक किया गया"
+
+#: src/ArchiveInstaller/MainWindow.cs:307
+#: src/ArchiveInstaller/MainWindow.cs:442
+msgid "Uninstalled"
+msgstr "अनइंस्टॉल किया गया"
+
+#: src/ArchiveInstaller/MainWindow.cs:308
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:453
+msgid "Backups"
+msgstr "बैकअप"
+
+#: src/ArchiveInstaller/MainWindow.cs:309
+msgid "Integration"
+msgstr "एकीकरण"
+
+#: src/ArchiveInstaller/MainWindow.cs:383
+msgid "No Log Entries"
+msgstr "कोई लॉग प्रविष्टि नहीं"
+
+#: src/ArchiveInstaller/MainWindow.cs:385
+msgid ""
+"All installations, updates, rollbacks, and removals will be logged here."
+msgstr "सभी इंस्टॉलेशन, अपडेट, रोलबैक और हटाने की गतिविधियाँ यहाँ लॉग की जाएँगी।"
+
+#: src/ArchiveInstaller/MainWindow.cs:386
+msgid "No log entries match your filter."
+msgstr "आपके फ़िल्टर से कोई लॉग प्रविष्टि मेल नहीं खाती।"
+
+#: src/ArchiveInstaller/MainWindow.cs:392
+msgid "Activity Log"
+msgstr "गतिविधि लॉग"
+
+#: src/ArchiveInstaller/MainWindow.cs:423
+msgid "Backup: %{name}"
+msgstr "बैकअप: %{name}"
+
+#: src/ArchiveInstaller/MainWindow.cs:439
+msgid "Added Existing"
+msgstr "मौजूदा जोड़ा गया"
+
+#: src/ArchiveInstaller/MainWindow.cs:443
+msgid "Removed from List"
+msgstr "सूची से हटाया गया"
+
+#: src/ArchiveInstaller/MainWindow.cs:444
+msgid "Backup Deleted"
+msgstr "बैकअप हटाया गया"
+
+#: src/ArchiveInstaller/MainWindow.cs:445
+msgid "Expired Backups Cleaned"
+msgstr "समय-सीमा समाप्त बैकअप साफ़ किए गए"
+
+#: src/ArchiveInstaller/MainWindow.cs:446
+msgid "Launcher Updated"
+msgstr "लॉन्चर अपडेट किया गया"
+
+#: src/ArchiveInstaller/MainWindow.cs:447
+msgid "Symlinks Updated"
+msgstr "सिमलिंक अपडेट किए गए"
+
+#: src/ArchiveInstaller/MainWindow.cs:506
+msgid "%{app_size} (plus %{backup_size} in backups)"
+msgstr "%{app_size} (साथ ही बैकअप में %{backup_size})"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:61
+msgid "Unsafe archive rejected: %{reason}"
+msgstr "असुरक्षित आर्काइव अस्वीकार किया गया: %{reason}"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:65
+msgid "Could not open archive: %{reason}"
+msgstr "आर्काइव नहीं खोला जा सका: %{reason}"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:137
 msgid "Drop a Linux archive here"
 msgstr "यहाँ कोई Linux आर्काइव छोड़ें"
 
-#: src/window.cr:548
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:143
 msgid ""
 "Click anywhere in this area to choose a file, or right-click an archive and "
 "select Open With Archive Installer."
@@ -78,24 +162,30 @@ msgstr ""
 "फ़ाइल चुनने के लिए इस क्षेत्र में कहीं भी क्लिक करें, या किसी आर्काइव पर राइट-क्लिक करें और "
 "Archive Installer के साथ खोलें चुनें।"
 
-#: src/window.cr:559
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:154
 msgid "Choose Archive…"
 msgstr "आर्काइव चुनें…"
 
-#: src/window.cr:576
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:171
 msgid "Analyzing Archive…"
 msgstr "आर्काइव का विश्लेषण हो रहा है…"
 
-#: src/window.cr:587
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:182
 msgid "Reading archive contents and checking safety…"
 msgstr "आर्काइव की सामग्री पढ़ी जा रही है और सुरक्षा जाँची जा रही है…"
 
-#: src/window.cr:593 src/window.cr:1275 src/window.cr:2297 src/window.cr:2359
-#: src/window.cr:2429 src/window.cr:2458 src/window.cr:2495 src/window.cr:3128
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:188
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:934
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:606
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:667
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:736
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:767
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:812
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:381
 msgid "Cancel"
 msgstr "रद्द करें"
 
-#: src/window.cr:641
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:218
 msgid ""
 "Archives are safely unpacked into %{root} with automatic timestamped backups "
 "on overwrite."
@@ -103,46 +193,46 @@ msgstr ""
 "आर्काइव %{root} में सुरक्षित रूप से अनपैक किए जाते हैं और ओवरराइट होने पर स्वचालित "
 "टाइमस्टैम्प वाला बैकअप बनाया जाता है।"
 
-#: src/window.cr:683
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:260
 msgid "Archive Information"
 msgstr "आर्काइव जानकारी"
 
-#: src/window.cr:686
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:264
 msgid "Archive"
 msgstr "आर्काइव"
 
-#: src/window.cr:692
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:271
 msgid "Format & Size"
 msgstr "फ़ॉर्मैट और आकार"
 
-#: src/window.cr:695
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:275
 msgid "%{free} free"
 msgstr "%{free} उपलब्ध"
 
-#: src/window.cr:702
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:285
 msgid "Detected Version"
 msgstr "पहचाना गया संस्करण"
 
-#: src/window.cr:708
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:292
 msgid "Archive Structure"
 msgstr "आर्काइव संरचना"
 
-#: src/window.cr:710
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:294
 msgid ""
 "Single top-level folder (%{dir}) — contents will be extracted cleanly into "
 "target"
 msgstr ""
 "एकल शीर्ष-स्तरीय फ़ोल्डर (%{dir}) — सामग्री सीधे लक्ष्य में साफ़ रूप से निकाली जाएगी"
 
-#: src/window.cr:712
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:295
 msgid "Flat archive (%{count} files) — target directory will be created"
 msgstr "फ़्लैट आर्काइव (%{count} फ़ाइलें) — लक्ष्य डायरेक्टरी बनाई जाएगी"
 
-#: src/window.cr:734
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:316
 msgid "Source Code Archive Without Automatic Build"
 msgstr "स्वचालित बिल्ड के बिना सोर्स कोड आर्काइव"
 
-#: src/window.cr:741
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:322
 msgid ""
 "This archive appears to be a %{system} source-code repository with no ready-"
 "to-run Linux executables. Look for a prebuilt Linux release on the project's "
@@ -153,28 +243,31 @@ msgstr ""
 "कोई Linux निष्पादन योग्य फ़ाइल नहीं है। प्रोजेक्ट के डाउनलोड पृष्ठ पर पहले से निर्मित "
 "Linux रिलीज़ खोजें, या बिल्ड निर्देशों की समीक्षा करें और नीचे कस्टम बिल्ड कमांड दर्ज करें।"
 
-#: src/window.cr:756
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:337
 msgid "Incomplete Git LFS Repository Snapshot"
 msgstr "अधूरा Git LFS रिपॉज़िटरी स्नैपशॉट"
 
-#: src/window.cr:762
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:343
 msgid ""
 "This archive references Git LFS files that are usually missing from "
 "downloaded repository archives. Building from source may fail — download an "
 "official release archive instead."
-msgstr "यह आर्काइव Git LFS फ़ाइलों का संदर्भ देता है जो आमतौर पर डाउनलोड किए गए रिपॉज़िटरी आर्काइव में मौजूद नहीं होतीं। सोर्स कोड से बिल्ड विफल हो सकता है — इसके बजाय आधिकारिक रिलीज़ आर्काइव डाउनलोड करें।"
+msgstr ""
+"यह आर्काइव Git LFS फ़ाइलों का संदर्भ देता है जो आमतौर पर डाउनलोड किए गए रिपॉज़िटरी "
+"आर्काइव में मौजूद नहीं होतीं। सोर्स कोड से बिल्ड विफल हो सकता है — इसके बजाय आधिकारिक "
+"रिलीज़ आर्काइव डाउनलोड करें।"
 
-#: src/window.cr:771
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:352
 msgid "Source Code Build"
 msgstr "सोर्स कोड बिल्ड"
 
-#: src/window.cr:773
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:355
 msgid ""
 "This archive appears to contain source code (%{system}) rather than prebuilt "
 "binaries."
 msgstr "इस आर्काइव में पहले से बने बाइनरी के बजाय सोर्स कोड (%{system}) प्रतीत होता है।"
 
-#: src/window.cr:775
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:357
 msgid ""
 "Source code (%{system}) was detected, but this project type has no "
 "automatic /opt build recipe."
@@ -182,7 +275,7 @@ msgstr ""
 "सोर्स कोड (%{system}) का पता चला, लेकिन इस प्रोजेक्ट प्रकार के लिए कोई स्वचालित /opt "
 "बिल्ड रेसिपी नहीं है।"
 
-#: src/window.cr:777
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:358
 msgid ""
 "Build files (%{system}) were detected alongside existing executables. You "
 "can extract as-is or build from source."
@@ -190,35 +283,36 @@ msgstr ""
 "मौजूदा एक्ज़ीक्यूटेबल के साथ बिल्ड फ़ाइलें (%{system}) मिलीं। आप इसे वैसे ही एक्सट्रैक्ट कर सकते "
 "हैं या सोर्स से बिल्ड कर सकते हैं।"
 
-#: src/window.cr:782
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:363
 msgid "Build from source before installing"
 msgstr "इंस्टॉल करने से पहले सोर्स से बिल्ड करें"
 
-#: src/window.cr:794
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:378
 msgid "Build Tools"
 msgstr "बिल्ड टूल्स"
 
-#: src/window.cr:795 src/window.cr:837
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:379
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:422
 msgid "Checking installed build tools…"
 msgstr "इंस्टॉल किए गए बिल्ड टूल्स जाँचे जा रहे हैं…"
 
-#: src/window.cr:804
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:388
 msgid "Re-check build tools"
 msgstr "बिल्ड टूल पुनः जाँचें"
 
-#: src/window.cr:815
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:399
 msgid "Required Build Tools Missing"
 msgstr "आवश्यक बिल्ड टूल अनुपलब्ध हैं"
 
-#: src/window.cr:861
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:452
 msgid "Available: %{tools}"
 msgstr "उपलब्ध: %{tools}"
 
-#: src/window.cr:864
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:457
 msgid "Missing required tools: %{tools}"
 msgstr "आवश्यक टूल्स अनुपस्थित हैं: %{tools}"
 
-#: src/window.cr:866
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:459
 msgid ""
 "Install %{tools} using your system package manager and click Re-check, or "
 "disable source building to extract the archive as-is."
@@ -226,26 +320,26 @@ msgstr ""
 "अपने सिस्टम पैकेज प्रबंधक का उपयोग करके %{tools} इंस्टॉल करें और «पुनः जाँचें» पर क्लिक करें, "
 "या संग्रह को ज्यों का त्यों निकालने के लिए स्रोत से बिल्ड करना अक्षम करें।"
 
-#: src/window.cr:886
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:477
 msgid "View Build Instructions"
 msgstr "बिल्ड निर्देश देखें"
 
-#: src/window.cr:897
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:489
 msgid "Customize Build Commands"
 msgstr "बिल्ड कमांड कस्टमाइज़ करें"
 
-#: src/window.cr:898
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:490
 msgid ""
 "Runs unprivileged with $PREFIX set to target folder and $STAGE for staging"
 msgstr ""
 "लक्ष्य फ़ोल्डर के लिए $PREFIX और स्टेजिंग के लिए $STAGE सेट करके बिना विशेषाधिकार के चलता "
 "है"
 
-#: src/window.cr:942
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:542
 msgid "No Linux Executables Detected"
 msgstr "कोई Linux निष्पादन योग्य फ़ाइल नहीं मिली"
 
-#: src/window.cr:948
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:548
 msgid ""
 "No runnable Linux binaries were found in the root folder or bin/. This "
 "archive may contain source code, data files, or binaries for another "
@@ -254,115 +348,117 @@ msgstr ""
 "रूट फ़ोल्डर या bin/ में कोई चलाने योग्य Linux बाइनरी नहीं मिली। इस आर्काइव में सोर्स "
 "कोड, डेटा फ़ाइलें, या किसी अन्य ऑपरेटिंग सिस्टम के लिए बाइनरी हो सकती हैं।"
 
-#: src/window.cr:958
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:558
 msgid "Installation Target"
 msgstr "इंस्टॉलेशन लक्ष्य"
 
-#: src/window.cr:960
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:561
 msgid "Restored your previously customized folder name for %{norm}."
 msgstr ""
 "%{norm} के लिए आपका पहले से कस्टमाइज़ किया गया फ़ोल्डर नाम पुनर्स्थापित किया गया।"
 
-#: src/window.cr:965
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:567
 msgid "Folder Name"
 msgstr "फ़ोल्डर नाम"
 
-#: src/window.cr:971
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:574
 msgid "Target Directory"
 msgstr "लक्ष्य डायरेक्टरी"
 
-#: src/window.cr:977
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:581
 msgid "Action"
 msgstr "कार्रवाई"
 
-#: src/window.cr:985
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:590
 msgid "Archive Contents"
 msgstr "आर्काइव सामग्री"
 
-#: src/window.cr:986
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:591
 msgid "%{files} files in %{dirs} folders"
 msgstr "%{dirs} फ़ोल्डरों में %{files} फ़ाइलें"
 
-#: src/window.cr:990
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:597
 msgid "Included .desktop files"
 msgstr "शामिल .desktop फ़ाइलें"
 
-#: src/window.cr:997
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:606
 msgid "Detected executables"
 msgstr "पहचानी गई निष्पादन योग्य फ़ाइलें"
 
-#: src/window.cr:1009
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:623
 msgid "… and %{more} more entries"
 msgstr "… और %{more} अतिरिक्त प्रविष्टियाँ"
 
-#: src/window.cr:1019
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:634
 msgid "Back"
 msgstr "वापस"
 
-#: src/window.cr:1044
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:665
 msgid "Invalid folder name"
 msgstr "अमान्य फ़ोल्डर नाम"
 
-#: src/window.cr:1045
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:666
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
 msgstr "अक्षर, अंक, हाइफ़न, अंडरस्कोर या बिंदु का उपयोग करें (बिंदु से प्रारंभ न हो)।"
 
-#: src/window.cr:1049 src/window.cr:1069
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
 msgid "Build & Install"
 msgstr "बिल्ड और इंस्टॉल करें"
 
-#: src/window.cr:1049 src/window.cr:1069
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
 msgid "Extract Anyway"
 msgstr "फिर भी निकालें"
 
-#: src/window.cr:1056
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:679
 msgid "Install the missing build tools before building from source."
 msgstr "स्रोत से बिल्ड करने से पहले अनुपलब्ध बिल्ड टूल इंस्टॉल करें।"
 
-#: src/window.cr:1062
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr "मौजूदा इंस्टॉलेशन को ओवरराइट करें (पिछला संस्करण %{bak} में बैकअप होगा)"
 
-#: src/window.cr:1063
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:686
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} पहले से मौजूद है — %{bak} में ले जाया जाएगा"
 
-#: src/window.cr:1065
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:688
 msgid "Build & Overwrite"
 msgstr "बिल्ड और ओवरराइट करें"
 
-#: src/window.cr:1065
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:688
 msgid "Overwrite"
 msgstr "ओवरराइट करें"
 
-#: src/window.cr:1067
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:692
 msgid "Fresh installation into %{path}"
 msgstr "%{path} में नया इंस्टॉलेशन"
 
-#: src/window.cr:1109
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:756
 msgid "Build Instructions"
 msgstr "बिल्ड निर्देश"
 
-#: src/window.cr:1138
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:784
 msgid "Loading documentation…"
 msgstr "दस्तावेज़ लोड हो रहे हैं…"
 
-#: src/window.cr:1163
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:816
 msgid "Could not read documentation files from archive."
 msgstr "आर्काइव से दस्तावेज़ फ़ाइलें पढ़ी नहीं जा सकीं।"
 
-#: src/window.cr:1208
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:863
 msgid "Building %{name}…"
 msgstr "%{name} बिल्ड हो रहा है…"
 
-#: src/window.cr:1213
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:868
 msgid "Extracting source archive and compiling unprivileged…"
 msgstr ""
 "सोर्स आर्काइव एक्सट्रैक्ट किया जा रहा है और बिना विशेषाधिकार के कंपाइल किया जा रहा है…"
 
-#: src/window.cr:1229
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:883
 msgid ""
 "The build failed. Required build tools, development libraries/headers, or "
 "custom flags may be missing — inspect the build log below for details."
@@ -370,67 +466,71 @@ msgstr ""
 "बिल्ड विफल रहा। आवश्यक बिल्ड टूल्स, डेवलपमेंट लाइब्रेरी/हेडर या कस्टम फ़्लैग अनुपस्थित हो सकते "
 "हैं — विवरण के लिए नीचे बिल्ड लॉग देखें।"
 
-#: src/window.cr:1264
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:920
 msgid "Copy Log"
 msgstr "लॉग कॉपी करें"
 
-#: src/window.cr:1270
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:929
 msgid "Build log copied to clipboard."
 msgstr "बिल्ड लॉग क्लिपबोर्ड पर कॉपी हो गया।"
 
-#: src/window.cr:1281
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:941
 msgid "Cancelling build…"
 msgstr "बिल्ड रद्द किया जा रहा है…"
 
-#: src/window.cr:1300
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:964
 msgid "Building"
 msgstr "बिल्ड हो रहा है"
 
-#: src/window.cr:1384
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1068
 msgid "Build Cancelled"
 msgstr "बिल्ड रद्द हुआ"
 
-#: src/window.cr:1385
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1069
 msgid "The source build was cancelled before completion."
 msgstr "पूरा होने से पहले सोर्स बिल्ड रद्द कर दिया गया।"
 
-#: src/window.cr:1388 src/window.cr:1551
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1074
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1244
 msgid "Installation Cancelled"
 msgstr "इंस्टॉलेशन रद्द किया गया"
 
-#: src/window.cr:1388 src/window.cr:1551
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1074
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1244
 msgid "Installation Failed"
 msgstr "इंस्टॉलेशन विफल"
 
-#: src/window.cr:1389 src/window.cr:1549
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1075
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1242
 msgid "Installation failed."
 msgstr "इंस्टॉलेशन विफल रहा।"
 
-#: src/window.cr:1391
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1079
 msgid "Build Failed"
 msgstr "बिल्ड विफल"
 
-#: src/window.cr:1392
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1080
 msgid "Build exited with status %{code}."
 msgstr "बिल्ड स्थिति %{code} के साथ समाप्त हुआ।"
 
-#: src/window.cr:1400
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1089
 msgid "Retry Build"
 msgstr "पुनः बिल्ड करें"
 
-#: src/window.cr:1408 src/window.cr:1677
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1095
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:75
 msgid "Clean Up"
 msgstr "साफ़ करें"
 
-#: src/window.cr:1415
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1103
 msgid "Temporary build files cleaned up."
 msgstr "अस्थायी बिल्ड फ़ाइलें साफ़ कर दी गईं।"
 
-#: src/window.cr:1422
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1111
 msgid "Keep in %{root}"
 msgstr "%{root} में रखें"
 
-#: src/window.cr:1426
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1115
 msgid ""
 "Copy the unpacked source directory into %{path} so you can fix and finish "
 "building manually."
@@ -438,19 +538,19 @@ msgstr ""
 "अनपैक की गई सोर्स डायरेक्टरी को %{path} में कॉपी करें ताकि आप मैन्युअल रूप से सुधार कर "
 "बिल्ड पूरा कर सकें।"
 
-#: src/window.cr:1436
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1125
 msgid "Could not copy build directory."
 msgstr "बिल्ड डायरेक्टरी कॉपी नहीं की जा सकी।"
 
-#: src/window.cr:1444
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1137
 msgid "Saved source folder to %{path}."
 msgstr "सोर्स फ़ोल्डर %{path} में सहेजा गया।"
 
-#: src/window.cr:1476
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1157
 msgid "Kept in %{path}"
 msgstr "%{path} में रखा गया"
 
-#: src/window.cr:1477
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1158
 msgid ""
 "The source files were placed in %{path} so you can inspect dependencies and "
 "finish building manually."
@@ -458,87 +558,90 @@ msgstr ""
 "सोर्स फ़ाइलें %{path} में रख दी गई हैं ताकि आप निर्भरताएँ जाँच सकें और मैन्युअल रूप से बिल्ड "
 "पूरा कर सकें।"
 
-#: src/window.cr:1482 src/window.cr:1583
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1163
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1279
 msgid "Open Folder"
 msgstr "फ़ोल्डर खोलें"
 
-#: src/window.cr:1488
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1169
 msgid "Done"
 msgstr "पूर्ण"
 
-#: src/window.cr:1502
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1188
 msgid "Installing %{name}…"
 msgstr "%{name} इंस्टॉल हो रहा है…"
 
-#: src/window.cr:1503
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1189
 msgid "Extracting archive safely and preparing target directory."
 msgstr ""
 "आर्काइव को सुरक्षित रूप से निकाला जा रहा है और लक्ष्य डायरेक्टरी तैयार की जा रही है।"
 
-#: src/window.cr:1517
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1203
 msgid "Installing"
 msgstr "इंस्टॉल हो रहा है"
 
-#: src/window.cr:1553
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1246
 msgid "Back to Archive Details"
 msgstr "आर्काइव विवरण पर वापस जाएँ"
 
-#: src/window.cr:1569
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1260
 msgid "Updated %{name}"
 msgstr "%{name} अपडेट किया गया"
 
-#: src/window.cr:1569
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1261
 msgid "Installed %{name}"
 msgstr "%{name} इंस्टॉल किया गया"
 
-#: src/window.cr:1571
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1263
 msgid "Installed to %{path}"
 msgstr "%{path} में इंस्टॉल किया गया"
 
-#: src/window.cr:1573
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1266
 msgid "Previous version backed up to %{bak}"
 msgstr "पिछला संस्करण %{bak} में बैकअप किया गया"
 
-#: src/window.cr:1576
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1271
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "7 दिनों से पुराने %{count} समय-सीमा समाप्त बैकअप साफ़ किए गए।"
 
-#: src/window.cr:1588
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1284
 msgid "Launcher & Symlinks"
 msgstr "लॉन्चर और सिमलिंक"
 
-#: src/window.cr:1597
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1294
 msgid "Install Another"
 msgstr "एक और इंस्टॉल करें"
 
-#: src/window.cr:1640 src/post_install_dialog.cr:696
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1346
+#: src/ArchiveInstaller/PostInstallDialog.cs:827
 msgid "Could not apply integration settings."
 msgstr "एकीकरण सेटिंग्स लागू नहीं की जा सकीं।"
 
-#: src/window.cr:1690
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:88
 msgid "Search installed programs by name, folder, or version…"
 msgstr "इंस्टॉल किए गए प्रोग्राम को नाम, फ़ोल्डर या संस्करण से खोजें…"
 
-#: src/window.cr:1694 src/window.cr:1753
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:92
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:156
 msgid "Add Existing…"
 msgstr "मौजूदा जोड़ें…"
 
-#: src/window.cr:1696
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:94
 msgid "Add an already installed program from disk"
 msgstr "डिस्क से पहले से इंस्टॉल किया गया प्रोग्राम जोड़ें"
 
-#: src/window.cr:1731
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:133
 msgid ""
 "%{count} backup(s) are older than 7 days and can be removed to free disk "
 "space."
 msgstr ""
 "%{count} बैकअप 7 दिनों से अधिक पुराने हैं और डिस्क स्थान खाली करने के लिए हटाए जा सकते हैं।"
 
-#: src/window.cr:1741
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:144
 msgid "No Installed Programs Yet"
 msgstr "अभी तक कोई प्रोग्राम इंस्टॉल नहीं है"
 
-#: src/window.cr:1742
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:145
 msgid ""
 "Programs you install with Archive Installer will appear here with their "
 "history and backups."
@@ -546,36 +649,36 @@ msgstr ""
 "Archive Installer के साथ आपके द्वारा इंस्टॉल किए गए प्रोग्राम अपने इतिहास और बैकअप के "
 "साथ यहाँ दिखाई देंगे।"
 
-#: src/window.cr:1747
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:150
 msgid "Install an Archive"
 msgstr "आर्काइव इंस्टॉल करें"
 
-#: src/window.cr:1785
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:184
 msgid "No Matching Programs"
 msgstr "कोई मेल खाने वाला प्रोग्राम नहीं"
 
-#: src/window.cr:1786
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:185
 msgid "No installed programs match “%{query}”."
 msgstr "“%{query}” से कोई इंस्टॉल किया गया प्रोग्राम मेल नहीं खाता।"
 
-#: src/window.cr:1787
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:186
 msgid "Clear Search"
 msgstr "खोज साफ़ करें"
 
-#: src/window.cr:1797
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:196
 msgid "Installed Programs"
 msgstr "इंस्टॉल किए गए प्रोग्राम"
 
-#: src/window.cr:1801
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:200
 msgid ""
 "%{count} program(s) · %{apps_size} installed · %{backups_size} in backups"
 msgstr "%{count} प्रोग्राम · %{apps_size} इंस्टॉल किए गए · %{backups_size} बैकअप में"
 
-#: src/window.cr:1808
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:204
 msgid "%{count} program(s) · %{apps_size} installed"
 msgstr "%{count} प्रोग्राम · %{apps_size} इंस्टॉल किए गए"
 
-#: src/window.cr:1814
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:210
 msgid ""
 "Click a program to view its history, manage backups, or configure launchers "
 "and symlinks."
@@ -583,111 +686,108 @@ msgstr ""
 "किसी प्रोग्राम का इतिहास देखने, बैकअप प्रबंधित करने या लॉन्चर और सिमलिंक कॉन्फ़िगर करने के "
 "लिए उस पर क्लिक करें।"
 
-#: src/window.cr:1839
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:241
 msgid "Manual"
 msgstr "मैनुअल"
 
-#: src/window.cr:1848
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:251
 msgid "Missing"
 msgstr "अनुपलब्ध"
 
-#: src/window.cr:1854
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:259
 msgid "%{count} issue(s)"
 msgstr "%{count} समस्या(एँ)"
 
-#: src/window.cr:1860
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:267
 msgid "%{count} backup(s)"
 msgstr "%{count} बैकअप"
 
-#: src/window.cr:1912
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:323
 msgid "Health Check"
 msgstr "स्वास्थ्य जाँच"
 
-#: src/window.cr:1913
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:324
 msgid "Issues were detected with this installation."
 msgstr "इस इंस्टॉलेशन में समस्याएँ पाई गईं।"
 
-#: src/window.cr:1916
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:328
 msgid "Repair Issues"
 msgstr "समस्याएँ ठीक करें"
 
-#: src/window.cr:1924
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:338
 msgid "Fix Launcher"
 msgstr "लॉन्चर ठीक करें"
 
-#: src/window.cr:1948
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:364
 msgid "Overview"
 msgstr "सारांश"
 
-#: src/window.cr:1951
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:368
 msgid "Installation Folder"
 msgstr "इंस्टॉलेशन फ़ोल्डर"
 
-#: src/window.cr:1952
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:369
 msgid "%{path} (removed externally)"
 msgstr "%{path} (बाहर से हटाया गया)"
 
-#: src/window.cr:1956
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:374
 msgid "Open folder"
 msgstr "फ़ोल्डर खोलें"
 
-#: src/window.cr:1966
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:387
 msgid "Current Version"
 msgstr "वर्तमान संस्करण"
 
-#: src/window.cr:1972
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:394
 msgid "Last Installed Archive"
 msgstr "अंतिम इंस्टॉल किया गया आर्काइव"
 
-#: src/window.cr:1973
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:395
 msgid "Added manually"
 msgstr "मैन्युअल रूप से जोड़ा गया"
 
-#: src/window.cr:1977
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:400
 msgid "Installed / Updated"
 msgstr "इंस्टॉल / अपडेट किया गया"
 
-#: src/window.cr:1983
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:407
 msgid "Disk Usage"
 msgstr "डिस्क उपयोग"
 
-#: src/window.cr:1987
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:410
 msgid "Calculating…"
 msgstr "गणना हो रही है…"
 
-#: src/window.cr:1993 src/post_install_dialog.cr:152
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:416
+#: src/ArchiveInstaller/PostInstallDialog.cs:168
 msgid "Application Launcher"
 msgstr "एप्लिकेशन लॉन्चर"
 
-#: src/window.cr:1995
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:418
 msgid "Not configured"
 msgstr "कॉन्फ़िगर नहीं किया गया"
 
-#: src/window.cr:1999
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:423
 msgid "CLI Symlinks"
 msgstr "CLI सिमलिंक"
 
-#: src/window.cr:2000
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:424
 msgid "None"
 msgstr "कोई नहीं"
 
-#: src/window.cr:2010
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:434
 msgid "Actions"
 msgstr "कार्रवाइयाँ"
 
-#: src/window.cr:2014
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:439
 msgid "Configure Launcher & Symlinks"
 msgstr "लॉन्चर और सिमलिंक कॉन्फ़िगर करें"
 
-#: src/window.cr:2015
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:440
 msgid "Edit the desktop shortcut or toggle command-line symlinks."
 msgstr "डेस्कटॉप शॉर्टकट संपादित करें या कमांड-लाइन सिमलिंक टॉगल करें।"
 
-#: src/window.cr:2028 src/window.cr:2183
-msgid "Backups"
-msgstr "बैकअप"
-
-#: src/window.cr:2031
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:455
 msgid ""
 "Total backup size: %{size}. Backups older than 7 days are cleaned up "
 "automatically during installations."
@@ -695,16 +795,16 @@ msgstr ""
 "कुल बैकअप आकार: %{size}। 7 दिनों से पुराने बैकअप इंस्टॉलेशन के दौरान अपने-आप साफ़ हो जाते "
 "हैं।"
 
-#: src/window.cr:2035
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:457
 msgid ""
 "Backups older than 7 days are cleaned up automatically during installations."
 msgstr "7 दिनों से पुराने बैकअप इंस्टॉलेशन के दौरान स्वचालित रूप से साफ़ कर दिए जाते हैं।"
 
-#: src/window.cr:2040
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:463
 msgid "No backups stored"
 msgstr "कोई बैकअप सहेजा नहीं गया"
 
-#: src/window.cr:2041
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:464
 msgid ""
 "A timestamped backup will be created automatically the next time this "
 "program is overwritten."
@@ -712,54 +812,57 @@ msgstr ""
 "अगली बार इस प्रोग्राम को ओवरराइट करने पर स्वचालित रूप से टाइमस्टैम्प वाला बैकअप बनाया "
 "जाएगा।"
 
-#: src/window.cr:2047
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:475
 msgid "Older than 7 days"
 msgstr "7 दिनों से पुराना"
 
-#: src/window.cr:2047
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:476
 msgid "Created %{date}"
 msgstr "%{date} को बनाया गया"
 
-#: src/window.cr:2056
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:484
 msgid "Restore this backup (Rollback)"
 msgstr "इस बैकअप को पुनर्स्थापित करें (रोलबैक)"
 
-#: src/window.cr:2063
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:491
 msgid "Delete backup"
 msgstr "बैकअप हटाएँ"
 
-#: src/window.cr:2077
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:506
 msgid "Program History"
 msgstr "प्रोग्राम इतिहास"
 
-#: src/window.cr:2080
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:511
 msgid "No history entries"
 msgstr "कोई इतिहास प्रविष्टि नहीं"
 
-#: src/window.cr:2104 src/window.cr:2459
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:537
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:768
 msgid "Remove"
 msgstr "हटाएँ"
 
-#: src/window.cr:2106
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:541
 msgid ""
 "Stop tracking in Archive Installer without deleting program files, launcher, "
 "or symlinks."
 msgstr ""
 "प्रोग्राम फ़ाइलें, लॉन्चर या सिमलिंक हटाए बिना Archive Installer में ट्रैकिंग बंद करें।"
 
-#: src/window.cr:2118 src/window.cr:2360
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:551
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:668
 msgid "Uninstall"
 msgstr "अनइंस्टॉल करें"
 
-#: src/window.cr:2120
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:555
 msgid "Remove installation folder, backups, desktop launcher, and symlinks."
 msgstr "इंस्टॉलेशन फ़ोल्डर, बैकअप, डेस्कटॉप लॉन्चर और सिमलिंक हटाएँ।"
 
-#: src/window.cr:2129 src/window.cr:2430
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:564
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:737
 msgid "Delete App"
 msgstr "ऐप हटाएँ"
 
-#: src/window.cr:2131
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:568
 msgid ""
 "Delete this manually added program folder, detected launcher, and tracked "
 "symlinks."
@@ -767,64 +870,19 @@ msgstr ""
 "मैनुअल रूप से जोड़े गए इस प्रोग्राम फ़ोल्डर, पहचाने गए लॉन्चर और ट्रैक किए गए सिमलिंक को "
 "हटाएँ।"
 
-#: src/window.cr:2142
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:578
 msgid "Open"
 msgstr "खोलें"
 
-#: src/window.cr:2144
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:582
 msgid "Launch %{name}"
 msgstr "%{name} चलाएँ"
 
-#: src/window.cr:2173
-msgid "Filter log by program, archive, or path…"
-msgstr "प्रोग्राम, आर्काइव या पथ के अनुसार लॉग फ़िल्टर करें…"
-
-#: src/window.cr:2178
-msgid "All Events"
-msgstr "सभी घटनाएँ"
-
-#: src/window.cr:2180 src/window.cr:2825
-msgid "Overwritten"
-msgstr "ओवरराइट किया गया"
-
-#: src/window.cr:2181 src/window.cr:2826
-msgid "Rolled Back"
-msgstr "रोलबैक किया गया"
-
-#: src/window.cr:2182 src/window.cr:2827
-msgid "Uninstalled"
-msgstr "अनइंस्टॉल किया गया"
-
-#: src/window.cr:2184
-msgid "Integration"
-msgstr "एकीकरण"
-
-#: src/window.cr:2236
-msgid "No Log Entries"
-msgstr "कोई लॉग प्रविष्टि नहीं"
-
-#: src/window.cr:2237
-msgid ""
-"All installations, updates, rollbacks, and removals will be logged here."
-msgstr "सभी इंस्टॉलेशन, अपडेट, रोलबैक और हटाने की गतिविधियाँ यहाँ लॉग की जाएँगी।"
-
-#: src/window.cr:2237
-msgid "No log entries match your filter."
-msgstr "आपके फ़िल्टर से कोई लॉग प्रविष्टि मेल नहीं खाती।"
-
-#: src/window.cr:2243
-msgid "Activity Log"
-msgstr "गतिविधि लॉग"
-
-#: src/window.cr:2261 src/post_install_dialog.cr:695
-msgid "Authorization was cancelled."
-msgstr "प्राधिकरण रद्द किया गया था।"
-
-#: src/window.cr:2294
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:604
 msgid "Restore Backup?"
 msgstr "बैकअप पुनर्स्थापित करें?"
 
-#: src/window.cr:2295
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:605
 msgid ""
 "Restore %{bak} to %{target}? The current version will be kept as a new "
 "backup."
@@ -832,57 +890,58 @@ msgstr ""
 "क्या %{bak} को %{target} पर पुनर्स्थापित करें? वर्तमान संस्करण को एक नए बैकअप के रूप में "
 "रखा जाएगा।"
 
-#: src/window.cr:2298
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:607
 msgid "Restore Backup"
 msgstr "बैकअप पुनर्स्थापित करें"
 
-#: src/window.cr:2307
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:619
 msgid "Rollback failed."
 msgstr "रोलबैक विफल रहा।"
 
-#: src/window.cr:2310
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:624
 msgid "Restored backup %{bak} for %{name}."
 msgstr "%{name} के लिए बैकअप %{bak} पुनर्स्थापित किया गया।"
 
-#: src/window.cr:2323
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:633
 msgid "Could not delete backup."
 msgstr "बैकअप हटाया नहीं जा सका।"
 
-#: src/window.cr:2326
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:638
 msgid "Deleted backup %{bak}."
 msgstr "बैकअप %{bak} हटाया गया।"
 
-#: src/window.cr:2337
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:647
 msgid "No backups older than 7 days found."
 msgstr "7 दिनों से पुराने कोई बैकअप नहीं मिले।"
 
-#: src/window.cr:2344
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:653
 msgid "Cleanup failed."
 msgstr "सफ़ाई विफल रही।"
 
-#: src/window.cr:2347
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:658
 msgid "Removed %{count} expired backup(s)."
 msgstr "%{count} समय-सीमा समाप्त बैकअप हटाए गए।"
 
-#: src/window.cr:2356
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:665
 msgid "Uninstall %{name}?"
 msgstr "क्या %{name} को अनइंस्टॉल करें?"
 
-#: src/window.cr:2357
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:666
 msgid ""
 "This removes %{path}, all associated backups, desktop launcher, and managed "
 "symlinks."
 msgstr "यह %{path}, सभी संबंधित बैकअप, डेस्कटॉप लॉन्चर और प्रबंधित सिमलिंक को हटा देगा।"
 
-#: src/window.cr:2369 src/window.cr:2439
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:680
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:749
 msgid "Uninstall failed."
 msgstr "अनइंस्टॉल विफल रहा।"
 
-#: src/window.cr:2374
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:687
 msgid "Uninstalled %{name}."
 msgstr "%{name} अनइंस्टॉल किया गया।"
 
-#: src/window.cr:2413
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:729
 msgid ""
 "This program was added manually. Deleting it removes %{path}, tracked CLI "
 "symlinks, and user-writable desktop launchers. Files stored elsewhere (such "
@@ -892,7 +951,7 @@ msgstr ""
 "और उपयोगकर्ता द्वारा लिखने योग्य डेस्कटॉप लॉन्चर हट जाते हैं। अन्य स्थानों पर संग्रहीत फ़ाइलें "
 "(जैसे कॉन्फ़िगरेशन, कैश या सिस्टम फ़ाइलें) डिस्क पर बनी रह सकती हैं।"
 
-#: src/window.cr:2418
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:732
 msgid ""
 "Warning: This folder appears to be managed by your system package manager (%"
 "{pkg}). Removing it via your package manager is recommended instead."
@@ -901,19 +960,19 @@ msgstr ""
 "प्रबंधित किया जाता है। इसके बजाय इसे अपने पैकेज मैनेजर के माध्यम से हटाने की सलाह दी जाती "
 "है।"
 
-#: src/window.cr:2426
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:735
 msgid "Delete %{name} Manually?"
 msgstr "क्या %{name} को मैनुअल रूप से हटाएँ?"
 
-#: src/window.cr:2444
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:756
 msgid "Deleted %{name}."
 msgstr "%{name} हटाया गया।"
 
-#: src/window.cr:2455
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:765
 msgid "Remove %{name} from List?"
 msgstr "सूची से %{name} हटाएँ?"
 
-#: src/window.cr:2456
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:766
 msgid ""
 "This removes %{name} from Archive Installer only. Program files in %{path}, "
 "desktop launchers, and CLI symlinks will not be deleted."
@@ -921,27 +980,27 @@ msgstr ""
 "यह %{name} को केवल Archive Installer से हटाता है। %{path} में मौजूद प्रोग्राम फ़ाइलें, "
 "डेस्कटॉप लॉन्चर और CLI सिमलिंक नहीं हटाए जाएंगे।"
 
-#: src/window.cr:2469
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:784
 msgid "Removed %{name} from Installed Programs."
 msgstr "इंस्टॉल किए गए प्रोग्राम से %{name} हटाया गया।"
 
-#: src/window.cr:2471
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:788
 msgid "Could not remove program."
 msgstr "प्रोग्राम नहीं हटाया जा सका।"
 
-#: src/window.cr:2483
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:801
 msgid "Add Existing Program"
 msgstr "मौजूदा प्रोग्राम जोड़ें"
 
-#: src/window.cr:2499
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:816
 msgid "Browse Folder…"
 msgstr "फ़ोल्डर ब्राउज़ करें…"
 
-#: src/window.cr:2521
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:838
 msgid "Found in %{root}"
 msgstr "%{root} में मिला"
 
-#: src/window.cr:2522
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:839
 msgid ""
 "Select a previously installed program to add it to Archive Installer, link "
 "executables, or create a desktop launcher."
@@ -949,19 +1008,19 @@ msgstr ""
 "Archive Installer में जोड़ने, निष्पादन योग्य फ़ाइलों को लिंक करने या डेस्कटॉप लॉन्चर बनाने "
 "के लिए पहले से इंस्टॉल किया गया प्रोग्राम चुनें।"
 
-#: src/window.cr:2525
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:843
 msgid "Scanning %{root}…"
 msgstr "%{root} स्कैन किया जा रहा है…"
 
-#: src/window.cr:2534
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:852
 msgid "Other Location"
 msgstr "अन्य स्थान"
 
-#: src/window.cr:2538
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:857
 msgid "Choose Another Folder…"
 msgstr "दूसरा फ़ोल्डर चुनें…"
 
-#: src/window.cr:2539
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:858
 msgid ""
 "Pick any existing program directory to track, link CLI binaries, or create a "
 "desktop launcher."
@@ -969,411 +1028,391 @@ msgstr ""
 "ट्रैक करने, CLI बाइनरी लिंक करने या डेस्कटॉप लॉन्चर बनाने के लिए कोई भी मौजूदा प्रोग्राम "
 "डायरेक्टरी चुनें।"
 
-#: src/window.cr:2606
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:921
 msgid "No unmanaged folders found in %{root}"
 msgstr "%{root} में कोई अप्रबंधित फ़ोल्डर नहीं मिला"
 
-#: src/window.cr:2607
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:922
 msgid "Use Browse Folder to add a program from another directory."
 msgstr "किसी अन्य डायरेक्टरी से प्रोग्राम जोड़ने के लिए फ़ोल्डर ब्राउज़ करें का उपयोग करें।"
 
-#: src/window.cr:2619
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:939
 msgid "%{count} executable(s)"
 msgstr "%{count} निष्पादन योग्य फ़ाइल(ें)"
 
-#: src/window.cr:2622
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:944
 msgid "Launcher found"
 msgstr "लॉन्चर मिला"
 
-#: src/window.cr:2629
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:950
 msgid "Add"
 msgstr "जोड़ें"
 
-#: src/window.cr:2649
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:970
 msgid "Choose Installed Program Folder"
 msgstr "इंस्टॉल किए गए प्रोग्राम का फ़ोल्डर चुनें"
 
-#: src/window.cr:2680
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1002
 msgid "Could not add folder."
 msgstr "फ़ोल्डर नहीं जोड़ा जा सका।"
 
-#: src/window.cr:2705
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1035
 msgid "Added %{name} to Installed Programs."
 msgstr "इंस्टॉल किए गए प्रोग्राम में %{name} जोड़ा गया।"
 
-#: src/window.cr:2717
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1047
 msgid "Launched %{name}."
 msgstr "%{name} चालू किया गया।"
 
-#: src/window.cr:2719
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1051
 msgid "No executable or launcher found for %{name}."
 msgstr "%{name} के लिए कोई निष्पादन योग्य फ़ाइल या लॉन्चर नहीं मिला।"
 
-#: src/window.cr:2721
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1055
 msgid "Could not launch %{name}: %{reason}"
 msgstr "%{name} को चालू नहीं किया जा सका: %{reason}"
 
-#: src/window.cr:2732
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1063
 msgid "Could not repair issues."
 msgstr "समस्याएँ ठीक नहीं की जा सकीं।"
 
-#: src/window.cr:2736
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1070
 msgid "Repaired issues for %{name}."
 msgstr "%{name} की समस्याएँ ठीक कर दी गईं।"
 
-#: src/window.cr:2738
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1074
 msgid "No automatically repairable issues found."
 msgstr "अपने-आप ठीक की जा सकने वाली कोई समस्या नहीं मिली।"
 
-#: src/window.cr:2748
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1081
 msgid "Installation folder is missing"
 msgstr "इंस्टॉलेशन फ़ोल्डर मौजूद नहीं है"
 
-#: src/window.cr:2749
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1082
 msgid "Broken CLI symlink"
 msgstr "टूटा हुआ CLI सिमलिंक"
 
-#: src/window.cr:2750
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1083
 msgid "Desktop launcher file is missing"
 msgstr "डेस्कटॉप लॉन्चर फ़ाइल मौजूद नहीं है"
 
-#: src/window.cr:2751
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1084
 msgid "Desktop launcher target is missing"
 msgstr "डेस्कटॉप लॉन्चर लक्ष्य मौजूद नहीं है"
 
-#: src/window.cr:2752
+#: src/ArchiveInstaller/MainWindow.InstalledTab.cs:1085
 msgid "Installation issue"
 msgstr "इंस्टॉलेशन समस्या"
 
-#: src/window.cr:2758
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:20
+#: src/ArchiveInstaller/PostInstallDialog.cs:826
+msgid "Authorization was cancelled."
+msgstr "प्राधिकरण रद्द किया गया था।"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:64
 msgid "Choose Archive to Install"
 msgstr "इंस्टॉल करने के लिए आर्काइव चुनें"
 
-#: src/window.cr:2760
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:66
 msgid "Supported archives"
 msgstr "समर्थित आर्काइव"
 
-#: src/window.cr:2788
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:98
 msgid "Install, update, and manage Linux tar archives cleanly in /opt."
 msgstr "/opt में Linux tar आर्काइव को साफ़-सुथरे ढंग से इंस्टॉल, अपडेट और प्रबंधित करें।"
 
-#: src/window.cr:2811
-msgid "Backup: %{name}"
-msgstr "बैकअप: %{name}"
-
-#: src/window.cr:2824
-msgid "Added Existing"
-msgstr "मौजूदा जोड़ा गया"
-
-#: src/window.cr:2828
-msgid "Removed from List"
-msgstr "सूची से हटाया गया"
-
-#: src/window.cr:2829
-msgid "Backup Deleted"
-msgstr "बैकअप हटाया गया"
-
-#: src/window.cr:2830
-msgid "Expired Backups Cleaned"
-msgstr "समय-सीमा समाप्त बैकअप साफ़ किए गए"
-
-#: src/window.cr:2831
-msgid "Launcher Updated"
-msgstr "लॉन्चर अपडेट किया गया"
-
-#: src/window.cr:2832
-msgid "Symlinks Updated"
-msgstr "सिमलिंक अपडेट किए गए"
-
-#: src/window.cr:2916
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:111
 msgid "Could not open folder %{path}."
 msgstr "फ़ोल्डर %{path} नहीं खोला जा सका।"
 
-#: src/window.cr:2931
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:136
 msgid "Could not open %{app}."
 msgstr "%{app} नहीं खोला जा सका।"
 
-#: src/window.cr:2942 src/window.cr:2950
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:151
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:163
 msgid "Checking for updates…"
 msgstr "अपडेट की जाँच हो रही है…"
 
-#: src/window.cr:2974
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:203
 msgid "Version %{version} is available"
 msgstr "संस्करण %{version} उपलब्ध है"
 
-#: src/window.cr:2975
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:204
 msgid "Update…"
 msgstr "अपडेट करें…"
 
-#: src/window.cr:2982
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:217
 msgid "Archive Installer is up to date (%{version})."
 msgstr "Archive Installer अप-टू-डेट है (%{version})।"
 
-#: src/window.cr:2987
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:223
 msgid "Could not check for updates: %{reason}"
 msgstr "अपडेट की जाँच नहीं की जा सकी: %{reason}"
 
-#: src/window.cr:3002
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:237
 msgid "Update Available"
 msgstr "अपडेट उपलब्ध है"
 
-#: src/window.cr:3018
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:254
 msgid "New Version"
 msgstr "नया संस्करण"
 
-#: src/window.cr:3024
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:262
 msgid "Package"
 msgstr "पैकेज"
 
-#: src/window.cr:3031
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:273
 msgid "What's New"
 msgstr "नया क्या है"
 
-#: src/window.cr:3086 src/window.cr:3175
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:329
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:431
 msgid "Later"
 msgstr "बाद में"
 
-#: src/window.cr:3090
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:333
 msgid "Download & Install"
 msgstr "डाउनलोड और इंस्टॉल करें"
 
-#: src/window.cr:3095
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:338
 msgid "Restart Now"
 msgstr "अभी पुनः आरंभ करें"
 
-#: src/window.cr:3104
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:349
 msgid "Cancelling update…"
 msgstr "अपडेट रद्द किया जा रहा है…"
 
-#: src/window.cr:3126 src/window.cr:3159
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:379
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:407
 msgid "Downloading update…"
 msgstr "अपडेट डाउनलोड हो रहा है…"
 
-#: src/window.cr:3160
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:408
 msgid "Verifying SHA-256 checksum…"
 msgstr "SHA-256 चेकसम सत्यापित किया जा रहा है…"
 
-#: src/window.cr:3161
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:409
 msgid "Installing update…"
 msgstr "अपडेट इंस्टॉल हो रहा है…"
 
-#: src/window.cr:3184
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:440
 msgid "Update installed. Restart Archive Installer to use version %{version}."
 msgstr ""
 "अपडेट इंस्टॉल हो गया। संस्करण %{version} का उपयोग करने के लिए Archive Installer को "
 "पुनः आरंभ करें।"
 
-#: src/window.cr:3193
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:452
 msgid "Update failed."
 msgstr "अपडेट विफल रहा।"
 
-#: src/window.cr:3209
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:466
 msgid "In-app updates are only available for the AppImage package."
 msgstr "इन-ऐप अपडेट केवल AppImage पैकेज के लिए उपलब्ध हैं।"
 
-#: src/window.cr:3219
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:476
 msgid "Open Release Page"
 msgstr "रिलीज़ पृष्ठ खोलें"
 
-#: src/window.cr:3244
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:505
 msgid "Could not open release page."
 msgstr "रिलीज़ पृष्ठ नहीं खोला जा सका।"
 
-#: src/post_install_dialog.cr:82
+#: src/ArchiveInstaller/PostInstallDialog.cs:88
 msgid "Desktop & CLI Integration"
 msgstr "डेस्कटॉप और CLI एकीकरण"
 
-#: src/post_install_dialog.cr:112
+#: src/ArchiveInstaller/PostInstallDialog.cs:127
 msgid "Skip"
 msgstr "छोड़ें"
 
-#: src/post_install_dialog.cr:118
+#: src/ArchiveInstaller/PostInstallDialog.cs:133
 msgid "Apply"
 msgstr "लागू करें"
 
-#: src/post_install_dialog.cr:153
+#: src/ArchiveInstaller/PostInstallDialog.cs:169
 msgid "Make %{name} available in your application menu."
 msgstr "%{name} को अपने एप्लिकेशन मेनू में उपलब्ध कराएँ।"
 
-#: src/post_install_dialog.cr:158
+#: src/ArchiveInstaller/PostInstallDialog.cs:176
 msgid "Replace existing application launcher"
 msgstr "मौजूदा एप्लिकेशन लॉन्चर को बदलें"
 
-#: src/post_install_dialog.cr:159
+#: src/ArchiveInstaller/PostInstallDialog.cs:177
 msgid ""
 "An existing launcher was found and will be kept unchanged unless enabled."
 msgstr ""
 "एक मौजूदा लॉन्चर मिला है और जब तक सक्षम न किया जाए, इसे अपरिवर्तित रखा जाएगा।"
 
-#: src/post_install_dialog.cr:162
+#: src/ArchiveInstaller/PostInstallDialog.cs:182
 msgid "Install application launcher"
 msgstr "एप्लिकेशन लॉन्चर इंस्टॉल करें"
 
-#: src/post_install_dialog.cr:163
+#: src/ArchiveInstaller/PostInstallDialog.cs:183
 msgid "This archive includes a .desktop launcher file."
 msgstr "इस आर्काइव में एक .desktop लॉन्चर फ़ाइल शामिल है।"
 
-#: src/post_install_dialog.cr:166
+#: src/ArchiveInstaller/PostInstallDialog.cs:188
 msgid "Create application launcher"
 msgstr "एप्लिकेशन लॉन्चर बनाएँ"
 
-#: src/post_install_dialog.cr:167
+#: src/ArchiveInstaller/PostInstallDialog.cs:189
 msgid "Generate a .desktop entry in your user applications folder."
 msgstr "अपने उपयोगकर्ता एप्लिकेशन फ़ोल्डर में एक .desktop प्रविष्टि बनाएँ।"
 
-#: src/post_install_dialog.cr:184
+#: src/ArchiveInstaller/PostInstallDialog.cs:208
 msgid "Use included .desktop file"
 msgstr "शामिल .desktop फ़ाइल का उपयोग करें"
 
-#: src/post_install_dialog.cr:192
+#: src/ArchiveInstaller/PostInstallDialog.cs:218
 msgid "Included launcher file"
 msgstr "शामिल लॉन्चर फ़ाइल"
 
-#: src/post_install_dialog.cr:200
+#: src/ArchiveInstaller/PostInstallDialog.cs:226
 msgid "Create custom launcher instead"
 msgstr "इसके बजाय कस्टम लॉन्चर बनाएँ"
 
-#: src/post_install_dialog.cr:201
+#: src/ArchiveInstaller/PostInstallDialog.cs:227
 msgid "Customize display name, executable, categories, and icon."
 msgstr "प्रदर्शन नाम, निष्पादन योग्य फ़ाइल, श्रेणियाँ और आइकन कस्टमाइज़ करें।"
 
-#: src/post_install_dialog.cr:240
+#: src/ArchiveInstaller/PostInstallDialog.cs:273
 msgid "Launcher Details"
 msgstr "लॉन्चर विवरण"
 
-#: src/post_install_dialog.cr:246
+#: src/ArchiveInstaller/PostInstallDialog.cs:281
 msgid "Display Name"
 msgstr "प्रदर्शन नाम"
 
-#: src/post_install_dialog.cr:261
+#: src/ArchiveInstaller/PostInstallDialog.cs:299
 msgid "Executable"
 msgstr "निष्पादन योग्य फ़ाइल"
 
-#: src/post_install_dialog.cr:284
+#: src/ArchiveInstaller/PostInstallDialog.cs:331
 msgid "Executable Path"
 msgstr "निष्पादन योग्य फ़ाइल पथ"
 
-#: src/post_install_dialog.cr:305
+#: src/ArchiveInstaller/PostInstallDialog.cs:350
 msgid "Window Class (StartupWMClass)"
 msgstr "विंडो क्लास (StartupWMClass)"
 
-#: src/post_install_dialog.cr:306
+#: src/ArchiveInstaller/PostInstallDialog.cs:351
 msgid "Matches running windows to this launcher icon in the taskbar and dock."
 msgstr "टास्कबार और डॉक में चल रही विंडो को इस लॉन्चर आइकन से मिलाता है।"
 
-#: src/post_install_dialog.cr:324
+#: src/ArchiveInstaller/PostInstallDialog.cs:381
 msgid "Description (optional)"
 msgstr "विवरण (वैकल्पिक)"
 
-#: src/post_install_dialog.cr:330
+#: src/ArchiveInstaller/PostInstallDialog.cs:388
 msgid "Run in Terminal"
 msgstr "टर्मिनल में चलाएँ"
 
-#: src/post_install_dialog.cr:342
+#: src/ArchiveInstaller/PostInstallDialog.cs:400
 msgid "Categories"
 msgstr "श्रेणियाँ"
 
-#: src/post_install_dialog.cr:421
+#: src/ArchiveInstaller/PostInstallDialog.cs:477
 msgid "Icon"
 msgstr "आइकन"
 
-#: src/post_install_dialog.cr:434
+#: src/ArchiveInstaller/PostInstallDialog.cs:490
 msgid ""
 "Choose a detected icon below, browse, or drag & drop an image onto the "
 "preview."
 msgstr "नीचे पहचाने गए आइकन में से चुनें, ब्राउज़ करें, या प्रीव्यू पर कोई छवि खींचकर छोड़ें।"
 
-#: src/post_install_dialog.cr:444
+#: src/ArchiveInstaller/PostInstallDialog.cs:500
 msgid "Browse…"
 msgstr "ब्राउज़ करें…"
 
-#: src/post_install_dialog.cr:449
+#: src/ArchiveInstaller/PostInstallDialog.cs:505
 msgid "Clear icon"
 msgstr "आइकन हटाएँ"
 
-#: src/post_install_dialog.cr:495
+#: src/ArchiveInstaller/PostInstallDialog.cs:562
 msgid "Command-Line Symlinks"
 msgstr "कमांड-लाइन सिमलिंक"
 
-#: src/post_install_dialog.cr:496
+#: src/ArchiveInstaller/PostInstallDialog.cs:563
 msgid "Create symlinks in %{dir} for executables in the main folder or bin/."
 msgstr ""
 "मुख्य फ़ोल्डर या bin/ में मौजूद निष्पादन योग्य फ़ाइलों के लिए %{dir} में सिमलिंक बनाएँ।"
 
-#: src/post_install_dialog.cr:500
+#: src/ArchiveInstaller/PostInstallDialog.cs:569
 msgid "No executables detected"
 msgstr "कोई निष्पादन योग्य फ़ाइल नहीं मिली"
 
-#: src/post_install_dialog.cr:501
+#: src/ArchiveInstaller/PostInstallDialog.cs:570
 msgid ""
 "No executable files were found directly in the install directory or bin/."
 msgstr "इंस्टॉल डायरेक्टरी या bin/ में सीधे कोई निष्पादन योग्य फ़ाइल नहीं मिली।"
 
-#: src/post_install_dialog.cr:511
+#: src/ArchiveInstaller/PostInstallDialog.cs:581
 msgid "Select all executables"
 msgstr "सभी निष्पादन योग्य फ़ाइलें चुनें"
 
-#: src/post_install_dialog.cr:512
+#: src/ArchiveInstaller/PostInstallDialog.cs:582
 msgid "Toggle all available command-line binaries at once."
 msgstr "सभी उपलब्ध कमांड-लाइन बाइनरी को एक साथ टॉगल करें।"
 
-#: src/post_install_dialog.cr:526
+#: src/ArchiveInstaller/PostInstallDialog.cs:599
 msgid "%{rel} — blocked by an existing file at %{link}"
 msgstr "%{rel} — %{link} पर मौजूद फ़ाइल द्वारा अवरुद्ध"
 
-#: src/post_install_dialog.cr:601
+#: src/ArchiveInstaller/PostInstallDialog.cs:708
 msgid "No icon selected"
 msgstr "कोई आइकन चयनित नहीं"
 
-#: src/post_install_dialog.cr:613
+#: src/ArchiveInstaller/PostInstallDialog.cs:726
 msgid "Choose Icon Image"
 msgstr "आइकन छवि चुनें"
 
-#: src/post_install_dialog.cr:615
+#: src/ArchiveInstaller/PostInstallDialog.cs:728
 msgid "Image files"
 msgstr "छवि फ़ाइलें"
 
-#: src/post_install_dialog.cr:781
+#: src/ArchiveInstaller/PostInstallDialog.cs:939
 msgid "Integration settings applied for %{name}."
 msgstr "%{name} के लिए एकीकरण सेटिंग्स लागू की गईं।"
 
-#: src/post_install_dialog.cr:810
+#: src/ArchiveInstaller/PostInstallDialog.cs:947
 msgid "Utility"
 msgstr "उपयोगिता"
 
-#: src/post_install_dialog.cr:811
+#: src/ArchiveInstaller/PostInstallDialog.cs:948
 msgid "Development"
 msgstr "विकास"
 
-#: src/post_install_dialog.cr:812
+#: src/ArchiveInstaller/PostInstallDialog.cs:949
 msgid "Graphics"
 msgstr "ग्राफ़िक्स"
 
-#: src/post_install_dialog.cr:813
+#: src/ArchiveInstaller/PostInstallDialog.cs:950
 msgid "Network"
 msgstr "नेटवर्क"
 
-#: src/post_install_dialog.cr:814
+#: src/ArchiveInstaller/PostInstallDialog.cs:951
 msgid "Audio & Video"
 msgstr "ऑडियो और वीडियो"
 
-#: src/post_install_dialog.cr:815
+#: src/ArchiveInstaller/PostInstallDialog.cs:952
 msgid "Office"
 msgstr "ऑफ़िस"
 
-#: src/post_install_dialog.cr:816
+#: src/ArchiveInstaller/PostInstallDialog.cs:953
 msgid "System"
 msgstr "सिस्टम"
 
-#: src/post_install_dialog.cr:817
+#: src/ArchiveInstaller/PostInstallDialog.cs:954
 msgid "Games"
 msgstr "गेम्स"
 
-#: src/post_install_dialog.cr:818
+#: src/ArchiveInstaller/PostInstallDialog.cs:955
 msgid "Education"
 msgstr "शिक्षा"
 
-#: src/post_install_dialog.cr:819
+#: src/ArchiveInstaller/PostInstallDialog.cs:956
 msgid "Science"
 msgstr "विज्ञान"
 
