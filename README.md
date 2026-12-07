@@ -5,14 +5,12 @@
 # Archive Installer
 
 [![GitHub Release](https://img.shields.io/github/v/release/magynhard/archive-installer?style=plastic&color=blue&label=GitHub&logo=github)](https://github.com/magynhard/archive-installer/releases)
-[![.NET 10](https://img.shields.io/badge/_-.NET_10_(C%23)-Sub?style=plastic&color=512bd4&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![.NET](https://img.shields.io/badge/_-.NET%2010-512BD4?style=plastic&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![GTK](https://img.shields.io/badge/_-GTK4-Sub?style=plastic&color=gray&logo=gtk&logoColor=green)](https://www.gtk.org/)
 [![libadwaita](https://img.shields.io/badge/_-libadwaita-Sub?style=plastic&color=gray&logo=gnome&logoColor=white)](https://gnome.pages.gitlab.gnome.org/libadwaita/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-gold.svg?style=plastic&logo=mit)](LICENSE)
 
-A native GTK4 and libadwaita application — written in C# (.NET 10) with Gir.Core and a built-in headless CLI — for cleanly installing, updating, and managing standalone Linux tar and zip releases in `/opt`.
-
-> The legacy Crystal implementation is preserved on the [`legacy-cr`](https://github.com/magynhard/archive-installer/tree/legacy-cr) branch.
+A native GTK4 and libadwaita application — with a built-in headless CLI — for cleanly installing, updating, and managing standalone Linux tar and zip releases in `/opt`.
 
 ![Archive Installer showing the archive drag-and-drop install view](doc/screenshot.png)
 
