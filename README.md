@@ -53,11 +53,13 @@ Each standalone package ships with a separate `.sha256` checksum file.
 
 Archive Installer includes a full **headless CLI** for terminal workflows, scripts, and SSH sessions — no display server required. Passing a bare archive path (`archive-installer tool.tar.gz`) continues to open the graphical interface for file-manager **Open With** integration, while CLI flags and subcommands run directly in the terminal.
 
+When you launch the **Flatpak** or **AppImage**, Archive Installer automatically sets up `~/.local/bin/archive-installer` (without overwriting existing unmanaged files), so you can invoke `archive-installer` directly in your terminal. You can also manage or install it system-wide in `/usr/local/bin/archive-installer` from the main menu (**CLI Command…**) or via `cli-command`.
+
 Depending on how you installed Archive Installer, invoke it as:
 
-- **Native:** `archive-installer <command> [options]`
-- **Flatpak:** `flatpak run de.magynhard.ArchiveInstaller <command> [options]`
-- **AppImage:** `./Archive_Installer-*.AppImage <command> [options]`
+- **Direct (Native / auto-configured Flatpak & AppImage):** `archive-installer <command> [options]`
+- **Flatpak (explicit):** `flatpak run de.magynhard.ArchiveInstaller <command> [options]`
+- **AppImage (explicit):** `./Archive_Installer-*.AppImage <command> [options]`
 
 ### Available commands
 
@@ -82,6 +84,7 @@ Depending on how you installed Archive Installer, invoke it as:
 | `log [options]` | Show the chronological activity log (`--limit <n>`, `--action <type>`, `--json`) |
 | `check-update [--json]` | Check GitHub Releases for a newer version of Archive Installer |
 | `self-update [--yes] [--json]` | Download, SHA-256 verify, and atomically update the running AppImage in place |
+| `cli-command [options]` | Inspect, install/update (`--install [--system]`), or remove (`--remove`) the `archive-installer` shell command |
 
 ### Examples
 

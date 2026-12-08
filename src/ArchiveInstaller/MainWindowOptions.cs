@@ -19,4 +19,6 @@ public sealed class MainWindowOptions
     public Func<string, bool>? AppRelauncher { get; init; }
     public Func<SoftwareCenterInfo, bool>? SoftwareCenterLauncher { get; init; }
     public bool AutoCheckUpdates { get; init; } = true;
+    public CliCommandManager? CliCommandManager { get; init; }
+    public bool AutoInstallCliCommand { get; init; } = true;
 }

@@ -178,6 +178,7 @@ def flatpak_manifest(destination):
             "--filesystem=xdg-data/applications:create",
             "--filesystem=xdg-data/icons:create",
             "--filesystem=xdg-data/de.magynhard.ArchiveInstaller:create",
+            "--filesystem=~/.local/bin:create",
             "--talk-name=org.freedesktop.Flatpak",
         ],
         "cleanup": ["/include", "/lib/pkgconfig", "/lib/*.la", "/share/man", "/share/doc"],

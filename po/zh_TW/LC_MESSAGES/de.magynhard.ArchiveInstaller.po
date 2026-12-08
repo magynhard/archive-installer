@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer/issues\n"
-"POT-Creation-Date: 2026-12-06 22:38+0100\n"
+"POT-Creation-Date: 2026-12-07 22:11+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Translators\n"
 "Language-Team: Chinese (Traditional)\n"
@@ -16,33 +16,37 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/ArchiveInstaller/MainWindow.cs:204
+#: src/ArchiveInstaller/MainWindow.cs:213
 msgid "Main menu"
 msgstr "主選單"
 
-#: src/ArchiveInstaller/MainWindow.cs:209
+#: src/ArchiveInstaller/MainWindow.cs:218
 msgid "Clean Up Expired Backups"
 msgstr "清理過期備份"
 
-#: src/ArchiveInstaller/MainWindow.cs:215
+#: src/ArchiveInstaller/MainWindow.cs:219
+msgid "CLI Command…"
+msgstr "CLI 命令…"
+
+#: src/ArchiveInstaller/MainWindow.cs:225
 msgid "Check for Updates"
 msgstr "檢查更新"
 
-#: src/ArchiveInstaller/MainWindow.cs:218
+#: src/ArchiveInstaller/MainWindow.cs:228
 msgid "About Archive Installer"
 msgstr "關於 Archive Installer"
 
-#: src/ArchiveInstaller/MainWindow.cs:219
+#: src/ArchiveInstaller/MainWindow.cs:229
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:767
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:472
 msgid "Close"
 msgstr "關閉"
 
-#: src/ArchiveInstaller/MainWindow.cs:226
+#: src/ArchiveInstaller/MainWindow.cs:236
 msgid "Refresh View"
 msgstr "重新整理檢視"
 
-#: src/ArchiveInstaller/MainWindow.cs:246
+#: src/ArchiveInstaller/MainWindow.cs:256
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:231
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:638
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
@@ -50,95 +54,95 @@ msgstr "重新整理檢視"
 msgid "Install"
 msgstr "安裝"
 
-#: src/ArchiveInstaller/MainWindow.cs:258
-#: src/ArchiveInstaller/MainWindow.cs:304
-#: src/ArchiveInstaller/MainWindow.cs:438
+#: src/ArchiveInstaller/MainWindow.cs:268
+#: src/ArchiveInstaller/MainWindow.cs:314
+#: src/ArchiveInstaller/MainWindow.cs:448
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:118
 msgid "Installed"
 msgstr "已安裝"
 
-#: src/ArchiveInstaller/MainWindow.cs:261
+#: src/ArchiveInstaller/MainWindow.cs:271
 msgid "Log"
 msgstr "紀錄"
 
-#: src/ArchiveInstaller/MainWindow.cs:297
+#: src/ArchiveInstaller/MainWindow.cs:307
 msgid "Filter log by program, archive, or path…"
 msgstr "依程式、封存檔或路徑篩選紀錄…"
 
-#: src/ArchiveInstaller/MainWindow.cs:303
+#: src/ArchiveInstaller/MainWindow.cs:313
 msgid "All Events"
 msgstr "所有事件"
 
-#: src/ArchiveInstaller/MainWindow.cs:305
-#: src/ArchiveInstaller/MainWindow.cs:440
+#: src/ArchiveInstaller/MainWindow.cs:315
+#: src/ArchiveInstaller/MainWindow.cs:450
 msgid "Overwritten"
 msgstr "已覆寫"
 
-#: src/ArchiveInstaller/MainWindow.cs:306
-#: src/ArchiveInstaller/MainWindow.cs:441
+#: src/ArchiveInstaller/MainWindow.cs:316
+#: src/ArchiveInstaller/MainWindow.cs:451
 msgid "Rolled Back"
 msgstr "已回溯"
 
-#: src/ArchiveInstaller/MainWindow.cs:307
-#: src/ArchiveInstaller/MainWindow.cs:442
+#: src/ArchiveInstaller/MainWindow.cs:317
+#: src/ArchiveInstaller/MainWindow.cs:452
 msgid "Uninstalled"
 msgstr "已解除安裝"
 
-#: src/ArchiveInstaller/MainWindow.cs:308
+#: src/ArchiveInstaller/MainWindow.cs:318
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:453
 msgid "Backups"
 msgstr "備份"
 
-#: src/ArchiveInstaller/MainWindow.cs:309
+#: src/ArchiveInstaller/MainWindow.cs:319
 msgid "Integration"
 msgstr "系統整合"
 
-#: src/ArchiveInstaller/MainWindow.cs:383
+#: src/ArchiveInstaller/MainWindow.cs:393
 msgid "No Log Entries"
 msgstr "尚無紀錄項目"
 
-#: src/ArchiveInstaller/MainWindow.cs:385
+#: src/ArchiveInstaller/MainWindow.cs:395
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr "所有安裝、更新、回溯與移除操作都會記錄於此。"
 
-#: src/ArchiveInstaller/MainWindow.cs:386
+#: src/ArchiveInstaller/MainWindow.cs:396
 msgid "No log entries match your filter."
 msgstr "沒有符合篩選條件的紀錄項目。"
 
-#: src/ArchiveInstaller/MainWindow.cs:392
+#: src/ArchiveInstaller/MainWindow.cs:402
 msgid "Activity Log"
 msgstr "活動紀錄"
 
-#: src/ArchiveInstaller/MainWindow.cs:423
+#: src/ArchiveInstaller/MainWindow.cs:433
 msgid "Backup: %{name}"
 msgstr "備份：%{name}"
 
-#: src/ArchiveInstaller/MainWindow.cs:439
+#: src/ArchiveInstaller/MainWindow.cs:449
 msgid "Added Existing"
 msgstr "已新增現有程式"
 
-#: src/ArchiveInstaller/MainWindow.cs:443
+#: src/ArchiveInstaller/MainWindow.cs:453
 msgid "Removed from List"
 msgstr "已從清單移除"
 
-#: src/ArchiveInstaller/MainWindow.cs:444
+#: src/ArchiveInstaller/MainWindow.cs:454
 msgid "Backup Deleted"
 msgstr "已刪除備份"
 
-#: src/ArchiveInstaller/MainWindow.cs:445
+#: src/ArchiveInstaller/MainWindow.cs:455
 msgid "Expired Backups Cleaned"
 msgstr "已清理過期備份"
 
-#: src/ArchiveInstaller/MainWindow.cs:446
+#: src/ArchiveInstaller/MainWindow.cs:456
 msgid "Launcher Updated"
 msgstr "已更新啟動器"
 
-#: src/ArchiveInstaller/MainWindow.cs:447
+#: src/ArchiveInstaller/MainWindow.cs:457
 msgid "Symlinks Updated"
 msgstr "已更新符號連結"
 
-#: src/ArchiveInstaller/MainWindow.cs:506
+#: src/ArchiveInstaller/MainWindow.cs:516
 msgid "%{app_size} (plus %{backup_size} in backups)"
 msgstr "%{app_size}（另含 %{backup_size} 備份）"
 
@@ -814,6 +818,7 @@ msgstr "尚無歷史紀錄"
 
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:537
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:768
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:576
 msgid "Remove"
 msgstr "移除"
 
@@ -1183,6 +1188,109 @@ msgstr "開啟發行頁面"
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:505
 msgid "Could not open release page."
 msgstr "無法開啟發行頁面。"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:524
+msgid "CLI Command"
+msgstr "CLI 命令"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:536
+msgid ""
+"Make the archive-installer command available in your terminal so you can run "
+"CLI commands directly without typing flatpak run or the AppImage path."
+msgstr "在終端機中提供 archive-installer 命令，讓您無須輸入 flatpak run 或 AppImage 路徑即可直接執行 CLI 命令。"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:548
+msgid "Status"
+msgstr "狀態"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:553
+msgid "Current User"
+msgstr "目前使用者"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:558
+msgid "System-Wide"
+msgstr "全系統"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:581
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:644
+msgid "Install System-Wide"
+msgstr "安裝至全系統"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:585
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:643
+msgid "Install for User"
+msgstr "為使用者安裝"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:603
+msgid "Installed system-wide (%{path})"
+msgstr "已安裝至全系統（%{path}）"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:604
+msgid "Installed system-wide, needs update (%{path})"
+msgstr "已安裝至全系統，需要更新（%{path}）"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:609
+msgid "Installed for current user (%{path})"
+msgstr "已為目前使用者安裝（%{path}）"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:610
+msgid "Installed for current user, needs update (%{path})"
+msgstr "已為目前使用者安裝，需要更新（%{path}）"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:614
+msgid "Managed by another installation"
+msgstr "由其他安裝管理"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:618
+msgid "Not installed"
+msgstr "未安裝"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:622
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:628
+msgid "Existing unmanaged file at %{path}"
+msgstr "%{path} 已有未受管理的檔案"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:624
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:630
+msgid "Outdated at %{path}"
+msgstr "%{path} 已過時"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:625
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:631
+msgid "Not installed (%{path})"
+msgstr "未安裝（%{path}）"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:635
+msgid ""
+"Note: %{dir} is not currently in your PATH. Install system-wide or add it to "
+"your shell profile."
+msgstr "注意：%{dir} 目前不在您的 PATH 中。請安裝至全系統，或將其加入 Shell 設定檔。"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:643
+msgid "Update for User"
+msgstr "為使用者更新"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:644
+msgid "Update System-Wide"
+msgstr "更新全系統版本"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:667
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:686
+msgid "Could not install CLI command."
+msgstr "無法安裝 CLI 命令。"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:672
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:691
+msgid "CLI command installed at %{path}."
+msgstr "已在 %{path} 安裝 CLI 命令。"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:705
+msgid "Could not remove CLI command."
+msgstr "無法移除 CLI 命令。"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:710
+msgid "CLI command removed."
+msgstr "已移除 CLI 命令。"
 
 #: src/ArchiveInstaller/PostInstallDialog.cs:88
 msgid "Desktop & CLI Integration"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer/issues\n"
-"POT-Creation-Date: 2026-12-06 22:38+0100\n"
+"POT-Creation-Date: 2026-12-07 22:11+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Localization\n"
 "Language-Team: Spanish\n"
@@ -12,33 +12,37 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/ArchiveInstaller/MainWindow.cs:204
+#: src/ArchiveInstaller/MainWindow.cs:213
 msgid "Main menu"
 msgstr "Menú principal"
 
-#: src/ArchiveInstaller/MainWindow.cs:209
+#: src/ArchiveInstaller/MainWindow.cs:218
 msgid "Clean Up Expired Backups"
 msgstr "Limpiar copias de seguridad caducadas"
 
-#: src/ArchiveInstaller/MainWindow.cs:215
+#: src/ArchiveInstaller/MainWindow.cs:219
+msgid "CLI Command…"
+msgstr "Comando CLI…"
+
+#: src/ArchiveInstaller/MainWindow.cs:225
 msgid "Check for Updates"
 msgstr "Buscar actualizaciones"
 
-#: src/ArchiveInstaller/MainWindow.cs:218
+#: src/ArchiveInstaller/MainWindow.cs:228
 msgid "About Archive Installer"
 msgstr "Acerca de Archive Installer"
 
-#: src/ArchiveInstaller/MainWindow.cs:219
+#: src/ArchiveInstaller/MainWindow.cs:229
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:767
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:472
 msgid "Close"
 msgstr "Cerrar"
 
-#: src/ArchiveInstaller/MainWindow.cs:226
+#: src/ArchiveInstaller/MainWindow.cs:236
 msgid "Refresh View"
 msgstr "Actualizar vista"
 
-#: src/ArchiveInstaller/MainWindow.cs:246
+#: src/ArchiveInstaller/MainWindow.cs:256
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:231
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:638
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
@@ -46,97 +50,97 @@ msgstr "Actualizar vista"
 msgid "Install"
 msgstr "Instalar"
 
-#: src/ArchiveInstaller/MainWindow.cs:258
-#: src/ArchiveInstaller/MainWindow.cs:304
-#: src/ArchiveInstaller/MainWindow.cs:438
+#: src/ArchiveInstaller/MainWindow.cs:268
+#: src/ArchiveInstaller/MainWindow.cs:314
+#: src/ArchiveInstaller/MainWindow.cs:448
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:118
 msgid "Installed"
 msgstr "Instalados"
 
-#: src/ArchiveInstaller/MainWindow.cs:261
+#: src/ArchiveInstaller/MainWindow.cs:271
 msgid "Log"
 msgstr "Registro"
 
-#: src/ArchiveInstaller/MainWindow.cs:297
+#: src/ArchiveInstaller/MainWindow.cs:307
 msgid "Filter log by program, archive, or path…"
 msgstr "Filtrar registro por programa, archivo o ruta…"
 
-#: src/ArchiveInstaller/MainWindow.cs:303
+#: src/ArchiveInstaller/MainWindow.cs:313
 msgid "All Events"
 msgstr "Todos los eventos"
 
-#: src/ArchiveInstaller/MainWindow.cs:305
-#: src/ArchiveInstaller/MainWindow.cs:440
+#: src/ArchiveInstaller/MainWindow.cs:315
+#: src/ArchiveInstaller/MainWindow.cs:450
 msgid "Overwritten"
 msgstr "Sobrescrito"
 
-#: src/ArchiveInstaller/MainWindow.cs:306
-#: src/ArchiveInstaller/MainWindow.cs:441
+#: src/ArchiveInstaller/MainWindow.cs:316
+#: src/ArchiveInstaller/MainWindow.cs:451
 msgid "Rolled Back"
 msgstr "Revertido"
 
-#: src/ArchiveInstaller/MainWindow.cs:307
-#: src/ArchiveInstaller/MainWindow.cs:442
+#: src/ArchiveInstaller/MainWindow.cs:317
+#: src/ArchiveInstaller/MainWindow.cs:452
 msgid "Uninstalled"
 msgstr "Desinstalado"
 
-#: src/ArchiveInstaller/MainWindow.cs:308
+#: src/ArchiveInstaller/MainWindow.cs:318
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:453
 msgid "Backups"
 msgstr "Copias de seguridad"
 
-#: src/ArchiveInstaller/MainWindow.cs:309
+#: src/ArchiveInstaller/MainWindow.cs:319
 msgid "Integration"
 msgstr "Integración"
 
-#: src/ArchiveInstaller/MainWindow.cs:383
+#: src/ArchiveInstaller/MainWindow.cs:393
 msgid "No Log Entries"
 msgstr "Sin entradas de registro"
 
-#: src/ArchiveInstaller/MainWindow.cs:385
+#: src/ArchiveInstaller/MainWindow.cs:395
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "Todas las instalaciones, actualizaciones, reversiones y eliminaciones se "
 "registrarán aquí."
 
-#: src/ArchiveInstaller/MainWindow.cs:386
+#: src/ArchiveInstaller/MainWindow.cs:396
 msgid "No log entries match your filter."
 msgstr "Ninguna entrada del registro coincide con tu filtro."
 
-#: src/ArchiveInstaller/MainWindow.cs:392
+#: src/ArchiveInstaller/MainWindow.cs:402
 msgid "Activity Log"
 msgstr "Registro de actividad"
 
-#: src/ArchiveInstaller/MainWindow.cs:423
+#: src/ArchiveInstaller/MainWindow.cs:433
 msgid "Backup: %{name}"
 msgstr "Copia de seguridad: %{name}"
 
-#: src/ArchiveInstaller/MainWindow.cs:439
+#: src/ArchiveInstaller/MainWindow.cs:449
 msgid "Added Existing"
 msgstr "Existente añadido"
 
-#: src/ArchiveInstaller/MainWindow.cs:443
+#: src/ArchiveInstaller/MainWindow.cs:453
 msgid "Removed from List"
 msgstr "Quitado de la lista"
 
-#: src/ArchiveInstaller/MainWindow.cs:444
+#: src/ArchiveInstaller/MainWindow.cs:454
 msgid "Backup Deleted"
 msgstr "Copia de seguridad eliminada"
 
-#: src/ArchiveInstaller/MainWindow.cs:445
+#: src/ArchiveInstaller/MainWindow.cs:455
 msgid "Expired Backups Cleaned"
 msgstr "Copias de seguridad caducadas limpiadas"
 
-#: src/ArchiveInstaller/MainWindow.cs:446
+#: src/ArchiveInstaller/MainWindow.cs:456
 msgid "Launcher Updated"
 msgstr "Lanzador actualizado"
 
-#: src/ArchiveInstaller/MainWindow.cs:447
+#: src/ArchiveInstaller/MainWindow.cs:457
 msgid "Symlinks Updated"
 msgstr "Enlaces simbólicos actualizados"
 
-#: src/ArchiveInstaller/MainWindow.cs:506
+#: src/ArchiveInstaller/MainWindow.cs:516
 msgid "%{app_size} (plus %{backup_size} in backups)"
 msgstr "%{app_size} (más %{backup_size} en copias de seguridad)"
 
@@ -859,6 +863,7 @@ msgstr "Sin entradas en el historial"
 
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:537
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:768
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:576
 msgid "Remove"
 msgstr "Quitar"
 
@@ -1249,6 +1254,109 @@ msgstr "Abrir página de la versión"
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:505
 msgid "Could not open release page."
 msgstr "No se pudo abrir la página de la versión."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:524
+msgid "CLI Command"
+msgstr "Comando CLI"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:536
+msgid ""
+"Make the archive-installer command available in your terminal so you can run "
+"CLI commands directly without typing flatpak run or the AppImage path."
+msgstr "Hace que el comando archive-installer esté disponible en tu terminal para ejecutar comandos CLI directamente sin escribir flatpak run ni la ruta del AppImage."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:548
+msgid "Status"
+msgstr "Estado"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:553
+msgid "Current User"
+msgstr "Usuario actual"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:558
+msgid "System-Wide"
+msgstr "Para todo el sistema"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:581
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:644
+msgid "Install System-Wide"
+msgstr "Instalar para todo el sistema"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:585
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:643
+msgid "Install for User"
+msgstr "Instalar para el usuario"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:603
+msgid "Installed system-wide (%{path})"
+msgstr "Instalado para todo el sistema (%{path})"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:604
+msgid "Installed system-wide, needs update (%{path})"
+msgstr "Instalado para todo el sistema, requiere actualización (%{path})"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:609
+msgid "Installed for current user (%{path})"
+msgstr "Instalado para el usuario actual (%{path})"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:610
+msgid "Installed for current user, needs update (%{path})"
+msgstr "Instalado para el usuario actual, requiere actualización (%{path})"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:614
+msgid "Managed by another installation"
+msgstr "Gestionado por otra instalación"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:618
+msgid "Not installed"
+msgstr "No instalado"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:622
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:628
+msgid "Existing unmanaged file at %{path}"
+msgstr "Archivo no gestionado existente en %{path}"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:624
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:630
+msgid "Outdated at %{path}"
+msgstr "Desactualizado en %{path}"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:625
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:631
+msgid "Not installed (%{path})"
+msgstr "No instalado (%{path})"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:635
+msgid ""
+"Note: %{dir} is not currently in your PATH. Install system-wide or add it to "
+"your shell profile."
+msgstr "Nota: %{dir} no está actualmente en tu PATH. Instala para todo el sistema o añádelo a tu perfil de shell."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:643
+msgid "Update for User"
+msgstr "Actualizar para el usuario"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:644
+msgid "Update System-Wide"
+msgstr "Actualizar para todo el sistema"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:667
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:686
+msgid "Could not install CLI command."
+msgstr "No se pudo instalar el comando CLI."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:672
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:691
+msgid "CLI command installed at %{path}."
+msgstr "Comando CLI instalado en %{path}."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:705
+msgid "Could not remove CLI command."
+msgstr "No se pudo eliminar el comando CLI."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:710
+msgid "CLI command removed."
+msgstr "Comando CLI eliminado."
 
 #: src/ArchiveInstaller/PostInstallDialog.cs:88
 msgid "Desktop & CLI Integration"

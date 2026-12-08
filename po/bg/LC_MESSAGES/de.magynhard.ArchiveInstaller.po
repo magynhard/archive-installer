@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer/issues\n"
-"POT-Creation-Date: 2026-12-06 22:38+0100\n"
+"POT-Creation-Date: 2026-12-07 22:11+0100\n"
 "PO-Revision-Date: 2026-11-27 17:00+0100\n"
 "Last-Translator: Archive Installer Translators\n"
 "Language-Team: Bulgarian\n"
@@ -16,33 +16,37 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/ArchiveInstaller/MainWindow.cs:204
+#: src/ArchiveInstaller/MainWindow.cs:213
 msgid "Main menu"
 msgstr "Главно меню"
 
-#: src/ArchiveInstaller/MainWindow.cs:209
+#: src/ArchiveInstaller/MainWindow.cs:218
 msgid "Clean Up Expired Backups"
 msgstr "Почистване на изтекли резервни копия"
 
-#: src/ArchiveInstaller/MainWindow.cs:215
+#: src/ArchiveInstaller/MainWindow.cs:219
+msgid "CLI Command…"
+msgstr "CLI команда…"
+
+#: src/ArchiveInstaller/MainWindow.cs:225
 msgid "Check for Updates"
 msgstr "Проверка за актуализации"
 
-#: src/ArchiveInstaller/MainWindow.cs:218
+#: src/ArchiveInstaller/MainWindow.cs:228
 msgid "About Archive Installer"
 msgstr "Относно Archive Installer"
 
-#: src/ArchiveInstaller/MainWindow.cs:219
+#: src/ArchiveInstaller/MainWindow.cs:229
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:767
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:472
 msgid "Close"
 msgstr "Затваряне"
 
-#: src/ArchiveInstaller/MainWindow.cs:226
+#: src/ArchiveInstaller/MainWindow.cs:236
 msgid "Refresh View"
 msgstr "Опресняване на изгледа"
 
-#: src/ArchiveInstaller/MainWindow.cs:246
+#: src/ArchiveInstaller/MainWindow.cs:256
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:231
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:638
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
@@ -50,96 +54,96 @@ msgstr "Опресняване на изгледа"
 msgid "Install"
 msgstr "Инсталиране"
 
-#: src/ArchiveInstaller/MainWindow.cs:258
-#: src/ArchiveInstaller/MainWindow.cs:304
-#: src/ArchiveInstaller/MainWindow.cs:438
+#: src/ArchiveInstaller/MainWindow.cs:268
+#: src/ArchiveInstaller/MainWindow.cs:314
+#: src/ArchiveInstaller/MainWindow.cs:448
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:118
 msgid "Installed"
 msgstr "Инсталирани"
 
-#: src/ArchiveInstaller/MainWindow.cs:261
+#: src/ArchiveInstaller/MainWindow.cs:271
 msgid "Log"
 msgstr "Дневник"
 
-#: src/ArchiveInstaller/MainWindow.cs:297
+#: src/ArchiveInstaller/MainWindow.cs:307
 msgid "Filter log by program, archive, or path…"
 msgstr "Филтриране на дневника по програма, архив или път…"
 
-#: src/ArchiveInstaller/MainWindow.cs:303
+#: src/ArchiveInstaller/MainWindow.cs:313
 msgid "All Events"
 msgstr "Всички събития"
 
-#: src/ArchiveInstaller/MainWindow.cs:305
-#: src/ArchiveInstaller/MainWindow.cs:440
+#: src/ArchiveInstaller/MainWindow.cs:315
+#: src/ArchiveInstaller/MainWindow.cs:450
 msgid "Overwritten"
 msgstr "Презаписано"
 
-#: src/ArchiveInstaller/MainWindow.cs:306
-#: src/ArchiveInstaller/MainWindow.cs:441
+#: src/ArchiveInstaller/MainWindow.cs:316
+#: src/ArchiveInstaller/MainWindow.cs:451
 msgid "Rolled Back"
 msgstr "Върнато"
 
-#: src/ArchiveInstaller/MainWindow.cs:307
-#: src/ArchiveInstaller/MainWindow.cs:442
+#: src/ArchiveInstaller/MainWindow.cs:317
+#: src/ArchiveInstaller/MainWindow.cs:452
 msgid "Uninstalled"
 msgstr "Деинсталирано"
 
-#: src/ArchiveInstaller/MainWindow.cs:308
+#: src/ArchiveInstaller/MainWindow.cs:318
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:453
 msgid "Backups"
 msgstr "Резервни копия"
 
-#: src/ArchiveInstaller/MainWindow.cs:309
+#: src/ArchiveInstaller/MainWindow.cs:319
 msgid "Integration"
 msgstr "Интеграция"
 
-#: src/ArchiveInstaller/MainWindow.cs:383
+#: src/ArchiveInstaller/MainWindow.cs:393
 msgid "No Log Entries"
 msgstr "Няма записи в дневника"
 
-#: src/ArchiveInstaller/MainWindow.cs:385
+#: src/ArchiveInstaller/MainWindow.cs:395
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "Всички инсталации, обновления, връщания и премахвания ще се записват тук."
 
-#: src/ArchiveInstaller/MainWindow.cs:386
+#: src/ArchiveInstaller/MainWindow.cs:396
 msgid "No log entries match your filter."
 msgstr "Няма записи в дневника, съвпадащи с филтъра."
 
-#: src/ArchiveInstaller/MainWindow.cs:392
+#: src/ArchiveInstaller/MainWindow.cs:402
 msgid "Activity Log"
 msgstr "Дневник на дейностите"
 
-#: src/ArchiveInstaller/MainWindow.cs:423
+#: src/ArchiveInstaller/MainWindow.cs:433
 msgid "Backup: %{name}"
 msgstr "Резервно копие: %{name}"
 
-#: src/ArchiveInstaller/MainWindow.cs:439
+#: src/ArchiveInstaller/MainWindow.cs:449
 msgid "Added Existing"
 msgstr "Добавена съществуваща"
 
-#: src/ArchiveInstaller/MainWindow.cs:443
+#: src/ArchiveInstaller/MainWindow.cs:453
 msgid "Removed from List"
 msgstr "Премахнато от списъка"
 
-#: src/ArchiveInstaller/MainWindow.cs:444
+#: src/ArchiveInstaller/MainWindow.cs:454
 msgid "Backup Deleted"
 msgstr "Резервното копие е изтрито"
 
-#: src/ArchiveInstaller/MainWindow.cs:445
+#: src/ArchiveInstaller/MainWindow.cs:455
 msgid "Expired Backups Cleaned"
 msgstr "Изтеклите копия са почистени"
 
-#: src/ArchiveInstaller/MainWindow.cs:446
+#: src/ArchiveInstaller/MainWindow.cs:456
 msgid "Launcher Updated"
 msgstr "Стартерът е обновен"
 
-#: src/ArchiveInstaller/MainWindow.cs:447
+#: src/ArchiveInstaller/MainWindow.cs:457
 msgid "Symlinks Updated"
 msgstr "Символните връзки са обновени"
 
-#: src/ArchiveInstaller/MainWindow.cs:506
+#: src/ArchiveInstaller/MainWindow.cs:516
 msgid "%{app_size} (plus %{backup_size} in backups)"
 msgstr "%{app_size} (плюс %{backup_size} в резервни копия)"
 
@@ -855,6 +859,7 @@ msgstr "Няма записи в историята"
 
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:537
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:768
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:576
 msgid "Remove"
 msgstr "Премахване"
 
@@ -1243,6 +1248,109 @@ msgstr "Отваряне на страницата на изданието"
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:505
 msgid "Could not open release page."
 msgstr "Страницата на изданието не може да бъде отворена."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:524
+msgid "CLI Command"
+msgstr "CLI команда"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:536
+msgid ""
+"Make the archive-installer command available in your terminal so you can run "
+"CLI commands directly without typing flatpak run or the AppImage path."
+msgstr "Прави командата archive-installer достъпна в терминала, за да изпълнявате CLI команди директно, без да въвеждате flatpak run или пътя до AppImage."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:548
+msgid "Status"
+msgstr "Състояние"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:553
+msgid "Current User"
+msgstr "Текущ потребител"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:558
+msgid "System-Wide"
+msgstr "За цялата система"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:581
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:644
+msgid "Install System-Wide"
+msgstr "Инсталиране за цялата система"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:585
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:643
+msgid "Install for User"
+msgstr "Инсталиране за потребителя"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:603
+msgid "Installed system-wide (%{path})"
+msgstr "Инсталирана за цялата система (%{path})"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:604
+msgid "Installed system-wide, needs update (%{path})"
+msgstr "Инсталирана за цялата система, нужно е обновяване (%{path})"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:609
+msgid "Installed for current user (%{path})"
+msgstr "Инсталирана за текущия потребител (%{path})"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:610
+msgid "Installed for current user, needs update (%{path})"
+msgstr "Инсталирана за текущия потребител, нужно е обновяване (%{path})"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:614
+msgid "Managed by another installation"
+msgstr "Управлява се от друга инсталация"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:618
+msgid "Not installed"
+msgstr "Не е инсталирана"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:622
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:628
+msgid "Existing unmanaged file at %{path}"
+msgstr "Съществува неуправляем файл в %{path}"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:624
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:630
+msgid "Outdated at %{path}"
+msgstr "Остаряла в %{path}"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:625
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:631
+msgid "Not installed (%{path})"
+msgstr "Не е инсталирана (%{path})"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:635
+msgid ""
+"Note: %{dir} is not currently in your PATH. Install system-wide or add it to "
+"your shell profile."
+msgstr "Забележка: %{dir} в момента не е във вашия PATH. Инсталирайте за цялата система или добавете директорията към профила на обвивката."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:643
+msgid "Update for User"
+msgstr "Обновяване за потребителя"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:644
+msgid "Update System-Wide"
+msgstr "Обновяване за цялата система"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:667
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:686
+msgid "Could not install CLI command."
+msgstr "Неуспешно инсталиране на CLI командата."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:672
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:691
+msgid "CLI command installed at %{path}."
+msgstr "CLI командата е инсталирана в %{path}."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:705
+msgid "Could not remove CLI command."
+msgstr "Неуспешно премахване на CLI командата."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:710
+msgid "CLI command removed."
+msgstr "CLI командата е премахната."
 
 #: src/ArchiveInstaller/PostInstallDialog.cs:88
 msgid "Desktop & CLI Integration"

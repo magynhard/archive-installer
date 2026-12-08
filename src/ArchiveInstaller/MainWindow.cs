@@ -46,6 +46,8 @@ public sealed partial class MainWindow
     private readonly Func<string, bool> _appRelauncher;
     private readonly Func<SoftwareCenterInfo, bool> _softwareCenterLauncher;
     private readonly bool _autoCheckUpdates;
+    private readonly CliCommandManager _cliCommandManager;
+    private readonly bool _autoInstallCliCommand;
 
     private ArchiveInfo? _currentArchive;
     private bool _currentInstallBusy;
@@ -96,6 +98,8 @@ public sealed partial class MainWindow
         _appRelauncher = options.AppRelauncher ?? Updater.RelaunchAppImage;
         _softwareCenterLauncher = options.SoftwareCenterLauncher ?? Updater.LaunchSoftwareCenter;
         _autoCheckUpdates = options.AutoCheckUpdates;
+        _cliCommandManager = options.CliCommandManager ?? new CliCommandManager(_installer.Runner, runtime: _updateRuntime);
+        _autoInstallCliCommand = options.AutoInstallCliCommand;
 
         GtkHelpers.InstallAppCss();
         SetupActions(app);
@@ -117,6 +121,7 @@ public sealed partial class MainWindow
         RefreshLogView();
         ScheduleStorageScan();
         ScheduleDailyUpdateCheck();
+        ScheduleAutoCliCommandSync();
     }
 
     public void Present() => Window.Present();
@@ -153,6 +158,10 @@ public sealed partial class MainWindow
         var cleanupAction = Gio.SimpleAction.New("cleanup-backups", null);
         cleanupAction.OnActivate += (_, _) => RunExpiredBackupCleanup();
         Window.AddAction(cleanupAction);
+
+        var cliCommandAction = Gio.SimpleAction.New("cli-command", null);
+        cliCommandAction.OnActivate += (_, _) => ShowCliCommandDialog();
+        Window.AddAction(cliCommandAction);
 
         var checkUpdatesAction = Gio.SimpleAction.New("check-updates", null);
         checkUpdatesAction.OnActivate += (_, _) => HandleCheckUpdatesAction();
@@ -207,6 +216,7 @@ public sealed partial class MainWindow
         var menuModel = Gio.Menu.New();
         var maintenanceSection = Gio.Menu.New();
         maintenanceSection.Append(T("Clean Up Expired Backups"), "win.cleanup-backups");
+        maintenanceSection.Append(T("CLI Command…"), "win.cli-command");
         menuModel.AppendSection(null, maintenanceSection);
 
         var appSection = Gio.Menu.New();

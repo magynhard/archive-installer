@@ -69,6 +69,7 @@ class PackagingTests(unittest.TestCase):
             self.assertIn("--filesystem=xdg-data/applications:create", permissions)
             self.assertIn("--filesystem=xdg-data/icons:create", permissions)
             self.assertIn("--filesystem=xdg-data/de.magynhard.ArchiveInstaller:create", permissions)
+            self.assertIn("--filesystem=~/.local/bin:create", permissions)
             self.assertIn("--socket=wayland", permissions)
             self.assertIn("--socket=x11", permissions)
             for permission in ("--device=all", "--share=network", "--socket=system-bus"):

@@ -505,4 +505,217 @@ public sealed partial class MainWindow
             ShowToast(T("Could not open release page."));
         }
     }
+
+    private void ScheduleAutoCliCommandSync()
+    {
+        if (!_autoInstallCliCommand)
+        {
+            return;
+        }
+
+        var manager = _cliCommandManager;
+        var store = _store;
+        Task.Run(() => manager.SyncOnStartup(store));
+    }
+
+    public void ShowCliCommandDialog()
+    {
+        var dialog = Adw.Dialog.New();
+        dialog.SetTitle(T("CLI Command"));
+        dialog.SetContentWidth(500);
+
+        var toolbar = Adw.ToolbarView.New();
+        toolbar.AddTopBar(Adw.HeaderBar.New());
+
+        var body = Gtk.Box.New(Gtk.Orientation.Vertical, 16);
+        body.SetMarginTop(16);
+        body.SetMarginBottom(20);
+        body.SetMarginStart(20);
+        body.SetMarginEnd(20);
+
+        var introLbl = Gtk.Label.New(T("Make the archive-installer command available in your terminal so you can run CLI commands directly without typing flatpak run or the AppImage path."));
+        introLbl.SetHalign(Gtk.Align.Start);
+        introLbl.SetWrap(true);
+        introLbl.SetXalign(0.0f);
+        introLbl.AddCssClass("dim-label");
+        body.Append(introLbl);
+
+        var group = Adw.PreferencesGroup.New();
+
+        var statusRow = Adw.ActionRow.New();
+        statusRow.SetName("cli-command-status-row");
+        statusRow.SetUseMarkup(false);
+        statusRow.SetTitle(T("Status"));
+        group.Add(statusRow);
+
+        var userRow = Adw.ActionRow.New();
+        userRow.SetUseMarkup(false);
+        userRow.SetTitle(T("Current User"));
+        group.Add(userRow);
+
+        var systemRow = Adw.ActionRow.New();
+        systemRow.SetUseMarkup(false);
+        systemRow.SetTitle(T("System-Wide"));
+        group.Add(systemRow);
+
+        body.Append(group);
+
+        var pathHint = Gtk.Label.New(string.Empty);
+        pathHint.SetHalign(Gtk.Align.Start);
+        pathHint.SetWrap(true);
+        pathHint.SetXalign(0.0f);
+        pathHint.AddCssClass("caption");
+        pathHint.AddCssClass("dim-label");
+        pathHint.SetVisible(false);
+        body.Append(pathHint);
+
+        var actionBox = Gtk.Box.New(Gtk.Orientation.Horizontal, 10);
+        actionBox.SetHalign(Gtk.Align.End);
+        actionBox.SetMarginTop(4);
+
+        var removeBtn = Gtk.Button.NewWithLabel(T("Remove"));
+        removeBtn.SetName("cli-command-remove-button");
+        removeBtn.AddCssClass("destructive-action");
+        removeBtn.AddCssClass("pill");
+
+        var systemBtn = Gtk.Button.NewWithLabel(T("Install System-Wide"));
+        systemBtn.SetName("cli-command-install-system-button");
+        systemBtn.AddCssClass("pill");
+
+        var userBtn = Gtk.Button.NewWithLabel(T("Install for User"));
+        userBtn.SetName("cli-command-install-user-button");
+        userBtn.AddCssClass("suggested-action");
+        userBtn.AddCssClass("pill");
+
+        actionBox.Append(removeBtn);
+        actionBox.Append(systemBtn);
+        actionBox.Append(userBtn);
+        body.Append(actionBox);
+
+        var busy = false;
+
+        void RefreshDialogState()
+        {
+            var st = _cliCommandManager.InspectStatus(_store);
+            if (st.SystemInstalled)
+            {
+                statusRow.SetSubtitle(st.SystemUpToDate
+                    ? T("Installed system-wide (%{path})", ("path", st.SystemPath))
+                    : T("Installed system-wide, needs update (%{path})", ("path", st.SystemPath)));
+            }
+            else if (st.UserInstalled)
+            {
+                statusRow.SetSubtitle(st.UserUpToDate
+                    ? T("Installed for current user (%{path})", ("path", st.UserPath))
+                    : T("Installed for current user, needs update (%{path})", ("path", st.UserPath)));
+            }
+            else if (st.UserConflict || st.SystemConflict)
+            {
+                statusRow.SetSubtitle(T("Managed by another installation"));
+            }
+            else
+            {
+                statusRow.SetSubtitle(T("Not installed"));
+            }
+
+            userRow.SetSubtitle(st.UserConflict
+                ? T("Existing unmanaged file at %{path}", ("path", st.UserPath))
+                : st.UserInstalled
+                    ? (st.UserUpToDate ? st.UserPath : T("Outdated at %{path}", ("path", st.UserPath)))
+                    : T("Not installed (%{path})", ("path", st.UserPath)));
+
+            systemRow.SetSubtitle(st.SystemConflict
+                ? T("Existing unmanaged file at %{path}", ("path", st.SystemPath))
+                : st.SystemInstalled
+                    ? (st.SystemUpToDate ? st.SystemPath : T("Outdated at %{path}", ("path", st.SystemPath)))
+                    : T("Not installed (%{path})", ("path", st.SystemPath)));
+
+            if (!st.UserBinInPath && !st.SystemInstalled)
+            {
+                pathHint.SetText(T("Note: %{dir} is not currently in your PATH. Install system-wide or add it to your shell profile.", ("dir", Path.GetDirectoryName(st.UserPath) ?? "~/.local/bin")));
+                pathHint.SetVisible(true);
+            }
+            else
+            {
+                pathHint.SetVisible(false);
+            }
+
+            userBtn.SetLabel(st.UserInstalled && !st.UserUpToDate ? T("Update for User") : T("Install for User"));
+            systemBtn.SetLabel(st.SystemInstalled && !st.SystemUpToDate ? T("Update System-Wide") : T("Install System-Wide"));
+
+            userBtn.SetSensitive(!busy && !st.UserConflict && !(st.UserInstalled && st.UserUpToDate));
+            systemBtn.SetSensitive(!busy && !st.SystemConflict && !(st.SystemInstalled && st.SystemUpToDate));
+            removeBtn.SetSensitive(!busy && st.AnyInstalled);
+        }
+
+        void SetBusy(bool value)
+        {
+            busy = value;
+            dialog.SetCanClose(!value);
+            RefreshDialogState();
+        }
+
+        userBtn.OnClicked += (_, _) =>
+        {
+            if (busy)
+            {
+                return;
+            }
+
+            SetBusy(true);
+            RunPrivilegedBackground(
+                T("Could not install CLI command."),
+                () => _cliCommandManager.InstallUser(_store),
+                onSuccess: () =>
+                {
+                    SetBusy(false);
+                    ShowToast(T("CLI command installed at %{path}.", ("path", _cliCommandManager.UserCommandPath)));
+                },
+                onFailure: () => SetBusy(false));
+        };
+
+        systemBtn.OnClicked += (_, _) =>
+        {
+            if (busy)
+            {
+                return;
+            }
+
+            SetBusy(true);
+            RunPrivilegedBackground(
+                T("Could not install CLI command."),
+                () => _cliCommandManager.InstallSystem(_store),
+                onSuccess: () =>
+                {
+                    SetBusy(false);
+                    ShowToast(T("CLI command installed at %{path}.", ("path", _cliCommandManager.SystemCommandPath)));
+                },
+                onFailure: () => SetBusy(false));
+        };
+
+        removeBtn.OnClicked += (_, _) =>
+        {
+            if (busy)
+            {
+                return;
+            }
+
+            SetBusy(true);
+            RunPrivilegedBackground(
+                T("Could not remove CLI command."),
+                () => _cliCommandManager.RemoveAll(_store),
+                onSuccess: () =>
+                {
+                    SetBusy(false);
+                    ShowToast(T("CLI command removed."));
+                },
+                onFailure: () => SetBusy(false));
+        };
+
+        RefreshDialogState();
+
+        toolbar.SetContent(body);
+        dialog.SetChild(toolbar);
+        dialog.Present(Window);
+    }
 }

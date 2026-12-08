@@ -190,6 +190,8 @@ public static partial class Program
                 var installer = new Installer(store, optRoot, binDir);
                 var desktopMgr = new DesktopEntryManager(appsDir, iconsDir);
                 var symlinkMgr = new SymlinkManager(installer.Runner);
+                var userBinDir = Path.Combine(tempRoot, "user-bin");
+                var cliCmdMgr = new CliCommandManager(installer.Runner, userBinDir, RuntimeKind.AppImage, fakeAppImagePath, pathEnvOverride: userBinDir);
 
                 var mainWin = new MainWindow(gtkApp, new MainWindowOptions
                 {
@@ -197,6 +199,7 @@ public static partial class Program
                     Installer = installer,
                     DesktopManager = desktopMgr,
                     SymlinkManager = symlinkMgr,
+                    CliCommandManager = cliCmdMgr,
                     FolderOpener = path => openedFolders.Add(path),
                     AppLauncher = rec => launchedApps.Add(rec.FolderName),
                     ToolChecker = cmd => !simulateMissingTools && SourceBuilder.IsToolAvailable(cmd),
@@ -269,6 +272,7 @@ public static partial class Program
                                     var entry = widgets.OfType<Adw.EntryRow>().FirstOrDefault(e => e.GetName() == "target-folder-entry");
                                     if (entry is not null)
                                     {
+                                        Check(CliCommandManager.IsManagedWrapper(cliCmdMgr.UserCommandPath), "startup auto-installed archive-installer CLI command in user bin");
                                         Check(entry.GetText() == "sampleapp", "normalized folder name pre-filled");
                                         entry.SetText("sample-custom");
                                         Screenshot(win, "archive-installer-preview");

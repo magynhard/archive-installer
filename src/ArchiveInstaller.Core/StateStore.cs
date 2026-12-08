@@ -105,6 +105,9 @@ public sealed class StateData
 
     [JsonPropertyName("last_update_check_at")]
     public string? LastUpdateCheckAt { get; set; }
+
+    [JsonPropertyName("cli_command_disabled")]
+    public bool CliCommandDisabled { get; set; }
 }
 
 public sealed class StateStore
@@ -182,6 +185,31 @@ public sealed class StateStore
             {
                 return _state.LastUpdateCheckAt;
             }
+        }
+    }
+
+    public bool CliCommandDisabled
+    {
+        get
+        {
+            lock (_lock)
+            {
+                return _state.CliCommandDisabled;
+            }
+        }
+    }
+
+    public void SetCliCommandDisabled(bool disabled)
+    {
+        lock (_lock)
+        {
+            if (_state.CliCommandDisabled == disabled)
+            {
+                return;
+            }
+
+            _state.CliCommandDisabled = disabled;
+            SaveUnlocked();
         }
     }
 

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer/issues\n"
-"POT-Creation-Date: 2026-12-06 22:38+0100\n"
+"POT-Creation-Date: 2026-12-07 22:11+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Localization Team\n"
 "Language-Team: Hebrew\n"
@@ -16,33 +16,37 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/ArchiveInstaller/MainWindow.cs:204
+#: src/ArchiveInstaller/MainWindow.cs:213
 msgid "Main menu"
 msgstr "תפריט ראשי"
 
-#: src/ArchiveInstaller/MainWindow.cs:209
+#: src/ArchiveInstaller/MainWindow.cs:218
 msgid "Clean Up Expired Backups"
 msgstr "ניקוי גיבויים שפג תוקפם"
 
-#: src/ArchiveInstaller/MainWindow.cs:215
+#: src/ArchiveInstaller/MainWindow.cs:219
+msgid "CLI Command…"
+msgstr "פקודת CLI…"
+
+#: src/ArchiveInstaller/MainWindow.cs:225
 msgid "Check for Updates"
 msgstr "בדיקת עדכונים"
 
-#: src/ArchiveInstaller/MainWindow.cs:218
+#: src/ArchiveInstaller/MainWindow.cs:228
 msgid "About Archive Installer"
 msgstr "אודות Archive Installer"
 
-#: src/ArchiveInstaller/MainWindow.cs:219
+#: src/ArchiveInstaller/MainWindow.cs:229
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:767
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:472
 msgid "Close"
 msgstr "סגירה"
 
-#: src/ArchiveInstaller/MainWindow.cs:226
+#: src/ArchiveInstaller/MainWindow.cs:236
 msgid "Refresh View"
 msgstr "רענון התצוגה"
 
-#: src/ArchiveInstaller/MainWindow.cs:246
+#: src/ArchiveInstaller/MainWindow.cs:256
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:231
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:638
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
@@ -50,95 +54,95 @@ msgstr "רענון התצוגה"
 msgid "Install"
 msgstr "התקנה"
 
-#: src/ArchiveInstaller/MainWindow.cs:258
-#: src/ArchiveInstaller/MainWindow.cs:304
-#: src/ArchiveInstaller/MainWindow.cs:438
+#: src/ArchiveInstaller/MainWindow.cs:268
+#: src/ArchiveInstaller/MainWindow.cs:314
+#: src/ArchiveInstaller/MainWindow.cs:448
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:118
 msgid "Installed"
 msgstr "מותקן"
 
-#: src/ArchiveInstaller/MainWindow.cs:261
+#: src/ArchiveInstaller/MainWindow.cs:271
 msgid "Log"
 msgstr "יומן"
 
-#: src/ArchiveInstaller/MainWindow.cs:297
+#: src/ArchiveInstaller/MainWindow.cs:307
 msgid "Filter log by program, archive, or path…"
 msgstr "סינון היומן לפי תוכנית, ארכיון או נתיב…"
 
-#: src/ArchiveInstaller/MainWindow.cs:303
+#: src/ArchiveInstaller/MainWindow.cs:313
 msgid "All Events"
 msgstr "כל האירועים"
 
-#: src/ArchiveInstaller/MainWindow.cs:305
-#: src/ArchiveInstaller/MainWindow.cs:440
+#: src/ArchiveInstaller/MainWindow.cs:315
+#: src/ArchiveInstaller/MainWindow.cs:450
 msgid "Overwritten"
 msgstr "נדרס"
 
-#: src/ArchiveInstaller/MainWindow.cs:306
-#: src/ArchiveInstaller/MainWindow.cs:441
+#: src/ArchiveInstaller/MainWindow.cs:316
+#: src/ArchiveInstaller/MainWindow.cs:451
 msgid "Rolled Back"
 msgstr "שוחזר לאחור"
 
-#: src/ArchiveInstaller/MainWindow.cs:307
-#: src/ArchiveInstaller/MainWindow.cs:442
+#: src/ArchiveInstaller/MainWindow.cs:317
+#: src/ArchiveInstaller/MainWindow.cs:452
 msgid "Uninstalled"
 msgstr "הוסר"
 
-#: src/ArchiveInstaller/MainWindow.cs:308
+#: src/ArchiveInstaller/MainWindow.cs:318
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:453
 msgid "Backups"
 msgstr "גיבויים"
 
-#: src/ArchiveInstaller/MainWindow.cs:309
+#: src/ArchiveInstaller/MainWindow.cs:319
 msgid "Integration"
 msgstr "שילוב"
 
-#: src/ArchiveInstaller/MainWindow.cs:383
+#: src/ArchiveInstaller/MainWindow.cs:393
 msgid "No Log Entries"
 msgstr "אין רשומות ביומן"
 
-#: src/ArchiveInstaller/MainWindow.cs:385
+#: src/ArchiveInstaller/MainWindow.cs:395
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr "כל ההתקנות, העדכונים, השחזורים וההסרות יתועדו כאן."
 
-#: src/ArchiveInstaller/MainWindow.cs:386
+#: src/ArchiveInstaller/MainWindow.cs:396
 msgid "No log entries match your filter."
 msgstr "אין רשומות ביומן התואמות למסנן שלך."
 
-#: src/ArchiveInstaller/MainWindow.cs:392
+#: src/ArchiveInstaller/MainWindow.cs:402
 msgid "Activity Log"
 msgstr "יומן פעילות"
 
-#: src/ArchiveInstaller/MainWindow.cs:423
+#: src/ArchiveInstaller/MainWindow.cs:433
 msgid "Backup: %{name}"
 msgstr "גיבוי: %{name}"
 
-#: src/ArchiveInstaller/MainWindow.cs:439
+#: src/ArchiveInstaller/MainWindow.cs:449
 msgid "Added Existing"
 msgstr "נוסף קיים"
 
-#: src/ArchiveInstaller/MainWindow.cs:443
+#: src/ArchiveInstaller/MainWindow.cs:453
 msgid "Removed from List"
 msgstr "הוסר מהרשימה"
 
-#: src/ArchiveInstaller/MainWindow.cs:444
+#: src/ArchiveInstaller/MainWindow.cs:454
 msgid "Backup Deleted"
 msgstr "גיבוי נמחק"
 
-#: src/ArchiveInstaller/MainWindow.cs:445
+#: src/ArchiveInstaller/MainWindow.cs:455
 msgid "Expired Backups Cleaned"
 msgstr "גיבויים ישנים נוקו"
 
-#: src/ArchiveInstaller/MainWindow.cs:446
+#: src/ArchiveInstaller/MainWindow.cs:456
 msgid "Launcher Updated"
 msgstr "משגר עודכן"
 
-#: src/ArchiveInstaller/MainWindow.cs:447
+#: src/ArchiveInstaller/MainWindow.cs:457
 msgid "Symlinks Updated"
 msgstr "קישורים סמליים עודכנו"
 
-#: src/ArchiveInstaller/MainWindow.cs:506
+#: src/ArchiveInstaller/MainWindow.cs:516
 msgid "%{app_size} (plus %{backup_size} in backups)"
 msgstr "%{app_size} (בנוסף ל־%{backup_size} בגיבויים)"
 
@@ -827,6 +831,7 @@ msgstr "אין רשומות היסטוריה"
 
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:537
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:768
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:576
 msgid "Remove"
 msgstr "הסרה"
 
@@ -1205,6 +1210,109 @@ msgstr "פתיחת דף הגרסה"
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:505
 msgid "Could not open release page."
 msgstr "לא ניתן לפתוח את דף הגרסה."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:524
+msgid "CLI Command"
+msgstr "פקודת CLI"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:536
+msgid ""
+"Make the archive-installer command available in your terminal so you can run "
+"CLI commands directly without typing flatpak run or the AppImage path."
+msgstr "מאפשרת להשתמש בפקודה archive-installer במסוף כדי להריץ פקודות CLI ישירות בלי להקליד flatpak run או את נתיב ה-AppImage."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:548
+msgid "Status"
+msgstr "מצב"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:553
+msgid "Current User"
+msgstr "משתמש נוכחי"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:558
+msgid "System-Wide"
+msgstr "לכל המערכת"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:581
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:644
+msgid "Install System-Wide"
+msgstr "התקן לכל המערכת"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:585
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:643
+msgid "Install for User"
+msgstr "התקן למשתמש"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:603
+msgid "Installed system-wide (%{path})"
+msgstr "מותקן לכל המערכת (%{path})"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:604
+msgid "Installed system-wide, needs update (%{path})"
+msgstr "מותקן לכל המערכת, נדרש עדכון (%{path})"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:609
+msgid "Installed for current user (%{path})"
+msgstr "מותקן למשתמש הנוכחי (%{path})"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:610
+msgid "Installed for current user, needs update (%{path})"
+msgstr "מותקן למשתמש הנוכחי, נדרש עדכון (%{path})"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:614
+msgid "Managed by another installation"
+msgstr "מנוהל על ידי התקנה אחרת"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:618
+msgid "Not installed"
+msgstr "לא מותקן"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:622
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:628
+msgid "Existing unmanaged file at %{path}"
+msgstr "קיים קובץ לא מנוהל ב-%{path}"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:624
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:630
+msgid "Outdated at %{path}"
+msgstr "לא מעודכן ב-%{path}"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:625
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:631
+msgid "Not installed (%{path})"
+msgstr "לא מותקן (%{path})"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:635
+msgid ""
+"Note: %{dir} is not currently in your PATH. Install system-wide or add it to "
+"your shell profile."
+msgstr "הערה: %{dir} אינו נמצא כעת ב-PATH שלך. התקן לכל המערכת או הוסף אותו לפרופיל המעטפת."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:643
+msgid "Update for User"
+msgstr "עדכן למשתמש"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:644
+msgid "Update System-Wide"
+msgstr "עדכן לכל המערכת"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:667
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:686
+msgid "Could not install CLI command."
+msgstr "לא ניתן היה להתקין את פקודת ה-CLI."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:672
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:691
+msgid "CLI command installed at %{path}."
+msgstr "פקודת ה-CLI הותקנה ב-%{path}."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:705
+msgid "Could not remove CLI command."
+msgstr "לא ניתן היה להסיר את פקודת ה-CLI."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:710
+msgid "CLI command removed."
+msgstr "פקודת ה-CLI הוסרה."
 
 #: src/ArchiveInstaller/PostInstallDialog.cs:88
 msgid "Desktop & CLI Integration"

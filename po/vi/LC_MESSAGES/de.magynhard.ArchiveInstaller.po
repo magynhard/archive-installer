@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer/issues\n"
-"POT-Creation-Date: 2026-12-06 22:38+0100\n"
+"POT-Creation-Date: 2026-12-07 22:11+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Translators\n"
 "Language-Team: Vietnamese\n"
@@ -16,33 +16,37 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/ArchiveInstaller/MainWindow.cs:204
+#: src/ArchiveInstaller/MainWindow.cs:213
 msgid "Main menu"
 msgstr "Trình đơn chính"
 
-#: src/ArchiveInstaller/MainWindow.cs:209
+#: src/ArchiveInstaller/MainWindow.cs:218
 msgid "Clean Up Expired Backups"
 msgstr "Dọn dẹp bản sao lưu hết hạn"
 
-#: src/ArchiveInstaller/MainWindow.cs:215
+#: src/ArchiveInstaller/MainWindow.cs:219
+msgid "CLI Command…"
+msgstr "Lệnh CLI…"
+
+#: src/ArchiveInstaller/MainWindow.cs:225
 msgid "Check for Updates"
 msgstr "Kiểm tra cập nhật"
 
-#: src/ArchiveInstaller/MainWindow.cs:218
+#: src/ArchiveInstaller/MainWindow.cs:228
 msgid "About Archive Installer"
 msgstr "Giới thiệu về Archive Installer"
 
-#: src/ArchiveInstaller/MainWindow.cs:219
+#: src/ArchiveInstaller/MainWindow.cs:229
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:767
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:472
 msgid "Close"
 msgstr "Đóng"
 
-#: src/ArchiveInstaller/MainWindow.cs:226
+#: src/ArchiveInstaller/MainWindow.cs:236
 msgid "Refresh View"
 msgstr "Làm mới chế độ xem"
 
-#: src/ArchiveInstaller/MainWindow.cs:246
+#: src/ArchiveInstaller/MainWindow.cs:256
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:231
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:638
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
@@ -50,96 +54,96 @@ msgstr "Làm mới chế độ xem"
 msgid "Install"
 msgstr "Cài đặt"
 
-#: src/ArchiveInstaller/MainWindow.cs:258
-#: src/ArchiveInstaller/MainWindow.cs:304
-#: src/ArchiveInstaller/MainWindow.cs:438
+#: src/ArchiveInstaller/MainWindow.cs:268
+#: src/ArchiveInstaller/MainWindow.cs:314
+#: src/ArchiveInstaller/MainWindow.cs:448
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:118
 msgid "Installed"
 msgstr "Đã cài đặt"
 
-#: src/ArchiveInstaller/MainWindow.cs:261
+#: src/ArchiveInstaller/MainWindow.cs:271
 msgid "Log"
 msgstr "Nhật ký"
 
-#: src/ArchiveInstaller/MainWindow.cs:297
+#: src/ArchiveInstaller/MainWindow.cs:307
 msgid "Filter log by program, archive, or path…"
 msgstr "Lọc nhật ký theo chương trình, tệp lưu trữ hoặc đường dẫn…"
 
-#: src/ArchiveInstaller/MainWindow.cs:303
+#: src/ArchiveInstaller/MainWindow.cs:313
 msgid "All Events"
 msgstr "Tất cả sự kiện"
 
-#: src/ArchiveInstaller/MainWindow.cs:305
-#: src/ArchiveInstaller/MainWindow.cs:440
+#: src/ArchiveInstaller/MainWindow.cs:315
+#: src/ArchiveInstaller/MainWindow.cs:450
 msgid "Overwritten"
 msgstr "Đã ghi đè"
 
-#: src/ArchiveInstaller/MainWindow.cs:306
-#: src/ArchiveInstaller/MainWindow.cs:441
+#: src/ArchiveInstaller/MainWindow.cs:316
+#: src/ArchiveInstaller/MainWindow.cs:451
 msgid "Rolled Back"
 msgstr "Đã hoàn tác"
 
-#: src/ArchiveInstaller/MainWindow.cs:307
-#: src/ArchiveInstaller/MainWindow.cs:442
+#: src/ArchiveInstaller/MainWindow.cs:317
+#: src/ArchiveInstaller/MainWindow.cs:452
 msgid "Uninstalled"
 msgstr "Đã gỡ cài đặt"
 
-#: src/ArchiveInstaller/MainWindow.cs:308
+#: src/ArchiveInstaller/MainWindow.cs:318
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:453
 msgid "Backups"
 msgstr "Bản sao lưu"
 
-#: src/ArchiveInstaller/MainWindow.cs:309
+#: src/ArchiveInstaller/MainWindow.cs:319
 msgid "Integration"
 msgstr "Tích hợp hệ thống"
 
-#: src/ArchiveInstaller/MainWindow.cs:383
+#: src/ArchiveInstaller/MainWindow.cs:393
 msgid "No Log Entries"
 msgstr "Chưa có mục nhật ký nào"
 
-#: src/ArchiveInstaller/MainWindow.cs:385
+#: src/ArchiveInstaller/MainWindow.cs:395
 msgid ""
 "All installations, updates, rollbacks, and removals will be logged here."
 msgstr ""
 "Mọi thao tác cài đặt, cập nhật, hoàn tác và gỡ bỏ sẽ được ghi nhận tại đây."
 
-#: src/ArchiveInstaller/MainWindow.cs:386
+#: src/ArchiveInstaller/MainWindow.cs:396
 msgid "No log entries match your filter."
 msgstr "Không có mục nhật ký nào khớp với bộ lọc của bạn."
 
-#: src/ArchiveInstaller/MainWindow.cs:392
+#: src/ArchiveInstaller/MainWindow.cs:402
 msgid "Activity Log"
 msgstr "Nhật ký hoạt động"
 
-#: src/ArchiveInstaller/MainWindow.cs:423
+#: src/ArchiveInstaller/MainWindow.cs:433
 msgid "Backup: %{name}"
 msgstr "Bản sao lưu: %{name}"
 
-#: src/ArchiveInstaller/MainWindow.cs:439
+#: src/ArchiveInstaller/MainWindow.cs:449
 msgid "Added Existing"
 msgstr "Đã thêm mục có sẵn"
 
-#: src/ArchiveInstaller/MainWindow.cs:443
+#: src/ArchiveInstaller/MainWindow.cs:453
 msgid "Removed from List"
 msgstr "Đã xóa khỏi danh sách"
 
-#: src/ArchiveInstaller/MainWindow.cs:444
+#: src/ArchiveInstaller/MainWindow.cs:454
 msgid "Backup Deleted"
 msgstr "Đã xóa bản sao lưu"
 
-#: src/ArchiveInstaller/MainWindow.cs:445
+#: src/ArchiveInstaller/MainWindow.cs:455
 msgid "Expired Backups Cleaned"
 msgstr "Đã dọn dẹp bản sao lưu hết hạn"
 
-#: src/ArchiveInstaller/MainWindow.cs:446
+#: src/ArchiveInstaller/MainWindow.cs:456
 msgid "Launcher Updated"
 msgstr "Đã cập nhật trình khởi chạy"
 
-#: src/ArchiveInstaller/MainWindow.cs:447
+#: src/ArchiveInstaller/MainWindow.cs:457
 msgid "Symlinks Updated"
 msgstr "Đã cập nhật liên kết tượng trưng"
 
-#: src/ArchiveInstaller/MainWindow.cs:506
+#: src/ArchiveInstaller/MainWindow.cs:516
 msgid "%{app_size} (plus %{backup_size} in backups)"
 msgstr "%{app_size} (cộng thêm %{backup_size} trong bản sao lưu)"
 
@@ -850,6 +854,7 @@ msgstr "Chưa có mục lịch sử nào"
 
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:537
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:768
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:576
 msgid "Remove"
 msgstr "Xóa"
 
@@ -1235,6 +1240,109 @@ msgstr "Mở trang phát hành"
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:505
 msgid "Could not open release page."
 msgstr "Không thể mở trang phát hành."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:524
+msgid "CLI Command"
+msgstr "Lệnh CLI"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:536
+msgid ""
+"Make the archive-installer command available in your terminal so you can run "
+"CLI commands directly without typing flatpak run or the AppImage path."
+msgstr "Thiết lập lệnh archive-installer trong terminal để bạn có thể chạy trực tiếp các lệnh CLI mà không cần gõ flatpak run hay đường dẫn AppImage."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:548
+msgid "Status"
+msgstr "Trạng thái"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:553
+msgid "Current User"
+msgstr "Người dùng hiện tại"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:558
+msgid "System-Wide"
+msgstr "Toàn hệ thống"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:581
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:644
+msgid "Install System-Wide"
+msgstr "Cài cho toàn hệ thống"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:585
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:643
+msgid "Install for User"
+msgstr "Cài cho người dùng"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:603
+msgid "Installed system-wide (%{path})"
+msgstr "Đã cài cho toàn hệ thống (%{path})"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:604
+msgid "Installed system-wide, needs update (%{path})"
+msgstr "Đã cài cho toàn hệ thống, cần cập nhật (%{path})"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:609
+msgid "Installed for current user (%{path})"
+msgstr "Đã cài cho người dùng hiện tại (%{path})"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:610
+msgid "Installed for current user, needs update (%{path})"
+msgstr "Đã cài cho người dùng hiện tại, cần cập nhật (%{path})"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:614
+msgid "Managed by another installation"
+msgstr "Được quản lý bởi bản cài đặt khác"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:618
+msgid "Not installed"
+msgstr "Chưa cài đặt"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:622
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:628
+msgid "Existing unmanaged file at %{path}"
+msgstr "Đã có tệp không được quản lý tại %{path}"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:624
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:630
+msgid "Outdated at %{path}"
+msgstr "Đã cũ tại %{path}"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:625
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:631
+msgid "Not installed (%{path})"
+msgstr "Chưa cài đặt (%{path})"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:635
+msgid ""
+"Note: %{dir} is not currently in your PATH. Install system-wide or add it to "
+"your shell profile."
+msgstr "Lưu ý: %{dir} hiện không có trong PATH của bạn. Hãy cài cho toàn hệ thống hoặc thêm vào cấu hình shell."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:643
+msgid "Update for User"
+msgstr "Cập nhật cho người dùng"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:644
+msgid "Update System-Wide"
+msgstr "Cập nhật cho toàn hệ thống"
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:667
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:686
+msgid "Could not install CLI command."
+msgstr "Không thể cài đặt lệnh CLI."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:672
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:691
+msgid "CLI command installed at %{path}."
+msgstr "Đã cài đặt lệnh CLI tại %{path}."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:705
+msgid "Could not remove CLI command."
+msgstr "Không thể gỡ bỏ lệnh CLI."
+
+#: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:710
+msgid "CLI command removed."
+msgstr "Đã gỡ bỏ lệnh CLI."
 
 #: src/ArchiveInstaller/PostInstallDialog.cs:88
 msgid "Desktop & CLI Integration"

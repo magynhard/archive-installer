@@ -29,6 +29,7 @@ public sealed class Cli
         "log",
         "check-update",
         "self-update",
+        "cli-command",
     };
 
     private static readonly string[] GtkPassthroughPrefixes =
@@ -61,6 +62,7 @@ public sealed class Cli
     private Installer? _installer;
     private DesktopEntryManager? _desktopManager;
     private SymlinkManager? _symlinkManager;
+    private CliCommandManager? _cliCommandManager;
 
     public static int? RunIfCli(
         IReadOnlyList<string> args,
@@ -75,7 +77,8 @@ public sealed class Cli
         Func<string, bool>? toolChecker = null,
         Action<InstalledAppRecord>? appLauncher = null,
         Func<UpdateCheckResult>? updateChecker = null,
-        Func<UpdateReleaseInfo, string, Action<UpdateProgress>, string>? updateInstaller = null)
+        Func<UpdateReleaseInfo, string, Action<UpdateProgress>, string>? updateInstaller = null,
+        CliCommandManager? cliCommandManager = null)
     {
         if (!IsCliInvocation(args))
         {
@@ -94,7 +97,8 @@ public sealed class Cli
             toolChecker,
             appLauncher,
             updateChecker,
-            updateInstaller).Run(args);
+            updateInstaller,
+            cliCommandManager).Run(args);
     }
 
     public static bool IsCliInvocation(IReadOnlyList<string> args)
@@ -140,7 +144,8 @@ public sealed class Cli
         Func<string, bool>? toolChecker = null,
         Action<InstalledAppRecord>? appLauncher = null,
         Func<UpdateCheckResult>? updateChecker = null,
-        Func<UpdateReleaseInfo, string, Action<UpdateProgress>, string>? updateInstaller = null)
+        Func<UpdateReleaseInfo, string, Action<UpdateProgress>, string>? updateInstaller = null,
+        CliCommandManager? cliCommandManager = null)
     {
         _stdout = stdout ?? Console.Out;
         _stderr = stderr ?? Console.Error;
@@ -154,12 +159,14 @@ public sealed class Cli
         _appLauncher = appLauncher;
         _updateChecker = updateChecker;
         _updateInstaller = updateInstaller;
+        _cliCommandManager = cliCommandManager;
     }
 
     private StateStore Store => _store ??= new StateStore();
     private Installer Installer => _installer ??= new Installer(Store);
     private DesktopEntryManager DesktopManager => _desktopManager ??= new DesktopEntryManager();
     private SymlinkManager SymlinkManager => _symlinkManager ??= new SymlinkManager(Installer.Runner);
+    private CliCommandManager CliCommandManager => _cliCommandManager ??= new CliCommandManager(Installer.Runner);
     private bool IsInteractive => _interactive ?? !Console.IsInputRedirected;
 
     public int Run(IReadOnlyList<string> args)
@@ -195,6 +202,7 @@ public sealed class Cli
                 "log" => CmdLog(rest),
                 "check-update" => CmdCheckUpdate(rest),
                 "self-update" => CmdSelfUpdate(rest),
+                "cli-command" => CmdCliCommand(rest),
                 _ => UsageError($"Unknown option or command: {cmd}"),
             };
         }
@@ -480,6 +488,7 @@ public sealed class Cli
                       log [opts]                  Show the chronological activity log
                       check-update [--json]       Check GitHub Releases for a newer version
                       self-update [--yes]         Update the running AppImage in place
+                      cli-command [opts]          Install, update, or remove the 'archive-installer' CLI command
                       version, --version, -v      Print version information
                       help [command], --help, -h  Show help for Archive Installer or a command
 
@@ -497,6 +506,25 @@ public sealed class Cli
                       archive-installer uninstall my-tool --allow-manual --yes
 
                     Run 'archive-installer help <command>' for detailed command options.
+                    """;
+                break;
+            case "cli-command":
+                text = """
+                    Usage: archive-installer cli-command [--json]
+                           archive-installer cli-command --install [--system] [--json]
+                           archive-installer cli-command --remove [--json]
+
+                    Inspect, install, update, or remove the 'archive-installer' shell command
+                    wrapper for Flatpak, AppImage, or native builds.
+
+                    Options:
+                      --install       Install or update 'archive-installer' in ~/.local/bin (default)
+                                      or /usr/local/bin when combined with --system
+                      --system        Target /usr/local/bin instead of ~/.local/bin (uses pkexec)
+                      --remove        Remove managed 'archive-installer' wrapper(s) and disable
+                                      automatic setup on launch
+                      --json          Output machine-readable JSON
+                      -h, --help      Show this help message
                     """;
                 break;
             default:
@@ -2202,6 +2230,136 @@ public sealed class Cli
         }
 
         return 0;
+    }
+
+    private int CmdCliCommand(List<string> args)
+    {
+        var jsonMode = false;
+        var installMode = false;
+        var removeMode = false;
+        var systemMode = false;
+
+        foreach (var arg in args)
+        {
+            switch (arg)
+            {
+                case "-h" or "--help":
+                    return PrintHelp("cli-command");
+                case "--json":
+                    jsonMode = true;
+                    break;
+                case "--install":
+                    installMode = true;
+                    break;
+                case "--remove":
+                    removeMode = true;
+                    break;
+                case "--system":
+                    systemMode = true;
+                    break;
+                default:
+                    return UsageError($"Unknown option for cli-command: {arg}");
+            }
+        }
+
+        if (installMode && removeMode)
+        {
+            return UsageError("Cannot combine --install and --remove.");
+        }
+
+        if (systemMode && !installMode)
+        {
+            return UsageError("--system requires --install.");
+        }
+
+        CliCommandActionResult? actionResult = null;
+        CliCommandStatus status;
+        if (installMode)
+        {
+            actionResult = systemMode
+                ? CliCommandManager.InstallSystem(Store)
+                : CliCommandManager.InstallUser(Store);
+            status = actionResult.Status;
+        }
+        else if (removeMode)
+        {
+            actionResult = CliCommandManager.RemoveAll(Store);
+            status = actionResult.Status;
+        }
+        else
+        {
+            status = CliCommandManager.InspectStatus(Store);
+        }
+
+        if (jsonMode)
+        {
+            _stdout.WriteLine(BuildJson(writer =>
+            {
+                writer.WriteStartObject();
+                writer.WriteString("command", CliCommandManager.CommandName);
+                writer.WriteString("runtime", status.Runtime.ToString().ToLowerInvariant());
+                WriteNullableString(writer, "exec_target", status.ExecTarget);
+                writer.WriteString("active_scope", status.ActiveScope.ToString().ToLowerInvariant());
+                writer.WriteBoolean("installed", status.AnyInstalled);
+                writer.WriteBoolean("up_to_date", status.AnyUpToDate);
+                writer.WriteString("user_path", status.UserPath);
+                writer.WriteBoolean("user_installed", status.UserInstalled);
+                writer.WriteBoolean("user_up_to_date", status.UserUpToDate);
+                writer.WriteBoolean("user_conflict", status.UserConflict);
+                writer.WriteBoolean("user_bin_in_path", status.UserBinInPath);
+                writer.WriteString("system_path", status.SystemPath);
+                writer.WriteBoolean("system_installed", status.SystemInstalled);
+                writer.WriteBoolean("system_up_to_date", status.SystemUpToDate);
+                writer.WriteBoolean("system_conflict", status.SystemConflict);
+                writer.WriteBoolean("auto_install_disabled", status.AutoInstallDisabled);
+                if (actionResult is not null)
+                {
+                    writer.WriteBoolean("changed", actionResult.Changed);
+                    WriteNullableString(writer, "installed_path", actionResult.Path);
+                    writer.WriteString("message", actionResult.Message);
+                }
+
+                writer.WriteEndObject();
+            }));
+            return 0;
+        }
+
+        if (actionResult is not null)
+        {
+            _stdout.WriteLine(actionResult.Message);
+            if (installMode && !systemMode && !status.UserBinInPath)
+            {
+                _stdout.WriteLine($"Note: {Path.GetDirectoryName(status.UserPath)} is not currently in your PATH.");
+            }
+
+            return 0;
+        }
+
+        _stdout.WriteLine($"Command:  {CliCommandManager.CommandName}");
+        _stdout.WriteLine($"Runtime:  {status.Runtime}");
+        _stdout.WriteLine($"User:     {FormatCliSlot(status.UserPath, status.UserInstalled, status.UserUpToDate, status.UserConflict)}");
+        _stdout.WriteLine($"System:   {FormatCliSlot(status.SystemPath, status.SystemInstalled, status.SystemUpToDate, status.SystemConflict)}");
+        if (!status.UserBinInPath)
+        {
+            _stdout.WriteLine($"PATH:     {Path.GetDirectoryName(status.UserPath)} is not in PATH");
+        }
+
+        return 0;
+    }
+
+    private static string FormatCliSlot(string path, bool installed, bool upToDate, bool conflict)
+    {
+        if (conflict)
+        {
+            return $"external file at {path}";
+        }
+
+        if (!installed)
+        {
+            return $"not installed ({path})";
+        }
+
+        return upToDate ? $"installed ({path})" : $"outdated ({path})";
     }
 
     private InstalledAppRecord? FindApp(string query)

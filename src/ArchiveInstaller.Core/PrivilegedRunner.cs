@@ -278,6 +278,80 @@ public sealed partial class PrivilegedRunner
             rm -f "$src_file"
             ;;
 
+          install-cli-wrapper)
+            bin_dir="$1"
+            cmd_name="$2"
+            runtime_kind="$3"
+            exec_target="$4"
+
+            if [ "$cmd_name" != "archive-installer" ]; then
+              echo "Refusing unexpected CLI command name: $cmd_name" >&2
+              exit 2
+            fi
+            target="$bin_dir/$cmd_name"
+            assert_under_root "$bin_dir" "$target"
+
+            if [ -e "$target" ] || [ -L "$target" ]; then
+              if [ -L "$target" ] || [ ! -f "$target" ] || ! grep -Fq "# Managed by Archive Installer" "$target" 2>/dev/null; then
+                echo "Refusing to overwrite existing file at $target" >&2
+                exit 5
+              fi
+            fi
+
+            mkdir -p "$bin_dir"
+            staged="$bin_dir/.${cmd_name}.tmp.$$"
+            cleanup_cli_staged() {
+              rm -f "$staged"
+            }
+            trap cleanup_cli_staged EXIT
+
+            case "$runtime_kind" in
+              flatpak)
+                printf '%s\n' '#!/bin/sh' '# Managed by Archive Installer (flatpak)' 'exec flatpak run de.magynhard.ArchiveInstaller "$@"' > "$staged"
+                ;;
+              appimage|native)
+                case "$exec_target" in
+                  /*) ;;
+                  *) echo "Executable target must be an absolute path: $exec_target" >&2; exit 2 ;;
+                esac
+                if [ "$(printf '%s\n' "$exec_target" | wc -l)" -ne 1 ]; then
+                  echo "Executable target must not contain newlines" >&2
+                  exit 2
+                fi
+                escaped=$(printf '%s' "$exec_target" | sed "s/'/'\\\\''/g")
+                printf '#!/bin/sh\n# Managed by Archive Installer (%s)\nexec '\''%s'\'' "$@"\n' "$runtime_kind" "$escaped" > "$staged"
+                ;;
+              *)
+                echo "Unknown runtime kind: $runtime_kind" >&2
+                exit 2
+                ;;
+            esac
+
+            chmod 755 "$staged"
+            mv -f "$staged" "$target"
+            trap - EXIT
+            ;;
+
+          remove-cli-wrapper)
+            bin_dir="$1"
+            cmd_name="$2"
+
+            if [ "$cmd_name" != "archive-installer" ]; then
+              echo "Refusing unexpected CLI command name: $cmd_name" >&2
+              exit 2
+            fi
+            target="$bin_dir/$cmd_name"
+            assert_under_root "$bin_dir" "$target"
+
+            if [ -e "$target" ] || [ -L "$target" ]; then
+              if [ -L "$target" ] || [ ! -f "$target" ] || ! grep -Fq "# Managed by Archive Installer" "$target" 2>/dev/null; then
+                echo "Refusing to remove unmanaged file at $target" >&2
+                exit 5
+              fi
+              rm -f "$target"
+            fi
+            ;;
+
           *)
             echo "Unknown helper operation: $op" >&2
             exit 2
@@ -882,6 +956,50 @@ public sealed partial class PrivilegedRunner
         else
         {
             RunPrivileged(["replace-appimage", sourceFile, targetFile, Convert.ToString(mode, 8)]);
+        }
+    }
+
+    public void RunInstallCliWrapper(RuntimeKind runtime, string? execTarget)
+    {
+        var targetPath = Path.Combine(BinDir, CliCommandManager.CommandName);
+        ValidateChild(BinDir, targetPath);
+
+        if (runtime != RuntimeKind.Flatpak)
+        {
+            if (string.IsNullOrWhiteSpace(execTarget) || !execTarget.StartsWith('/') || execTarget.Contains('\n') || execTarget.Contains('\r'))
+            {
+                throw new PrivilegedError("Executable target must be a valid absolute path.");
+            }
+        }
+
+        if (IsBinWritable())
+        {
+            CliCommandManager.WriteWrapperFile(targetPath, runtime, execTarget);
+        }
+        else
+        {
+            var kindArg = runtime switch
+            {
+                RuntimeKind.Flatpak => "flatpak",
+                RuntimeKind.AppImage => "appimage",
+                _ => "native",
+            };
+            RunPrivileged(["install-cli-wrapper", BinDir, CliCommandManager.CommandName, kindArg, execTarget ?? string.Empty]);
+        }
+    }
+
+    public void RunRemoveCliWrapper()
+    {
+        var targetPath = Path.Combine(BinDir, CliCommandManager.CommandName);
+        ValidateChild(BinDir, targetPath);
+
+        if (IsBinWritable())
+        {
+            CliCommandManager.RemoveManagedWrapperFile(targetPath);
+        }
+        else
+        {
+            RunPrivileged(["remove-cli-wrapper", BinDir, CliCommandManager.CommandName]);
         }
     }
 
