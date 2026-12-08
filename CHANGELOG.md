@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1 - 2026-12-08
+
+- **Automatic `archive-installer` CLI command for Flatpak & AppImage:** Automatically sets up and keeps `~/.local/bin/archive-installer` up to date on launch (without overwriting unmanaged files), adds a **CLI Command…** dialog in the main menu to manage user-level or system-wide (`/usr/local/bin/archive-installer` via `pkexec`) installation and opt-out removal, adds `archive-installer cli-command [--install [--system] | --remove] [--json]`, grants `--filesystem=~/.local/bin:create` in the Flatpak manifest, and translates all new strings across all 44 languages.
+- **Flatpak access to external host partitions:** Add `--filesystem=host:ro` to the Flatpak manifest and a `/run/host/root` read fallback with transparent host path stripping so dragging, inspecting, building, or installing archives from external mountpoints (such as `/extendo`, `/mnt`, `/media`, `/run/media`, or host `/tmp`) works cleanly in Flatpak.
+- **Fix `.zip` source builds with relative `../` symlinks in Flatpak:** Prefer `bsdtar` and streaming `python3` extraction over `unzip` (since GNOME Flatpak runtimes ship `bsdunzip` as `/usr/bin/unzip`, which silently skips valid in-archive relative `../` symlinks such as Alacritty's `alacritty/extra -> ../extra`).
+
 ## 0.5.0 - 2026-12-06
 
 - Port Archive Installer from Crystal to C# (.NET 10) with `GirCore.Adw-1` (`0.8.1`) GTK4 and libadwaita bindings, split into a pure `.NET 10` headless core library (`ArchiveInstaller.Core`) and a native GTK4/libadwaita GUI (`ArchiveInstaller`). The legacy Crystal codebase is preserved on the `legacy-cr` branch.
