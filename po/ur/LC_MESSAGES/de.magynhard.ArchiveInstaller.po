@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer/issues\n"
-"POT-Creation-Date: 2026-12-07 22:11+0100\n"
+"POT-Creation-Date: 2026-12-10 21:29+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Localization Team\n"
 "Language-Team: Urdu\n"
@@ -37,7 +37,7 @@ msgid "About Archive Installer"
 msgstr "Archive Installer کے بارے میں"
 
 #: src/ArchiveInstaller/MainWindow.cs:229
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:767
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:792
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:472
 msgid "Close"
 msgstr "بند کریں"
@@ -48,9 +48,9 @@ msgstr "منظر تازہ کریں"
 
 #: src/ArchiveInstaller/MainWindow.cs:256
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:231
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:638
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:653
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:709
 msgid "Install"
 msgstr "انسٹال کریں"
 
@@ -180,7 +180,7 @@ msgid "Reading archive contents and checking safety…"
 msgstr "آرکائیو کے مندرجات پڑھے جا رہے ہیں اور حفاظت کی جانچ ہو رہی ہے…"
 
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:188
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:934
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:959
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:606
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:667
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:736
@@ -398,78 +398,88 @@ msgstr "دریافت شدہ قابلِ عمل فائلیں"
 msgid "… and %{more} more entries"
 msgstr "… اور %{more} مزید اندراجات"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:634
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:636
+msgid "Import without AppArmor profile (the app may not start)"
+msgstr "AppArmor پروفائل کے بغیر درآمد کریں (ممکن ہے ایپ شروع نہ ہو)"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:637
+msgid ""
+"The profile %{profile} will not be installed. Installation is only possible "
+"when this switch is on."
+msgstr "پروفائل %{profile} نصب نہیں کی جائے گی۔ ایپ صرف اس وقت نصب کی جا سکتی ہے جب یہ سوئچ آن ہو۔"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:649
 msgid "Back"
 msgstr "واپس"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:665
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:680
 msgid "Invalid folder name"
 msgstr "فولڈر کا نام غلط ہے"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:666
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:681
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
 msgstr ""
 "حروف، اعداد، ہائفن، انڈرسکور یا نقطے استعمال کریں (نقطے سے شروع نہ ہو)۔"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:709
 msgid "Build & Install"
 msgstr "بلڈ اور انسٹال کریں"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:709
 msgid "Extract Anyway"
 msgstr "بہر حال نکالیں"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:679
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
 msgid "Install the missing build tools before building from source."
 msgstr "سورس سے بلڈ کرنے سے پہلے غائب بلڈ ٹولز انسٹال کریں۔"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:700
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr ""
 "موجودہ انسٹالیشن کو اوور رائٹ کریں (پچھلا ورژن %{bak} میں محفوظ ہو جائے گا)"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:686
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:701
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} پہلے سے موجود ہے — %{bak} میں منتقل کر دیا جائے گا"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:688
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:703
 msgid "Build & Overwrite"
 msgstr "بلڈ اور اوور رائٹ کریں"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:688
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:703
 msgid "Overwrite"
 msgstr "اوور رائٹ کریں"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:692
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:707
 msgid "Fresh installation into %{path}"
 msgstr "%{path} میں نئی انسٹالیشن"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:756
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:781
 msgid "Build Instructions"
 msgstr "بلڈ ہدایات"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:784
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:809
 msgid "Loading documentation…"
 msgstr "دستاویزات لوڈ ہو رہی ہیں…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:816
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:841
 msgid "Could not read documentation files from archive."
 msgstr "آرکائیو سے دستاویزی فائلیں پڑھی نہیں جا سکیں۔"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:863
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:888
 msgid "Building %{name}…"
 msgstr "%{name} بلڈ ہو رہا ہے…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:868
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:893
 msgid "Extracting source archive and compiling unprivileged…"
 msgstr ""
 "سورس آرکائیو نکالا جا رہا ہے اور بغیر ایڈمن اختیارات کے کمپائل ہو رہا ہے…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:883
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:908
 msgid ""
 "The build failed. Required build tools, development libraries/headers, or "
 "custom flags may be missing — inspect the build log below for details."
@@ -477,71 +487,71 @@ msgstr ""
 "بلڈ ناکام ہو گیا۔ ممکن ہے مطلوبہ بلڈ ٹولز، ڈیولپمنٹ لائبریریاں/ہیڈرز یا "
 "مخصوص فلیگز غائب ہوں — تفصیلات کے لیے نیچے بلڈ لاگ دیکھیں۔"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:920
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:945
 msgid "Copy Log"
 msgstr "لاگ کاپی کریں"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:929
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:954
 msgid "Build log copied to clipboard."
 msgstr "بلڈ لاگ کلپ بورڈ پر کاپی ہو گیا۔"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:941
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:966
 msgid "Cancelling build…"
 msgstr "بلڈ منسوخ کیا جا رہا ہے…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:964
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:989
 msgid "Building"
 msgstr "بلڈ ہو رہا ہے"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1068
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1093
 msgid "Build Cancelled"
 msgstr "بلڈ منسوخ کر دیا گیا"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1069
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1094
 msgid "The source build was cancelled before completion."
 msgstr "سورس بلڈ مکمل ہونے سے پہلے منسوخ کر دیا گیا۔"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1074
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1244
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1099
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1269
 msgid "Installation Cancelled"
 msgstr "انسٹالیشن منسوخ کر دی گئی"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1074
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1244
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1099
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1269
 msgid "Installation Failed"
 msgstr "انسٹالیشن ناکام"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1075
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1242
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1100
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1267
 msgid "Installation failed."
 msgstr "انسٹالیشن ناکام ہو گئی۔"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1079
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1104
 msgid "Build Failed"
 msgstr "بلڈ ناکام"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1080
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1105
 msgid "Build exited with status %{code}."
 msgstr "بلڈ اسٹیٹس %{code} کے ساتھ بند ہوا۔"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1089
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1114
 msgid "Retry Build"
 msgstr "بلڈ دوبارہ کوشش کریں"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1095
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1120
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:75
 msgid "Clean Up"
 msgstr "صاف کریں"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1103
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1128
 msgid "Temporary build files cleaned up."
 msgstr "عارضی بلڈ فائلیں صاف کر دی گئیں۔"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1111
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1136
 msgid "Keep in %{root}"
 msgstr "%{root} میں رکھیں"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1115
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1140
 msgid ""
 "Copy the unpacked source directory into %{path} so you can fix and finish "
 "building manually."
@@ -549,19 +559,19 @@ msgstr ""
 "نکالی گئی سورس ڈائریکٹری کو %{path} میں کاپی کریں تاکہ آپ مسائل درست کر کے "
 "بلڈ دستی طور پر مکمل کر سکیں۔"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1125
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1150
 msgid "Could not copy build directory."
 msgstr "بلڈ ڈائریکٹری کاپی نہیں کی جا سکی۔"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1137
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1162
 msgid "Saved source folder to %{path}."
 msgstr "سورس فولڈر %{path} میں محفوظ کر دیا گیا۔"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1157
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1182
 msgid "Kept in %{path}"
 msgstr "%{path} میں رکھا گیا"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1158
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1183
 msgid ""
 "The source files were placed in %{path} so you can inspect dependencies and "
 "finish building manually."
@@ -569,61 +579,61 @@ msgstr ""
 "سورس فائلیں %{path} میں رکھ دی گئی ہیں تاکہ آپ انحصارات کی جانچ کر کے بلڈ "
 "دستی طور پر مکمل کر سکیں۔"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1163
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1279
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1188
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1304
 msgid "Open Folder"
 msgstr "فولڈر کھولیں"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1169
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1194
 msgid "Done"
 msgstr "مکمل"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1188
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1213
 msgid "Installing %{name}…"
 msgstr "%{name} انسٹال ہو رہا ہے…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1189
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1214
 msgid "Extracting archive safely and preparing target directory."
 msgstr ""
 "آرکائیو محفوظ طریقے سے نکالا جا رہا ہے اور ہدف ڈائریکٹری تیار کی جا رہی ہے۔"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1203
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1228
 msgid "Installing"
 msgstr "انسٹال ہو رہا ہے"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1246
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1271
 msgid "Back to Archive Details"
 msgstr "آرکائیو کی تفصیلات پر واپس جائیں"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1260
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1285
 msgid "Updated %{name}"
 msgstr "%{name} اپ ڈیٹ ہو گیا"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1261
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1286
 msgid "Installed %{name}"
 msgstr "%{name} انسٹال ہو گیا"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1263
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1288
 msgid "Installed to %{path}"
 msgstr "%{path} میں انسٹال کیا گیا"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1266
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1291
 msgid "Previous version backed up to %{bak}"
 msgstr "پچھلا ورژن %{bak} میں بیک اپ کیا گیا"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1271
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1296
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "7 دن سے پرانے %{count} میعاد ختم شدہ بیک اپ صاف کر دیے گئے۔"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1284
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1309
 msgid "Launcher & Symlinks"
 msgstr "لانچر اور سملنکس"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1294
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1319
 msgid "Install Another"
 msgstr "ایک اور انسٹال کریں"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1346
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1371
 #: src/ArchiveInstaller/PostInstallDialog.cs:827
 msgid "Could not apply integration settings."
 msgstr "انضمام کی ترتیبات لاگو نہیں کی جا سکیں۔"
@@ -1247,7 +1257,9 @@ msgstr "CLI کمانڈ"
 msgid ""
 "Make the archive-installer command available in your terminal so you can run "
 "CLI commands directly without typing flatpak run or the AppImage path."
-msgstr "آپ کے ٹرمینل میں archive-installer کمانڈ دستیاب بناتا ہے تاکہ آپ flatpak run یا AppImage کا راستہ لکھے بغیر براہِ راست CLI کمانڈز چلا سکیں۔"
+msgstr ""
+"آپ کے ٹرمینل میں archive-installer کمانڈ دستیاب بناتا ہے تاکہ آپ flatpak run "
+"یا AppImage کا راستہ لکھے بغیر براہِ راست CLI کمانڈز چلا سکیں۔"
 
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:548
 msgid "Status"
@@ -1314,7 +1326,9 @@ msgstr "انسٹال نہیں ہے (%{path})"
 msgid ""
 "Note: %{dir} is not currently in your PATH. Install system-wide or add it to "
 "your shell profile."
-msgstr "نوٹ: %{dir} فی الحال آپ کے PATH میں شامل نہیں ہے۔ پورے سسٹم کے لیے انسٹال کریں یا اسے اپنے شیل پروفائل میں شامل کریں۔"
+msgstr ""
+"نوٹ: %{dir} فی الحال آپ کے PATH میں شامل نہیں ہے۔ پورے سسٹم کے لیے انسٹال "
+"کریں یا اسے اپنے شیل پروفائل میں شامل کریں۔"
 
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:643
 msgid "Update for User"

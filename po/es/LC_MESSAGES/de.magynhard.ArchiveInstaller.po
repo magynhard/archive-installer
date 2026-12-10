@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer/issues\n"
-"POT-Creation-Date: 2026-12-07 22:11+0100\n"
+"POT-Creation-Date: 2026-12-10 21:29+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Localization\n"
 "Language-Team: Spanish\n"
@@ -33,7 +33,7 @@ msgid "About Archive Installer"
 msgstr "Acerca de Archive Installer"
 
 #: src/ArchiveInstaller/MainWindow.cs:229
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:767
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:792
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:472
 msgid "Close"
 msgstr "Cerrar"
@@ -44,9 +44,9 @@ msgstr "Actualizar vista"
 
 #: src/ArchiveInstaller/MainWindow.cs:256
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:231
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:638
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:653
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:709
 msgid "Install"
 msgstr "Instalar"
 
@@ -177,7 +177,7 @@ msgid "Reading archive contents and checking safety…"
 msgstr "Leyendo el contenido del archivo y comprobando la seguridad…"
 
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:188
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:934
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:959
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:606
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:667
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:736
@@ -398,15 +398,25 @@ msgstr "Ejecutables detectados"
 msgid "… and %{more} more entries"
 msgstr "… y %{more} elementos más"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:634
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:636
+msgid "Import without AppArmor profile (the app may not start)"
+msgstr "Importar sin perfil de AppArmor (puede que la aplicación no se inicie)"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:637
+msgid ""
+"The profile %{profile} will not be installed. Installation is only possible "
+"when this switch is on."
+msgstr "No se instalará el perfil %{profile}. Solo podrás instalar la aplicación si activas este interruptor."
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:649
 msgid "Back"
 msgstr "Atrás"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:665
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:680
 msgid "Invalid folder name"
 msgstr "Nombre de carpeta no válido"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:666
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:681
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
@@ -414,66 +424,66 @@ msgstr ""
 "Usa letras, números, guiones, guiones bajos o puntos (sin empezar por un "
 "punto)."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:709
 msgid "Build & Install"
 msgstr "Compilar e instalar"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:709
 msgid "Extract Anyway"
 msgstr "Extraer de todos modos"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:679
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
 msgid "Install the missing build tools before building from source."
 msgstr ""
 "Instala las herramientas de compilación faltantes antes de compilar desde el "
 "código fuente."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:700
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr ""
 "Sobrescribir la instalación existente (la versión anterior se guardará en %"
 "{bak})"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:686
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:701
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} ya existe — se moverá a %{bak}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:688
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:703
 msgid "Build & Overwrite"
 msgstr "Compilar y sobrescribir"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:688
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:703
 msgid "Overwrite"
 msgstr "Sobrescribir"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:692
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:707
 msgid "Fresh installation into %{path}"
 msgstr "Nueva instalación en %{path}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:756
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:781
 msgid "Build Instructions"
 msgstr "Instrucciones de compilación"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:784
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:809
 msgid "Loading documentation…"
 msgstr "Cargando documentación…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:816
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:841
 msgid "Could not read documentation files from archive."
 msgstr ""
 "No se pudieron leer los archivos de documentación del archivo comprimido."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:863
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:888
 msgid "Building %{name}…"
 msgstr "Compilando %{name}…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:868
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:893
 msgid "Extracting source archive and compiling unprivileged…"
 msgstr "Extrayendo el archivo de código fuente y compilando sin privilegios…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:883
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:908
 msgid ""
 "The build failed. Required build tools, development libraries/headers, or "
 "custom flags may be missing — inspect the build log below for details."
@@ -482,71 +492,71 @@ msgstr ""
 "o cabeceras de desarrollo, o indicadores personalizados — revisa el registro "
 "de compilación abajo para más detalles."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:920
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:945
 msgid "Copy Log"
 msgstr "Copiar registro"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:929
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:954
 msgid "Build log copied to clipboard."
 msgstr "Registro de compilación copiado al portapapeles."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:941
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:966
 msgid "Cancelling build…"
 msgstr "Cancelando compilación…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:964
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:989
 msgid "Building"
 msgstr "Compilando"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1068
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1093
 msgid "Build Cancelled"
 msgstr "Compilación cancelada"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1069
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1094
 msgid "The source build was cancelled before completion."
 msgstr "La compilación desde el código fuente se canceló antes de completarse."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1074
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1244
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1099
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1269
 msgid "Installation Cancelled"
 msgstr "Instalación cancelada"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1074
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1244
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1099
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1269
 msgid "Installation Failed"
 msgstr "Error en la instalación"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1075
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1242
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1100
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1267
 msgid "Installation failed."
 msgstr "Error en la instalación."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1079
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1104
 msgid "Build Failed"
 msgstr "Error de compilación"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1080
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1105
 msgid "Build exited with status %{code}."
 msgstr "La compilación finalizó con el estado %{code}."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1089
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1114
 msgid "Retry Build"
 msgstr "Reintentar compilación"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1095
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1120
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:75
 msgid "Clean Up"
 msgstr "Limpiar"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1103
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1128
 msgid "Temporary build files cleaned up."
 msgstr "Archivos temporales de compilación eliminados."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1111
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1136
 msgid "Keep in %{root}"
 msgstr "Conservar en %{root}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1115
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1140
 msgid ""
 "Copy the unpacked source directory into %{path} so you can fix and finish "
 "building manually."
@@ -554,19 +564,19 @@ msgstr ""
 "Copia el directorio de código fuente descomprimido en %{path} para que "
 "puedas corregir los fallos y terminar la compilación manualmente."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1125
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1150
 msgid "Could not copy build directory."
 msgstr "No se pudo copiar el directorio de compilación."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1137
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1162
 msgid "Saved source folder to %{path}."
 msgstr "Carpeta de código fuente guardada en %{path}."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1157
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1182
 msgid "Kept in %{path}"
 msgstr "Conservado en %{path}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1158
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1183
 msgid ""
 "The source files were placed in %{path} so you can inspect dependencies and "
 "finish building manually."
@@ -574,63 +584,63 @@ msgstr ""
 "Los archivos de código fuente se colocaron en %{path} para que puedas "
 "revisar las dependencias y terminar la compilación manualmente."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1163
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1279
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1188
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1304
 msgid "Open Folder"
 msgstr "Abrir carpeta"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1169
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1194
 msgid "Done"
 msgstr "Hecho"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1188
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1213
 msgid "Installing %{name}…"
 msgstr "Instalando %{name}…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1189
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1214
 msgid "Extracting archive safely and preparing target directory."
 msgstr ""
 "Extrayendo el archivo comprimido de forma segura y preparando el directorio "
 "de destino."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1203
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1228
 msgid "Installing"
 msgstr "Instalando"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1246
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1271
 msgid "Back to Archive Details"
 msgstr "Volver a los detalles del archivo"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1260
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1285
 msgid "Updated %{name}"
 msgstr "%{name} actualizado"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1261
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1286
 msgid "Installed %{name}"
 msgstr "%{name} instalado"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1263
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1288
 msgid "Installed to %{path}"
 msgstr "Instalado en %{path}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1266
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1291
 msgid "Previous version backed up to %{bak}"
 msgstr "Versión anterior guardada en %{bak}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1271
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1296
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr ""
 "Se limpiaron %{count} copia(s) de seguridad caducada(s) de más de 7 días."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1284
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1309
 msgid "Launcher & Symlinks"
 msgstr "Lanzador y enlaces simbólicos"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1294
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1319
 msgid "Install Another"
 msgstr "Instalar otro"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1346
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1371
 #: src/ArchiveInstaller/PostInstallDialog.cs:827
 msgid "Could not apply integration settings."
 msgstr "No se pudieron aplicar los ajustes de integración."
@@ -1263,7 +1273,10 @@ msgstr "Comando CLI"
 msgid ""
 "Make the archive-installer command available in your terminal so you can run "
 "CLI commands directly without typing flatpak run or the AppImage path."
-msgstr "Hace que el comando archive-installer esté disponible en tu terminal para ejecutar comandos CLI directamente sin escribir flatpak run ni la ruta del AppImage."
+msgstr ""
+"Hace que el comando archive-installer esté disponible en tu terminal para "
+"ejecutar comandos CLI directamente sin escribir flatpak run ni la ruta del "
+"AppImage."
 
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:548
 msgid "Status"
@@ -1330,7 +1343,9 @@ msgstr "No instalado (%{path})"
 msgid ""
 "Note: %{dir} is not currently in your PATH. Install system-wide or add it to "
 "your shell profile."
-msgstr "Nota: %{dir} no está actualmente en tu PATH. Instala para todo el sistema o añádelo a tu perfil de shell."
+msgstr ""
+"Nota: %{dir} no está actualmente en tu PATH. Instala para todo el sistema o "
+"añádelo a tu perfil de shell."
 
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:643
 msgid "Update for User"

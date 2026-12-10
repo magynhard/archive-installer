@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer/issues\n"
-"POT-Creation-Date: 2026-12-07 22:11+0100\n"
+"POT-Creation-Date: 2026-12-10 21:29+0100\n"
 "PO-Revision-Date: 2026-11-27 17:00+0100\n"
 "Last-Translator: Archive Installer Localization Team\n"
 "Language-Team: Swedish <sv@li.org>\n"
@@ -37,7 +37,7 @@ msgid "About Archive Installer"
 msgstr "Om Archive Installer"
 
 #: src/ArchiveInstaller/MainWindow.cs:229
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:767
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:792
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:472
 msgid "Close"
 msgstr "Stäng"
@@ -48,9 +48,9 @@ msgstr "Uppdatera vy"
 
 #: src/ArchiveInstaller/MainWindow.cs:256
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:231
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:638
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:653
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:709
 msgid "Install"
 msgstr "Installera"
 
@@ -181,7 +181,7 @@ msgid "Reading archive contents and checking safety…"
 msgstr "Läser arkivinnehåll och kontrollerar säkerhet…"
 
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:188
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:934
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:959
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:606
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:667
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:736
@@ -397,15 +397,25 @@ msgstr "Identifierade körbara filer"
 msgid "… and %{more} more entries"
 msgstr "… och %{more} fler poster"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:634
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:636
+msgid "Import without AppArmor profile (the app may not start)"
+msgstr "Importera utan AppArmor-profil (appen kanske inte startar)"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:637
+msgid ""
+"The profile %{profile} will not be installed. Installation is only possible "
+"when this switch is on."
+msgstr "Profilen %{profile} installeras inte. Installationen är bara möjlig när reglaget är på."
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:649
 msgid "Back"
 msgstr "Tillbaka"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:665
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:680
 msgid "Invalid folder name"
 msgstr "Ogiltigt mappnamn"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:666
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:681
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
@@ -413,63 +423,63 @@ msgstr ""
 "Använd bokstäver, siffror, bindestreck, understreck eller punkter (inte med "
 "en punkt först)."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:709
 msgid "Build & Install"
 msgstr "Bygg och installera"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:709
 msgid "Extract Anyway"
 msgstr "Extrahera ändå"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:679
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
 msgid "Install the missing build tools before building from source."
 msgstr "Installera de saknade byggverktygen innan du bygger från källkod."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:700
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr ""
 "Skriv över befintlig installation (föregående version säkerhetskopieras till "
 "%{bak})"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:686
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:701
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} finns redan — flyttas till %{bak}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:688
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:703
 msgid "Build & Overwrite"
 msgstr "Bygg och skriv över"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:688
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:703
 msgid "Overwrite"
 msgstr "Skriv över"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:692
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:707
 msgid "Fresh installation into %{path}"
 msgstr "Ny installation i %{path}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:756
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:781
 msgid "Build Instructions"
 msgstr "Bygginstruktioner"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:784
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:809
 msgid "Loading documentation…"
 msgstr "Läser in dokumentation…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:816
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:841
 msgid "Could not read documentation files from archive."
 msgstr "Kunde inte läsa dokumentationsfiler från arkivet."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:863
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:888
 msgid "Building %{name}…"
 msgstr "Bygger %{name}…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:868
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:893
 msgid "Extracting source archive and compiling unprivileged…"
 msgstr "Extraherar källkodsarkiv och kompilerar utan förhöjda rättigheter…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:883
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:908
 msgid ""
 "The build failed. Required build tools, development libraries/headers, or "
 "custom flags may be missing — inspect the build log below for details."
@@ -478,71 +488,71 @@ msgstr ""
 "filer eller anpassade flaggor kan saknas — granska byggloggen nedan för "
 "detaljer."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:920
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:945
 msgid "Copy Log"
 msgstr "Kopiera logg"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:929
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:954
 msgid "Build log copied to clipboard."
 msgstr "Byggloggen kopierad till urklipp."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:941
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:966
 msgid "Cancelling build…"
 msgstr "Avbryter bygge…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:964
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:989
 msgid "Building"
 msgstr "Bygger"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1068
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1093
 msgid "Build Cancelled"
 msgstr "Bygge avbrutet"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1069
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1094
 msgid "The source build was cancelled before completion."
 msgstr "Källkodsbygget avbröts innan det slutfördes."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1074
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1244
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1099
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1269
 msgid "Installation Cancelled"
 msgstr "Installationen avbröts"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1074
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1244
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1099
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1269
 msgid "Installation Failed"
 msgstr "Installationen misslyckades"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1075
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1242
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1100
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1267
 msgid "Installation failed."
 msgstr "Installationen misslyckades."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1079
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1104
 msgid "Build Failed"
 msgstr "Bygget misslyckades"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1080
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1105
 msgid "Build exited with status %{code}."
 msgstr "Bygget avslutades med status %{code}."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1089
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1114
 msgid "Retry Build"
 msgstr "Försök bygga igen"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1095
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1120
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:75
 msgid "Clean Up"
 msgstr "Rensa"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1103
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1128
 msgid "Temporary build files cleaned up."
 msgstr "Temporära byggfiler rensades."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1111
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1136
 msgid "Keep in %{root}"
 msgstr "Behåll i %{root}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1115
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1140
 msgid ""
 "Copy the unpacked source directory into %{path} so you can fix and finish "
 "building manually."
@@ -550,19 +560,19 @@ msgstr ""
 "Kopiera den uppackade källkodskatalogen till %{path} så att du kan åtgärda "
 "fel och slutföra bygget manuellt."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1125
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1150
 msgid "Could not copy build directory."
 msgstr "Kunde inte kopiera byggkatalogen."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1137
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1162
 msgid "Saved source folder to %{path}."
 msgstr "Källkodsmapp sparad i %{path}."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1157
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1182
 msgid "Kept in %{path}"
 msgstr "Behållen i %{path}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1158
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1183
 msgid ""
 "The source files were placed in %{path} so you can inspect dependencies and "
 "finish building manually."
@@ -570,60 +580,60 @@ msgstr ""
 "Källkodsfilerna placerades i %{path} så att du kan granska beroenden och "
 "slutföra bygget manuellt."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1163
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1279
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1188
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1304
 msgid "Open Folder"
 msgstr "Öppna mapp"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1169
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1194
 msgid "Done"
 msgstr "Klar"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1188
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1213
 msgid "Installing %{name}…"
 msgstr "Installerar %{name}…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1189
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1214
 msgid "Extracting archive safely and preparing target directory."
 msgstr "Packar upp arkivet säkert och förbereder målmappen."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1203
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1228
 msgid "Installing"
 msgstr "Installerar"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1246
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1271
 msgid "Back to Archive Details"
 msgstr "Tillbaka till arkivdetaljer"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1260
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1285
 msgid "Updated %{name}"
 msgstr "Uppdaterade %{name}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1261
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1286
 msgid "Installed %{name}"
 msgstr "Installerade %{name}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1263
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1288
 msgid "Installed to %{path}"
 msgstr "Installerad i %{path}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1266
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1291
 msgid "Previous version backed up to %{bak}"
 msgstr "Föregående version säkerhetskopierades till %{bak}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1271
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1296
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "Rensade %{count} utgångna säkerhetskopior äldre än 7 dagar."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1284
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1309
 msgid "Launcher & Symlinks"
 msgstr "Programstartare och symlänkar"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1294
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1319
 msgid "Install Another"
 msgstr "Installera ett till"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1346
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1371
 #: src/ArchiveInstaller/PostInstallDialog.cs:827
 msgid "Could not apply integration settings."
 msgstr "Kunde inte tillämpa integreringsinställningarna."
@@ -1248,7 +1258,10 @@ msgstr "CLI-kommando"
 msgid ""
 "Make the archive-installer command available in your terminal so you can run "
 "CLI commands directly without typing flatpak run or the AppImage path."
-msgstr "Gör kommandot archive-installer tillgängligt i terminalen så att du kan köra CLI-kommandon direkt utan att skriva flatpak run eller sökvägen till AppImage."
+msgstr ""
+"Gör kommandot archive-installer tillgängligt i terminalen så att du kan köra "
+"CLI-kommandon direkt utan att skriva flatpak run eller sökvägen till "
+"AppImage."
 
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:548
 msgid "Status"
@@ -1315,7 +1328,9 @@ msgstr "Inte installerat (%{path})"
 msgid ""
 "Note: %{dir} is not currently in your PATH. Install system-wide or add it to "
 "your shell profile."
-msgstr "Obs: %{dir} finns inte i din PATH just nu. Installera systemövergripande eller lägg till katalogen i din skalprofil."
+msgstr ""
+"Obs: %{dir} finns inte i din PATH just nu. Installera systemövergripande "
+"eller lägg till katalogen i din skalprofil."
 
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:643
 msgid "Update for User"

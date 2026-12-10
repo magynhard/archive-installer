@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer/issues\n"
-"POT-Creation-Date: 2026-12-07 22:11+0100\n"
+"POT-Creation-Date: 2026-12-10 21:29+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Translators\n"
 "Language-Team: Chinese (Traditional)\n"
@@ -37,7 +37,7 @@ msgid "About Archive Installer"
 msgstr "關於 Archive Installer"
 
 #: src/ArchiveInstaller/MainWindow.cs:229
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:767
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:792
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:472
 msgid "Close"
 msgstr "關閉"
@@ -48,9 +48,9 @@ msgstr "重新整理檢視"
 
 #: src/ArchiveInstaller/MainWindow.cs:256
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:231
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:638
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:653
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:709
 msgid "Install"
 msgstr "安裝"
 
@@ -179,7 +179,7 @@ msgid "Reading archive contents and checking safety…"
 msgstr "正在讀取封存檔內容並檢查安全性…"
 
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:188
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:934
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:959
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:606
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:667
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:736
@@ -384,75 +384,85 @@ msgstr "偵測到的可執行檔"
 msgid "… and %{more} more entries"
 msgstr "… 以及另外 %{more} 個項目"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:634
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:636
+msgid "Import without AppArmor profile (the app may not start)"
+msgstr "不使用 AppArmor 設定檔匯入（應用程式可能無法啟動）"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:637
+msgid ""
+"The profile %{profile} will not be installed. Installation is only possible "
+"when this switch is on."
+msgstr "不會安裝設定檔 %{profile}。只有開啟此開關才能繼續安裝。"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:649
 msgid "Back"
 msgstr "返回"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:665
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:680
 msgid "Invalid folder name"
 msgstr "無效的資料夾名稱"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:666
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:681
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
 msgstr "請使用字母、數字、連字號、底線或點號（不可由點號開頭）。"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:709
 msgid "Build & Install"
 msgstr "建置並安裝"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:709
 msgid "Extract Anyway"
 msgstr "仍然解壓縮"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:679
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
 msgid "Install the missing build tools before building from source."
 msgstr "從原始碼建置之前請安裝缺少的建置工具。"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:700
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr "覆寫現有安裝（舊版本將備份至 %{bak}）"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:686
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:701
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} 已存在 — 將移至 %{bak}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:688
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:703
 msgid "Build & Overwrite"
 msgstr "建置並覆寫"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:688
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:703
 msgid "Overwrite"
 msgstr "覆寫"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:692
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:707
 msgid "Fresh installation into %{path}"
 msgstr "全新安裝至 %{path}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:756
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:781
 msgid "Build Instructions"
 msgstr "建置說明"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:784
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:809
 msgid "Loading documentation…"
 msgstr "正在載入文件…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:816
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:841
 msgid "Could not read documentation files from archive."
 msgstr "無法從封存檔讀取文件檔案。"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:863
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:888
 msgid "Building %{name}…"
 msgstr "正在建置 %{name}…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:868
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:893
 msgid "Extracting source archive and compiling unprivileged…"
 msgstr "正在解壓縮原始碼封存檔並以非特權模式編譯…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:883
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:908
 msgid ""
 "The build failed. Required build tools, development libraries/headers, or "
 "custom flags may be missing — inspect the build log below for details."
@@ -460,148 +470,148 @@ msgstr ""
 "建置失敗。可能缺少必要的建置工具、開發函式庫/標頭檔或自訂旗標 — 請檢視下方建"
 "置記錄以了解詳情。"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:920
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:945
 msgid "Copy Log"
 msgstr "複製記錄"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:929
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:954
 msgid "Build log copied to clipboard."
 msgstr "建置記錄已複製到剪貼簿。"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:941
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:966
 msgid "Cancelling build…"
 msgstr "正在取消建置…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:964
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:989
 msgid "Building"
 msgstr "建置中"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1068
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1093
 msgid "Build Cancelled"
 msgstr "已取消建置"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1069
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1094
 msgid "The source build was cancelled before completion."
 msgstr "原始碼建置在完成前已取消。"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1074
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1244
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1099
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1269
 msgid "Installation Cancelled"
 msgstr "安裝已取消"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1074
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1244
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1099
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1269
 msgid "Installation Failed"
 msgstr "安裝失敗"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1075
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1242
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1100
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1267
 msgid "Installation failed."
 msgstr "安裝失敗。"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1079
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1104
 msgid "Build Failed"
 msgstr "建置失敗"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1080
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1105
 msgid "Build exited with status %{code}."
 msgstr "建置已結束，狀態碼為 %{code}。"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1089
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1114
 msgid "Retry Build"
 msgstr "重試建置"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1095
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1120
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:75
 msgid "Clean Up"
 msgstr "清理"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1103
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1128
 msgid "Temporary build files cleaned up."
 msgstr "已清理暫存建置檔案。"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1111
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1136
 msgid "Keep in %{root}"
 msgstr "保留於 %{root}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1115
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1140
 msgid ""
 "Copy the unpacked source directory into %{path} so you can fix and finish "
 "building manually."
 msgstr "將解壓縮的原始碼目錄複製到 %{path}，以便您手動修正並完成建置。"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1125
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1150
 msgid "Could not copy build directory."
 msgstr "無法複製建置目錄。"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1137
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1162
 msgid "Saved source folder to %{path}."
 msgstr "已將原始碼資料夾儲存至 %{path}。"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1157
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1182
 msgid "Kept in %{path}"
 msgstr "已保留於 %{path}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1158
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1183
 msgid ""
 "The source files were placed in %{path} so you can inspect dependencies and "
 "finish building manually."
 msgstr "原始碼檔案已放置於 %{path}，以便您檢查相依套件並手動完成建置。"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1163
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1279
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1188
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1304
 msgid "Open Folder"
 msgstr "開啟資料夾"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1169
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1194
 msgid "Done"
 msgstr "完成"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1188
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1213
 msgid "Installing %{name}…"
 msgstr "正在安裝 %{name}…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1189
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1214
 msgid "Extracting archive safely and preparing target directory."
 msgstr "正在安全解壓縮封存檔並準備目標目錄。"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1203
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1228
 msgid "Installing"
 msgstr "正在安裝"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1246
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1271
 msgid "Back to Archive Details"
 msgstr "返回封存檔詳情"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1260
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1285
 msgid "Updated %{name}"
 msgstr "已更新 %{name}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1261
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1286
 msgid "Installed %{name}"
 msgstr "已安裝 %{name}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1263
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1288
 msgid "Installed to %{path}"
 msgstr "已安裝至 %{path}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1266
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1291
 msgid "Previous version backed up to %{bak}"
 msgstr "舊版本已備份至 %{bak}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1271
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1296
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr "已清理 %{count} 個超過 7 天的過期備份。"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1284
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1309
 msgid "Launcher & Symlinks"
 msgstr "啟動器與符號連結"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1294
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1319
 msgid "Install Another"
 msgstr "安裝其他封存檔"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1346
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1371
 #: src/ArchiveInstaller/PostInstallDialog.cs:827
 msgid "Could not apply integration settings."
 msgstr "無法套用系統整合設定。"
@@ -1197,7 +1207,9 @@ msgstr "CLI 命令"
 msgid ""
 "Make the archive-installer command available in your terminal so you can run "
 "CLI commands directly without typing flatpak run or the AppImage path."
-msgstr "在終端機中提供 archive-installer 命令，讓您無須輸入 flatpak run 或 AppImage 路徑即可直接執行 CLI 命令。"
+msgstr ""
+"在終端機中提供 archive-installer 命令，讓您無須輸入 flatpak run 或 AppImage "
+"路徑即可直接執行 CLI 命令。"
 
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:548
 msgid "Status"
@@ -1264,7 +1276,8 @@ msgstr "未安裝（%{path}）"
 msgid ""
 "Note: %{dir} is not currently in your PATH. Install system-wide or add it to "
 "your shell profile."
-msgstr "注意：%{dir} 目前不在您的 PATH 中。請安裝至全系統，或將其加入 Shell 設定檔。"
+msgstr ""
+"注意：%{dir} 目前不在您的 PATH 中。請安裝至全系統，或將其加入 Shell 設定檔。"
 
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:643
 msgid "Update for User"

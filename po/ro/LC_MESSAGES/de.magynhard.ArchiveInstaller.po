@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Archive Installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/magynhard/archive-installer/issues\n"
-"POT-Creation-Date: 2026-12-07 22:11+0100\n"
+"POT-Creation-Date: 2026-12-10 21:29+0100\n"
 "PO-Revision-Date: 2026-11-27 16:45+0100\n"
 "Last-Translator: Archive Installer Localization\n"
 "Language-Team: Romanian\n"
@@ -34,7 +34,7 @@ msgid "About Archive Installer"
 msgstr "Despre Archive Installer"
 
 #: src/ArchiveInstaller/MainWindow.cs:229
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:767
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:792
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:472
 msgid "Close"
 msgstr "Închide"
@@ -45,9 +45,9 @@ msgstr "Reîmprospătează vizualizarea"
 
 #: src/ArchiveInstaller/MainWindow.cs:256
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:231
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:638
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:653
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:709
 msgid "Install"
 msgstr "Instalează"
 
@@ -178,7 +178,7 @@ msgid "Reading archive contents and checking safety…"
 msgstr "Se citește conținutul arhivei și se verifică siguranța…"
 
 #: src/ArchiveInstaller/MainWindow.InstallTab.cs:188
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:934
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:959
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:606
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:667
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:736
@@ -397,15 +397,26 @@ msgstr "Executabile detectate"
 msgid "… and %{more} more entries"
 msgstr "… și încă %{more} elemente"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:634
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:636
+msgid "Import without AppArmor profile (the app may not start)"
+msgstr ""
+"Importă fără profil AppArmor (este posibil ca aplicația să nu pornească)"
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:637
+msgid ""
+"The profile %{profile} will not be installed. Installation is only possible "
+"when this switch is on."
+msgstr "Profilul %{profile} nu va fi instalat. Instalarea este posibilă doar dacă activezi acest comutator."
+
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:649
 msgid "Back"
 msgstr "Înapoi"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:665
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:680
 msgid "Invalid folder name"
 msgstr "Nume de dosar nevalid"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:666
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:681
 msgid ""
 "Use letters, numbers, hyphens, underscores, or dots (not starting with a "
 "dot)."
@@ -413,64 +424,64 @@ msgstr ""
 "Folosiți litere, cifre, cratime, linii de subliniere sau puncte (fără a "
 "începe cu un punct)."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:709
 msgid "Build & Install"
 msgstr "Compilează și instalează"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:670
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:709
 msgid "Extract Anyway"
 msgstr "Extrage oricum"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:679
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:694
 msgid "Install the missing build tools before building from source."
 msgstr "Instalați uneltele de compilare lipsă înainte de a compila din sursă."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:685
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:700
 msgid "Overwrite existing installation (previous version backed up to %{bak})"
 msgstr ""
 "Suprascrie instalarea existentă (versiunea anterioară va fi salvată în %"
 "{bak})"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:686
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:701
 msgid "%{path} already exists — will be moved to %{bak}"
 msgstr "%{path} există deja — va fi mutat în %{bak}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:688
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:703
 msgid "Build & Overwrite"
 msgstr "Compilează și suprascrie"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:688
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:703
 msgid "Overwrite"
 msgstr "Suprascrie"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:692
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:707
 msgid "Fresh installation into %{path}"
 msgstr "Instalare nouă în %{path}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:756
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:781
 msgid "Build Instructions"
 msgstr "Instrucțiuni de compilare"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:784
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:809
 msgid "Loading documentation…"
 msgstr "Se încarcă documentația…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:816
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:841
 msgid "Could not read documentation files from archive."
 msgstr "Nu s-au putut citi fișierele de documentație din arhivă."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:863
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:888
 msgid "Building %{name}…"
 msgstr "Se compilează %{name}…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:868
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:893
 msgid "Extracting source archive and compiling unprivileged…"
 msgstr ""
 "Se extrage arhiva sursă și se compilează fără privilegii de administrator…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:883
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:908
 msgid ""
 "The build failed. Required build tools, development libraries/headers, or "
 "custom flags may be missing — inspect the build log below for details."
@@ -479,71 +490,71 @@ msgstr ""
 "biblioteci/antete de dezvoltare sau opțiuni personalizate — verificați "
 "jurnalul de compilare de mai jos pentru detalii."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:920
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:945
 msgid "Copy Log"
 msgstr "Copiază jurnalul"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:929
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:954
 msgid "Build log copied to clipboard."
 msgstr "Jurnalul de compilare a fost copiat în clipboard."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:941
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:966
 msgid "Cancelling build…"
 msgstr "Se anulează compilarea…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:964
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:989
 msgid "Building"
 msgstr "Se compilează"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1068
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1093
 msgid "Build Cancelled"
 msgstr "Compilare anulată"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1069
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1094
 msgid "The source build was cancelled before completion."
 msgstr "Compilarea din sursă a fost anulată înainte de finalizare."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1074
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1244
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1099
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1269
 msgid "Installation Cancelled"
 msgstr "Instalare anulată"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1074
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1244
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1099
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1269
 msgid "Installation Failed"
 msgstr "Instalare eșuată"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1075
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1242
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1100
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1267
 msgid "Installation failed."
 msgstr "Instalarea a eșuat."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1079
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1104
 msgid "Build Failed"
 msgstr "Compilarea a eșuat"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1080
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1105
 msgid "Build exited with status %{code}."
 msgstr "Compilarea s-a încheiat cu codul %{code}."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1089
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1114
 msgid "Retry Build"
 msgstr "Reîncearcă compilarea"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1095
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1120
 #: src/ArchiveInstaller/MainWindow.InstalledTab.cs:75
 msgid "Clean Up"
 msgstr "Curăță"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1103
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1128
 msgid "Temporary build files cleaned up."
 msgstr "Fișierele temporare de compilare au fost curățate."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1111
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1136
 msgid "Keep in %{root}"
 msgstr "Păstrează în %{root}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1115
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1140
 msgid ""
 "Copy the unpacked source directory into %{path} so you can fix and finish "
 "building manually."
@@ -551,19 +562,19 @@ msgstr ""
 "Copiați directorul sursă despachetat în %{path} pentru a putea remedia și "
 "finaliza compilarea manual."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1125
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1150
 msgid "Could not copy build directory."
 msgstr "Nu s-a putut copia directorul de compilare."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1137
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1162
 msgid "Saved source folder to %{path}."
 msgstr "Dosarul sursă a fost salvat în %{path}."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1157
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1182
 msgid "Kept in %{path}"
 msgstr "Păstrat în %{path}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1158
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1183
 msgid ""
 "The source files were placed in %{path} so you can inspect dependencies and "
 "finish building manually."
@@ -571,61 +582,61 @@ msgstr ""
 "Fișierele sursă au fost plasate în %{path} pentru a putea verifica "
 "dependențele și finaliza compilarea manual."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1163
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1279
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1188
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1304
 msgid "Open Folder"
 msgstr "Deschide dosarul"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1169
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1194
 msgid "Done"
 msgstr "Gata"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1188
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1213
 msgid "Installing %{name}…"
 msgstr "Se instalează %{name}…"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1189
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1214
 msgid "Extracting archive safely and preparing target directory."
 msgstr "Se extrage arhiva în siguranță și se pregătește directorul țintă."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1203
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1228
 msgid "Installing"
 msgstr "Se instalează"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1246
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1271
 msgid "Back to Archive Details"
 msgstr "Înapoi la detaliile arhivei"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1260
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1285
 msgid "Updated %{name}"
 msgstr "%{name} a fost actualizat"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1261
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1286
 msgid "Installed %{name}"
 msgstr "%{name} a fost instalat"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1263
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1288
 msgid "Installed to %{path}"
 msgstr "Instalat în %{path}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1266
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1291
 msgid "Previous version backed up to %{bak}"
 msgstr "Versiunea anterioară a fost salvată în %{bak}"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1271
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1296
 msgid "Cleaned up %{count} expired backup(s) older than 7 days."
 msgstr ""
 "Au fost curățate %{count} copii de rezervă expirate mai vechi de 7 zile."
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1284
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1309
 msgid "Launcher & Symlinks"
 msgstr "Lansator și legături simbolice"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1294
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1319
 msgid "Install Another"
 msgstr "Instalează alta"
 
-#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1346
+#: src/ArchiveInstaller/MainWindow.InstallTab.cs:1371
 #: src/ArchiveInstaller/PostInstallDialog.cs:827
 msgid "Could not apply integration settings."
 msgstr "Nu s-au putut aplica setările de integrare."
@@ -1256,7 +1267,9 @@ msgstr "Comandă CLI"
 msgid ""
 "Make the archive-installer command available in your terminal so you can run "
 "CLI commands directly without typing flatpak run or the AppImage path."
-msgstr "Face comanda archive-installer disponibilă în terminal, astfel încât să poți rula comenzi CLI direct fără a scrie flatpak run sau calea AppImage."
+msgstr ""
+"Face comanda archive-installer disponibilă în terminal, astfel încât să poți "
+"rula comenzi CLI direct fără a scrie flatpak run sau calea AppImage."
 
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:548
 msgid "Status"
@@ -1323,7 +1336,9 @@ msgstr "Neinstalat (%{path})"
 msgid ""
 "Note: %{dir} is not currently in your PATH. Install system-wide or add it to "
 "your shell profile."
-msgstr "Notă: %{dir} nu se află în prezent în PATH. Instalează pentru tot sistemul sau adaugă-l în profilul shell-ului."
+msgstr ""
+"Notă: %{dir} nu se află în prezent în PATH. Instalează pentru tot sistemul "
+"sau adaugă-l în profilul shell-ului."
 
 #: src/ArchiveInstaller/MainWindow.UpdatesAndDialogs.cs:643
 msgid "Update for User"
