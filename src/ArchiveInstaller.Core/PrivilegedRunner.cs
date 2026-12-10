@@ -628,7 +628,8 @@ public sealed partial class PrivilegedRunner
         string stagingPath,
         string? backupPath,
         string? singleRootDir,
-        IReadOnlyList<string> expiredBackups)
+        IReadOnlyList<string> expiredBackups,
+        string? acceptedProfile = null)
     {
         ValidateChild(OptRoot, targetPath);
         ValidateChild(OptRoot, stagingPath);
@@ -640,6 +641,22 @@ public sealed partial class PrivilegedRunner
         foreach (var expired in expiredBackups)
         {
             ValidateChild(OptRoot, expired);
+        }
+
+        if (Normalizer.IsDebianPackage(archivePath))
+        {
+            var temp = Directory.CreateTempSubdirectory("archive-installer-deb-");
+            try
+            {
+                var payload = Path.Combine(temp.FullName, "payload.tar");
+                DebianPackage.ReadPayload(archivePath, payload, acceptedProfile);
+                RunInstall(payload, targetPath, stagingPath, backupPath, null, expiredBackups);
+            }
+            finally
+            {
+                temp.Delete(recursive: true);
+            }
+            return;
         }
 
         if (IsOptWritable())

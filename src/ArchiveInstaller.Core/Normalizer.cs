@@ -22,6 +22,7 @@ public static partial class Normalizer
         ".tbz",
         ".tar",
         ".zip",
+        ".deb",
     ];
 
     public static readonly HashSet<string> NoiseTokens = new(StringComparer.Ordinal)
@@ -107,6 +108,8 @@ public static partial class Normalizer
     public static bool IsZipArchive(string path) =>
         Path.GetFileName(path).EndsWith(".zip", StringComparison.OrdinalIgnoreCase);
 
+    public static bool IsDebianPackage(string path) => path.EndsWith(".deb", StringComparison.OrdinalIgnoreCase);
+
     public static string StripArchiveExtension(string filename)
     {
         var baseName = Path.GetFileName(filename);
@@ -152,7 +155,7 @@ public static partial class Normalizer
             return "ZIP";
         }
 
-        return "TAR";
+        return IsDebianPackage(path) ? "DEB" : "TAR";
     }
 
     public static NormalizedNameResult Normalize(string archiveFilename, string? singleRootDir = null)

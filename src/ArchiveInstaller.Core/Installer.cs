@@ -558,8 +558,12 @@ public sealed partial class Installer
     public List<BackupInfo> ExpiredBackups(DateTimeOffset? now = null) =>
         ListBackups(null, now).Where(b => b.Expired).ToList();
 
-    public InstallResult Install(ArchiveInfo info, string folderName, DateTimeOffset? now = null)
+    public InstallResult Install(ArchiveInfo info, string folderName, DateTimeOffset? now = null, bool skipAppArmorProfile = false)
     {
+        if (info.OmittedAppArmorProfile is { } profile && !skipAppArmorProfile)
+        {
+            throw new ArchiveError($"Import omits {profile}. The application may not start without this AppArmor profile. Confirm with --skip-apparmor-profile.");
+        }
         if (!Normalizer.IsValidFolderName(folderName))
         {
             throw new ArchiveError($"Invalid target folder name: {folderName}");
@@ -578,7 +582,8 @@ public sealed partial class Installer
             stagingPath: staging,
             backupPath: backup,
             singleRootDir: info.SingleRootDir,
-            expiredBackups: expired);
+            expiredBackups: expired,
+            acceptedProfile: skipAppArmorProfile ? info.OmittedAppArmorProfile : null);
 
         return FinalizeInstall(info, folderName, target, overwritten, backup, expired, effectiveNow);
     }

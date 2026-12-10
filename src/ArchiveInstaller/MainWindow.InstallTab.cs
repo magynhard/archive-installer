@@ -146,7 +146,7 @@ public sealed partial class MainWindow
         descLbl.SetJustify(Gtk.Justification.Center);
         idleBox.Append(descLbl);
 
-        var formatsLbl = Gtk.Label.New(".tar.gz · .tgz · .tar.xz · .tar.zst · .tar.bz2 · .tar · .zip");
+        var formatsLbl = Gtk.Label.New(".tar.gz · .tgz · .tar.xz · .tar.zst · .tar.bz2 · .tar · .zip · .deb");
         formatsLbl.AddCssClass("caption");
         formatsLbl.AddCssClass("dim-label");
         idleBox.Append(formatsLbl);
@@ -627,6 +627,21 @@ public sealed partial class MainWindow
         contentsGroup.Add(expander);
         body.Append(contentsGroup);
 
+        Adw.SwitchRow? skipProfile = null;
+        if (info.OmittedAppArmorProfile is { } profile)
+        {
+            var consentGroup = Adw.PreferencesGroup.New();
+            skipProfile = Adw.SwitchRow.New();
+            skipProfile.SetUseMarkup(false);
+            skipProfile.SetTitle(T("Import without AppArmor profile (the app may not start)"));
+            skipProfile.SetSubtitle(T("The profile %{profile} will not be installed. Installation is only possible when this switch is on.", ("profile", profile)));
+            var warning = Gtk.Image.NewFromIconName("archive-installer-warning-symbolic");
+            warning.AddCssClass("warning");
+            skipProfile.AddPrefix(warning);
+            consentGroup.Add(skipProfile);
+            body.Append(consentGroup);
+        }
+
         // Action buttons
         var actionsBox = Gtk.Box.New(Gtk.Orientation.Horizontal, 12);
         actionsBox.SetHalign(Gtk.Align.End);
@@ -674,7 +689,7 @@ public sealed partial class MainWindow
                 var targetPath = installer.TargetPathFor(rawName);
                 pathRow.SetSubtitle(targetPath);
                 var exists = installer.TargetExists(rawName);
-                installBtn.SetSensitive(!_currentInstallBusy && !toolsBlocked);
+                installBtn.SetSensitive(!_currentInstallBusy && !toolsBlocked && skipProfile?.GetActive() != false);
                 installBtn.SetTooltipText(buildMode && toolsChecked && missingBuildTools.Count > 0
                     ? T("Install the missing build tools before building from source.")
                     : null);
@@ -697,6 +712,16 @@ public sealed partial class MainWindow
         }
 
         updateTargetStateRef = UpdateTargetState;
+        if (skipProfile is not null)
+        {
+            skipProfile.OnNotify += (_, args) =>
+            {
+                if (args.Pspec.GetName() == "active")
+                {
+                    UpdateTargetState();
+                }
+            };
+        }
         folderEntry.OnChanged += (_, _) => UpdateTargetState();
         if (buildSwitch is not null)
         {
@@ -732,7 +757,7 @@ public sealed partial class MainWindow
             }
             else
             {
-                StartInstallation(info, chosen);
+                StartInstallation(info, chosen, skipProfile?.GetActive() == true);
             }
         };
 
@@ -1175,7 +1200,7 @@ public sealed partial class MainWindow
         pageToolbar.SetContent(keptPage);
     }
 
-    private void StartInstallation(ArchiveInfo info, string folderName)
+    private void StartInstallation(ArchiveInfo info, string folderName, bool skipAppArmorProfile)
     {
         if (_currentInstallBusy)
         {
@@ -1211,7 +1236,7 @@ public sealed partial class MainWindow
             Exception? err = null;
             try
             {
-                res = installer.Install(info, folderName);
+                res = installer.Install(info, folderName, skipAppArmorProfile: skipAppArmorProfile);
             }
             catch (Exception ex)
             {

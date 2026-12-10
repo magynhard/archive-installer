@@ -299,12 +299,13 @@ public sealed class Cli
 
                     Arguments:
                       <archive>             Path to a supported archive (.tar.gz, .tgz, .tar.xz,
-                                            .txz, .tar.zst, .tzst, .tar.bz2, .tbz2, .tbz, .tar, .zip)
+                                            .txz, .tar.zst, .tzst, .tar.bz2, .tbz2, .tbz, .tar, .zip, .deb)
 
                     Options:
                       -n, --name <folder>   Override the normalized target folder name in /opt
                       --build               Build from source before installing (auto for source archives)
                       --no-build            Extract the archive directly without building from source
+                      --skip-apparmor-profile  Import without the listed Debian AppArmor profile
                       --build-cmd <script>  Custom POSIX shell build commands (implies --build)
                       --build-cmd-file <p>  Read custom build commands from a file (implies --build)
                       --keep-on-fail        On build failure, copy unpacked sources into /opt/<folder>
@@ -794,6 +795,10 @@ public sealed class Cli
                 writer.WriteString("archive_path", info.ArchivePath);
                 writer.WriteString("archive_name", info.ArchiveName);
                 writer.WriteString("format", info.FormatLabel);
+                if (info.OmittedAppArmorProfile is { } profile)
+                {
+                    writer.WriteString("omitted_apparmor_profile", profile);
+                }
                 writer.WriteNumber("compressed_size", info.CompressedSize);
                 writer.WriteNumber("uncompressed_size", info.UncompressedSize);
                 writer.WriteNumber("file_count", info.FileCount);
@@ -842,6 +847,10 @@ public sealed class Cli
         }
 
         _stdout.WriteLine($"Archive:      {info.ArchiveName}");
+        if (info.OmittedAppArmorProfile is { } omitted)
+        {
+            _stdout.WriteLine($"Not installed: {omitted} (AppArmor; the application may not start without this profile)");
+        }
         _stdout.WriteLine($"Format:       {info.FormatLabel} ({info.FileCount} files, {ArchiveInspector.FormatBytes(info.CompressedSize)} -> {ArchiveInspector.FormatBytes(info.UncompressedSize)})");
         _stdout.WriteLine($"Name:         {info.DisplayName} (folder: {info.NormalizedName})");
         _stdout.WriteLine($"Version:      {info.DetectedVersion ?? "Unknown"}");
@@ -965,6 +974,7 @@ public sealed class Cli
         var dryRun = false;
         var forceBuild = false;
         var noBuild = false;
+        var skipAppArmorProfile = false;
         string? customBuildCmd = null;
         var keepOnFail = false;
 
@@ -988,6 +998,9 @@ public sealed class Cli
                     break;
                 case "--no-build":
                     noBuild = true;
+                    break;
+                case "--skip-apparmor-profile":
+                    skipAppArmorProfile = true;
                     break;
                 case "--build-cmd":
                     if (++i >= args.Count)
@@ -1091,6 +1104,10 @@ public sealed class Cli
 
         var info = ArchiveInspector.Inspect(Path.GetFullPath(archivePath));
         var folderName = customName is not null ? customName.Trim() : Store.SuggestedFolderName(info.NormalizedName);
+        if (forceBuild && Normalizer.IsDebianPackage(info.ArchivePath))
+        {
+            return UsageError("Debian packages can only be imported as applications.");
+        }
         if (!Normalizer.IsValidFolderName(folderName))
         {
             return UsageError($"Invalid target folder name: {folderName}");
@@ -1124,6 +1141,10 @@ public sealed class Cli
 
         if (dryRun)
         {
+            if (info.OmittedAppArmorProfile is { } profile)
+            {
+                _stdout.WriteLine($"Not installed: {profile} (the application may not start; import requires --skip-apparmor-profile)");
+            }
             _stdout.WriteLine($"Archive:      {info.ArchiveName}");
             _stdout.WriteLine($"Format:       {info.FormatLabel} ({info.FileCount} files, {info.UncompressedSize} bytes uncompressed)");
             _stdout.WriteLine($"Version:      {info.DetectedVersion ?? "Unknown"}");
@@ -1218,7 +1239,7 @@ public sealed class Cli
         }
         else
         {
-            result = Installer.Install(info, folderName);
+            result = Installer.Install(info, folderName, skipAppArmorProfile: skipAppArmorProfile);
         }
 
         var verb = result.Overwritten ? "Updated" : "Installed";

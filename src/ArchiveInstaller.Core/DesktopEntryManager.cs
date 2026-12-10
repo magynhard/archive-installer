@@ -562,7 +562,9 @@ public sealed partial class DesktopEntryManager
         var parsed = ParseDesktopFile(sourceDesktopPath)
             ?? throw new ArchiveError($"Could not parse desktop file: {sourceDesktopPath}");
 
-        var rewrittenExec = RewriteExecLine(parsed.ExecLine, installDir, fallbackExec);
+        var debianLauncher = Path.GetRelativePath(installDir, sourceDesktopPath)
+            .StartsWith("debian-integration/applications/", StringComparison.Ordinal);
+        var rewrittenExec = RewriteExecLine(parsed.ExecLine, installDir, fallbackExec, debianLauncher);
         var rewrittenIcon = RewriteIconValue(parsed.Icon, installDir, fallbackIcon);
         var wmClass = DetectStartupWmClass(installDir, rewrittenExec, folderName, parsed);
 
@@ -829,7 +831,7 @@ public sealed partial class DesktopEntryManager
         }
     }
 
-    private static string RewriteExecLine(string execLine, string installDir, string? fallbackExec)
+    private static string RewriteExecLine(string execLine, string installDir, string? fallbackExec, bool debianLauncher)
     {
         var trimmed = execLine.Trim();
         if (string.IsNullOrEmpty(trimmed))
@@ -837,12 +839,23 @@ public sealed partial class DesktopEntryManager
             return fallbackExec is not null ? QuoteExecPath(fallbackExec) : string.Empty;
         }
 
-        var parts = WhitespaceRegex().Split(trimmed, 2);
+        var endQuote = trimmed[0] == '"' ? trimmed.IndexOf('"', 1) : -1;
+        var parts = endQuote > 0
+            ? new[] { trimmed[1..endQuote], trimmed[(endQuote + 1)..].TrimStart() }
+            : WhitespaceRegex().Split(trimmed, 2);
         var cmd = parts[0].Trim('"').Trim('\'');
         var rest = parts.Length > 1 ? parts[1] : null;
 
         string resolvedCmd;
-        if (cmd.StartsWith('/') && UnixFs.SafeFileExists(cmd))
+        var packagePath = cmd.Split('/', 4);
+        if (debianLauncher && cmd.StartsWith("/opt/", StringComparison.Ordinal) &&
+            packagePath.Length == 4 && !Path.IsPathRooted(packagePath[3]) &&
+            !packagePath[3].Split('/').Contains("..") &&
+            UnixFs.SafeFileExists(Path.Combine(installDir, packagePath[3])))
+        {
+            resolvedCmd = Path.Combine(installDir, packagePath[3]);
+        }
+        else if (cmd.StartsWith('/') && UnixFs.SafeFileExists(cmd))
         {
             resolvedCmd = cmd;
         }
@@ -881,7 +894,8 @@ public sealed partial class DesktopEntryManager
             Path.Combine(installDir, $"{trimmed}.svg"),
             Path.Combine(installDir, $"{trimmed}.png"),
         ];
-        var found = candidates.FirstOrDefault(UnixFs.SafeFileExists);
+        var found = candidates.FirstOrDefault(path =>
+            IconExtensions.Contains(Path.GetExtension(path).ToLowerInvariant()) && UnixFs.SafeFileExists(path));
         if (found is not null)
         {
             return found;

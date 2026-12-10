@@ -3,6 +3,9 @@
     <RootNamespace>ArchiveInstaller.Core</RootNamespace>
     <AssemblyName>ArchiveInstaller.Core</AssemblyName>
   </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="DebianPayload.py" LogicalName="DebianPayload.py" />
+  </ItemGroup>
 
   <!-- GTK-free core: NEVER reference GirCore.Gtk-4.0, GirCore.Adw-1, or legacy GtkSharp here
        so headless CLI and unit tests work cleanly without a display server. -->

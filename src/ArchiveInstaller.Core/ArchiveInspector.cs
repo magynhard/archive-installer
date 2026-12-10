@@ -32,7 +32,8 @@ public sealed record ArchiveInfo(
     IReadOnlyList<string> DesktopFiles,
     IReadOnlyList<string> ExecutableCandidates,
     IReadOnlyList<string> IconCandidates,
-    SourceProjectInfo? SourceProject = null);
+    SourceProjectInfo? SourceProject = null,
+    string? OmittedAppArmorProfile = null);
 
 public static partial class ArchiveInspector
 {
@@ -93,7 +94,10 @@ public static partial class ArchiveInspector
         }
 
         var compressedSize = (ulong)new FileInfo(archivePath).Length;
-        var entries = ListEntries(archivePath, cancellationToken);
+        string? profile = null;
+        var entries = Normalizer.IsDebianPackage(archivePath)
+            ? ListDebianEntries(archivePath, cancellationToken, out profile)
+            : ListEntries(archivePath, cancellationToken);
         if (entries.Count == 0)
         {
             throw new ArchiveError("The archive is empty.");
@@ -161,7 +165,7 @@ public static partial class ArchiveInspector
         desktopFiles.Sort(StringComparer.Ordinal);
         var sortedTopLevel = topLevel.OrderBy(x => x, StringComparer.Ordinal).ToList();
 
-        var sourceProject = SourceBuilder.Detect(
+        var sourceProject = Normalizer.IsDebianPackage(archivePath) ? null : SourceBuilder.Detect(
             entries,
             singleRoot,
             executables,
@@ -184,11 +188,17 @@ public static partial class ArchiveInspector
             DesktopFiles: desktopFiles,
             ExecutableCandidates: executables,
             IconCandidates: RankIcons(icons, normalized.FolderName),
-            SourceProject: sourceProject);
+            SourceProject: sourceProject,
+            OmittedAppArmorProfile: profile);
     }
 
     public static List<ArchiveEntry> ListEntries(string archivePath, CancellationToken cancellationToken = default)
     {
+        if (Normalizer.IsDebianPackage(archivePath))
+        {
+            return ListDebianEntries(archivePath, cancellationToken, out _);
+        }
+
         if (Normalizer.IsZipArchive(archivePath))
         {
             return ListZipEntries(archivePath, cancellationToken);
@@ -227,7 +237,7 @@ public static partial class ArchiveInspector
                     throw new ArchiveError(string.IsNullOrEmpty(detail) ? "Failed to read zip archive contents." : detail);
                 }
 
-                return ParseZipJson(result.Stdout);
+                return ParseEntryJson(result.Stdout);
             }
 
             var entries = new List<ArchiveEntry>();
@@ -272,7 +282,14 @@ public static partial class ArchiveInspector
         }
     }
 
-    private static List<ArchiveEntry> ParseZipJson(string output)
+    private static List<ArchiveEntry> ListDebianEntries(string path, CancellationToken token, out string? profile)
+    {
+        using var doc = JsonDocument.Parse(DebianPackage.ReadPayload(path, token: token));
+        profile = doc.RootElement.GetProperty("profile").GetString();
+        return ParseEntryJson(doc.RootElement.GetProperty("entries").GetRawText());
+    }
+
+    private static List<ArchiveEntry> ParseEntryJson(string output)
     {
         var entries = new List<ArchiveEntry>();
         var parsed = JsonSerializer.Deserialize(output, ArchiveInstallerJsonContext.Default.ListZipInspectEntryDto)
