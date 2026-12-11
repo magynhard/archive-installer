@@ -50,8 +50,10 @@ public sealed class DebianPackageTests
         });
     }
 
-    [Fact]
-    public void RelocatesPrivateLibraryLauncherOnlyWithExplicitProfileConsent()
+    [Theory]
+    [InlineData("usr", "../lib/demo/actual-launcher")]
+    [InlineData("usr/local", "../../lib/demo/actual-launcher")]
+    public void RelocatesPrivateLibraryLauncherOnlyWithExplicitProfileConsent(string prefix, string target)
     {
         TestHelpers.WithTempDir(dir =>
         {
@@ -60,10 +62,11 @@ public sealed class DebianPackageTests
             var program = Path.Combine(DirectoryInPackage("usr/lib/demo"), "actual-launcher");
             File.WriteAllText(program, "#!/bin/sh\n");
             TestHelpers.Chmod(program, 0x1ED);
-            var alias = Path.Combine(DirectoryInPackage("usr/bin"), "demo");
-            File.CreateSymbolicLink(alias, "../lib/demo/actual-launcher");
-            File.WriteAllText(Path.Combine(DirectoryInPackage("usr/share/applications"), "demo.desktop"),
-                "[Desktop Entry]\nName=Demo\nExec=demo %U\n");
+            var alias = Path.Combine(DirectoryInPackage($"{prefix}/bin"), "demo");
+            File.CreateSymbolicLink(alias, target);
+            File.WriteAllText(Path.Combine(DirectoryInPackage($"{prefix}/share/applications"), "demo.desktop"),
+                "[Desktop Entry]\nName=Demo\nExec=demo %U\nIcon=demo\n");
+            File.WriteAllText(Path.Combine(DirectoryInPackage($"{prefix}/share/pixmaps"), "demo.svg"), "<svg/>");
             File.WriteAllText(Path.Combine(DirectoryInPackage("etc/apparmor.d"), "demo"), "profile");
             File.WriteAllText(Path.Combine(DirectoryInPackage("usr/share/swcatalog/xml"), "demo.xml"), "<component/>");
             var package = CreatePackage(dir, source);
@@ -78,11 +81,17 @@ public sealed class DebianPackageTests
             var included = Assert.Single(desktops.FindIncludedDesktopFiles(result.TargetPath));
             var installed = desktops.InstallIncludedDesktop("custom-name", result.TargetPath, included.SourcePath);
             Assert.Contains($"Exec={result.TargetPath}/actual-launcher %U", File.ReadAllText(installed));
+            Assert.Contains($"Icon={result.TargetPath}/debian-integration/pixmaps/demo.svg", File.ReadAllText(installed));
             Assert.False(Directory.Exists(Path.Combine(result.TargetPath, "etc")));
             File.Delete(alias);
             File.CreateSymbolicLink(alias, "/usr/bin/unrelated");
             CreatePackage(dir, source);
             Assert.Throws<ArchiveError>(() => ArchiveInspector.Inspect(package));
+            File.Delete(alias);
+            File.Copy(program, alias);
+            CreatePackage(dir, source);
+            var error = Assert.Throws<ArchiveError>(() => ArchiveInspector.Inspect(package));
+            Assert.Contains($"shared /{prefix} prefix (/{prefix}/bin/demo)", error.Message);
         });
     }
 

@@ -115,6 +115,25 @@ Application ID: `de.magynhard.ArchiveInstaller`.
   added to the GUI must also be available through `src/ArchiveInstaller.Core/Cli.cs`.
   All CLI commands must support explicit flags/parameters to run fully
   non-interactively whenever all required options are supplied.
+- **DEB relocation:** Treat `/usr/bin` and `/usr/local/bin` as package source
+  paths, not installation destinations. Install app payloads under `/opt`
+  and use the existing optional symlink integration for commands on `PATH`.
+  The importer currently accepts private app directories under `opt/<app>/`
+  or `usr/lib/<app>/` and can use package-provided command symlinks to resolve
+  desktop launchers. It does not import regular files from shared `bin/`
+  directories.
+  - If extending support, start with standalone executables and a desktop
+    launcher that can be resolved unambiguously to the packaged executable.
+    Place the executable in the managed app's `bin/` and rewrite the launcher.
+  - For packages split across `bin/`, `lib/`, and `share/`, preserve the
+    relative layout only when the program can actually find its libraries,
+    plugins, and data after relocation. The directory layout and a generic
+    `LD_LIBRARY_PATH` wrapper do not establish that. Do not run maintainer
+    scripts or attempt to resolve system dependencies as part of import.
+  - Explain unsupported layouts with the blocking path. For example, the
+    Ubuntu OBS Studio DEB distributes files under `/usr/local`, embeds
+    absolute plugin and data paths, and requires a specific FFmpeg ABI.
+    Rewriting its desktop launcher alone does not make it portable.
 - **Pango markup safety:** Set `UseMarkup = false` on `Adw.ActionRow`,
   `Adw.EntryRow`, `Adw.ComboRow`, `Adw.ExpanderRow`, and `Adw.SwitchRow` when
   titles or subtitles can contain `&`, `<`, or `>`.

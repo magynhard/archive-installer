@@ -102,6 +102,7 @@ def project(source, output, accepted_profile):
                 ord(c) < 32 for c in member.name):
             raise ValueError(f"Unsafe Debian path: {member.name!r}")
         parts = path.parts
+        integration_parts = ("usr", *parts[2:]) if parts[:2] == ("usr", "local") else parts
         # Electron packages may ship the profile in the bundle and install it
         # from a maintainer script. Never run that script to discover paths.
         embedded_profile = (parts[-2:] == ("resources", "apparmor-profile") and
@@ -129,29 +130,33 @@ def project(source, output, accepted_profile):
             rel = PurePosixPath(*parts[depth:])
             if member.isfile() and member.mode & 0o111:
                 programs.add(str(rel))
-        elif (parts[:3] in (("usr", "share", "applications"), ("usr", "share", "icons"),
+        elif (integration_parts[:3] in (("usr", "share", "applications"), ("usr", "share", "icons"),
                             ("usr", "share", "pixmaps")) and member.isfile()
               and path.suffix.lower() in (".desktop", ".svg", ".png", ".xpm", ".ico")):
-            rel = PurePosixPath("debian-integration", *parts[2:])
-            if parts[:3] == ("usr", "share", "applications") and path.suffix == ".desktop":
+            rel = PurePosixPath("debian-integration", *integration_parts[2:])
+            if integration_parts[2] == "applications" and path.suffix.lower() == ".desktop":
                 if member.size > 262144 or rel in launchers:
                     raise ValueError(f"Unsupported desktop entry: {path}")
-                launchers[rel] = source.extractfile(member).read()
+                launchers[rel] = (source.extractfile(member).read(), parts[:2] == ("usr", "local"))
                 continue
-        elif (len(parts) == 5 and parts[:4] == ("usr", "share", "mime", "packages")
+        elif (len(integration_parts) == 5 and integration_parts[:4] == ("usr", "share", "mime", "packages")
               and path.suffix == ".xml" and member.isfile()):
             # Shared MIME database input is desktop integration, not app data.
             continue
-        elif len(parts) == 3 and parts[:2] == ("usr", "bin") and member.issym():
-            target = posixpath.normpath(posixpath.join("/usr/bin", member.linkname))
-            if parts[2] in aliases:
+        elif len(integration_parts) == 3 and integration_parts[:2] == ("usr", "bin") and member.issym():
+            target = posixpath.normpath(posixpath.join("/" + str(path.parent), member.linkname))
+            if path.name in aliases:
                 raise ValueError(f"Duplicate command alias: {path}")
-            aliases[parts[2]] = aliases["/" + str(path)] = target
+            aliases[path.name] = aliases["/" + str(path)] = target
             continue
         elif (member.isdir() or parts[:3] in (("usr", "share", "doc"), ("usr", "share", "man"),
                                              ("usr", "share", "lintian"), ("usr", "share", "metainfo"),
                                              ("usr", "share", "appdata"), ("usr", "share", "swcatalog"))):
             continue
+        elif integration_parts[:2] == ("usr", "bin"):
+            prefix = "/usr/local" if parts[:2] == ("usr", "local") else "/usr"
+            raise ValueError(f"Package installs a program into the shared {prefix} prefix (/{path}). "
+                             "Import requires a private application directory under opt/<app>/ or usr/lib/<app>/.")
         else:
             raise ValueError(f"Package requires an unsupported system path: {path}")
 
@@ -188,8 +193,8 @@ def project(source, output, accepted_profile):
     private_lib = root.parts[:2] == ("usr", "lib")
     if private_lib and not launchers:
         raise ValueError("Expected a desktop launcher for the application under usr/lib/.")
-    for rel, content in launchers.items():
-        if private_lib:
+    for rel, (content, local_launcher) in launchers.items():
+        if private_lib or local_launcher:
             content = relocate_launcher(content, root, aliases, programs)
         kinds[rel] = False
         if output:
