@@ -56,16 +56,41 @@ public sealed partial class MainWindow
                     _currentArchive = info;
                     ShowPreviewPage(info);
                 }
-                else if (err is UnsafeArchiveError unsafeErr)
-                {
-                    ShowToast(T("Unsafe archive rejected: %{reason}", ("reason", unsafeErr.Message)));
-                }
                 else if (err is not OperationCanceledException)
                 {
-                    ShowToast(T("Could not open archive: %{reason}", ("reason", err?.Message ?? string.Empty)));
+                    ShowArchiveOpenError(path, err);
                 }
             });
         });
+    }
+
+    private void ShowArchiveOpenError(string path, Exception? error)
+    {
+        var message = error is UnsafeArchiveError
+            ? T("Unsafe archive rejected: %{reason}", ("reason", error.Message))
+            : T("Could not open archive: %{reason}", ("reason", error?.Message ?? string.Empty));
+
+        var details = Gtk.TextView.New();
+        details.SetEditable(false);
+        details.SetWrapMode(Gtk.WrapMode.WordChar);
+        details.SetTopMargin(8);
+        details.SetBottomMargin(8);
+        details.SetLeftMargin(8);
+        details.SetRightMargin(8);
+        details.GetBuffer().SetText(message, -1);
+
+        var scroll = Gtk.ScrolledWindow.New();
+        scroll.SetPolicy(Gtk.PolicyType.Never, Gtk.PolicyType.Automatic);
+        scroll.SetMinContentHeight(130);
+        scroll.SetChild(details);
+
+        var dialog = Adw.AlertDialog.New(T("Archive"), Path.GetFileName(path));
+        dialog.SetContentWidth(520);
+        dialog.SetExtraChild(scroll);
+        dialog.AddResponse("close", T("Close"));
+        dialog.SetDefaultResponse("close");
+        dialog.SetCloseResponse("close");
+        dialog.Present(Window);
     }
 
     private void CancelArchiveInspection()

@@ -521,6 +521,7 @@ public sealed partial class MainWindow
     private void ShowToast(string message)
     {
         var toast = Adw.Toast.New(message);
+        toast.SetUseMarkup(false);
         toast.SetTimeout(4);
         _toastOverlay.AddToast(toast);
     }
