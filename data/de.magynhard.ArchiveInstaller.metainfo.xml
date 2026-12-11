@@ -342,6 +342,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.5.2" date="2026-12-11">
+      <description>
+        <p>Import standalone Debian applications into /opt from the graphical interface or command line, including their desktop launchers and icons. Require confirmation before omitting a bundled AppArmor profile and display full archive errors in a scrollable dialog.</p>
+        <p xml:lang="de">Importiert eigenständige Debian-Anwendungen in der Oberfläche oder per Kommandozeile nach /opt, inklusive Desktop-Startern und Symbolen. Das Weglassen eines mitgelieferten AppArmor-Profils erfordert eine Bestätigung. Archivfehler erscheinen vollständig in einem scrollbaren Dialog.</p>
+      </description>
+    </release>
     <release version="0.5.1" date="2026-12-08">
       <description>
         <p>Automatically install and manage the archive-installer CLI command in ~/.local/bin (or system-wide in /usr/local/bin) for Flatpak and AppImage builds, allow Flatpak builds to open and install archives from external host partitions and mountpoints, and preserve valid relative symlinks when extracting .zip archives inside Flatpak.</p>

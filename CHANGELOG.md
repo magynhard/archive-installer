@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.2 - 2026-12-11
+
+- **Import standalone Debian packages:** Install applications bundled under `opt/<app>/` or `usr/lib/<app>/` into `/opt` from the GUI or CLI. Import desktop launchers and icons, resolve packaged command symlinks, and leave maintainer scripts and system dependencies to the distribution package manager.
+- **Confirm AppArmor omissions:** Show the profile path and require explicit consent before importing without a bundled profile.
+- **Read complete archive errors:** A scrollable, selectable dialog shows why an archive was rejected, including packages that install programs into shared system paths.
+
 ## 0.5.1 - 2026-12-08
 
 - **Automatic `archive-installer` CLI command for Flatpak & AppImage:** Automatically sets up and keeps `~/.local/bin/archive-installer` up to date on launch (without overwriting unmanaged files), adds a **CLI Command…** dialog in the main menu to manage user-level or system-wide (`/usr/local/bin/archive-installer` via `pkexec`) installation and opt-out removal, adds `archive-installer cli-command [--install [--system] | --remove] [--json]`, grants `--filesystem=~/.local/bin:create` in the Flatpak manifest, and translates all new strings across all 44 languages.
