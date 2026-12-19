@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.3 - 2026-12-19
+
+- **Automatic `.NET` source builds:** Prioritize `.NET` projects (`.sln`/`.slnx`/`.csproj`/`.fsproj`/`.vbproj`) over non-installing companion `Makefile`s, automatically discover executable projects (`Exe`, `WinExe`, `Microsoft.NET.Sdk.Web`/`Worker`, excluding test projects), and publish them cleanly into the staged target prefix via `dotnet publish -c Release` (while still honoring `DESTDIR`-aware companion `Makefile` `install` targets).
+- **Smarter `Make` target selection & diagnostics:** When a `Makefile`'s default first target is `help` or `usage`, automatically invoke `all` or `build` instead; detect `dotnet` as a `Makefile` tool requirement; and diagnose `.NET` SDK version (`NETSDK1045`) and NuGet restore (`NU1301`) build failures.
+
 ## 0.5.2 - 2026-12-11
 
 - **Import standalone Debian packages:** Install applications bundled under `opt/<app>/` or `usr/lib/<app>/` into `/opt` from the GUI or CLI. Import desktop launchers and icons, resolve packaged command symlinks, and leave maintainer scripts and system dependencies to the distribution package manager.

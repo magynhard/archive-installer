@@ -342,6 +342,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.5.3" date="2026-12-19">
+      <description>
+        <p>Add automatic .NET source-code building by detecting executable .NET projects and publishing them cleanly into the staged /opt prefix (or honoring DESTDIR-aware companion Makefiles), improve Makefile target selection when the default target is help/usage, and add .NET build failure diagnostics.</p>
+        <p xml:lang="de">Automatische Quellcode-Builds für .NET-Projekte ergänzt: Ausführbare .NET-Projekte werden erkannt und sauber in den Ziel-Prefix unter /opt veröffentlicht (oder über ein vorhandenes DESTDIR-fähiges Makefile installiert). Außerdem werden Makefiles mit help/usage als erstem Target automatisch über all/build gebaut und .NET-Buildfehler diagnostiziert.</p>
+      </description>
+    </release>
     <release version="0.5.2" date="2026-12-11">
       <description>
         <p>Import standalone Debian applications into /opt from the graphical interface or command line, including their desktop launchers and icons. Require confirmation before omitting a bundled AppArmor profile and display full archive errors in a scrollable dialog.</p>
