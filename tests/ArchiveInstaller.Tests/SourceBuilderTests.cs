@@ -382,4 +382,160 @@ public sealed class SourceBuilderTests
             gitattributesContent: "*.blend filter=lfs diff=lfs merge=lfs -text\n")!;
         Assert.True(lfsSrc.HasGitLfs);
     }
+
+    [Fact]
+    public void DetectsDotNetOverNonInstallMakefileAndPublishesExecutableProject()
+    {
+        List<ArchiveEntry> entries =
+        [
+            MakeEntry("lan-party-center-0.1.2/LanDeck.sln"),
+            MakeEntry("lan-party-center-0.1.2/Makefile"),
+            MakeEntry("lan-party-center-0.1.2/src/LanDeck.Core/LanDeck.Core.csproj"),
+            MakeEntry("lan-party-center-0.1.2/src/LanDeck.Core/Node.cs"),
+            MakeEntry("lan-party-center-0.1.2/src/LanDeck.Desktop/LanDeck.Desktop.csproj"),
+            MakeEntry("lan-party-center-0.1.2/src/LanDeck.Desktop/Program.cs"),
+            MakeEntry("lan-party-center-0.1.2/tests/LanDeck.Core.Tests/LanDeck.Core.Tests.csproj"),
+            MakeEntry("lan-party-center-0.1.2/tests/LanDeck.Core.Tests/Tests.cs"),
+        ];
+
+        var makefile = string.Join('\n',
+        [
+            ".PHONY: help build publish-linux",
+            "",
+            "help:",
+            "\t@echo \"help\"",
+            "",
+            "build:",
+            "\tdotnet build LanDeck.sln",
+            "",
+            "publish-linux:",
+            "\tdotnet publish src/LanDeck.Desktop/LanDeck.Desktop.csproj -c Release -o dist/linux-x64",
+        ]);
+
+        var projectFiles = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["src/LanDeck.Core/LanDeck.Core.csproj"] = "<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup></Project>",
+            ["src/LanDeck.Desktop/LanDeck.Desktop.csproj"] = "<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net10.0</TargetFramework></PropertyGroup></Project>",
+            ["tests/LanDeck.Core.Tests/LanDeck.Core.Tests.csproj"] = "<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><IsTestProject>true</IsTestProject><TargetFramework>net10.0</TargetFramework></PropertyGroup></Project>",
+        };
+
+        var src = SourceBuilder.Detect(
+            entries,
+            "lan-party-center-0.1.2",
+            [],
+            makefileContent: makefile,
+            projectFileContents: projectFiles)!;
+
+        Assert.Equal(BuildSystem.DotNet, src.BuildSystem);
+        Assert.True(src.IsLikelySource);
+        Assert.True(src.IsAutoBuildSupported);
+        Assert.Equal(
+            "mkdir -p \"$STAGE$PREFIX\"\ndotnet publish \"src/LanDeck.Desktop/LanDeck.Desktop.csproj\" -c Release -p:AllowMissingPrunePackageData=true -o \"$STAGE$PREFIX\"",
+            src.DefaultCommands);
+
+        var tools = SourceBuilder.CheckTools(src, cmd => cmd == "dotnet");
+        Assert.True(tools.AllAvailable);
+        Assert.Equal([".NET SDK (dotnet)"], tools.Available);
+    }
+
+    [Fact]
+    public void UsesCompanionDestdirMakefileForDotNetProjects()
+    {
+        List<ArchiveEntry> entries =
+        [
+            MakeEntry("archive-installer-1.0.0/ArchiveInstaller.sln"),
+            MakeEntry("archive-installer-1.0.0/Makefile"),
+            MakeEntry("archive-installer-1.0.0/src/ArchiveInstaller/ArchiveInstaller.csproj"),
+            MakeEntry("archive-installer-1.0.0/src/ArchiveInstaller/Program.cs"),
+            MakeEntry("archive-installer-1.0.0/src/ArchiveInstaller.Core/Core.cs"),
+            MakeEntry("archive-installer-1.0.0/src/ArchiveInstaller.Core/Cli.cs"),
+        ];
+
+        var makefile = string.Join('\n',
+        [
+            "PREFIX ?= /usr/local",
+            "DESTDIR ?=",
+            "",
+            "data/app.gresource: data/app.gresource.xml",
+            "\tglib-compile-resources --sourcedir=data --target=$@ $<",
+            "",
+            "locales:",
+            "\tmsgfmt --check po/de.po -o po/de.mo",
+            "",
+            "publish: locales data/app.gresource",
+            "\tdotnet publish src/ArchiveInstaller/ArchiveInstaller.csproj -c Release -o build/publish",
+            "",
+            "install: publish",
+            "\tinstall -Dm755 build/publish/app \"$(DESTDIR)$(PREFIX)/bin/app\"",
+        ]);
+
+        var src = SourceBuilder.Detect(entries, "archive-installer-1.0.0", [], makefileContent: makefile)!;
+        Assert.Equal(BuildSystem.DotNet, src.BuildSystem);
+        Assert.True(src.IsAutoBuildSupported);
+        Assert.Equal("make DESTDIR=\"$STAGE\" PREFIX=\"$PREFIX\" install", src.DefaultCommands);
+        Assert.Contains("Makefile", src.ProReasons);
+
+        var tools = SourceBuilder.CheckTools(src, cmd => cmd is "dotnet" or "make");
+        Assert.False(tools.AllAvailable);
+        Assert.Contains(".NET SDK (dotnet)", tools.Available);
+        Assert.Contains("GNU Make (make)", tools.Available);
+        Assert.Contains("GLib Resource Compiler (glib-compile-resources)", tools.Missing);
+        Assert.Contains("GNU Gettext (msgfmt)", tools.Missing);
+    }
+
+    [Fact]
+    public void KeepsMakeWhenOnlyVisualStudioSlnWithoutDotNetProjectsExists()
+    {
+        List<ArchiveEntry> entries =
+        [
+            MakeEntry("native-1.0/Makefile"),
+            MakeEntry("native-1.0/Native.sln"),
+            MakeEntry("native-1.0/src/main.cpp"),
+            MakeEntry("native-1.0/src/util.cpp"),
+            MakeEntry("native-1.0/src/util.h"),
+        ];
+
+        var src = SourceBuilder.Detect(entries, "native-1.0", [])!;
+        Assert.Equal(BuildSystem.Make, src.BuildSystem);
+    }
+
+    [Fact]
+    public void SelectsBuildTargetWhenMakefileDefaultTargetIsHelp()
+    {
+        List<ArchiveEntry> entries =
+        [
+            MakeEntry("tool-1.0/Makefile"),
+            MakeEntry("tool-1.0/src/main.c"),
+            MakeEntry("tool-1.0/src/a.c"),
+            MakeEntry("tool-1.0/src/a.h"),
+        ];
+
+        var makefile = string.Join('\n',
+        [
+            ".PHONY: help build clean",
+            "",
+            "help:",
+            "\t@echo \"Usage: make build\"",
+            "",
+            "build:",
+            "\tcc src/main.c -o tool",
+        ]);
+
+        var src = SourceBuilder.Detect(entries, "tool-1.0", [], makefileContent: makefile)!;
+        Assert.Equal(BuildSystem.Make, src.BuildSystem);
+        Assert.Equal("make -j\"$(nproc)\" PREFIX=\"$PREFIX\" build", src.DefaultCommands);
+    }
+
+    [Fact]
+    public void DiagnosesDotNetBuildFailures()
+    {
+        const string log = """
+            /usr/share/dotnet/sdk/8.0.100/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.TargetFrameworkInference.targets(166,5): error NETSDK1045: The current .NET SDK does not support targeting .NET 10.0.
+            error NU1301: Unable to load the service index for source https://api.nuget.org/v3/index.json.
+            """;
+
+        var hints = SourceBuilder.DiagnoseFailure(log);
+        Assert.Contains("Installed .NET SDK is too old for target framework .NET 10.0", hints);
+        Assert.Contains("NuGet package restore failed (check network access or configured NuGet sources)", hints);
+    }
 }

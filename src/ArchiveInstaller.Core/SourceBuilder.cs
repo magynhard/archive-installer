@@ -54,7 +54,8 @@ public static class BuildSystemExtensions
 
     public static bool IsAutoBuildSupported(this BuildSystem system) => system is
         BuildSystem.CMake or BuildSystem.Meson or BuildSystem.Autotools or
-        BuildSystem.Make or BuildSystem.Cargo or BuildSystem.Go or BuildSystem.Crystal;
+        BuildSystem.Make or BuildSystem.Cargo or BuildSystem.Go or BuildSystem.Crystal or
+        BuildSystem.DotNet;
 
     public static bool NeedsCCompiler(this BuildSystem system) => system is
         BuildSystem.CMake or BuildSystem.Meson or BuildSystem.Autotools or BuildSystem.Make;
@@ -180,6 +181,16 @@ public static class BuildSystemExtensions
                 mkdir -p "$STAGE$PREFIX/bin"
                 find bin -maxdepth 1 -type f -executable ! -name 'gi-crystal' -exec cp -a {} "$STAGE$PREFIX/bin/" \;
                 """,
+            BuildSystem.DotNet =>
+                string.IsNullOrEmpty(buildFile)
+                    ? """
+                      mkdir -p "$STAGE$PREFIX"
+                      dotnet publish -c Release -p:AllowMissingPrunePackageData=true -o "$STAGE$PREFIX"
+                      """
+                    : $"""
+                      mkdir -p "$STAGE$PREFIX"
+                      dotnet publish "{Path.GetFileName(buildFile).Replace("\"", "\\\"", StringComparison.Ordinal)}" -c Release -p:AllowMissingPrunePackageData=true -o "$STAGE$PREFIX"
+                      """,
             BuildSystem.NodeJS =>
                 """
                 npm ci
@@ -282,7 +293,7 @@ public static partial class SourceBuilder
         "jre", "jbr", "jdk",
     };
 
-    private static readonly (string Needle, BuildSystem System)[] BuildDescriptors =
+    private static readonly (string Needle, BuildSystem System)[] PrimaryBuildDescriptors =
     [
         ("cmakelists.txt", BuildSystem.CMake),
         ("meson.build", BuildSystem.Meson),
@@ -292,6 +303,10 @@ public static partial class SourceBuilder
         ("cargo.toml", BuildSystem.Cargo),
         ("go.mod", BuildSystem.Go),
         ("shard.yml", BuildSystem.Crystal),
+    ];
+
+    private static readonly (string Needle, BuildSystem System)[] SecondaryBuildDescriptors =
+    [
         ("gnumakefile", BuildSystem.Make),
         ("makefile", BuildSystem.Make),
         ("package.json", BuildSystem.NodeJS),
@@ -301,6 +316,12 @@ public static partial class SourceBuilder
         ("build.gradle", BuildSystem.Gradle),
         ("build.gradle.kts", BuildSystem.Gradle),
         ("flake.nix", BuildSystem.Nix),
+    ];
+
+    private static readonly (string Needle, BuildSystem System)[] BuildDescriptors =
+    [
+        .. PrimaryBuildDescriptors,
+        .. SecondaryBuildDescriptors,
     ];
 
     private static readonly Dictionary<string, string> CLocaleEnv = new()
@@ -345,6 +366,21 @@ public static partial class SourceBuilder
     [GeneratedRegex(@"^([A-Za-z0-9_.-]+)\s*:(?!=)(.*)$")]
     private static partial Regex MakefileTargetRegex();
 
+    [GeneratedRegex(@"<OutputType>\s*(?:Win)?Exe\s*</OutputType>", RegexOptions.IgnoreCase)]
+    private static partial Regex DotNetExecutableOutputTypeRegex();
+
+    [GeneratedRegex(@"<Project\b[^>]*\bSdk\s*=\s*""Microsoft\.NET\.Sdk\.(?:Web|Worker)""", RegexOptions.IgnoreCase)]
+    private static partial Regex DotNetExecutableSdkRegex();
+
+    [GeneratedRegex(@"<IsTestProject>\s*true\s*</IsTestProject>", RegexOptions.IgnoreCase)]
+    private static partial Regex DotNetTestProjectRegex();
+
+    [GeneratedRegex(@"\bdotnet\b")]
+    private static partial Regex DotNetCommandRegex();
+
+    [GeneratedRegex(@"The current \.NET SDK does not support targeting \.NET\s+([0-9]+(?:\.[0-9]+)*)", RegexOptions.IgnoreCase)]
+    private static partial Regex DotNetSdkVersionRegex();
+
     public static SourceProjectInfo? Detect(
         IReadOnlyList<ArchiveEntry> entries,
         string? singleRoot,
@@ -352,7 +388,8 @@ public static partial class SourceBuilder
         string? archivePath = null,
         CancellationToken cancellationToken = default,
         string? makefileContent = null,
-        string? gitattributesContent = null)
+        string? gitattributesContent = null,
+        IReadOnlyDictionary<string, string>? projectFileContents = null)
     {
         var rootFiles = new Dictionary<string, string>(StringComparer.Ordinal);
         var nestedFiles = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -362,7 +399,8 @@ public static partial class SourceBuilder
         var sharedLibCount = 0;
         var prebuiltMarkers = new HashSet<string>(StringComparer.Ordinal);
         var readmeCandidates = new List<string>();
-        string? dotnetFile = null;
+        string? dotnetRootFile = null;
+        var dotnetProjects = new List<string>();
 
         foreach (var entry in entries)
         {
@@ -408,9 +446,10 @@ public static partial class SourceBuilder
                     repoMarkersFound.Add(rel);
                 }
 
-                if (dotnetFile is null && (baseLower.EndsWith(".sln", StringComparison.Ordinal) || baseLower.EndsWith(".csproj", StringComparison.Ordinal)))
+                if (IsDotNetSolutionOrProject(baseLower) &&
+                    (dotnetRootFile is null || (!IsDotNetProjectFile(dotnetRootFile) && IsDotNetProjectFile(rel))))
                 {
-                    dotnetFile = rel;
+                    dotnetRootFile = rel;
                 }
 
                 if (baseLower.StartsWith("readme", StringComparison.Ordinal) ||
@@ -444,6 +483,11 @@ public static partial class SourceBuilder
                 }
             }
 
+            if (IsDotNetProjectFile(baseLower))
+            {
+                dotnetProjects.Add(rel);
+            }
+
             var ext = Path.GetExtension(baseLower);
             if (SourceExtensions.Contains(ext))
             {
@@ -464,7 +508,7 @@ public static partial class SourceBuilder
         BuildSystem? detectedSystem = null;
         string? detectedFile = null;
 
-        foreach (var (needle, system) in BuildDescriptors)
+        foreach (var (needle, system) in PrimaryBuildDescriptors)
         {
             if (rootFiles.TryGetValue(needle, out var found))
             {
@@ -474,10 +518,31 @@ public static partial class SourceBuilder
             }
         }
 
-        if (detectedSystem is null && dotnetFile is not null)
+        // Prefer .NET over a companion Makefile when actual .NET project files exist
+        // (avoids misclassifying C/C++ repos that only ship a Visual Studio .sln + Makefile).
+        if (detectedSystem is null && dotnetProjects.Count > 0)
         {
             detectedSystem = BuildSystem.DotNet;
-            detectedFile = dotnetFile;
+            detectedFile = dotnetRootFile ?? dotnetProjects.OrderBy(p => p.Count(c => c == '/')).ThenBy(p => p, StringComparer.Ordinal).First();
+        }
+
+        if (detectedSystem is null)
+        {
+            foreach (var (needle, system) in SecondaryBuildDescriptors)
+            {
+                if (rootFiles.TryGetValue(needle, out var found))
+                {
+                    detectedSystem = system;
+                    detectedFile = found;
+                    break;
+                }
+            }
+        }
+
+        if (detectedSystem is null && dotnetRootFile is not null)
+        {
+            detectedSystem = BuildSystem.DotNet;
+            detectedFile = dotnetRootFile;
         }
 
         if (detectedSystem is null && sourceFileCount > 0)
@@ -610,12 +675,13 @@ public static partial class SourceBuilder
         var defaultCmds = detectedSystem.Value.DefaultCommands(detectedFile);
         var extraReqs = new List<ToolRequirement>();
 
-        string? companionMakefile = detectedSystem == BuildSystem.Crystal
+        string? companionMakefile = detectedSystem is BuildSystem.Crystal or BuildSystem.DotNet
             ? FindCompanionMakefile(detectedFile, rootFiles, nestedFiles)
             : detectedSystem == BuildSystem.Make
                 ? detectedFile
                 : null;
 
+        var usedCompanionMakefile = false;
         if (companionMakefile is not null)
         {
             var mfText = makefileContent ?? (archivePath is not null
@@ -632,6 +698,21 @@ public static partial class SourceBuilder
                     {
                         defaultCmds = custom.Value.Commands;
                         extraReqs = custom.Value.Tools;
+                        usedCompanionMakefile = true;
+                        if (!pro.Contains(companionMakefile, StringComparer.Ordinal))
+                        {
+                            pro.Add(companionMakefile);
+                        }
+                    }
+                }
+                else if (detectedSystem == BuildSystem.DotNet)
+                {
+                    var custom = DotNetMakefileRecipe(companionMakefile, mf);
+                    if (custom is not null)
+                    {
+                        defaultCmds = custom.Value.Commands;
+                        extraReqs = custom.Value.Tools;
+                        usedCompanionMakefile = true;
                         if (!pro.Contains(companionMakefile, StringComparer.Ordinal))
                         {
                             pro.Add(companionMakefile);
@@ -640,8 +721,28 @@ public static partial class SourceBuilder
                 }
                 else if (detectedSystem == BuildSystem.Make)
                 {
+                    var customMake = MakeRecipe(companionMakefile, mf);
+                    if (customMake is not null)
+                    {
+                        defaultCmds = customMake;
+                    }
+
                     extraReqs = MakefileExtraTools(mf, includeMake: false);
                 }
+            }
+        }
+
+        if (detectedSystem == BuildSystem.DotNet && !usedCompanionMakefile && dotnetProjects.Count > 0)
+        {
+            var dotnetCmds = DotNetPublishRecipe(
+                dotnetProjects,
+                archivePath,
+                singleRoot,
+                projectFileContents,
+                cancellationToken);
+            if (!string.IsNullOrEmpty(dotnetCmds))
+            {
+                defaultCmds = dotnetCmds;
             }
         }
 
@@ -881,6 +982,14 @@ public static partial class SourceBuilder
             else if (MissingCmdRegex().Match(line) is { Success: true } m9)
             {
                 AddHint($"Missing command: {m9.Groups[1].Value}");
+            }
+            else if (DotNetSdkVersionRegex().Match(line) is { Success: true } m10)
+            {
+                AddHint($"Installed .NET SDK is too old for target framework .NET {m10.Groups[1].Value}");
+            }
+            else if (line.Contains("NU1301", StringComparison.Ordinal))
+            {
+                AddHint("NuGet package restore failed (check network access or configured NuGet sources)");
             }
         }
 
@@ -1154,11 +1263,23 @@ public static partial class SourceBuilder
 
     private sealed record MakefileInfo(
         Dictionary<string, List<string>> Targets,
+        string? FirstTarget,
         bool UsesCrystalFlags,
         bool UsesDestdir,
         bool UsesPrefix,
         bool UsesGResource,
-        bool UsesMsgfmt);
+        bool UsesMsgfmt,
+        bool UsesDotNet);
+
+    private static bool IsDotNetProjectFile(string name) =>
+        name.EndsWith(".csproj", StringComparison.OrdinalIgnoreCase) ||
+        name.EndsWith(".fsproj", StringComparison.OrdinalIgnoreCase) ||
+        name.EndsWith(".vbproj", StringComparison.OrdinalIgnoreCase);
+
+    private static bool IsDotNetSolutionOrProject(string name) =>
+        name.EndsWith(".sln", StringComparison.OrdinalIgnoreCase) ||
+        name.EndsWith(".slnx", StringComparison.OrdinalIgnoreCase) ||
+        IsDotNetProjectFile(name);
 
     private static string? FindCompanionMakefile(
         string detectedFile,
@@ -1185,6 +1306,7 @@ public static partial class SourceBuilder
     private static MakefileInfo InspectMakefile(string content)
     {
         var targets = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+        string? firstTarget = null;
         using var reader = new StringReader(content);
         while (reader.ReadLine() is { } line)
         {
@@ -1205,6 +1327,7 @@ public static partial class SourceBuilder
                 continue;
             }
 
+            firstTarget ??= name;
             var depText = m.Groups[2].Value.Split('#', 2)[0];
             var deps = depText.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).ToList();
             targets[name] = deps;
@@ -1212,11 +1335,13 @@ public static partial class SourceBuilder
 
         return new MakefileInfo(
             Targets: targets,
+            FirstTarget: firstTarget,
             UsesCrystalFlags: content.Contains("CRYSTAL_FLAGS", StringComparison.Ordinal),
             UsesDestdir: content.Contains("DESTDIR", StringComparison.Ordinal),
             UsesPrefix: content.Contains("PREFIX", StringComparison.Ordinal),
             UsesGResource: content.Contains("glib-compile-resources", StringComparison.Ordinal),
-            UsesMsgfmt: content.Contains("msgfmt", StringComparison.Ordinal));
+            UsesMsgfmt: content.Contains("msgfmt", StringComparison.Ordinal),
+            UsesDotNet: DotNetCommandRegex().IsMatch(content));
     }
 
     private static List<ToolRequirement> MakefileExtraTools(MakefileInfo mf, bool includeMake)
@@ -1237,7 +1362,168 @@ public static partial class SourceBuilder
             tools.Add(new("GNU Gettext", ["msgfmt"]));
         }
 
+        if (mf.UsesDotNet)
+        {
+            tools.Add(new(".NET SDK", ["dotnet"]));
+        }
+
         return tools;
+    }
+
+    private static string? MakeRecipe(string makefileRel, MakefileInfo mf)
+    {
+        var firstIsHelp = mf.FirstTarget is not null &&
+            (mf.FirstTarget.Equals("help", StringComparison.OrdinalIgnoreCase) ||
+             mf.FirstTarget.Equals("usage", StringComparison.OrdinalIgnoreCase));
+
+        string? buildTarget = null;
+        if (firstIsHelp)
+        {
+            if (mf.Targets.ContainsKey("all"))
+            {
+                buildTarget = "all";
+            }
+            else if (mf.Targets.ContainsKey("build"))
+            {
+                buildTarget = "build";
+            }
+        }
+
+        if (buildTarget is null)
+        {
+            return null;
+        }
+
+        var dir = Path.GetDirectoryName(makefileRel) ?? string.Empty;
+        var subdirPrefix = string.IsNullOrEmpty(dir) || dir == "."
+            ? string.Empty
+            : $"cd \"{dir.Replace("\"", "\\\"", StringComparison.Ordinal)}\"\n";
+
+        var lines = new List<string>
+        {
+            $"make -j\"$(nproc)\" PREFIX=\"$PREFIX\" {buildTarget}",
+        };
+
+        if (mf.Targets.ContainsKey("install"))
+        {
+            lines.Add("make DESTDIR=\"$STAGE\" PREFIX=\"$PREFIX\" install || true");
+        }
+
+        return subdirPrefix + string.Join('\n', lines);
+    }
+
+    private static (string Commands, List<ToolRequirement> Tools)? DotNetMakefileRecipe(string makefileRel, MakefileInfo mf)
+    {
+        if (!mf.Targets.ContainsKey("install") || !mf.UsesDestdir)
+        {
+            return null;
+        }
+
+        var dir = Path.GetDirectoryName(makefileRel) ?? string.Empty;
+        var subdirPrefix = string.IsNullOrEmpty(dir) || dir == "."
+            ? string.Empty
+            : $"cd \"{dir.Replace("\"", "\\\"", StringComparison.Ordinal)}\"\n";
+
+        var prefixArg = mf.UsesPrefix ? "PREFIX=\"$PREFIX\" " : string.Empty;
+        var installDeps = mf.Targets.GetValueOrDefault("install") ?? [];
+        var installBuilds =
+            installDeps.Contains("build", StringComparer.Ordinal) ||
+            installDeps.Contains("all", StringComparer.Ordinal) ||
+            installDeps.Contains("publish", StringComparer.Ordinal);
+
+        var lines = new List<string>();
+        if (!installBuilds)
+        {
+            if (mf.Targets.ContainsKey("build"))
+            {
+                lines.Add($"make {prefixArg}build");
+            }
+            else if (mf.Targets.ContainsKey("all"))
+            {
+                lines.Add($"make {prefixArg}all");
+            }
+        }
+
+        lines.Add($"make DESTDIR=\"$STAGE\" {prefixArg}install");
+        return (subdirPrefix + string.Join('\n', lines), MakefileExtraTools(mf, includeMake: true));
+    }
+
+    private static string? DotNetPublishRecipe(
+        IReadOnlyList<string> dotnetProjects,
+        string? archivePath,
+        string? singleRoot,
+        IReadOnlyDictionary<string, string>? projectFileContents,
+        CancellationToken cancellationToken)
+    {
+        var executableProjects = new List<string>();
+        var inspectedAny = false;
+
+        foreach (var projRel in dotnetProjects.OrderBy(p => p, StringComparer.Ordinal).Take(32))
+        {
+            string? xml = null;
+            if (projectFileContents is not null && projectFileContents.TryGetValue(projRel, out var provided))
+            {
+                xml = provided;
+            }
+            else if (archivePath is not null)
+            {
+                xml = ExtractDocFile(archivePath, singleRoot, projRel, maxBytes: 65_536, cancellationToken: cancellationToken);
+            }
+
+            if (string.IsNullOrEmpty(xml))
+            {
+                continue;
+            }
+
+            inspectedAny = true;
+            if (DotNetTestProjectRegex().IsMatch(xml) ||
+                xml.Contains("Microsoft.NET.Test.Sdk", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            if (DotNetExecutableOutputTypeRegex().IsMatch(xml) ||
+                DotNetExecutableSdkRegex().IsMatch(xml))
+            {
+                executableProjects.Add(projRel);
+            }
+        }
+
+        IReadOnlyList<string> targets;
+        if (executableProjects.Count > 0)
+        {
+            targets = executableProjects;
+        }
+        else if (!inspectedAny)
+        {
+            // No archive/content available (e.g. synthetic listing): pick non-test projects.
+            var nonTests = dotnetProjects
+                .Where(p => !p.Contains("test", StringComparison.OrdinalIgnoreCase))
+                .OrderBy(p => p.Count(c => c == '/'))
+                .ThenBy(p => p, StringComparer.Ordinal)
+                .ToList();
+            if (nonTests.Count == 1)
+            {
+                targets = nonTests;
+            }
+            else
+            {
+                return null;
+            }
+        }
+        else
+        {
+            return null;
+        }
+
+        var lines = new List<string> { "mkdir -p \"$STAGE$PREFIX\"" };
+        foreach (var target in targets)
+        {
+            var escaped = target.Replace("\"", "\\\"", StringComparison.Ordinal);
+            lines.Add($"dotnet publish \"{escaped}\" -c Release -p:AllowMissingPrunePackageData=true -o \"$STAGE$PREFIX\"");
+        }
+
+        return string.Join('\n', lines);
     }
 
     private static (string Commands, List<ToolRequirement> Tools)? CrystalMakefileRecipe(string makefileRel, MakefileInfo mf)
