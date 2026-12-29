@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.4 - 2026-12-29
+
+- **Fix "Open With" and direct archive launch:** Prepend `argv[0]` before calling `Gio.Application.RunWithSynchronizationContext` so GLib no longer treats the first archive argument as the program name and properly invokes `OnOpen` across Flatpak, AppImage, and native builds.
+
 ## 0.5.3 - 2026-12-19
 
 - **Automatic `.NET` source builds:** Prioritize `.NET` projects (`.sln`/`.slnx`/`.csproj`/`.fsproj`/`.vbproj`) over non-installing companion `Makefile`s, automatically discover executable projects (`Exe`, `WinExe`, `Microsoft.NET.Sdk.Web`/`Worker`, excluding test projects), and publish them cleanly into the staged target prefix via `dotnet publish -c Release` (while still honoring `DESTDIR`-aware companion `Makefile` `install` targets).

@@ -342,6 +342,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.5.4" date="2026-12-29">
+      <description>
+        <p>Fix launching archives via "Open With" or passing an archive path on the command line (including Flatpak file forwarding) by prepending argv[0] before handing arguments to GApplication.</p>
+        <p xml:lang="de">Fehler beim Öffnen von Archiven über „Öffnen mit“ oder direkte Übergabe als Kommandozeilen-Parameter (inklusive Flatpak-Dateifreigabe) behoben, indem argv[0] vor der Übergabe an GApplication vorangestellt wird.</p>
+      </description>
+    </release>
     <release version="0.5.3" date="2026-12-19">
       <description>
         <p>Add automatic .NET source-code building by detecting executable .NET projects and publishing them cleanly into the staged /opt prefix (or honoring DESTDIR-aware companion Makefiles), improve Makefile target selection when the default target is help/usage, and add .NET build failure diagnostics.</p>
