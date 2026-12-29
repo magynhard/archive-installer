@@ -668,7 +668,67 @@ public static partial class Program
             };
 
             var exitCode = app.Run([]);
-            return failed ? 1 : exitCode;
+            if (failed || exitCode != 0)
+            {
+                return failed ? 1 : exitCode;
+            }
+
+            // Phase 26: Verify launching with a bare archive argument ("Open With") invokes OnOpen.
+            var openWithFailed = false;
+            var openWithApp = new ArchiveInstallerApp();
+            openWithApp.WindowFactory = gtkApp =>
+            {
+                var openStore = new StateStore(dataDir, migrateLegacy: false);
+                var openInstaller = new Installer(openStore, optRoot, binDir);
+                var openDesktopMgr = new DesktopEntryManager(appsDir, iconsDir);
+                var openSymlinkMgr = new SymlinkManager(openInstaller.Runner);
+                var openWin = new MainWindow(gtkApp, new MainWindowOptions
+                {
+                    Store = openStore,
+                    Installer = openInstaller,
+                    DesktopManager = openDesktopMgr,
+                    SymlinkManager = openSymlinkMgr,
+                    UpdateRuntime = RuntimeKind.Native,
+                });
+                var win = openWin.Window;
+                var openTicks = 0;
+
+                GLib.Functions.TimeoutAdd(GLib.Constants.PRIORITY_DEFAULT, 250, () =>
+                {
+                    try
+                    {
+                        openTicks++;
+                        if (openTicks > 40)
+                        {
+                            throw new TimeoutException("Open-With smoke test timed out waiting for preview page");
+                        }
+
+                        var entry = Descendants(win).OfType<Adw.EntryRow>().FirstOrDefault(e => e.GetName() == "target-folder-entry");
+                        if (entry is not null)
+                        {
+                            Check(entry.GetText() == "sample-custom", "launching with archive CLI argument opens preview automatically");
+                            gtkApp.Quit();
+                            return false;
+                        }
+
+                        return true;
+                    }
+                    catch (Exception ex)
+                    {
+                        openWithFailed = true;
+                        Console.Error.WriteLine($"FAIL: {ex.Message}");
+                        Console.Error.WriteLine(ex);
+                        win.Close();
+                        gtkApp.Quit();
+                        return false;
+                    }
+                });
+
+                return openWin;
+            };
+
+            var openWithExit = openWithApp.Run([arcV1]);
+            return (failed || openWithFailed) ? 1 : openWithExit;
         }
         finally
         {

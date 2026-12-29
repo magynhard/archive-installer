@@ -32,7 +32,19 @@ public sealed class ArchiveInstallerApp
         };
     }
 
-    public int Run(string[] args) => Application.RunWithSynchronizationContext(args);
+    public int Run(string[] args)
+    {
+        var programName = Environment.GetCommandLineArgs().FirstOrDefault();
+        if (string.IsNullOrEmpty(programName))
+        {
+            programName = "archive-installer";
+        }
+
+        var argv = new string[args.Length + 1];
+        argv[0] = programName;
+        Array.Copy(args, 0, argv, 1, args.Length);
+        return Application.RunWithSynchronizationContext(argv);
+    }
 
     private MainWindow EnsureWindow()
     {
